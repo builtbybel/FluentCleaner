@@ -110,6 +110,9 @@ public class CleaningService
                     {
                         if (!seen.Add(file)) continue;
 
+                        // Guard: never delete browser session/credential files even when cleaning caches.
+                        if (IsProtectedBrowserSessionFile(entry, file)) continue;
+
                         // Probe deletability; track hard-locked files separately so File Locksmith can surface them.
                         if (!CanDeleteFile(file, out bool notFound))
                         {
@@ -726,6 +729,50 @@ public class CleaningService
         // normal site storage ("https_...") stays cleanable, only "chrome-extension_" is off-limits
         @"\IndexedDB\chrome-extension_",
     };
+
+    // True when the entry targets a browser cache (not cookies / session / credential data).
+    private static bool IsBrowserCacheRule(CleanerEntry entry) =>
+        entry.Name.Contains("Cache", StringComparison.OrdinalIgnoreCase);
+
+    // True when the file is a browser session / credential file that must never be deleted.
+    internal static bool IsProtectedBrowserSessionFile(CleanerEntry entry, string filePath)
+    {
+        if (!IsBrowserCacheRule(entry)) return false;
+
+        var fileName = Path.GetFileName(filePath);
+        if (fileName.Equals("cert9.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("key4.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("logins.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ClientAuthRememberList.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("SiteSecurityServiceState.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("SiteSecurityServiceState.bin", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("serviceworker.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("credentialstate.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("permissions.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("QuotaManager", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ServerCertificate", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // Firefox profile storage (IndexedDB, service-worker caches)
+        if (filePath.Contains(@"\Profiles\", StringComparison.OrdinalIgnoreCase) &&
+            filePath.Contains(@"\storage\", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // Edge sync and service-worker data
+        if (filePath.Contains(@"\Microsoft\Edge", StringComparison.OrdinalIgnoreCase) &&
+            (filePath.Contains(@"\Sync Data\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Storage\ext\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Service Worker\", StringComparison.OrdinalIgnoreCase)))
+        {
+            return true;
+        }
+
+        return false;
+    }
 
     // Same list, read-only;lets the Settings page show users exactly what's protected
     public static IReadOnlyList<string> ProtectedPaths => ProtectedSegments;
