@@ -275,25 +275,27 @@
 
 ---
 
-### §15: Upstream Sync (`3462547`), v7 Audit Fixes & PR #262 Retirement ![In Progress](https://img.shields.io/badge/-in%20progress-yellow)
+### §15: Upstream Sync (`3462547`), v7 Audit Fixes & PR #262 Retirement ![Complete](https://img.shields.io/badge/-complete-brightgreen)
 > **Plan Reference:** [`temp/v7_upstream_sync_plan.md`](temp/v7_upstream_sync_plan.md)  
 > **Baseline:** `upstream-mirror` (`11288b3`) ➔ `upstream/main` (`3462547`), 64-bit (`win-x64`), NativeAOT-safe, zero direct commits on `upstream-mirror`.
 
 📝 Approved by user on 2026-11-30 (GO). Tasks below are locked.
 
 #### Phase 1: Upstream Sync & Closed PR #262 Cleanup (`upstream-mirror`, All Branches, `custom`)
-- ⬜ **15.1** — **Sync `upstream-mirror` (`3462547`) Across All Local Branches:** Run `cli.py doctor --repo FluentCleaner`, fast-forward `upstream-mirror` to `3462547`, and merge `upstream-mirror` into all active branches (`custom`, `main`, `feat/*`).
-- ⬜ **15.2** — **Merge & Retire Closed PR #262 Branch (`perf/parallel-file-scanning`):** Merge `perf/parallel-file-scanning` into `custom`, then delete `perf/parallel-file-scanning` locally and on `origin`.
+- ✅ **15.1** — **Sync `upstream-mirror` (`3462547`) Across All Local Branches:** Run `cli.py doctor --repo FluentCleaner`, fast-forward `upstream-mirror` to `3462547`, and merge `upstream-mirror` into all active branches (`custom`, `main`, `feat/*`).
+- ✅ **15.2** — **Merge & Retire Closed PR #262 Branch (`perf/parallel-file-scanning`):** Merge `perf/parallel-file-scanning` into `custom`, then delete `perf/parallel-file-scanning` locally and on `origin`.
 
 #### Phase 2: Genuine Upstream Bugfix Branch & PR (`fix/upstream-browser-safety-and-selection`)
-- ⬜ **15.3** — **Fix Genuine Upstream Browser Safety, Filter Selection & Batched `SelectDefaults`:** Branch `fix/upstream-browser-safety-and-selection` from `upstream-mirror` (`3462547`) and apply `IsSessionBreakingBrowserRule()`, `IsProtectedBrowserSessionFile()`, `GetEffectiveSelectedNames()` in `GetSelectedEntries()`, and batched `SelectDefaults`.
-- ⬜ **15.4** — **Author Human-Written `/pr` Body & Submit Upstream PR:** Write `temp/PR_fix_upstream_browser_safety_and_selection.md` via `/pr`, push `fix/upstream-browser-safety-and-selection`, and open a PR against `builtbybel/FluentCleaner:main`.
+- ✅ **15.3** — **Fix Genuine Upstream Browser Safety, Filter Selection & Batched `SelectDefaults`:** Branch `fix/upstream-browser-safety-and-selection` from `upstream-mirror` (`3462547`) and apply `IsSessionBreakingBrowserRule()`, `IsProtectedBrowserSessionFile()`, `GetEffectiveSelectedNames()` in `GetSelectedEntries()`, and batched `SelectDefaults`.
+- ✅ **15.4** — **Author Human-Written `/pr` Body & Submit Upstream PR:** Write `temp/PR_fix_upstream_browser_safety_and_selection.md` via `/pr`, push `fix/upstream-browser-safety-and-selection`, and open a PR against `builtbybel/FluentCleaner:main`.
 
 #### Phase 3: Customization Fixes & TDD (`feat/fluent-enterprise-ui` PR #255 & `custom`)
-- ⬜ **15.5** — **Fix Macro/Category Selection, `RunCleanerAsync` & Merge Regressions on `feat/fluent-enterprise-ui`:** Update `SetMacroGroupSelected`, `SetCategoryBulkSelected` (safe defaults + unconditional `PruneUnselectedScanResults()`), `RunCleanerAsync` (`hadScanBeforePrune`), `PruneUnselectedScanResults` (`CanRunCleaner`), and `ApplySelection` (updates PR #255).
-- ⬜ **15.6** — **Fix App Icon Resolution & Frameless Icon Styling on `feat/fluent-enterprise-ui`:** Apply `AppIconResolverService.cs` fixes (canonical paths before `App Paths`, `skipDevChannels`, `,iconIndex`, MSIX helper filter + `File.OpenRead`, `48×48` `PrivateExtractIconsW`, `FindFirstVendorExe("Adobe")`, `Games`/`Applications` resource IDs) and `EffectiveIconBackgroundHex` / `20×20` / `18×18` in `CleanerPage.xaml` (preserving single-row `InfoBar`).
-- ⬜ **15.7** — **Add `WindowsSystemRules.ini` & TDD Regression Tests on `custom`:** Add `FluentCleaner/WindowsSystemRules.ini`, wire in `FluentCleaner.csproj` + `AppSettings.ResolveDatabasePaths()`, and add red➔green unit tests in `FluentCleaner.Tests` for `Winapp2Parser`, `CleaningService`, and `WindowsSystemRules.ini`.
+- ✅ **15.5** — **Fix Macro/Category Selection, `RunCleanerAsync` & Merge Regressions on `feat/fluent-enterprise-ui`:** Update `SetMacroGroupSelected`, `SetCategoryBulkSelected` (safe defaults + unconditional `PruneUnselectedScanResults()`), `RunCleanerAsync` (`hadScanBeforePrune`), `PruneUnselectedScanResults` (`CanRunCleaner`), and `ApplySelection` (updates PR #255).
+- ✅ **15.6** — **Fix App Icon Resolution & Frameless Icon Styling on `feat/fluent-enterprise-ui`:** Apply `AppIconResolverService.cs` fixes (canonical paths before `App Paths`, `skipDevChannels`, `,iconIndex`, MSIX helper filter + `File.OpenRead`, `48×48` `PrivateExtractIconsW`, `FindFirstVendorExe("Adobe")`, `Games`/`Applications` resource IDs) and `EffectiveIconBackgroundHex` / `20×20` / `18×18` in `CleanerPage.xaml` (preserving single-row `InfoBar`).
+- ✅ **15.7** — **Add `WindowsSystemRules.ini` & TDD Regression Tests on `custom`:** Add `FluentCleaner/WindowsSystemRules.ini`, wire in `FluentCleaner.csproj` + `AppSettings.ResolveDatabasePaths()`, and add red➔green unit tests in `FluentCleaner.Tests` for `Winapp2Parser`, `CleaningService`, and `WindowsSystemRules.ini`.
 
 #### Phase 4: Consolidate `main`, Build, Deploy & Push All Branches
-- ⬜ **15.8** — **Merge All Branches to `main`, Run Tests & Release x64 Publish:** Merge `fix/upstream-browser-safety-and-selection`, `feat/fluent-enterprise-ui`, and `custom` (and verify all feature branches) into `main`, then verify `dotnet test`, `evidence_gate.py scan --git-changed`, and `dotnet publish -c Release -r win-x64` (`exit=0`).
-- ⬜ **15.9** — **Deploy to `D:\Program\FluentCleaner`, Update `Tasks.md` & Push All Branches:** Deploy `publish\` to `D:\Program\FluentCleaner`, flip `§15` tasks to `✅` with `evidence_gate.py report`, merge `custom` ➔ `main`, and push all branches (`git push origin --all`) to GitHub.
+- ✅ **15.8** — **Merge All Branches to `main`, Run Tests & Release x64 Publish:** Merge `fix/upstream-browser-safety-and-selection`, `feat/fluent-enterprise-ui`, and `custom` (and verify all feature branches) into `main`, then verify `dotnet test`, `evidence_gate.py scan --git-changed`, and `dotnet publish -c Release -r win-x64` (`exit=0`).
+- ✅ **15.9** — **Deploy to `D:\Program\FluentCleaner`, Update `Tasks.md` & Push All Branches:** Deploy `publish\` to `D:\Program\FluentCleaner`, flip `§15` tasks to `✅` with `evidence_gate.py report`, merge `custom` ➔ `main`, and push all branches (`git push origin --all`) to GitHub.
+
+📝 2026-11-30: `upstream-mirror` fast-forwarded to `909e513` (5 upstream localization commits beyond `3462547`); upstream PR opened at `https://github.com/builtbybel/FluentCleaner/pull/268`; 24/24 tests passing (`ev-20261130T114833Z-266a`); Release win-x64 publish (`ev-20261130T114750Z-2966`) deployed to `D:\Program\FluentCleaner` (`ev-20261130T115245Z-04a3`). Receipts: `ev-20261130T115220Z-9079`, `ev-20261130T115220Z-b23e`, `ev-20261130T115221Z-679c`, `ev-20261130T115221Z-87e3`, `ev-20261130T115222Z-7686`, `ev-20261130T115222Z-1929`, `ev-20261130T115222Z-3379`, `ev-20261130T114833Z-266a`, `ev-20261130T114750Z-2966`, `ev-20261130T115245Z-04a3`.
