@@ -1,4 +1,4 @@
-{
+﻿{
   "_Meta_LanguageDisplayName": "Portuguese (Brazil)",
   "_Meta_TranslatorName": "igorruckert",
   "_Meta_TranslatorWebsite": "",
@@ -37,7 +37,6 @@
   "Options_TitleAbout": "Sobre",
   "Handoff_Title": "Transferência do FluentCleaner",
   "Handoff_Description": "A transferência do FluentCleaner permite que o Inspetor e ferramentas compatíveis passem seleções de limpeza para o Classic. Os nomes são comparados com seus bancos de dados locais e analisados ​​neste PC.",
-  "Handoff_OpenInspector": "Abrir Inspetor do FluentCleaner →",
   "Handoff_AnalyzeFile": "Analisar arquivo…",
   "Handoff_Temporary": "A seleção de transferência é usada apenas para esta análise. Sua seleção de limpeza salva não é alterada e nada é limpo automaticamente.",
   "Handoff_DeveloperTitle": "Para ferramentas e scripts",
