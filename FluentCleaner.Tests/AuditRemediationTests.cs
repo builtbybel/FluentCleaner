@@ -51,4 +51,87 @@ public class AuditRemediationTests
             Assert.Empty(Directory.GetFiles(iconsDir, "*.png"));
         }
     }
+
+    [Fact]
+    public async Task ParseFileAsync_ForcesDefaultFalse_OnSessionBreakingBrowserRules()
+    {
+        var tempIni = Path.Combine(Path.GetTempPath(), $"fc_browser_test_{Guid.NewGuid():N}.ini");
+        try
+        {
+            await File.WriteAllTextAsync(tempIni, """
+                [Microsoft Edge Sync Data *]
+                LangSecRef=3026
+                DetectFile=%LocalAppData%\Microsoft\Edge
+                FileKey1=%LocalAppData%\Microsoft\Edge\User Data\Default\Sync Data|*
+
+                [Microsoft Edge Storage Quota Manager *]
+                LangSecRef=3026
+                DetectFile=%LocalAppData%\Microsoft\Edge
+                FileKey1=%LocalAppData%\Microsoft\Edge\User Data\Default|QuotaManager*
+
+                [Mozilla Firefox Privacy Sandbox *]
+                LangSecRef=3026
+                DetectFile=%AppData%\Mozilla\Firefox
+                FileKey1=%AppData%\Mozilla\Firefox\Profiles\*|permissions.sqlite
+
+                [Mozilla Firefox Website Permissions *]
+                LangSecRef=3026
+                DetectFile=%AppData%\Mozilla\Firefox
+                FileKey1=%AppData%\Mozilla\Firefox\Profiles\*|permissions.sqlite
+
+                [Mozilla Firefox Caches *]
+                LangSecRef=3026
+                DetectFile=%LocalAppData%\Mozilla\Firefox
+                FileKey1=%LocalAppData%\Mozilla\Firefox\Profiles\*\cache2|*
+                """);
+
+            var entries = await new Winapp2Parser().ParseFileAsync(tempIni);
+            Assert.Equal(5, entries.Count);
+
+            var syncData = entries.Single(e => e.Name == "Microsoft Edge Sync Data");
+            var quotaMgr = entries.Single(e => e.Name == "Microsoft Edge Storage Quota Manager");
+            var ffPrivacy = entries.Single(e => e.Name == "Mozilla Firefox Privacy Sandbox");
+            var ffPerms = entries.Single(e => e.Name == "Mozilla Firefox Website Permissions");
+            var ffCache = entries.Single(e => e.Name == "Mozilla Firefox Caches");
+
+            Assert.False(syncData.Default);
+            Assert.False(string.IsNullOrWhiteSpace(syncData.Warning));
+            Assert.False(quotaMgr.Default);
+            Assert.False(ffPrivacy.Default);
+            Assert.False(ffPerms.Default);
+            Assert.True(ffCache.Default);
+        }
+        finally
+        {
+            if (File.Exists(tempIni)) File.Delete(tempIni);
+        }
+    }
+
+    [Fact]
+    public async Task WindowsSystemRulesIni_ParsesAllSevenRules_WithExpectedDefaults()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        string? sysIniPath = null;
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "FluentCleaner", "WindowsSystemRules.ini");
+            if (File.Exists(candidate))
+            {
+                sysIniPath = candidate;
+                break;
+            }
+            dir = dir.Parent;
+        }
+        Assert.NotNull(sysIniPath);
+
+        var entries = await new Winapp2Parser().ParseFileAsync(sysIniPath!);
+        Assert.Equal(7, entries.Count);
+
+        var certCache = entries.Single(e => e.Name == "Windows Network Certificate Cache");
+        var jumpLists = entries.Single(e => e.Name == "Windows Usage Traces (Jump Lists)");
+        Assert.False(certCache.Default);
+        Assert.False(jumpLists.Default);
+
+        Assert.Equal(5, entries.Count(e => e.Default));
+    }
 }

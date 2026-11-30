@@ -127,6 +127,9 @@ public class AppSettings
         {
             var p = Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
             if (File.Exists(p)) yield return p;
+
+            var sysRules = Path.Combine(AppContext.BaseDirectory, "WindowsSystemRules.ini");
+            if (File.Exists(sysRules)) yield return sysRules;
         }
         if (EnableWinapp3)
         {
