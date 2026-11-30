@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Still on CCleaner? · FluentCleaner</title>
+<meta name="description" content="FluentCleaner cleans the same junk as CCleaner. Free, no ads, no Pro nagging, nothing phoning home, open source." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d6007f%22/><path d=%22M18 14h30v9H29v8h16v9H29v14H18z%22 fill=%22white%22/></svg>" />
+<style>
+  :root{
+    --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
+    --text:#17151a; --dim:#6b6671; --faint:#938d99;
+    --accent:#d6007f; --ok:#0f8a4a; --no:#b3261e;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#131216; --card:#1b1a1f; --line:#2c2a31;
+      --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+      --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+    }
+  }
+  /* picked by hand with the sun/moon button, beats the system setting */
+  :root[data-theme="dark"]{
+    --bg:#131216; --card:#1b1a1f; --line:#2c2a31;
+    --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+    --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex; justify-content:center; padding:48px 16px 72px;
+  }
+  main{width:100%; max-width:760px}
+  a{color:var(--accent)}
+
+  .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:40px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .theme{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card);
+    color:var(--text); cursor:pointer; display:grid; place-items:center; padding:0;
+    transition:transform .3s;
+  }
+  .theme:hover{border-color:var(--accent); color:var(--accent)}
+  .theme:active{transform:rotate(40deg)}
+  .theme svg{width:18px; height:18px}
+  .theme .sun{display:none}
+  [data-dark="1"] .theme .sun{display:block}
+  [data-dark="1"] .theme .moon{display:none}
+  .mark{
+    width:34px; height:34px; border-radius:9px; background:var(--accent);
+    display:grid; place-items:center; color:#fff; font-weight:700; font-size:18px;
+  }
+  .brand strong{font-size:16px; font-weight:650}
+
+  .hero h1{
+    margin:0 0 12px; font-size:clamp(28px,6vw,40px); line-height:1.15; letter-spacing:-.02em;
+    font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; font-weight:700;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,#ff2e9a,#7b2ff7); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{margin:0 0 22px; font-size:17px; color:var(--dim); max-width:600px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .cta a{
+    padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
+    border:1px solid var(--line); color:var(--text);
+  }
+  .cta a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .cta a:hover{filter:brightness(1.08)}
+  .small{font-size:12.5px; color:var(--faint)}
+
+  h2{margin:52px 0 6px; font-size:21px; letter-spacing:-.01em}
+  .lead{margin:0 0 18px; color:var(--dim)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px}
+  .card h3{margin:0 0 6px; font-size:15px}
+  .card p{margin:0; font-size:14px; color:var(--dim)}
+
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:520px}
+  th,td{padding:12px 16px; text-align:left; vertical-align:top}
+  thead th{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); font-weight:600}
+  thead th.us{color:var(--accent)}
+  tbody tr{border-top:1px solid var(--line)}
+  tbody th{font-weight:600; width:30%}
+  td.us{font-weight:600}
+  .yes{color:var(--ok)} .no{color:var(--no)}
+
+  details{border-top:1px solid var(--line); padding:14px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer; font-weight:600; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+"; display:inline-block; width:18px; color:var(--accent); font-weight:700}
+  details[open] summary::before{content:"–"}
+  details p{margin:8px 0 0 18px; color:var(--dim); font-size:14.5px}
+
+  .final{margin-top:52px; text-align:center}
+  .final .cta{justify-content:center}
+
+  footer{margin-top:40px; font-size:12.5px; color:var(--faint); text-align:center}
+  footer a{color:var(--faint); text-decoration:none; margin:0 7px}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="top">
+    <a class="brand" href="./">
+      <div class="mark">F</div>
+      <strong>FluentCleaner</strong>
+    </a>
+    <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+
+  <section class="hero">
+    <h1>Still on CCleaner?<br><span>Here's the one that doesn't nag.</span></h1>
+    <p>I built FluentCleaner because I wanted a cleaner I'd actually trust on my own PC.
+       Same junk gone, browser caches, temp files, logs, all of it. No price, no ads, no "upgrade now",
+       nothing phoning home. Code's on GitHub if you want to check.</p>
+    <div class="cta">
+      <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download FluentCleaner</a>
+      <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic for older PCs · 2 MB</a>
+    </div>
+    <div class="small">It's a ZIP, no installer. Or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
+  </section>
+
+  <h2>Why people come over</h2>
+  <p class="lead">CCleaner cleans fine. It's everything around it.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>That 2017 thing</h3>
+      <p>An official CCleaner build, 5.33, shipped with malware inside. Not a fake download, the real one.
+         Hard to forget. FluentCleaner is open source, you can see what it deletes before it does.</p>
+    </div>
+    <div class="card">
+      <h3>The Pro reminders</h3>
+      <p>CCleaner Free keeps nudging you towards Pro. There's no Pro here. You get everything, and I don't
+         ask you for anything.</p>
+    </div>
+    <div class="card">
+      <h3>Who's behind it</h3>
+      <p>CCleaner is Gen Digital now, same house as Norton and Avast. FluentCleaner is me. One person,
+         way too many evenings, close to 20 years of Windows tools.</p>
+    </div>
+  </div>
+
+  <h2>Side by side</h2>
+  <p class="lead">No marketing math, just what's true right now (Nov 2026).</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th class="us">FluentCleaner</th><th>CCleaner</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Price</th><td class="us yes">Free. All of it</td><td>Free, plus a paid Professional</td></tr>
+        <tr><th>Ads &amp; upgrade popups</th><td class="us yes">None</td><td>Upgrade prompts in Free</td></tr>
+        <tr><th>Tracking</th><td class="us yes">None. No account, no analytics</td><td>Collects usage data, you can turn parts of it off</td></tr>
+        <tr><th>Source code</th><td class="us yes">Open, on GitHub</td><td class="no">Closed</td></tr>
+        <tr><th>Cleaning rules</th><td class="us">4,100+ from Winapp2, built in, one click to update</td><td>Own rules, Winapp2 if you add it yourself</td></tr>
+        <tr><th>Windows.old &amp; update leftovers</th><td class="us">Asks Windows' own Disk Cleanup handlers. Same numbers as Settings &gt; Storage, to the KB</td><td>Own engine</td></tr>
+        <tr><th>Portable</th><td class="us yes">Yes, just unzip</td><td>Portable build available</td></tr>
+        <tr><th>Old or locked-down PCs</th><td class="us yes">Classic edition, 2 MB, only needs .NET 4.8</td><td>Same app everywhere</td></tr>
+        <tr><th>Extras</th><td class="us">Tweaks, debloater, Rule Lab for your own rules, AI explains any rule</td><td>Driver &amp; software updater (Pro)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Stuff people ask me</h2>
+  <details>
+    <summary>Will it kill my passwords or log me out everywhere?</summary>
+    <p>Only if you tell it to. Rules that cost you logins, site permissions or sync are off by default,
+       and they tell you exactly what you lose before you tick them.</p>
+  </details>
+  <details>
+    <summary>I've got my own winapp2.ini from CCleaner. Works?</summary>
+    <p>Yep, same format. Settings &gt; General, point it at your file, done.</p>
+  </details>
+  <details>
+    <summary>Free, really? Where's the catch?</summary>
+    <p>There isn't one. No paid version, no ads, no data. If it saved you a few GB and you're in the mood,
+       there's a <a href="https://ko-fi.com/builtbybel">coffee button</a>. That's the whole business model.</p>
+  </details>
+  <details>
+    <summary>Does it clean Windows.old?</summary>
+    <p>Yes, start it as admin. It asks the same handlers Disk Cleanup and Storage Sense use, so it sees
+       what Windows sees, and Windows does the deleting.</p>
+  </details>
+  <details>
+    <summary>Modern or Classic?</summary>
+    <p>Windows 10 or 11 and you want tabs, tweaks, the debloater: Modern. Old laptop, USB stick, a work PC
+       where you can't install stuff: Classic. Same cleaning engine underneath.</p>
+  </details>
+
+  <section class="final">
+    <h2>Give it five minutes.</h2>
+    <p class="lead">Hit Analyze. Look at the number. You'll see.</p>
+    <div class="cta">
+      <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Get FluentCleaner</a>
+      <a href="https://github.com/builtbybel/FluentCleaner">Read the code</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="./">Update check</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
+    <a href="privacy.html">Privacy</a>·
+    <a href="https://x.com/builtbybel">X</a>
+    <p>CCleaner is a trademark of its owner. FluentCleaner has nothing to do with it.</p>
+  </footer>
+
+</main>
+<script>
+// follows Windows until you click the moon/sun, then remembers your pick (only in this browser)
+(function () {
+  var root = document.documentElement;
+  var sys  = window.matchMedia("(prefers-color-scheme: dark)");
+  var saved = null;
+  try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
+
+  function apply(theme) {
+    if (theme) root.setAttribute("data-theme", theme); else root.removeAttribute("data-theme");
+    var dark = theme ? theme === "dark" : sys.matches;
+    root.setAttribute("data-dark", dark ? "1" : "0");
+  }
+  apply(saved);
+  sys.addEventListener("change", function () { if (!saved) apply(null); });
+
+  document.getElementById("theme").addEventListener("click", function () {
+    saved = root.getAttribute("data-dark") === "1" ? "light" : "dark";
+    try { localStorage.setItem("fc-theme", saved); } catch (e) {}
+    apply(saved);
+  });
+})();
+</script>
+</body>
+</html>
