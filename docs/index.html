@@ -75,6 +75,33 @@
   .fact p{margin:0; font-size:14px}
   .fact a{color:inherit; text-decoration:underline; text-underline-offset:2px}
 
+  /* --- what's new --- */
+  .new-card{position:relative; overflow:hidden}
+  .new-card::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:3px;
+    background:linear-gradient(90deg,#ff2e9a,#7b2ff7);
+  }
+  .tag{
+    display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:9px;
+    background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff;
+    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .new-card h3{font-size:17px; letter-spacing:-.01em}
+  .new-card p{margin:0; font-size:14px; color:var(--dim)}
+  .more{display:inline-block; margin-top:12px; color:var(--accent); text-decoration:none;
+        font-size:13.5px; font-weight:600}
+  .more:hover{text-decoration:underline}
+
+  /* --- latest on X --- */
+  .tweet{display:block; padding:13px 0; text-decoration:none; color:inherit}
+  .tweet + .tweet{border-top:1px solid var(--line)}
+  .who{display:flex; align-items:center; gap:9px; margin-bottom:6px}
+  .who .mark{width:28px; height:28px; border-radius:50%; font-size:14px}
+  .who strong{font-size:13.5px; font-weight:600}
+  .who span{font-size:12.5px; color:var(--faint)}
+  .tweet p{margin:0; font-size:14px; white-space:pre-line}
+  .tweet:hover p{color:var(--accent)}
+
   /* --- support --- */
   h3{margin:0 0 4px; font-size:15px; font-weight:620}
   .card > p.lead{margin:0 0 15px; font-size:13.5px; color:var(--dim)}
@@ -113,6 +140,13 @@
     </div>
   </section>
 
+  <section class="card new-card" id="whatsNew" hidden>
+    <span class="tag" id="wnTag"></span>
+    <h3 id="wnTitle"></h3>
+    <p id="wnText"></p>
+    <a class="more" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
+  </section>
+
   <section class="card" id="editions" hidden>
     <h3>Downloads</h3>
     <p class="lead">Both editions are free and portable.</p>
@@ -129,6 +163,12 @@
   <section class="card fact">
     <b id="factLabel">Did you know</b>
     <p id="factText"></p>
+  </section>
+
+  <!-- Plain JSON, not the X widget: that one loads X's trackers, and this page promises it doesn't phone home. -->
+  <section class="card" id="xCard" hidden>
+    <h3>Latest on X</h3>
+    <div id="tweets"></div>
   </section>
 
   <section class="card">
@@ -246,6 +286,16 @@
       document.getElementById("cl").href = c.downloadUrl || RELEASES;
       document.getElementById("editions").hidden = false;
 
+      // What's new: one highlight per release, maintained in versions.json
+      var wn = data.whatsNew;
+      if (wn && wn.title) {
+        document.getElementById("wnTag").textContent = wn.tag || "New";
+        document.getElementById("wnTitle").textContent = wn.title;
+        document.getElementById("wnText").textContent = wn.text || "";
+        if (wn.url) document.getElementById("wnLink").href = wn.url;
+        document.getElementById("whatsNew").hidden = false;
+      }
+
       var info = data[edition];
       if (!info || !version) {
         show("", "Latest versions", "Pick the edition you are running.", "", "", "");
@@ -270,6 +320,24 @@
         "The version list did not load. The releases page always has the latest build.",
         "", RELEASES, "Open releases");
     });
+
+  // Latest on X: the newest two from tweets.json, swapped by hand after posting
+  fetch("tweets.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      var box = document.getElementById("tweets");
+      list.slice(0, 2).forEach(function (t) {
+        var a = document.createElement("a");
+        a.className = "tweet"; a.href = t.url || "https://x.com/builtbybel";
+        a.innerHTML = '<div class="who"><div class="mark">F</div><div><strong>builtbybel</strong> ' +
+                      '<span>@builtbybel · </span><span class="d"></span></div></div><p></p>';
+        a.querySelector(".d").textContent = t.date ? new Date(t.date).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
+        a.querySelector("p").textContent = t.text || "";
+        box.appendChild(a);
+      });
+      if (box.children.length) document.getElementById("xCard").hidden = false;
+    })
+    .catch(function () {});   // no tweets, no card
 })();
 </script>
 </body>
