@@ -51,6 +51,11 @@ public class CleaningService
                 {
                     if (!seen.Add(file)) continue;
 
+                    // Never delete session-critical browser files even when the entry is ticked.
+                    // These hold login credentials, TLS certificates, and sync tokens — losing them
+                    // means signed-out browsers, broken site certificates, and lost passwords.
+                    if (IsProtectedBrowserSessionFile(entry, file)) continue;
+
                     // Skip files that are truly inaccessible (hard lock / no permissions).
                     var size = TryGetDeletableSize(file);
                     if (size < 0) continue;
@@ -422,6 +427,46 @@ public class CleaningService
 
         try { return new FileInfo(path).Length; }
         catch { return -1; }
+    }
+
+    private static bool IsBrowserCacheRule(CleanerEntry entry) =>
+        entry.Name.Contains("Cache", StringComparison.OrdinalIgnoreCase);
+
+    internal static bool IsProtectedBrowserSessionFile(CleanerEntry entry, string filePath)
+    {
+        if (!IsBrowserCacheRule(entry)) return false;
+
+        var fileName = Path.GetFileName(filePath);
+        if (fileName.Equals("cert9.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("key4.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("logins.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ClientAuthRememberList.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("SiteSecurityServiceState.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("SiteSecurityServiceState.bin", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("serviceworker.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("credentialstate.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("permissions.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("QuotaManager", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ServerCertificate", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (filePath.Contains(@"\Profiles\", StringComparison.OrdinalIgnoreCase) &&
+            filePath.Contains(@"\storage\", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (filePath.Contains(@"\Microsoft\Edge", StringComparison.OrdinalIgnoreCase) &&
+            (filePath.Contains(@"\Sync Data\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Storage\ext\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Service Worker\", StringComparison.OrdinalIgnoreCase)))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     // True if any rule matches;short-circuits on the first hit

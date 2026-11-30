@@ -578,7 +578,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         foreach (var group in groups)
         {
-            var catVm = new CleanerCategoryViewModel(group.Key.Name);
+            var catVm = new CleanerCategoryViewModel(group.Key.Name, SetCategoryDefaults);
             foreach (var item in group.OrderBy(x => x.Entry.Name, StringComparer.OrdinalIgnoreCase))
             {
                 var entryVm = new CleanerEntryViewModel(item.Entry);
@@ -626,9 +626,28 @@ public partial class CleanerPageViewModel : ObservableObject
         StatusText   = status;
     }
 
-    // Snapshot the currently checked entries from the visible list
-    private List<CleanerEntry> GetSelectedEntries() =>
-        Categories.SelectMany(c => c.Entries).Where(e => e.IsSelected).Select(e => e.Entry).ToList();
+    // Effective selection across all loaded entries, even when a search filter hides some categories.
+    private HashSet<string> GetEffectiveSelectedNames()
+    {
+        var selected = AppSettings.Instance.HasSavedCleanerSelection
+            ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
+            : _loadedEntries.Where(e => e.Default).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in Categories.SelectMany(c => c.Entries))
+        {
+            if (entry.IsSelected) selected.Add(entry.Name);
+            else selected.Remove(entry.Name);
+        }
+
+        return selected;
+    }
+
+    // Snapshot the currently checked entries across all loaded rules (preserving selections hidden by SearchText)
+    private List<CleanerEntry> GetSelectedEntries()
+    {
+        var selectedNames = GetEffectiveSelectedNames();
+        return _loadedEntries.Where(e => selectedNames.Contains(e.Name)).ToList();
+    }
 
     // --- Engine (shared by all three scopes above) --------------------------
 
@@ -768,6 +787,15 @@ public partial class CleanerPageViewModel : ObservableObject
         SaveSelection();
     }
 
+    private void SetCategoryDefaults(CleanerCategoryViewModel cat)
+    {
+        _suppressSave = true;
+        foreach (var entry in cat.Entries)
+            entry.IsSelected = entry.Entry.Default;
+        _suppressSave = false;
+        SaveSelection();
+    }
+
     // Restores every entry to its Default=True/False value from the database.
     // Uses the same suppress-save pattern as SetAllSelected to avoid N disk writes.
     private void SetAllDefaults()
@@ -788,11 +816,7 @@ public partial class CleanerPageViewModel : ObservableObject
     private void SaveSelection()
     {
         if (_suppressSave) return;
-        AppSettings.Instance.SelectedEntries = Categories
-            .SelectMany(c => c.Entries)
-            .Where(e => e.IsSelected)
-            .Select(e => e.Name)
-            .ToHashSet();
+        AppSettings.Instance.SelectedEntries = GetEffectiveSelectedNames();
         AppSettings.Instance.CleanerSelectionInitialized = true;
         AppSettings.Instance.Save();
     }

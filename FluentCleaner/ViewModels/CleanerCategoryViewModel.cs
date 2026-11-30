@@ -21,9 +21,25 @@ public partial class CleanerCategoryViewModel : ObservableObject
 
     [RelayCommand] private void SelectNone() => Entries.ToList().ForEach(e => e.IsSelected = false);          // uncheck every entry in this category
 
-    [RelayCommand] private void SelectDefaults() => Entries.ToList().ForEach(e => e.IsSelected = e.Entry.Default); // restore the Default=True/False values from the database
+    private readonly Action<CleanerCategoryViewModel>? _onSelectDefaults;
 
-    public CleanerCategoryViewModel(string name) => Name = name;
+    [RelayCommand]
+    private void SelectDefaults()
+    {
+        if (_onSelectDefaults is not null)
+        {
+            _onSelectDefaults(this);
+            return;
+        }
+        foreach (var e in Entries)
+            e.IsSelected = e.Entry.Default;
+    }
+
+    public CleanerCategoryViewModel(string name, Action<CleanerCategoryViewModel>? onSelectDefaults = null)
+    {
+        Name = name;
+        _onSelectDefaults = onSelectDefaults;
+    }
 
     // What the tree shows. Generic categories are localised by convention ("Utilities" ->
     // Cat_Utilities); brand names like Firefox or Adobe have no key, and ResourceService.Get
