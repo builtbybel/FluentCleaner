@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -239,10 +239,14 @@
   <data name="St_EntryScanningProgress"><value>Scanning {0}...</value></data>
   <data name="St_ExcludedFile"><value>Excluded: {0}</value></data>
   <data name="St_ExcludedFolder"><value>Excluded: {0}</value></data>
+  <data name="St_ProcessRunningWarning"><value>{0} is currently running. Close it to clean locked cache files.</value></data>
+  <data name="St_ProcessRunningBadge"><value>In Use</value></data>
 
   <!-- CleaningService progress messages -->
   <data name="Prog_Deleted"><value>Deleted: {0}</value></data>
   <data name="Prog_Registry"><value>Registry: {0}</value></data>
+  <data name="Prog_ShellRefreshed"><value>Refreshed Windows Shell icon cache</value></data>
+  <data name="Prog_Truncated"><value>Truncated: {0}</value></data>
 
   <!-- ============================================================
        SETTINGS PAGE — static XAML strings (x:Uid)
@@ -449,6 +453,10 @@
   <data name="Cookies_MiImport"><value>Import...</value></data>
   <data name="Cookies_MiExport"><value>Export...</value></data>
   <data name="Cookies_TextFiles"><value>Text files</value></data>
+  <data name="Cookies_IntelligentScan"><value>✨ Intelligent Scan</value></data>
+  <data name="Cookies_IntelligentScanning"><value>Scanning for authentication and login cookies…</value></data>
+  <data name="Cookies_IntelligentResult"><value>Added {0} login domains to keep list ({1} total detected).</value></data>
+  <data name="Cookies_MiIntelligentScan"><value>✨ Keep Intelligent Auth Domains</value></data>
   <data name="Cleaning_CleanedCookies"><value>Cleaned {0} cookies: {1}</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Settings and more</value></data>
@@ -477,4 +485,75 @@
   <data name="SC_Apply"><value>Apply and analyze</value></data>
   <data name="SC_Restore"><value>Previous selection</value></data>
   <data name="SC_Close"><value>Close</value></data>
+
+  <!-- Missing fallback keys added to ensure 100% neutral resource coverage -->
+  <data name="BtnPageActions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Page actions</value></data>
+  <data name="BtnSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Settings</value></data>
+  <data name="BtnSearchIcon.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Search</value></data>
+  <data name="BtnAddressBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Back</value></data>
+  <data name="BtnAddressReload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Reload</value></data>
+  <data name="BtnCategoryActions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Category actions</value></data>
+  <data name="BtnEntryActions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Entry actions</value></data>
+  <data name="BtnBackToResults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Back to results</value></data>
+  <data name="SearchFlyoutBox.PlaceholderText"><value>Search…</value></data>
+  <data name="ColPath.Text"><value>Path</value></data>
+  <data name="ResultsHeader.Text"><value>Results</value></data>
+  <data name="DetailHeaderFiles.Text"><value>Files</value></data>
+  <data name="DetailHeaderRegistry.Text"><value>Registry</value></data>
+  <data name="AppMenuSetupCode.Text"><value>Share selection</value></data>
+  <data name="BtnRunScript.Text"><value>Run</value></data>
+  <data name="BtnRestartElevated.Content"><value>Restart as administrator</value></data>
+  <data name="BtnDonate.Content"><value>Support the project</value></data>
+  <data name="BtnDonateGitHub.Content"><value>Star on GitHub</value></data>
+  <data name="DlgNewCleanerTypeIni.Content"><value>Winapp2 entry (.ini)</value></data>
+  <data name="DlgNewCleanerTypePs1.Content"><value>PowerShell script (.ps1)</value></data>
+  <data name="MenuAnalyzeCategory.Text"><value>Analyze category</value></data>
+  <data name="MenuCleanCategory.Text"><value>Clean category</value></data>
+  <data name="MenuAnalyzeEntry.Text"><value>Analyze</value></data>
+  <data name="MenuCleanEntry.Text"><value>Clean</value></data>
+  <data name="MenuRunEntry.Text"><value>Run</value></data>
+  <data name="MenuDonatePayPal.Text"><value>Donate via PayPal</value></data>
+  <data name="MenuDonateKoFi.Text"><value>Donate via Ko-fi</value></data>
+  <data name="RestartBar.Title"><value>Restart required</value></data>
+  <data name="RestartBar.Message"><value>Please restart FluentCleaner to load the updated database.</value></data>
+  <data name="St_Administrator"><value>Administrator</value></data>
+  <data name="St_StandardUser"><value>Standard user</value></data>
+  <data name="St_NoActions"><value>No actions for this page</value></data>
+  <data name="St_MenuCheckUpdates"><value>Check for updates</value></data>
+  <data name="St_MenuUpdate"><value>⬆ Update available — v{0}</value></data>
+  <data name="St_UpToDate"><value>You're up to date</value></data>
+  <data name="St_UpToDateMessage"><value>FluentCleaner {0} is the latest version.</value></data>
+  <data name="St_UpdateAvailable"><value>Update available — v{0}</value></data>
+  <data name="St_UpdateMessage"><value>A new release of FluentCleaner is ready. Installed: v{0} · Latest: v{1}</value></data>
+  <data name="St_Download"><value>Download Update</value></data>
+  <data name="St_DownloadVersion"><value>Download v{0}</value></data>
+  <data name="St_SearchFound"><value>Showing {0} matching entries.</value></data>
+  <data name="St_SearchNone"><value>No matching entries.</value></data>
+  <data name="St_StatusFound"><value>{0} found</value></data>
+  <data name="St_StatusResult"><value>{0} files, {1} registry entries ({2})</value></data>
+  <data name="St_MenuCollapseAll"><value>Collapse all</value></data>
+  <data name="St_MenuExpandAll"><value>Expand all</value></data>
+  <data name="St_MenuSortAsc"><value>Sort by size ↑</value></data>
+  <data name="St_MenuSortDesc"><value>Sort by size ↓</value></data>
+  <data name="St_CustomCompleted"><value>{0}: completed successfully.</value></data>
+  <data name="St_CustomFailed"><value>{0}: failed (exit code {1}).</value></data>
+  <data name="St_CustomRunning"><value>Running {0}...</value></data>
+  <data name="St_CustomScriptError"><value>{0}: could not read script — {1}</value></data>
+  <data name="St_CustomStatusScripts"><value>{0} script(s)</value></data>
+  <data name="St_CustomMenuDeskmodder"><value>Deskmodder.de</value></data>
+  <data name="St_CustomMenuNeowin"><value>Neowin forums</value></data>
+  <data name="St_CustomMenuNew"><value>New custom cleaner</value></data>
+  <data name="St_CustomMenuReddit"><value>Ask on Reddit</value></data>
+  <data name="St_CustomMenuShare"><value>Share cleaner on GitHub</value></data>
+  <data name="CLI_BackdropSet"><value>  Backdrop set to '{0}'.</value></data>
+  <data name="CLI_BackdropUsage"><value>  Usage: backdrop mica | acrylic</value></data>
+  <data name="AI_NoKey"><value>No API key configured. Go to Settings → AI Explanations to add your Groq API key (free at console.groq.com).</value></data>
+  <data name="St_Download"><value>Download Update</value></data>
+  <data name="St_DownloadVersion"><value>Download v{0}</value></data>
+  <data name="St_UpdateAvailable"><value>Update available — v{0}</value></data>
+  <data name="St_UpdateMessage"><value>A new release of FluentCleaner is ready. Installed: v{0} · Latest: v{1}</value></data>
+  <data name="St_UpToDate"><value>You're up to date</value></data>
+  <data name="St_UpToDateMessage"><value>FluentCleaner {0} is the latest version.</value></data>
+  <data name="St_MenuUpdate"><value>⬆ Update available — v{0}</value></data>
+  <data name="St_MenuCheckUpdates"><value>Check for updates</value></data>
 </root>

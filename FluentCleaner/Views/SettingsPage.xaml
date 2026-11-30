@@ -20,9 +20,9 @@
             <!-- Donation banner -->
             <InfoBar x:Name="DonationBanner"
                      x:Uid="DonationBar"
-                     IsOpen="True"
+                     IsOpen="False"
                      IsClosable="True"
-                     Severity="Warning">
+                     Severity="Informational">
                 <InfoBar.Content>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
                         <ComboBox x:Name="DonationAmountBox"
@@ -51,14 +51,16 @@
         <ListView x:Name="SettingsNav"
                   Margin="12,20,0,20"
                   Padding="0"
-                  SelectedIndex="0"
+                  SelectedIndex="3"
+                  IsItemClickEnabled="True"
+                  ItemClick="SettingsNav_ItemClick"
                   SelectionChanged="SettingsNav_SelectionChanged">
-            <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
+            <ListViewItem x:Uid="SettingsNavAI" Tag="AI" />
             <ListViewItem x:Uid="SettingsNavCookies" Tag="Cookies" />
             <ListViewItem x:Uid="SettingsNavExclusions" Tag="Exclusions" />
-            <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />
+            <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
             <ListViewItem x:Uid="SettingsNavHistory" Tag="History" />
-            <ListViewItem x:Uid="SettingsNavAI" Tag="AI" />
+            <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />
             <ListViewItem x:Uid="SettingsNavScheduler" Tag="Scheduler" />
             <ListViewItem x:Uid="SettingsNavAbout" Tag="About" />
         </ListView>
@@ -146,6 +148,37 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
+                </Grid>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18,14">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="Save settings in app folder" FontWeight="SemiBold" />
+                        <TextBlock Text="Store settings.json next to the executable instead of %AppData%\FluentCleaner."
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.ActiveSettingsPath, Mode=OneWay}"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="Open folder"
+                            Click="OpenSettingsFolder_Click"
+                            VerticalAlignment="Center" />
+                    <ToggleSwitch Grid.Column="2"
+                                  IsOn="{x:Bind ViewModel.IsPortable, Mode=TwoWay}"
+                                  OnContent="" OffContent="" MinWidth="0"
+                                  VerticalAlignment="Center" />
                 </Grid>
             </Border>
 
@@ -337,8 +370,7 @@
 
             </StackPanel>
 
-            <!-- Cookie manager (own control) -->
-            <settings:CookiesSettingsView x:Name="CookiesSection" Visibility="Collapsed" />
+            <!-- Cookie manager moved to CookiesHostGrid below so it fills viewport height -->
 
             <!-- Post-clean tasks  -->
             <StackPanel x:Name="PostCleanSection" Spacing="8" Visibility="Collapsed">
@@ -771,6 +803,15 @@
             </StackPanel>
         </StackPanel>
     </ScrollViewer>
+
+    <Grid x:Name="CookiesHostGrid" Grid.Column="1" Margin="32,26,32,24" RowSpacing="22" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="SettingsTitle" Style="{StaticResource TitleTextBlockStyle}" />
+        <settings:CookiesSettingsView x:Name="CookiesSection" Grid.Row="1" />
+    </Grid>
     </Grid>
     </Grid>
 </Page>

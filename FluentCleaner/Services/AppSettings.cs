@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace FluentCleaner.Services;
@@ -17,21 +17,23 @@ internal partial class SettingsJson : JsonSerializerContext;
 // here never strips them out of the shared file.
 public class AppSettings
 {
-    // set in the static ctor (below), not "= Load()" here: the load path is built
-    // from the fields further down, which aren't set yet at this point.
     public static AppSettings Instance { get; private set; } = null!;
 
-    // Portable mode: if settings.json sits next to the exe, use it instead of %AppData%.
-    // Drop a settings.json next to FluentCleaner.exe and the app becomes fully portable.
     private static readonly string PortablePath = Path.Combine(AppContext.BaseDirectory, "settings.json");
     private static readonly string RoamingPath  = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "FluentCleaner", "settings.json");
 
-    private static readonly string SettingsFile = File.Exists(PortablePath) ? PortablePath : RoamingPath;
+    private static string SettingsFile = ResolveSettingsPath(PortablePath, RoamingPath);
 
     [JsonIgnore]
     public static bool IsPortable => SettingsFile == PortablePath;
+
+    [JsonIgnore]
+    public static string ActiveSettingsPath => SettingsFile;
+
+    public static string ResolveSettingsPath(string portablePath, string roamingPath) =>
+        File.Exists(portablePath) ? portablePath : roamingPath;
 
     static AppSettings() => Instance = Load();
 
@@ -64,15 +66,23 @@ public class AppSettings
     // Website domains protected by the Cookie Manager during browser cleaning.
     public List<string> CookieDomainsToKeep { get; set; } = [];
 
-    // backdrop style;terminal-only tweak, no Settings UI on purpose.
     // Window material, chosen in Settings: "mica" (default), "micaalt" or "acrylic".
-    public string Backdrop { get; set; } = "mica";
+    public string Backdrop { get; set; } = "micaalt";
 
-    // remembered window size;restored on next launch
-    public int WindowWidth  { get; set; } = 960;
-    public int WindowHeight { get; set; } = 620;
+    // remembered window size; restored on next launch
+    public int WindowWidth  { get; set; } = 1160;
+    public int WindowHeight { get; set; } = 740;
 
-    //Junk growth tracker;logged after every successful clean run
+    // remembered cleaner left pane width; resizable via mouse drag
+    public double CleanerPaneWidth { get; set; } = 360;
+
+    // remembered hero summary expanded state on CleanerPage
+    public bool CleanerHeroExpanded { get; set; } = true;
+
+    // remembered navigation rail pin state (false = 48px icon rail, true = pinned 232px inline)
+    public bool IsNavPanePinned { get; set; } = false;
+
+    // Junk growth tracker; logged after every successful clean run
     public bool CleanHistoryEnabled { get; set; } = true;
     public List<CleanHistoryEntry> CleanHistory { get; set; } = [];
 
@@ -103,13 +113,14 @@ public class AppSettings
     [JsonExtensionData]
     public Dictionary<string, JsonElement> Extra { get; set; } = [];
 
-
     // -----------------------------------------------------------------------
 
-    // re-reads settings.json from disk and replaces the current instance;useful shit after external edits, called after the user saves changes in Settings
+    [JsonIgnore]
+    public bool HasCustomPath =>
+        !string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path);
+
     public static void Reload() => Instance = Load();
 
-    // yields all active database paths in load order (built-ins first, custom last)
     public IEnumerable<string> ResolveDatabasePaths()
     {
         if (EnableWinapp2)
@@ -126,7 +137,6 @@ public class AppSettings
             yield return CustomWinapp2Path;
     }
 
-    // returns the custom path if set and valid, otherwise falls back to the bundled Winapp2.ini
     public string ResolveWinapp2Path()
     {
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
@@ -144,23 +154,53 @@ public class AppSettings
         catch { }
     }
 
-    private static AppSettings Load()
+    private static AppSettings Load() => LoadFrom(SettingsFile);
+
+    public static AppSettings LoadFrom(string path)
     {
         try
         {
-            if (!File.Exists(SettingsFile)) return new();
-            var s = JsonSerializer.Deserialize(File.ReadAllText(SettingsFile), SettingsJson.Default.AppSettings) ?? new();
+            if (!File.Exists(path)) return new();
+            var s = JsonSerializer.Deserialize(File.ReadAllText(path), SettingsJson.Default.AppSettings) ?? new();
             s.CustomWinapp2Path = NormalizePath(s.CustomWinapp2Path);
             return s;
         }
-        catch { return new(); }  // corrupted file;just start fresh
+        catch { return new(); }
     }
 
-    // Export current settings to a file (for backup or sharing)
+    public static bool SetPortableMode(bool enable, out string? error)
+        => SwitchStorageLocation(Instance, enable, PortablePath, RoamingPath, ref SettingsFile, out error);
+
+    public static bool SwitchStorageLocation(
+        AppSettings instance,
+        bool enablePortable,
+        string portablePath,
+        string roamingPath,
+        ref string activeFile,
+        out string? error)
+    {
+        error = null;
+        string target = enablePortable ? portablePath : roamingPath;
+        try
+        {
+            var dir = Path.GetDirectoryName(target);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllText(target, JsonSerializer.Serialize(instance, SettingsJson.Default.AppSettings));
+            if (!enablePortable && File.Exists(portablePath))
+                File.Delete(portablePath);
+            activeFile = target;
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
+
     public static void ExportTo(string path)
         => File.WriteAllText(path, JsonSerializer.Serialize(Instance, SettingsJson.Default.AppSettings));
 
-    // Import settings from a file and replace the current instance
     public static void ImportFrom(string path)
     {
         var json = File.ReadAllText(path);
@@ -170,7 +210,6 @@ public class AppSettings
         Instance.Save();
     }
 
-    // strips quotes and expands %env% variables so paths from the JSON always work
     private static string? NormalizePath(string? path)
     {
         if (string.IsNullOrWhiteSpace(path)) return null;

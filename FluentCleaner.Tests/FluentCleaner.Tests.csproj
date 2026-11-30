@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FluentCleaner.Core\FluentCleaner.Core.csproj" />
+    <Compile Include="..\FluentCleaner\Services\CategoryStylingResolver.cs" Link="Services\CategoryStylingResolver.cs" />
+    <Compile Include="..\FluentCleaner\Services\ScanProgressEstimator.cs" Link="Services\ScanProgressEstimator.cs" />
+    <Compile Include="..\FluentCleaner\Services\AppSettings.cs" Link="Services\AppSettings.cs" />
+  </ItemGroup>
+
+</Project>

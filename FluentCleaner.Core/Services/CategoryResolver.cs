@@ -34,13 +34,27 @@ public static class CategoryResolver
             [3044] = new("Avira Secure Browser", 230),
         }; // I removed a few rare codes (e.g. 3032, 3041), e.g. CCleaner Browser nobody needs that crap
 
+    private static readonly Dictionary<string, CategoryInfo> CategoriesByName =
+        Categories.Values
+            .Concat(new[]
+            {
+                new CategoryInfo("Developer Tools", 45),
+                new CategoryInfo("Other Applications", 2000),
+            })
+            .ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
     public static CategoryInfo TryMapLangSecRef(CleanerEntry entry)
     {
         if (entry.LangSecRef is int code && Categories.TryGetValue(code, out var category))
             return category;
 
         if (!string.IsNullOrWhiteSpace(entry.Section))
-            return new CategoryInfo(entry.Section, 1000); // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
+        {
+            var section = entry.Section!.Trim();
+            return CategoriesByName.TryGetValue(section, out var known)
+                ? known
+                : new CategoryInfo(section, 1000); // Put custom sections after all known LangSecRef categories.
+        }
+
 
         return new CategoryInfo("Other Applications", 2000);
     }
