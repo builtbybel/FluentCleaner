@@ -1,0 +1,11 @@
+$ dotnet test FluentCleaner.Tests\FluentCleaner.Tests.csproj -p: Platform=x64 --no-build -c Release
+[cwd] D:\SentinelLabs\FluentCleaner
+[stdout]
+Test run for D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\FluentCleaner.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 308 ms - FluentCleaner.Tests.dll (net10.0)
+
+[stderr]
+
+[exit code] 0

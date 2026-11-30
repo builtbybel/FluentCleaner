@@ -1,0 +1,22 @@
+{
+  "id": "ev-20261127T221740Z-32ae",
+  "task": "13.5 full test suite 18/18 pass on main",
+  "utc": "2026-11-27T22:17:41Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "test",
+    "FluentCleaner.Tests\\FluentCleaner.Tests.csproj",
+    "-p:",
+    "Platform=x64",
+    "--no-build",
+    "-c",
+    "Release"
+  ],
+  "exit_code": 0,
+  "seconds": 1.38,
+  "output_file": "ev-20261127T221740Z-32ae.out.txt",
+  "sha256": "d2e83de8355a7c2776ede06dbecd2fe4117feac0216e3777c0a3b15294afa95f",
+  "bytes": 521,
+  "weak": ""
+}

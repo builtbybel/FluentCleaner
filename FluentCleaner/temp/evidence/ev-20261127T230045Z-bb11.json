@@ -1,0 +1,21 @@
+{
+  "id": "ev-20261127T230045Z-bb11",
+  "task": "locksmith prune and label cleanup test",
+  "utc": "2026-11-27T23:00:57Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "test",
+    "FluentCleaner.Tests\\FluentCleaner.Tests.csproj",
+    "-p:",
+    "Platform=x64",
+    "-c",
+    "Release"
+  ],
+  "exit_code": 0,
+  "seconds": 11.49,
+  "output_file": "ev-20261127T230045Z-bb11.out.txt",
+  "sha256": "0575655508d1171fc4676c01c80a61a79b2f1cbfa6e2a50be7e452432b816950",
+  "bytes": 872,
+  "weak": ""
+}

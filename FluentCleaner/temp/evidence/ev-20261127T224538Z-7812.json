@@ -1,0 +1,25 @@
+{
+  "id": "ev-20261127T224538Z-7812",
+  "task": "locksmith dialog width fix publish",
+  "utc": "2026-11-27T22:46:16Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "publish",
+    "FluentCleaner\\FluentCleaner.csproj",
+    "-c",
+    "Release",
+    "-r",
+    "win-x64",
+    "--self-contained",
+    "true",
+    "-p:",
+    "Platform=x64"
+  ],
+  "exit_code": 0,
+  "seconds": 38.24,
+  "output_file": "ev-20261127T224538Z-7812.out.txt",
+  "sha256": "8edaf007564dd838c47a2c8e74c104d26e8869dbb230b146f1a92db979bec28c",
+  "bytes": 1638,
+  "weak": ""
+}

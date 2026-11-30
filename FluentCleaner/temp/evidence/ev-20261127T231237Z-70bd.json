@@ -1,0 +1,21 @@
+{
+  "id": "ev-20261127T231237Z-70bd",
+  "task": "powertoys ntdll locksmith test",
+  "utc": "2026-11-27T23:12:42Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "test",
+    "FluentCleaner.Tests\\FluentCleaner.Tests.csproj",
+    "-p:",
+    "Platform=x64",
+    "-c",
+    "Release"
+  ],
+  "exit_code": 0,
+  "seconds": 4.9,
+  "output_file": "ev-20261127T231237Z-70bd.out.txt",
+  "sha256": "f56f9a2823b066c97efcf9114378e0e1d7f45a5b078e9bed3b4c0336504f3589",
+  "bytes": 872,
+  "weak": ""
+}

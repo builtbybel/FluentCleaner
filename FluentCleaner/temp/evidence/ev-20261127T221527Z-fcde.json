@@ -1,0 +1,22 @@
+{
+  "id": "ev-20261127T221527Z-fcde",
+  "task": "13.5 ScanProgressEstimator TDD tests all pass",
+  "utc": "2026-11-27T22:15:28Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "test",
+    "FluentCleaner.Tests\\FluentCleaner.Tests.csproj",
+    "-p:",
+    "Platform=x64",
+    "--no-build",
+    "-v",
+    "quiet"
+  ],
+  "exit_code": 0,
+  "seconds": 0.75,
+  "output_file": "ev-20261127T221527Z-fcde.out.txt",
+  "sha256": "7cf83806e20d7c74e5fdb35e9246fc2d0162e2af3dbeae4986a8139db5d805e4",
+  "bytes": 168,
+  "weak": ""
+}

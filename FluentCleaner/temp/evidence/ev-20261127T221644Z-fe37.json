@@ -1,0 +1,24 @@
+{
+  "id": "ev-20261127T221644Z-fe37",
+  "task": "13.5 ScanProgressEstimatorTests 10/10 pass",
+  "utc": "2026-11-27T22:16:45Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "test",
+    "FluentCleaner.Tests\\FluentCleaner.Tests.csproj",
+    "-p:",
+    "Platform=x64",
+    "--no-build",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~ScanProgressEstimator"
+  ],
+  "exit_code": 0,
+  "seconds": 1.09,
+  "output_file": "ev-20261127T221644Z-fe37.out.txt",
+  "sha256": "96f75ed1ab464e1769caf769ca8e65a3f5bf5f2fce49aa9569c3c7ef5b6f78ea",
+  "bytes": 570,
+  "weak": ""
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ev-20261127T230057Z-df66",
+  "task": "locksmith prune and label cleanup publish",
+  "utc": "2026-11-27T23:01:34Z",
+  "cwd": "D:\\SentinelLabs\\FluentCleaner",
+  "argv": [
+    "dotnet",
+    "publish",
+    "FluentCleaner\\FluentCleaner.csproj",
+    "-c",
+    "Release",
+    "-r",
+    "win-x64",
+    "--self-contained",
+    "true",
+    "-p:",
+    "Platform=x64"
+  ],
+  "exit_code": 0,
+  "seconds": 37.77,
+  "output_file": "ev-20261127T230057Z-df66.out.txt",
+  "sha256": "8edaf007564dd838c47a2c8e74c104d26e8869dbb230b146f1a92db979bec28c",
+  "bytes": 1638,
+  "weak": ""
+}
