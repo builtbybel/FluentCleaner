@@ -228,26 +228,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         }
     }
 
-    // --- Status bar ----------------------------------------------------------
-
-    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => UpdateStatusBar();
-
-    private void OnCategoriesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
-
-    private void EntryCheck_Changed(object sender, RoutedEventArgs e) => UpdateStatusBar();
-
-    private void UpdateStatusBar()
-    {
-        var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
-        var total    = entries.Count;
-        var selected = entries.Count(e => e.IsSelected);
-        // Update status text visible in the footer bar (ViewModel.StatusText is bound in XAML)
-        if (total > 0)
-            ViewModel.StatusText =
-                ResourceService.Fmt("St_StatusEntries", total, ViewModel.CatalogueCount) + "   " +
-                ResourceService.Fmt("St_StatusSelected", selected);
-    }
-
     // --- Inline Filter Pills ---------------------------------------------------
 
     private bool _isDialogOpen;

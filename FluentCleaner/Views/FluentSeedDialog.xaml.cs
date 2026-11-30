@@ -159,14 +159,13 @@ public sealed partial class FluentSeedDialog : ContentDialog
 
             notes.Add(ResourceService.Get("SC_ApplyNote"));
             ShowResult(match.Unknown > 0 ? InfoBarSeverity.Warning : InfoBarSeverity.Success, title, string.Join("\n", notes));
+            _match = match;
+            IsPrimaryButtonEnabled = true;
         }
         catch (Exception ex)
         {
             ShowResult(InfoBarSeverity.Error, ResourceService.Get("SC_Invalid"), ex.Message);
         }
-
-        _match = match;
-        IsPrimaryButtonEnabled = true;
     }
 
     private void ShowResult(InfoBarSeverity severity, string title, string message)
