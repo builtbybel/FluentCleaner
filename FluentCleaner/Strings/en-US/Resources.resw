@@ -23,7 +23,7 @@
 
   <!-- Main Window — tab strip and address bar (x:Uid) -->
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>New tab</value></data>
-  <data name="BtnDetailBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Back</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Close</value></data>
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Enjoying FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>If this app saves you time, consider supporting its development.</value></data>
@@ -133,9 +133,7 @@
 
   <!-- Cleaner Page — result and detail column headers -->
   <data name="ColName.Text"><value>Name</value></data>
-  <data name="ColContents.Text"><value>Contents</value></data>
   <data name="ColSize.Text"><value>Size</value></data>
-  <data name="ColType.Text"><value>Type</value></data>
   <data name="BtnRestartElevated.Text"><value>Restart as administrator</value></data>
 
   <!-- Cleaner Page — category labels. Only the generic ones CategoryResolver
@@ -146,6 +144,7 @@
   <data name="Cat_Multimedia"><value>Multimedia</value></data>
   <data name="Cat_Utilities"><value>Utilities</value></data>
   <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Storage (by Windows)</value></data>
   <data name="St_UpdatedTo"><value>FluentCleaner was updated to {0}.</value></data>
   <data name="BtnWhatsNew.Content"><value>What's new</value></data>
   <data name="Cat_OtherApplications"><value>Other Applications</value></data>
@@ -160,8 +159,10 @@
   <data name="LblAIDesc.Text"><value>Right-click any entry on the Cleaner page → Explain with AI. Choose Groq, OpenAI or Anthropic. Nothing is sent without your explicit action. Requires your own API key.</value></data>
   <data name="LblAICustomHint.Text"><value>💡 Once your key is saved, the Custom Cleaners page also unlocks AI — describe what to clean and it generates a ready-to-use Winapp2 entry for you.</value></data>
   <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Delete these files now</value></data>
+  <data name="BtnCleanDetail.Content"><value>Delete</value></data>
   <data name="MenuExcludeFile.Text"><value>Exclude file</value></data>
   <data name="MenuExcludeFolder.Text"><value>Exclude folder</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Exclude registry key</value></data>
   <data name="BtnAnalyze.Content"><value>Analyze</value></data>
   <data name="BtnCancel.Content"><value>Cancel</value></data>
   <data name="BtnRunCleaner.Content"><value>Run Cleaner</value></data>
@@ -225,8 +226,8 @@
   <data name="St_ScanComplete"><value>Analysis complete: {2} to be removed, {0} files and {1} registry items. Nothing has been deleted yet.</value></data>
   <data name="St_ScanCancelled"><value>Scan cancelled.</value></data>
   <data name="St_Cleaning"><value>Cleaning...</value></data>
-  <data name="St_CleanDone"><value>Finished — {0} freed · {1} skipped (files in use)</value></data>
-  <data name="St_CleanDoneSimple"><value>Finished — {0} items removed · {1} freed.</value></data>
+  <data name="St_CleanDone"><value>Cleaning complete — {1} skipped (files in use)</value></data>
+  <data name="St_CleanDoneSimple"><value>Cleaning complete — {0} items removed</value></data>
   <data name="St_CleanCancelledBytes"><value>Clean cancelled — {0} freed so far.</value></data>
   <data name="St_CleanCancelled"><value>Clean cancelled.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} files, {2} registry items</value></data>
@@ -284,7 +285,8 @@
   <data name="SectionPostClean.Text"><value>Post-clean tasks</value></data>
   <data name="LblPostCleanDesc.Text"><value>One command per line — runs sequentially after every clean pass.</value></data>
   <data name="SectionExclusions.Text"><value>Global exclusions</value></data>
-  <data name="LblExclusionsDesc.Text"><value>Paths listed here are never cleaned — overrides all database rules.</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Paths listed here are never cleaned and beat all database rules. Quickest way: right-click a file or registry line in the details after Analyze.
+One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
   <data name="LnkProtectedPaths.Content"><value>View protected paths</value></data>
   <data name="DlgProtectedTitle"><value>Protected paths</value></data>
   <data name="DlgProtectedDesc"><value>These are always skipped, no matter what the database says. They hold browser extension data that some apps (password managers, ad blockers) break without.</value></data>
