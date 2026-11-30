@@ -1,9 +1,9 @@
 # 📋 FluentCleaner — Master Implementation & Capability Ledger
 
-![Status](https://img.shields.io/badge/status-100%25%20Complete-brightgreen)
+![Status](https://img.shields.io/badge/status-In%20Progress%20(%C2%A716%20Pending%20GO)-yellow)
 ![Framework](https://img.shields.io/badge/framework-.NET%2010%20%7C%20WinUI%203-blue)
 ![Architecture](https://img.shields.io/badge/arch-64--bit%20(win--x64%20%7C%20win--arm64)-orange)
-![Milestones](https://img.shields.io/badge/Tasks-42%2F42%20Completed-brightgreen)
+![Milestones](https://img.shields.io/badge/Tasks-42%2F51%20Completed-blue)
 
 > [!IMPORTANT]
 > **Implementation Scope & Governance Rules:**
@@ -299,3 +299,27 @@
 - ✅ **15.9** — **Deploy to `D:\Program\FluentCleaner`, Update `Tasks.md` & Push All Branches:** Deploy `publish\` to `D:\Program\FluentCleaner`, flip `§15` tasks to `✅` with `evidence_gate.py report`, merge `custom` ➔ `main`, and push all branches (`git push origin --all`) to GitHub.
 
 📝 2026-11-30: `upstream-mirror` fast-forwarded to `909e513` (5 upstream localization commits beyond `3462547`); upstream PR opened at `https://github.com/builtbybel/FluentCleaner/pull/268`; 24/24 tests passing (`ev-20261130T114833Z-266a`); Release win-x64 publish (`ev-20261130T114750Z-2966`) deployed to `D:\Program\FluentCleaner` (`ev-20261130T115245Z-04a3`). Receipts: `ev-20261130T115220Z-9079`, `ev-20261130T115220Z-b23e`, `ev-20261130T115221Z-679c`, `ev-20261130T115221Z-87e3`, `ev-20261130T115222Z-7686`, `ev-20261130T115222Z-1929`, `ev-20261130T115222Z-3379`, `ev-20261130T114833Z-266a`, `ev-20261130T114750Z-2966`, `ev-20261130T115245Z-04a3`.
+
+---
+
+### §16: Google Neon v8 Audit Remediation, 3-Tier SVG Icon Architecture & TDD
+> **Plan Reference:** [`temp/v8_audit_review_plan.md`](temp/v8_audit_review_plan.md)  
+> **Target Branches:** `custom` (core safety, `/AUTO`, `CatalogueCount`, TDD tests, git hygiene), `feat/fluent-enterprise-ui` (PR #255 UI/status bar/selection/3-tier SVG icons), `main` (integration, publish, deploy)  
+> **Baseline:** `main` (`8699f7d`), 64-bit (`win-x64`), NativeAOT-safe, zero duplicate `FluentCleaner.csproj` content globs.
+
+⏳ Pending user approval (`GO`) and `/tdd` seam confirmation.
+
+#### Phase 1: Core Safety & `/AUTO` Fixes (Branch: `custom` — TDD Red ➔ Green)
+- ⬜ **16.1** — **Parallel Multi-FileKey Browser Session Guard (`custom`):** Add TDD test for `CleaningService.AnalyzeAsync` (`FileKeys.Count > 1`) and restore `if (IsProtectedBrowserSessionFile(entry, file)) continue;` inside the parallel branch of `FluentCleaner/Services/CleaningService.cs`.
+- ⬜ **16.2** — **`/AUTO` First-Run `Dangerous *` Exclusion (`custom`):** Extract a testable selection seam in `FluentCleaner/Services/SilentRunner.cs`, add TDD test, and exclude `Dangerous *` categories when `HasSavedCleanerSelection == false`.
+
+#### Phase 2: ViewModel, Status Bar, Lifecycle & 3-Tier SVG Icons (`feat/fluent-enterprise-ui` + `custom`)
+- ⬜ **16.3** — **Selection Thrash & `CatalogueCount` Fix (`feat/fluent-enterprise-ui` + `custom`):** On `feat/fluent-enterprise-ui`, guard `entryVm.PropertyChanged` with `if (_suppressSave) return;` + `if (!entryVm.IsSelected) PruneUnselectedScanResults();` and add `RefreshStats();` in `CleanerCategoryViewModel.SelectDefaults()` fallback. On `custom`, assign `CatalogueCount = allEntries.Count;` in `LoadWinapp2Async`.
+- ⬜ **16.4** — **Status Bar Scoping, `Unloaded` Cleanup & `async void` Safety (`feat/fluent-enterprise-ui`):** Scope `OnViewModelPropertyChanged`, guard `UpdateStatusBar()` when `IsBusy || ResultLines.Count > 0`, unsubscribe in `Unloaded`, and wrap `CatAnalyze_Click`, `CatClean_Click`, and `RunCleaner_Click` in `try/catch` in `FluentCleaner/Views/CleanerPage.xaml.cs`.
+- ⬜ **16.5** — **3-Tier Bundled SVG Icon Architecture (`feat/fluent-enterprise-ui` + `custom` test):** On `feat/fluent-enterprise-ui`, add the 33 Direct2D-safe SVGs to `FluentCleaner/Assets/AppIcons/*.svg` (without duplicating `<Content Include="Assets\**">` in `FluentCleaner.csproj`) and update `AppIconResolverService.cs` (`BundledSvgIcons`, `SvgImageSource`, Firefox Dev/Nightly fallback). On `custom`, add TDD test validating all 33 SVGs.
+
+#### Phase 3: Git Hygiene, Integration, Publish & Deploy (`custom` ➔ `main`)
+- ⬜ **16.6** — **Gitignore & Untrack `FluentCleaner/temp/` (`custom`):** Add `temp/` to `.gitignore` and run `git rm -r --cached FluentCleaner/temp/` so the 25 evidence files are untracked while preserving local `temp/evidence` receipts.
+- ⬜ **16.8** — **Direct Uninstall Command Parsing Without `cmd.exe /c` (`custom`):** Add TDD unit tests for `ProgramService.TryParseUninstallCommand` and replace `cmd.exe /c` in `FluentCleaner/Plugins/Apps/ProgramService.cs` (lines 75, 83) with direct executable + argument parsing.
+- ⬜ **16.9** — **Secondary-Page `async void` Exception Guards (`feat/fluent-enterprise-ui` + `custom`):** Wrap unguarded `async void` handlers in `Views/*` (`SettingsPage`, `RuleLabPage`, `FluentSeedDialog`, `CookiesSettingsView`, `TerminalPage`, `CustomPage`, `FileLocksmithDialog`) on `feat/fluent-enterprise-ui` and `Plugins/*` (`AppsPage`, `TweaksPage`) on `custom` in top-level `try/catch`.
+- ⬜ **16.7** — **Merge to `main`, Test, Publish, Deploy & Push (`main`):** Merge `feat/fluent-enterprise-ui` and `custom` into `main`, verify `dotnet test`, `evidence_gate.py scan --git-changed`, and `dotnet publish -c Release -p:Platform=x64 -r win-x64` (`exit=0`), deploy to `D:\Program\FluentCleaner`, update `Tasks.md` with receipts, and push `feat/fluent-enterprise-ui`, `custom`, and `main`.
