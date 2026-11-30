@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Español",
     "_Meta_TranslatorName":  "Damián Roig",
     "_Meta_TranslatorWebsite":  "https://github.com/dracp",
@@ -37,7 +37,6 @@
 	"Options_TitleAbout":  "Acerca de",
 	"Handoff_Title": "Transferencia (handoff) de FluentCleaner",
     "Handoff_Description":  "Transferencia de FluentCleaner permite que Inspector y las herramientas compatibles transfieran las selecciones de limpieza a Classic. Los nombres se comparan con las bases de datos locales y se analizan en el equipo.",
-    "Handoff_OpenInspector":  "Abrir Inspector de FluentCleaner →",
     "Handoff_AnalyzeFile":  "Analizar archivo handoff…",
     "Handoff_Temporary":  "La selección de transferencia se utiliza únicamente para este análisis. La selección guardada del Limpiador no se modifica y no se limpia nada automáticamente.",
     "Handoff_DeveloperTitle":  "Para herramientas y scripts",

@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Polski (Polish)",
     "_Meta_TranslatorName":  "Polish",
     "_Meta_TranslatorWebsite":  "https://github.com/builtbybel/FluentCleaner",
@@ -36,7 +36,6 @@
     "Options_SubtitleHandoff":  "Analizuj wybór z Inspector i kompatybilnym narzędziem",
     "Options_TitleAbout":  "O programie",
     "Handoff_Description":  "Funkcja FluentCleaner Handoff umożliwia programowi Inspector oraz kompatybilnym narzędziom przekazywanie do Classic wybór elementów do czyszczenia. Nazwy są porównywane z lokalnymi bazami danych i analizowane na bieżącym PC.",
-    "Handoff_OpenInspector":  "Otwórz FluentCleaner Inspector →",
     "Handoff_AnalyzeFile":  "Analiza pliku handoff…",
     "Handoff_Temporary":  "Wybór handoff służy wyłącznie do celów tej analizy. Zapisany wybór modułu czyszczącego nie ulega zmianie i nic nie jest czyszczone automatycznie.",
     "Handoff_DeveloperTitle":  "Narzędzia i skrypty",
