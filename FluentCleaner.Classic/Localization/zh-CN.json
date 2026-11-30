@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName": "Chinese (Simplified)",
     "_Meta_TranslatorName": "大眼仔~旭",
     "_Meta_TranslatorWebsite": "https://www.dayanzai.me/",
@@ -37,7 +37,6 @@
     "Options_TitleAbout": "关于",
     "Handoff_Title": "FluentCleaner 交接",
     "Handoff_Description": "FluentCleaner 交接功能允许检查器与兼容工具将待清理条目传递至经典版。条目名称将与本地数据库匹配并在本机完成分析。",
-    "Handoff_OpenInspector": "打开 FluentCleaner 检查器 →",
     "Handoff_AnalyzeFile": "分析交接文件…",
     "Handoff_Temporary": "交接所选内容仅用于本次分析。不会修改你保存的清理器选择，也不会自动执行清理。",
     "Handoff_DeveloperTitle": "供工具与脚本使用",

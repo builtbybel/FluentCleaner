@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Français",
     "_Meta_TranslatorName":  "Régis LG (France)",
     "_Meta_TranslatorWebsite":  "https://github.com/builtbybel/FluentCleaner",
@@ -37,7 +37,6 @@
     "Options_TitleAbout":  "A propos",
     "Handoff_Title": "Transfert FluentCleaner",
     "Handoff_Description":  "Le transfert FluentCleaner permet à l'inspecteur et aux outils compatibles de transmettre des sélections de nettoyage à FluentCleaner Classic. Les noms sont comparés à vos bases de données locales et analysés sur ce PC.",
-    "Handoff_OpenInspector":  "Ouvrir l'inspecteur FluentCleaner →",
     "Handoff_AnalyzeFile":  "Analyser le fichier de transfert…",
     "Handoff_Temporary":  "La sélection pour le transfert est utilisée uniquement pour cette analyse. Votre sélection enregistrée pour le nettoyage reste inchangée et aucun nettoyage n'est effectué automatiquement.",
     "Handoff_DeveloperTitle":  "Pour les outils et les scripts",
