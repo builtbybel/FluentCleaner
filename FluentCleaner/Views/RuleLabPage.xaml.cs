@@ -116,8 +116,12 @@ public sealed partial class RuleLabPage : Page
     //Report: copy then open the issues page ready to paste
     private async void Report_Click(object sender, RoutedEventArgs e)
     {
-        CopyToClipboard(SourceBox.Text);
-        await AppLinks.OpenAsync(AppLinks.Issues);
+        try
+        {
+            CopyToClipboard(SourceBox.Text);
+            await AppLinks.OpenAsync(AppLinks.Issues);
+        }
+        catch (Exception ex) { Summary.Text = ex.Message; }
     }
 
     // drops text on the clipboard;used by Copy and Report

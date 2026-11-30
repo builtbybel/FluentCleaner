@@ -1021,9 +1021,11 @@ public partial class CleanerPageViewModel : ObservableObject
                 {
                     if (e.PropertyName == nameof(CleanerEntryViewModel.IsSelected))
                     {
+                        if (_suppressSave) return;
                         SaveSelection(entryVm);
                         catVm.RefreshStats();
-                        PruneUnselectedScanResults();
+                        if (!entryVm.IsSelected)
+                            PruneUnselectedScanResults();
                         RefreshMacroCardsOnly();
                         OnPropertyChanged(nameof(SelectedCountSummary));
                     }

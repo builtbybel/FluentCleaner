@@ -170,25 +170,29 @@ public sealed partial class SettingsPage : Page
     private void DonationAmountBox_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
         DonationCurrencyBox.IsEnabled = DonationAmountBox.SelectedItem is int;
 
-    private async void Link_GitHub(object sender, RoutedEventArgs e)   => await AppLinks.OpenAsync(AppLinks.GitHub);
-    private async void Link_Issues(object sender, RoutedEventArgs e)   => await AppLinks.OpenAsync(AppLinks.Issues);
+    private async void Link_GitHub(object sender, RoutedEventArgs e)     { try { await AppLinks.OpenAsync(AppLinks.GitHub); }     catch { } }
+    private async void Link_Issues(object sender, RoutedEventArgs e)     { try { await AppLinks.OpenAsync(AppLinks.Issues); }     catch { } }
     private async void Link_Donate(object sender, RoutedEventArgs e)
     {
-        if (DonationAmountBox.SelectedItem is string)
+        try
         {
-            await AppLinks.OpenAsync(AppLinks.Donate);
-            return;
+            if (DonationAmountBox.SelectedItem is string)
+            {
+                await AppLinks.OpenAsync(AppLinks.Donate);
+                return;
+            }
+
+            if (DonationAmountBox.SelectedItem is not int amount ||
+                DonationCurrencyBox.SelectedItem is not string currency)
+                return;
+
+            await AppLinks.OpenAsync(AppLinks.CreatePayPalDonationUrl(amount, currency));
         }
-
-        if (DonationAmountBox.SelectedItem is not int amount ||
-            DonationCurrencyBox.SelectedItem is not string currency)
-            return;
-
-        await AppLinks.OpenAsync(AppLinks.CreatePayPalDonationUrl(amount, currency));
+        catch { }
     }
-    private async void Link_KoFi(object sender, RoutedEventArgs e)     => await AppLinks.OpenAsync(AppLinks.KoFi);
-    private async void Link_Faq(object sender, RoutedEventArgs e)        => await AppLinks.OpenAsync(AppLinks.Faq);
-    private async void Link_IconCredit(object sender, RoutedEventArgs e) => await AppLinks.OpenAsync(AppLinks.IconCredit);
+    private async void Link_KoFi(object sender, RoutedEventArgs e)       { try { await AppLinks.OpenAsync(AppLinks.KoFi); }       catch { } }
+    private async void Link_Faq(object sender, RoutedEventArgs e)        { try { await AppLinks.OpenAsync(AppLinks.Faq); }        catch { } }
+    private async void Link_IconCredit(object sender, RoutedEventArgs e) { try { await AppLinks.OpenAsync(AppLinks.IconCredit); } catch { } }
 
     private async Task LoadSchedulerSettingsAsync()
     {
@@ -262,31 +266,34 @@ public sealed partial class SettingsPage : Page
         SaveSchedulerSettings();
         SchedulerApplyButton.IsEnabled = false;
         SchedulerResultText.Text = ResourceService.Get("Scheduler_Applying");
-
-        (bool Ok, string Message) result;
-        if (!SchedulerEnabledToggle.IsOn)
+        try
         {
-            result = await Task.Run(TaskSchedulerService.Delete);
-        }
-        else
-        {
-            var frequency = SchedulerFrequencyBox.SelectedIndex switch
+            (bool Ok, string Message) result;
+            if (!SchedulerEnabledToggle.IsOn)
             {
-                1 => SchedulerFrequency.Weekly,
-                2 => SchedulerFrequency.Logon,
-                _ => SchedulerFrequency.Daily,
-            };
-            var scheduledTime = SchedulerTimePicker.Time;
-            var shutdownAfter = SchedulerShutdownCheck.IsChecked == true;
-            result = await Task.Run(() => TaskSchedulerService.CreateOrUpdate(
-                frequency,
-                scheduledTime,
-                shutdownAfter));
-        }
+                result = await Task.Run(TaskSchedulerService.Delete);
+            }
+            else
+            {
+                var frequency = SchedulerFrequencyBox.SelectedIndex switch
+                {
+                    1 => SchedulerFrequency.Weekly,
+                    2 => SchedulerFrequency.Logon,
+                    _ => SchedulerFrequency.Daily,
+                };
+                var scheduledTime = SchedulerTimePicker.Time;
+                var shutdownAfter = SchedulerShutdownCheck.IsChecked == true;
+                result = await Task.Run(() => TaskSchedulerService.CreateOrUpdate(
+                    frequency,
+                    scheduledTime,
+                    shutdownAfter));
+            }
 
-        SchedulerResultText.Text = $"{(result.Ok ? "✓" : "✗")} {result.Message}";
-        SetSchedulerStatus(await Task.Run(TaskSchedulerService.Exists));
-        SchedulerApplyButton.IsEnabled = true;
+            SchedulerResultText.Text = $"{(result.Ok ? "✓" : "✗")} {result.Message}";
+            SetSchedulerStatus(await Task.Run(TaskSchedulerService.Exists));
+        }
+        catch (Exception ex) { SchedulerResultText.Text = $"✗ {ex.Message}"; }
+        finally { SchedulerApplyButton.IsEnabled = true; }
     }
 
     private void SchedulerOpen_Click(object sender, RoutedEventArgs e)
@@ -365,70 +372,79 @@ public sealed partial class SettingsPage : Page
         btnTestKey.IsEnabled        = false;
         lblApiTestResult.Text       = ResourceService.Get("St_ApiKeyTesting");
         lblApiTestResult.Visibility = Visibility.Visible;
-        lblApiTestResult.Text       = await AiExplainer.TestKeyAsync(key, _currentProvider);
-        btnTestKey.IsEnabled        = true;
+        try { lblApiTestResult.Text = await AiExplainer.TestKeyAsync(key, _currentProvider); }
+        catch (Exception ex) { lblApiTestResult.Text = ex.Message; }
+        finally { btnTestKey.IsEnabled = true; }
     }
 
     private async void BrowseButton_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Downloads };
-        picker.FileTypeFilter.Add(".ini");
+        try
+        {
+            var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Downloads };
+            picker.FileTypeFilter.Add(".ini");
 
-        var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
-        InitializeWithWindow.Initialize(picker, hwnd);
+            var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
+            InitializeWithWindow.Initialize(picker, hwnd);
 
-        var file = await picker.PickSingleFileAsync();
-        if (file is not null)
-            ViewModel.CustomPath = file.Path;
+            var file = await picker.PickSingleFileAsync();
+            if (file is not null)
+                ViewModel.CustomPath = file.Path;
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     // Built-in protected paths, always skipped whatever the database says.
     private async void ProtectedPaths_Click(object sender, RoutedEventArgs e)
     {
-        var list = new TextBox
+        try
         {
-            Text            = string.Join("\n", CleaningService.ProtectedPaths),
-            IsReadOnly      = true,
-            FontFamily      = new Microsoft.UI.Xaml.Media.FontFamily("Consolas"),
-            FontSize        = 12,
-            TextWrapping    = TextWrapping.NoWrap,
-            AcceptsReturn   = true,
-            BorderThickness = new Thickness(0)
-        };
-
-        await new ContentDialog
-        {
-            XamlRoot        = XamlRoot,
-            RequestedTheme  = ActualTheme,
-            Title           = ResourceService.Get("DlgProtectedTitle"),
-            Content         = new StackPanel
+            var list = new TextBox
             {
-                Spacing  = 10,
-                Children =
+                Text            = string.Join("\n", CleaningService.ProtectedPaths),
+                IsReadOnly      = true,
+                FontFamily      = new Microsoft.UI.Xaml.Media.FontFamily("Consolas"),
+                FontSize        = 12,
+                TextWrapping    = TextWrapping.NoWrap,
+                AcceptsReturn   = true,
+                BorderThickness = new Thickness(0)
+            };
+
+            await new ContentDialog
+            {
+                XamlRoot        = XamlRoot,
+                RequestedTheme  = ActualTheme,
+                Title           = ResourceService.Get("DlgProtectedTitle"),
+                Content         = new StackPanel
                 {
-                    new TextBlock { Text = ResourceService.Get("DlgProtectedDesc"), TextWrapping = TextWrapping.Wrap },
-                    list
-                }
-            },
-            CloseButtonText = ResourceService.Get("DlgExplainClose")
-        }.ShowAsync();
+                    Spacing  = 10,
+                    Children =
+                    {
+                        new TextBlock { Text = ResourceService.Get("DlgProtectedDesc"), TextWrapping = TextWrapping.Wrap },
+                        list
+                    }
+                },
+                CloseButtonText = ResourceService.Get("DlgExplainClose")
+            }.ShowAsync();
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     // --- Export / Import settings -----------------------------------------
 
     private async void ExportSettings_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop, SuggestedFileName = "settings" };
-        picker.FileTypeChoices.Add("JSON", [".json"]);
-
-        var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
-        InitializeWithWindow.Initialize(picker, hwnd);
-
-        var file = await picker.PickSaveFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop, SuggestedFileName = "settings" };
+            picker.FileTypeChoices.Add("JSON", [".json"]);
+
+            var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
+            InitializeWithWindow.Initialize(picker, hwnd);
+
+            var file = await picker.PickSaveFileAsync();
+            if (file is null) return;
+
             AppSettings.ExportTo(file.Path);
             ViewModel.StatusText = ResourceService.Fmt("St_ExportSuccess", file.Name);
         }
@@ -437,17 +453,17 @@ public sealed partial class SettingsPage : Page
 
     private async void ImportSettings_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Desktop };
-        picker.FileTypeFilter.Add(".json");
-
-        var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
-        InitializeWithWindow.Initialize(picker, hwnd);
-
-        var file = await picker.PickSingleFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Desktop };
+            picker.FileTypeFilter.Add(".json");
+
+            var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
+            InitializeWithWindow.Initialize(picker, hwnd);
+
+            var file = await picker.PickSingleFileAsync();
+            if (file is null) return;
+
             AppSettings.ImportFrom(file.Path);
             ViewModel.Refresh();
             CookiesSection.ReloadSettings();
