@@ -1,4 +1,4 @@
-﻿using FluentCleaner.Models;
+using FluentCleaner.Models;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 using System.Collections.Concurrent;
@@ -67,6 +67,9 @@ public class CleaningService
                     {
                         foreach (var (file, size) in FindFilesWithSize(fileKey, fileExclusions, entryProgress, token))
                         {
+                            // Guard: never delete browser session/credential files even when cleaning
+                            // multi-FileKey caches (Firefox=18 FileKeys, Edge=24 FileKeys take this branch).
+                            if (IsProtectedBrowserSessionFile(entry, file)) continue;
                             if (CanDeleteFile(file, out bool notFound))
                             {
                                 candidates.Add((file, size));

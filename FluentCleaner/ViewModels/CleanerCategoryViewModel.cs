@@ -122,6 +122,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
         }
         foreach (var e in Entries)
             e.IsSelected = !IsDangerous && e.Entry.Default;
+        RefreshStats();
     }
 
     [RelayCommand]

@@ -71,16 +71,20 @@ internal static class ProgramService
             catch (System.ComponentModel.Win32Exception) { continue; } //Try the next uninstaller.
             if (Gone(app)) return true;
         }
-        //cmd handles unquoted paths with spaces, no own parser needed
-        await Start("cmd.exe", "/c \"" + app.Uninstall + "\"", 0);   // 4. normal uninstaller with window
+        // 4. normal uninstaller with window — parse exe directly, no shell injection via cmd.exe
+        var (exe4, args4) = UninstallCommandParser.TryParseCommand(app.Uninstall);
+        await Start(exe4, args4, 0);
         return Gone(app);
     }
 
     //silent uninstall options, only the ones this program has
     private static IEnumerable<(string File, string Arguments)> Silent(InstalledApp app)
     {
-        if (app.QuietUninstall.Length > 0)          // 1. QuietUninstallString
-            yield return ("cmd.exe", "/c \"" + app.QuietUninstall + "\"");
+        if (app.QuietUninstall.Length > 0)          // 1. QuietUninstallString — parse directly, no cmd shell
+        {
+            var (qExe, qArgs) = UninstallCommandParser.TryParseCommand(app.QuietUninstall);
+            yield return (qExe, qArgs);
+        }
         if (Product(app.Uninstall) is string code)  // 2. msi (real msiexec command, not just a guid)
             yield return ("msiexec.exe", "/x" + code + " /qn /norestart");
         //winget by display name;unknown or ambiguous name = it refuses, next step

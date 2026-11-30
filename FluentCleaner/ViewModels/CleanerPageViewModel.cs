@@ -480,6 +480,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         allEntries = allEntries.DistinctBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
         TotalDatabaseRules = allEntries.Count;
+        CatalogueCount     = allEntries.Count;
 
         _loadedEntries = await Task.Run(() => allEntries.Where(_detection.IsInstalled).ToList());
 

@@ -117,9 +117,13 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
     // Forget() = re-read the ini files, new rules show up without restarting the app
     public async void Refresh()
     {
-        if (ViewModel.IsBusy) return;
-        Tweaks.TweakDatabase.Forget();
-        await ViewModel.ScanAsync();
+        try
+        {
+            if (ViewModel.IsBusy) return;
+            Tweaks.TweakDatabase.Forget();
+            await ViewModel.ScanAsync();
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private void SetAll(bool selected)
