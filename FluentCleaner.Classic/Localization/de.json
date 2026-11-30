@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Deutsch (German)",
     "_Meta_TranslatorName":  "",
     "_Meta_TranslatorWebsite":  "",
@@ -36,8 +36,7 @@
     "Options_SubtitleHandoff":  "Cleaner-Auswahlen übergeben oder Classic mit Skripten automatisieren",
     "Options_TitleAbout":  "Über",
     "Handoff_Title": "FluentCleaner Handoff",
-    "Handoff_Description":  "FluentCleaner Handoff übergibt Cleaner-Auswahlen aus dem Inspector oder kompatiblen Tools an Classic. Die Namen werden mit deinen lokalen Datenbanken abgeglichen und auf diesem PC analysiert.",
-    "Handoff_OpenInspector":  "FluentCleaner Inspector öffnen →",
+    "Handoff_Description":  "FluentCleaner Handoff übergibt Cleaner-Auswahlen aus kompatiblen Tools an Classic. Die Namen werden mit deinen lokalen Datenbanken abgeglichen und auf diesem PC analysiert.",
     "Handoff_AnalyzeFile":  "Handoff-Datei analysieren…",
     "Handoff_Temporary":  "Die Handoff-Auswahl gilt nur für diese Analyse. Deine gespeicherte Cleaner-Auswahl wird nicht geändert und es wird nichts automatisch bereinigt.",
     "Handoff_DeveloperTitle":  "Für Tools und Skripte",
@@ -58,7 +57,7 @@
     "BasicSettings_ChkWinapp2":  "Winapp2.ini (integriert)",
     "BasicSettings_ChkWinapp3":  "Winapp3.ini",
     "BasicSettings_Winapp2Desc":  "Empfohlene Standarddatenbank für die alltägliche Bereinigung.",
-    "BasicSettings_Winapp3Desc":  "Experimentell — aggressivere Einträge, Verwendung auf eigene Gefahr.",
+    "BasicSettings_Winapp3Desc":  "Aggressiv, eigene Gefahr — manche Regeln löschen auf dem ganzen Laufwerk. Nichts ist vorausgewählt.",
     "BasicSettings_ChkCustomDb":  "Eigene Datenbank",
     "BasicSettings_BtnBrowse":  "Wählen...",
     "BasicSettings_BtnReload":  "Neu laden",

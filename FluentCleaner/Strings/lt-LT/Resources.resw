@@ -132,9 +132,7 @@
 
   <!-- Cleaner Page — result and detail column headers -->
   <data name="ColName.Text"><value>Pavadinimas</value></data>
-  <data name="ColContents.Text"><value>Turinys</value></data>
   <data name="ColSize.Text"><value>Dydis</value></data>
-  <data name="ColType.Text"><value>Tipas</value></data>
   <data name="BtnRestartElevated.Text"><value>Restartuoti administratoriaus teisėmis</value></data>
 
   <!-- Cleaner Page — category labels. Only the generic ones CategoryResolver
