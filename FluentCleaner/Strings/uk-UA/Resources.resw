@@ -23,7 +23,6 @@
 
   <!-- Main Window — tab strip and address bar (x:Uid) -->
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Нова вкладка</value></data>
-  <data name="BtnDetailBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Назад</value></data>
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Подобається FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Якщо ця програма заощаджує ваш час, підтримайте її розробку.</value></data>
@@ -133,9 +132,7 @@
 
   <!-- Cleaner Page — result and detail column headers -->
   <data name="ColName.Text"><value>Назва</value></data>
-  <data name="ColContents.Text"><value>Вміст</value></data>
   <data name="ColSize.Text"><value>Розмір</value></data>
-  <data name="ColType.Text"><value>Тип</value></data>
   <data name="BtnRestartElevated.Text"><value>Перезапустити від імені адміністратора</value></data>
 
   <!-- Cleaner Page — category labels. Only the generic ones CategoryResolver

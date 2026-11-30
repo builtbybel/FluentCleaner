@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "English",
     "_Meta_TranslatorName":  "",
     "_Meta_TranslatorWebsite":  "",
@@ -36,8 +36,7 @@
     "Options_SubtitleHandoff":  "Pass cleaner selections to Classic or automate it from scripts",
     "Options_TitleAbout":  "About",
     "Handoff_Title": "FluentCleaner Handoff",
-    "Handoff_Description":  "FluentCleaner Handoff lets Inspector and compatible tools pass cleaner selections to Classic. Names are matched against your local databases and analyzed on this PC.",
-    "Handoff_OpenInspector":  "Open FluentCleaner Inspector →",
+    "Handoff_Description":  "FluentCleaner Handoff lets compatible tools pass cleaner selections to Classic. Names are matched against your local databases and analyzed on this PC.",
     "Handoff_AnalyzeFile":  "Analyze handoff file…",
     "Handoff_Temporary":  "The handoff selection is used for this analysis only. Your saved Cleaner selection is not changed, and nothing is cleaned automatically.",
     "Handoff_DeveloperTitle":  "For tools and scripts",
@@ -58,7 +57,7 @@
     "BasicSettings_ChkWinapp2":  "Winapp2.ini (built-in)",
     "BasicSettings_ChkWinapp3":  "Winapp3.ini",
     "BasicSettings_Winapp2Desc":  "Recommended standard database for everyday cleaning.",
-    "BasicSettings_Winapp3Desc":  "Experimental — more aggressive entries, use at your own risk.",
+    "BasicSettings_Winapp3Desc":  "Aggressive, own risk — some rules delete across the whole drive. None start ticked.",
     "BasicSettings_ChkCustomDb":  "Custom database",
     "BasicSettings_BtnBrowse":  "Browse…",
     "BasicSettings_BtnReload":  "Reload",
