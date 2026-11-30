@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Still on CCleaner? · FluentCleaner</title>
-<meta name="description" content="FluentCleaner cleans the same junk as CCleaner. Free, no ads, no Pro nagging, open source." />
+<title>FluentCleaner · the cleaner that doesn't nag</title>
+<meta name="description" content="FluentCleaner cleans your PC and asks for nothing. Free, no ads, no Pro version, open source. A CCleaner alternative with 4,100+ cleaning rules." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d6007f%22/><path d=%22M18 14h30v9H29v8h16v9H29v14H18z%22 fill=%22white%22/></svg>" />
 <style>
   :root{
     --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
     --text:#17151a; --dim:#6b6671; --faint:#938d99;
-    --accent:#d6007f; --violet:#6a2be0; --ok:#0f8a4a; --no:#b3261e;
+    --accent:#d6007f; --ok:#0f8a4a; --no:#b3261e;
     --sky:linear-gradient(180deg,#fff4fa 0%,#f1eeff 70%,var(--bg) 100%);
+    --ring:rgba(80,40,140,.55);
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       --bg:#0d0c11; --card:#17161c; --line:#2a2830;
       --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
-      --accent:#ff2e9a; --violet:#8b5cff; --ok:#4ad58a; --no:#ff8a80;
-      --sky:radial-gradient(ellipse at 50% 35%,#21143a 0%,#120d1d 45%,var(--bg) 100%);
+      --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+      --sky:radial-gradient(ellipse at 50% 30%,#21143a 0%,#120d1d 45%,var(--bg) 100%);
+      --ring:rgba(255,255,255,.85);
     }
   }
   /* picked by hand with the sun/moon button, beats the system setting */
   :root[data-theme="dark"]{
     --bg:#0d0c11; --card:#17161c; --line:#2a2830;
     --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
-    --accent:#ff2e9a; --violet:#8b5cff; --ok:#4ad58a; --no:#ff8a80;
-    --sky:radial-gradient(ellipse at 50% 35%,#21143a 0%,#120d1d 45%,var(--bg) 100%);
+    --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+    --sky:radial-gradient(ellipse at 50% 30%,#21143a 0%,#120d1d 45%,var(--bg) 100%);
+    --ring:rgba(255,255,255,.85);
   }
   *{box-sizing:border-box}
   body{
@@ -36,14 +39,11 @@
   a{color:var(--accent)}
 
   /* --- the sky --- */
-  .space{position:relative; min-height:92vh; background:var(--sky); overflow:hidden;
-         display:flex; flex-direction:column; padding:0 16px}
-  #sky{position:absolute; inset:0; width:100%; height:100%; display:block}
-  .space-inner{position:relative; width:100%; max-width:760px; margin:0 auto; flex:1;
-               display:flex; flex-direction:column; pointer-events:none}
-  .space-inner a, .space-inner button{pointer-events:auto}
+  .space{position:relative; background:var(--sky); overflow:hidden; padding:0 16px 40px}
+  #stars{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .space-inner{position:relative; max-width:760px; margin:0 auto}
 
-  .top{display:flex; align-items:center; justify-content:space-between; padding:28px 0}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:28px 0 8px}
   .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
   .mark{width:34px; height:34px; border-radius:9px; background:var(--accent);
         display:grid; place-items:center; color:#fff; font-weight:700; font-size:18px}
@@ -58,35 +58,97 @@
   [data-dark="1"] .theme .sun{display:block}
   [data-dark="1"] .theme .moon{display:none}
 
-  .hero{margin:auto 0; padding:40px 0 70px; text-align:center}
-  .hero h1{margin:0 0 14px; font-size:clamp(30px,6.5vw,50px); line-height:1.1; letter-spacing:-.025em;
+  /* --- the orb: a little universe of drifting color --- */
+  .orb-wrap{position:relative; width:clamp(190px,40vw,270px); aspect-ratio:1; margin:28px auto 30px}
+  .orb-wrap::before{   /* glow spilling into the sky */
+    content:""; position:absolute; inset:-35%; border-radius:50%; z-index:-1;
+    background:radial-gradient(circle,rgba(255,46,154,.45) 0%,rgba(139,92,255,.25) 40%,transparent 70%);
+    filter:blur(20px); animation:breathe 6s ease-in-out infinite;
+  }
+  .orb{
+    position:absolute; inset:0; border-radius:50%; overflow:hidden; isolation:isolate;
+    background:#3a1050;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35), inset 0 0 40px rgba(255,255,255,.25), 0 0 60px rgba(255,46,154,.35);
+    animation:hue 18s ease-in-out infinite, breathe 6s ease-in-out infinite;
+    --spd:1;
+  }
+  /* four color clouds circling each other; normal blending keeps them apart, screen washed it all to white */
+  .orb span{position:absolute; border-radius:50%; filter:blur(18px)}
+  .b1{width:70%; height:70%; left:15%; top:15%; background:#ff2e9a; animation:spinA calc(11s / var(--spd)) linear infinite}
+  .b2{width:58%; height:58%; left:21%; top:21%; background:#8b5cff; opacity:.9; animation:spinA calc(14s / var(--spd)) linear infinite reverse}
+  .b3{width:48%; height:48%; left:26%; top:26%; background:#2ec5ff; opacity:.85; animation:spinB calc(17s / var(--spd)) linear infinite}
+  .b4{width:36%; height:36%; left:32%; top:32%; background:#ffd84d; opacity:.9; animation:spinB calc(9s / var(--spd)) linear infinite reverse}
+  @keyframes spinA{from{transform:rotate(0deg) translate(30%) rotate(0deg)} to{transform:rotate(360deg) translate(30%) rotate(-360deg)}}
+  @keyframes spinB{from{transform:rotate(0deg) translate(-34%,14%)} to{transform:rotate(360deg) translate(-34%,14%)}}
+  @keyframes hue{0%,100%{filter:hue-rotate(0deg) saturate(1.1)} 50%{filter:hue-rotate(-35deg) saturate(1.25)}}
+  @keyframes breathe{0%,100%{transform:scale(1)} 50%{transform:scale(1.03)}}
+  /* stars inside the orb */
+  .orb .dust{
+    inset:0; filter:none; mix-blend-mode:normal; border-radius:0;
+    background:
+      radial-gradient(1.5px 1.5px at 22% 30%,#fff,transparent),
+      radial-gradient(1px 1px at 64% 22%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 75% 58%,#fff,transparent),
+      radial-gradient(1px 1px at 38% 72%,#fff,transparent),
+      radial-gradient(1px 1px at 55% 45%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 30% 52%,#fff,transparent),
+      radial-gradient(1px 1px at 82% 38%,#fff,transparent);
+    animation:twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.9} 50%{opacity:.35}}
+  .orb .shine{   /* glassy highlight, top left */
+    inset:0; filter:none; mix-blend-mode:normal;
+    background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%);
+  }
+  .orb .spark{   /* the little star in the middle */
+    left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; filter:none; mix-blend-mode:normal;
+    background:conic-gradient(from -3.6deg,transparent 0 22%,#fff 25%,transparent 28% 47%,#fff 50%,transparent 53% 72%,#fff 75%,transparent 78% 97%,#fff 100%);
+    -webkit-mask:radial-gradient(circle,#000 30%,transparent 72%); mask:radial-gradient(circle,#000 30%,transparent 72%);
+    opacity:.85; animation:spark 4s ease-in-out infinite;
+  }
+  @keyframes spark{0%,100%{transform:scale(.8) rotate(0deg); opacity:.6} 50%{transform:scale(1.1) rotate(45deg); opacity:1}}
+
+  /* progress ring around it, only while scanning */
+  .ring{position:absolute; inset:-14px; width:calc(100% + 28px); height:calc(100% + 28px);
+        transform:rotate(-90deg); opacity:0; transition:opacity .3s}
+  .ring circle{fill:none; stroke:var(--ring); stroke-width:3; stroke-linecap:round;
+               stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .12s linear}
+  .scanning .ring{opacity:1}
+  .scanning .orb{--spd:3.2; animation:hue 4s ease-in-out infinite, breathe 1.2s ease-in-out infinite}
+  .done .orb{animation:pop .6s ease-out, hue 18s ease-in-out infinite}
+  @keyframes pop{0%{transform:scale(1)} 40%{transform:scale(1.08)} 100%{transform:scale(1)}}
+
+  .hero{text-align:center; padding-bottom:20px}
+  .hero h1{margin:0 0 6px; font-size:clamp(40px,9vw,68px); line-height:1.05; letter-spacing:-.035em;
            font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; font-weight:700}
-  .hero h1 span{background:linear-gradient(90deg,#ff2e9a,#8b5cff); -webkit-background-clip:text;
+  .hero h1 span{background:linear-gradient(90deg,#ff2e9a,#8b5cff 55%,#2ec5ff); -webkit-background-clip:text;
                 background-clip:text; color:transparent}
-  .hero p{margin:0 auto 26px; font-size:17px; color:var(--dim); max-width:580px}
+  .tagline{margin:0 auto 12px; font-size:clamp(17px,2.6vw,21px); color:var(--dim)}
+  .kicker{display:inline-block; margin-top:22px; font-size:13.5px; color:var(--faint); text-decoration:none}
+  .kicker:hover{color:var(--accent)}
+  html{scroll-behavior:smooth}
+
+  .status{min-height:58px; margin:-8px 0 14px}
+  .status b{display:block; font-size:clamp(22px,4vw,28px); font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+  .status small{display:block; font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
 
   .blast{
-    position:relative; font:inherit; font-weight:650; font-size:15px; letter-spacing:.02em;
-    padding:13px 30px; border-radius:40px; border:0; cursor:pointer; color:#fff;
+    font:inherit; font-weight:650; font-size:15px; letter-spacing:.02em;
+    padding:12px 30px; border-radius:40px; border:0; cursor:pointer; color:#fff;
     background:linear-gradient(90deg,#ff2e9a,#8b5cff);
     box-shadow:0 0 0 1px rgba(255,255,255,.15) inset, 0 8px 30px rgba(255,46,154,.35);
-    transition:transform .15s, box-shadow .2s;
+    transition:transform .15s, box-shadow .2s, opacity .2s;
   }
   .blast:hover{transform:translateY(-1px); box-shadow:0 0 0 1px rgba(255,255,255,.2) inset, 0 10px 40px rgba(139,92,255,.5)}
-  .blast{transition:transform .15s, box-shadow .2s, opacity .35s}
-  .blast:disabled{cursor:default; transform:none}
-  .freed{height:44px; margin:14px 0 6px; font-size:28px; font-weight:700; letter-spacing:-.01em;
-         font-variant-numeric:tabular-nums; opacity:0; transition:opacity .4s}
-  .freed.show{opacity:1}
-  .freed small{font-size:14px; font-weight:600; color:var(--dim); margin-left:6px}
+  .blast:disabled{opacity:.55; cursor:default; transform:none}
 
-  .cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:8px 0 12px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:18px 0 12px}
   .cta a{padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
          border:1px solid var(--line); color:var(--text); background:color-mix(in srgb,var(--card) 75%,transparent);
          backdrop-filter:blur(6px)}
   .cta a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   .cta a:hover{filter:brightness(1.08)}
-  .cta.glow a.primary{animation:glow 1.6s ease-out 2}
+  .done .cta a.primary{animation:glow 1.6s ease-out 2}
   @keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,46,154,.6)} 100%{box-shadow:0 0 0 16px rgba(255,46,154,0)}}
   .small{font-size:12.5px; color:var(--faint)}
 
@@ -98,8 +160,7 @@
   .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
   .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:hidden}
   .card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
-  .log{display:block; font:600 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.08em;
-       color:var(--accent); margin-bottom:10px}
+  .log{display:block; font:600 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.08em; color:var(--accent); margin-bottom:10px}
   .card h3{margin:0 0 6px; font-size:15px}
   .card p{margin:0; font-size:14px; color:var(--dim)}
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s}
@@ -125,12 +186,11 @@
   details[open] summary::before{content:"–"}
   details p{margin:8px 0 0 18px; color:var(--dim); font-size:14.5px}
 
-  /* last call: the download button is a tiny black hole */
   .final{margin-top:64px; text-align:center}
   .launch{position:relative; display:inline-block; margin:10px 0 14px; padding:15px 34px; border-radius:40px;
-          color:#fff; text-decoration:none; font-weight:650; background:#0d0c11; isolation:isolate}
+          color:#fff; text-decoration:none; font-weight:650; isolation:isolate}
   .launch::before{content:""; position:absolute; inset:-3px; border-radius:inherit; z-index:-1;
-                  background:conic-gradient(from 0deg,#ff2e9a,#8b5cff,#2ec5ff,#ff2e9a); animation:spin 4s linear infinite}
+                  background:conic-gradient(from 0deg,#ff2e9a,#8b5cff,#2ec5ff,#ffd84d,#ff2e9a); animation:spin 4s linear infinite}
   .launch::after{content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:#0d0c11}
   @keyframes spin{to{transform:rotate(360deg)}}
   .final .alt{display:block; font-size:13.5px}
@@ -140,16 +200,15 @@
   footer a:hover{color:var(--accent)}
 
   @media (prefers-reduced-motion:reduce){
+    .orb, .orb span, .orb-wrap::before, .launch::before, .done .cta a.primary{animation:none !important}
     .reveal{opacity:1; transform:none; transition:none}
-    .launch::before{animation:none}
-    .cta.glow a.primary{animation:none}
   }
 </style>
 </head>
 <body>
 
-<header class="space">
-  <canvas id="sky" aria-hidden="true"></canvas>
+<header class="space" id="space">
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="space-inner">
     <div class="top">
       <a class="brand" href="./">
@@ -163,27 +222,36 @@
     </div>
 
     <section class="hero">
-      <h1>Still on CCleaner?<br><span>Here's the one that doesn't nag.</span></h1>
-      <p>I built FluentCleaner because I wanted a cleaner I'd actually trust on my own PC.
-         Same junk gone, browser caches, temp files, logs, all of it. No price, no ads, no "upgrade now",
-         and it only goes online when you click something. Code's on GitHub if you want to check.</p>
+      <div class="orb-wrap" aria-hidden="true">
+        <div class="orb">
+          <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+          <span class="dust"></span><span class="shine"></span><span class="spark"></span>
+        </div>
+        <svg class="ring" viewBox="0 0 100 100"><circle id="ring" cx="50" cy="50" r="48" pathLength="100"/></svg>
+      </div>
 
+      <h1><span>FluentCleaner</span></h1>
+      <p class="tagline">Cleans your PC. Asks for nothing.</p>
+
+      <div class="status" id="status" aria-live="polite"></div>
       <button class="blast" id="analyze" type="button">Analyze</button>
-      <div class="freed" id="freed" aria-live="polite"></div>
 
-      <div class="cta" id="heroCta">
+      <div class="cta">
         <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download FluentCleaner</a>
         <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic for older PCs · 2 MB</a>
       </div>
       <div class="small">It's a ZIP, no installer. Or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
+      <a class="kicker" href="#why">Coming from CCleaner? See why people switch ↓</a>
     </section>
   </div>
 </header>
 
 <main>
 
-  <h2>Why people come over</h2>
-  <p class="lead">CCleaner cleans fine. It's everything around it.</p>
+  <h2 id="why">Why people come over</h2>
+  <p class="lead">CCleaner cleans fine. It's everything around it. I built FluentCleaner because I wanted
+     a cleaner I'd actually trust on my own PC. Same junk gone, no price, no ads, no "upgrade now",
+     and it only goes online when you click something.</p>
   <div class="grid">
     <div class="card reveal">
       <span class="log">LOG 01</span>
@@ -302,7 +370,7 @@
   });
 })();
 
-// the cards slide in once you scroll to them
+// cards slide in once you scroll to them
 (function () {
   var cards = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { cards.forEach(function (c) { c.classList.add("in"); }); return; }
@@ -312,289 +380,70 @@
   cards.forEach(function (c) { io.observe(c); });
 })();
 
-// Junk in orbit. Stars, floating junk, and Analyze opens a black hole that eats all of it.
-// One canvas, no libraries. Reduced motion = still sky, junk just disappears on Analyze.
+// still stars behind the orb, painted once (and again on resize / theme switch)
 (function () {
-  var canvas = document.getElementById("sky");
-  var ctx    = canvas.getContext("2d");
-  var root   = document.documentElement;
-  var still  = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var c = document.getElementById("stars"), ctx = c.getContext("2d"), root = document.documentElement;
+  var seed = [];
+  for (var i = 0; i < 260; i++) seed.push([Math.random(), Math.random(), .2 + Math.random() * .8]);
+  function paint() {
+    var r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    var dark = root.getAttribute("data-dark") === "1", n = Math.min(seed.length, r.width * r.height / 3500);
+    ctx.fillStyle = dark ? "#fff" : "#6a2be0";
+    for (var i = 0; i < n; i++) {
+      ctx.globalAlpha = (dark ? .8 : .3) * seed[i][2];
+      ctx.fillRect(seed[i][0] * r.width, seed[i][1] * r.height, seed[i][2] * 1.6, seed[i][2] * 1.6);
+    }
+  }
+  paint();
+  window.addEventListener("resize", paint);
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["data-dark"] });
+})();
+
+// Analyze: the orb spins up, the ring fills, then the number. A show of what the app does, nothing real is scanned.
+(function () {
+  var space  = document.getElementById("space");
   var btn    = document.getElementById("analyze");
-  var out    = document.getElementById("freed");
-  var cta    = document.getElementById("heroCta");
+  var status = document.getElementById("status");
+  var ring   = document.getElementById("ring");
+  var still  = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var W = 0, H = 0, dpr = 1, stars = [], junk = [], mouse = { x: 0, y: 0 };
-  var hole = null, freed = 0, shown = 0, visible = true, zone = null;
+  var AREAS = ["Windows temp", "Browser caches", "Thumbnails", "Windows Update Cleanup", "Delivery Optimization",
+               "Crash dumps", "Error reports", "Edge", "Chrome", "Firefox", "Discord", "Spotify", "Steam",
+               "VS Code", "npm cache", "Prefetch", "Font cache", "Windows.old"];
+  var TOTAL = 55, BYTES = 24.3e9, TIME = 3200;
 
-  // the text in the middle is no-fly space, junk floating through the headline is unreadable
-  function measureZone() {
-    var c = canvas.getBoundingClientRect(), h = document.querySelector(".hero").getBoundingClientRect();
-    zone = { l: h.left - c.left - 30, r: h.right - c.left + 30, t: h.top - c.top - 20, b: h.bottom - c.top + 10 };
-    if (W >= 900) { zone.l = W / 2 - 330; zone.r = W / 2 + 330; }   // the hero box is wide, the text isn't
-  }
-  function inZone(x, y, pad) {
-    return zone && x > zone.l - pad && x < zone.r + pad && y > zone.t - pad && y < zone.b + pad;
-  }
+  function gb(b) { return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : Math.round(b / 1e6) + " MB"; }
 
-  // name, bytes, size in px. Windows.old is the fat one.
-  var JUNK = [
-    ["temp", 1.3e9, 16], ["cache", 9.1e8, 15], [".log", 1.4e8, 12], ["thumbcache.db", 9.6e7, 13],
-    ["crash.dmp", 1.1e9, 15], ["Prefetch", 4.2e7, 12], ["Delivery Optimization", 2.2e9, 17],
-    ["Windows.old · 20 GB", 2.03e10, 34]
-  ];
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function isDark() { return root.getAttribute("data-dark") === "1"; }
-
-  function rock(r) {   // lumpy asteroid outline, made once per piece
-    var pts = [], n = 9;
-    for (var i = 0; i < n; i++) pts.push(r * rand(.72, 1.08));
-    return pts;
-  }
-
-  function spawn() {
-    junk = [];
-    var small = W < 640;
-    var k2 = small ? 1 : 1.45;
-    function spot(pad) {   // somewhere in the sky, but not on the text
-      var x, y, n = 0;
-      do { x = rand(W * .04, W * .96); y = rand(H * .1, H * .95); } while (inZone(x, y, pad) && ++n < 40);
-      return { x: x, y: y };
-    }
-    JUNK.forEach(function (j, i) {
-      if (small && i === 5) return;             // one less on phones
-      var big = j[2] > 30, r = j[2] * k2;
-      var at = big && !small ? { x: Math.min(W * .86, zone.r + (W - zone.r) / 2), y: H * .62 } : spot(r + 20);
-      junk.push({
-        label: j[0], bytes: j[1], r: r, shape: rock(r), x: at.x, y: at.y,
-        vx: rand(-.18, .18) * (big ? .35 : 1), vy: rand(-.12, .12) * (big ? .35 : 1),
-        a: rand(0, 6.28), va: rand(-.006, .006) * (big ? .3 : 1),
-        heavy: big ? 3.2 : 1, gone: false, s: 1
-      });
-    });
-    for (var k = 0; k < (small ? 4 : 10); k++) {  // nameless gravel
-      var rr = rand(3, 8), g = spot(rr + 10);
-      junk.push({ label: "", bytes: rand(1e6, 3e7), r: rr, shape: rock(rr),
-        x: g.x, y: g.y, vx: rand(-.25, .25), vy: rand(-.2, .2),
-        a: rand(0, 6.28), va: rand(-.02, .02), heavy: .7, gone: false, s: 1 });
-    }
-  }
-
-  function resize() {
-    var box = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = box.width; H = box.height;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(320, W * H / 4200));
-    stars = [];
-    for (var i = 0; i < n; i++) stars.push({ x: rand(0, W), y: rand(0, H), z: rand(.2, 1), t: rand(0, 6.28) });
-    measureZone();
-    if (!junk.length || still) spawn();
-  }
-
-  function drawStars(t) {
-    var dark = isDark();
-    var mx = (mouse.x - W / 2) / W, my = (mouse.y - H / 2) / H;
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var tw = still ? 1 : .6 + .4 * Math.sin(t / 900 + s.t);
-      var x = s.x - mx * 18 * s.z, y = s.y - my * 12 * s.z;
-      if (hole) {   // stars near the hole get dragged a little, cheap lensing
-        var dx = hole.x - x, dy = hole.y - y, d = Math.sqrt(dx * dx + dy * dy) + 1;
-        var pull = Math.min(hole.r * 1.6 / d, 1) * 6;
-        x += dx / d * pull; y += dy / d * pull;
-      }
-      ctx.globalAlpha = (dark ? .9 : .35) * s.z * tw;
-      ctx.fillStyle = dark ? "#fff" : "#6a2be0";
-      ctx.fillRect(x, y, s.z * 1.6, s.z * 1.6);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function drawJunk(p) {
-    if (p.gone) return;
-    var dark = isDark();
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.scale(p.s, p.s);
-    ctx.rotate(p.a);
-    ctx.beginPath();
-    for (var i = 0; i < p.shape.length; i++) {
-      var ang = i / p.shape.length * 6.283;
-      var px = Math.cos(ang) * p.shape[i], py = Math.sin(ang) * p.shape[i];
-      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-    }
-    ctx.closePath();
-    var g = ctx.createRadialGradient(-p.r * .3, -p.r * .3, 1, 0, 0, p.r);
-    g.addColorStop(0, dark ? "#4a4458" : "#e9e3f3");
-    g.addColorStop(1, dark ? "#1f1b29" : "#b9aecb");
-    ctx.fillStyle = g;
-    ctx.shadowColor = dark ? "rgba(255,46,154,.35)" : "rgba(106,43,224,.25)";
-    ctx.shadowBlur = p.label ? 8 : 2;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = dark ? "rgba(255,255,255,.14)" : "rgba(80,40,140,.25)";
-    ctx.stroke();
-    ctx.restore();
-    if (p.label && p.s > .45) {
-      ctx.globalAlpha = Math.min(1, p.s);
-      ctx.font = (p.r > 30 ? "600 13px" : "500 11.5px") + " 'Cascadia Mono',Consolas,monospace";
-      ctx.fillStyle = dark ? "rgba(242,240,244,.85)" : "rgba(23,21,26,.75)";
-      ctx.textAlign = "center";
-      var half = ctx.measureText(p.label).width / 2 + 6;   // keep the name on screen near the edges
-      ctx.fillText(p.label, Math.min(Math.max(p.x, half), W - half), p.y + p.r * p.s + 16);
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  function drawHole(t) {
-    if (!hole) return;
-    var r = hole.r;
-    // accretion disk
-    ctx.save();
-    ctx.translate(hole.x, hole.y);
-    ctx.rotate(t / 700);
-    for (var k = 0; k < 3; k++) {
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * (2.2 - k * .35), r * (.9 - k * .15), k * .6, 0, 6.283);
-      ctx.strokeStyle = ["rgba(255,46,154,.55)", "rgba(139,92,255,.5)", "rgba(46,197,255,.35)"][k];
-      ctx.lineWidth = 2.5 - k * .6;
-      ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18;
-      ctx.stroke();
-    }
-    ctx.restore();
-    // glow + event horizon
-    var g = ctx.createRadialGradient(hole.x, hole.y, r * .2, hole.x, hole.y, r * 2.4);
-    g.addColorStop(0, "rgba(255,46,154,.0)");
-    g.addColorStop(.35, "rgba(255,46,154,.28)");
-    g.addColorStop(.6, "rgba(139,92,255,.16)");
-    g.addColorStop(1, "rgba(139,92,255,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(hole.x, hole.y, r * 2.4, 0, 6.283); ctx.fill();
-    ctx.fillStyle = "#050308";
-    ctx.beginPath(); ctx.arc(hole.x, hole.y, r * .78, 0, 6.283); ctx.fill();
-  }
-
-  function fmt(b) {
-    return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : Math.round(b / 1e6) + " MB";
-  }
-
-  function step(dt) {   // dt = frames at 60 fps, so slow machines get the same timing
-    // drift, or spiral into the hole
-    junk.forEach(function (p) {
-      if (p.gone) return;
-      if (hole && hole.on) {
-        // a proper spiral: orbit faster the closer it gets, radius shrinks a bit more every frame.
-        // heavy stuff (Windows.old) takes its time
-        if (p.rad === undefined) { p.rad = Math.hypot(p.x - hole.x, p.y - hole.y); p.ang = Math.atan2(p.y - hole.y, p.x - hole.x); }
-        p.rad *= Math.pow(1 - (.006 + hole.age * .00035) / Math.sqrt(p.heavy), dt);
-        p.ang += (.012 + 2.4 / (p.rad + 25)) * (p.heavy > 2 ? .7 : 1) * dt;
-        p.x = hole.x + Math.cos(p.ang) * p.rad;
-        p.y = hole.y + Math.sin(p.ang) * p.rad * .6;   // tilted, like the disk
-        p.a += .04 * dt;
-        if (p.rad < hole.r * 2) p.s = Math.max(0, p.s - .07 * dt);
-        if (p.s <= 0 || p.rad < hole.r * .4) { p.gone = true; freed += p.bytes; }
-        return;
-      } else {
-        if (p.x < -40) p.x = W + 40; if (p.x > W + 40) p.x = -40;
-        if (p.y < -40) p.y = H + 40; if (p.y > H + 40) p.y = -40;
-        // drifting towards the text? nudge it back out the nearest side
-        var pad = p.r + (p.label ? 24 : 6);
-        if (inZone(p.x, p.y, pad)) {
-          var dl = p.x - (zone.l - pad), dr = zone.r + pad - p.x, dt_ = p.y - (zone.t - pad), db = zone.b + pad - p.y;
-          var m = Math.min(dl, dr, dt_, db);
-          var push = .04 * dt;
-          if (m === dl) p.vx -= push; else if (m === dr) p.vx += push; else if (m === dt_) p.vy -= push; else p.vy += push;
-        }
-        var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy), max = p.heavy > 2 ? .15 : .35;
-        if (sp > max) { p.vx *= max / sp; p.vy *= max / sp; }
-      }
-      p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt;
-    });
-
-    if (hole) {
-      if (hole.on) {
-        hole.age += dt;
-        hole.r += (hole.target - hole.r) * (1 - Math.pow(.94, dt));
-        if (junk.every(function (p) { return p.gone; })) { hole.on = false; done(); }
-      } else {
-        hole.r *= Math.pow(.9, dt);   // collapses after the meal
-        if (hole.r < .6) hole = null;
-      }
-    }
-
-    if (freed > shown) {
-      shown += Math.max((freed - shown) * .12, 2e7) * dt;
-      if (shown > freed) shown = freed;
-      out.innerHTML = fmt(shown) + "<small>freed</small>";
-    }
-  }
-
-  var last = 0;
-  function frame(t) {
-    var dt = last ? Math.min(4, (t - last) / 16.67) : 1;   // capped, a background tab coming back shouldn't teleport junk
-    last = t;
-    if (visible) {
-      ctx.clearRect(0, 0, W, H);
-      step(dt);
-      drawStars(t);
-      drawHole(t);
-      junk.forEach(drawJunk);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function done() {
-    out.innerHTML = fmt(freed) + "<small>freed</small>";
+  function finish() {
+    space.classList.remove("scanning");
+    space.classList.add("done");
+    ring.style.strokeDashoffset = 100;
+    status.innerHTML = "<b>" + gb(BYTES) + " ready to clean</b>" +
+                       "<small>Found in " + TOTAL + " places. FluentCleaner shows you every file before it deletes one.</small>";
     btn.textContent = "Again ↺";
     btn.disabled = false;
-    btn.style.opacity = "";
-    cta.classList.remove("glow"); void cta.offsetWidth; cta.classList.add("glow");
   }
 
   btn.addEventListener("click", function () {
-    if (btn.textContent.indexOf("Again") === 0) {   // refill the sky
-      spawn(); freed = 0; shown = 0; out.classList.remove("show"); out.innerHTML = "";
-      btn.textContent = "Analyze";
-      if (still) drawStill();
-      return;
-    }
+    space.classList.remove("done");
     btn.disabled = true;
-    out.classList.add("show");
-    if (still) {   // no show, just the result
-      junk.forEach(function (p) { p.gone = true; freed += p.bytes; });
-      shown = freed; drawStill(); done(); return;
-    }
-    // the button itself turns into the black hole
-    var b = btn.getBoundingClientRect(), c = canvas.getBoundingClientRect();
-    hole = { x: b.left + b.width / 2 - c.left, y: b.top + b.height / 2 - c.top,
-             r: 2, target: W < 640 ? 24 : 32, age: 0, on: true };
-    junk.forEach(function (p) { p.rad = undefined; });
-    btn.style.opacity = 0;
+    btn.textContent = "Scanning…";
+    if (still) { finish(); return; }
+
+    space.classList.add("scanning");
+    var t0 = performance.now();
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / TIME);
+      var e = 1 - Math.pow(1 - k, 2);                        // eases out, the last areas take a bit longer
+      var n = Math.max(1, Math.round(e * TOTAL));
+      ring.style.strokeDashoffset = 100 - e * 100;
+      status.innerHTML = "<b>Scanning…</b><small>Checked " + n + " of " + TOTAL + " · " +
+                         AREAS[Math.min(AREAS.length - 1, Math.floor(e * AREAS.length))] +
+                         " · " + gb(e * BYTES) + "</small>";
+      if (k < 1) requestAnimationFrame(tick); else setTimeout(finish, 250);
+    })(t0);
   });
-
-  function drawStill() {
-    ctx.clearRect(0, 0, W, H);
-    drawStars(0);
-    junk.forEach(drawJunk);
-  }
-
-  window.addEventListener("resize", function () { resize(); if (still) drawStill(); });
-  window.addEventListener("load", measureZone);   // fonts can shift the text a little
-  window.addEventListener("pointermove", function (e) {
-    var c = canvas.getBoundingClientRect(); mouse.x = e.clientX - c.left; mouse.y = e.clientY - c.top;
-  });
-  // theme switch repaints the still sky
-  new MutationObserver(function () { if (still) drawStill(); }).observe(root, { attributes: true, attributeFilter: ["data-dark"] });
-  // no point animating a sky nobody can see
-  if ("IntersectionObserver" in window)
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
-
-  resize();
-  mouse.x = W / 2; mouse.y = H / 2;
-  if (still) drawStill(); else requestAnimationFrame(frame);
 })();
 </script>
 </body>
