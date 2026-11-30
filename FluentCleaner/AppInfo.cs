@@ -4,7 +4,8 @@ namespace FluentCleaner;
 
 public static class AppInfo
 {
-    public const bool IsInsider = false;
+    // switch lives in Core (AppChannel), shared with Classic
+    public const bool IsInsider = AppChannel.IsInsider;
 
     // Returns version as 26.03.01
     public static string VersionString

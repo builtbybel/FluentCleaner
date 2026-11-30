@@ -32,7 +32,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     {
         get
         {
-            var key = "Cat_" + Name.Replace(" ", "");
+            var key = "Cat_" + new string(Name.Where(char.IsLetterOrDigit).ToArray());   // "Storage (by Windows)" -> Cat_StoragebyWindows
             var text = ResourceService.Get(key);
             return text == key ? Name : text;
         }
@@ -55,7 +55,8 @@ public partial class CleanerCategoryViewModel : ObservableObject
         ["Applications"]           = ("", 0x9C7BE8),   // app tiles
         ["Multimedia"]             = ("", 0xE8669B),   // video
         ["Utilities"]              = ("", 0x67C98B),   // wrench
-        ["Windows"]                = ("", 0x3FA7E0),   // monitor
+        ["Storage (by Windows)"]   = ("", 0x3FA7E0),   // hard drive, like Settings > Storage
+        ["Windows"]                =("", 0x3FA7E0),   // monitor
         ["Firefox"]                = ("", 0xFF8A3D),
         ["Opera"]                  = ("", 0xE8544C),
         ["Opera GX"]               = ("", 0xE8544C),

@@ -11,6 +11,7 @@
     <Deploy />
   </Project>
   <Project Path="FluentCleaner.Core/FluentCleaner.Core.csproj" />
+  <Project Path="FluentCleaner.Classic/FluentCleaner.Classic.csproj" />
 </Solution>
 
 

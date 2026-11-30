@@ -28,6 +28,8 @@ public class CleaningService
        inflate the reported size for no reason. */
     private ScanResult Analyze(CleanerEntry entry, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (entry.VolumeCache is not null) return WinSysCleaner.Analyze(entry, token);
+
         var result = new ScanResult { Entry = entry };
         var fileExclusions = BuildFileExclusions(entry);
         var registryExclusions = BuildRegistryExclusions(entry);
@@ -170,6 +172,8 @@ public class CleaningService
      Also returns the count of successfully deleted items and the total bytes freed.*/
     private (int count, long bytes) Clean(ScanResult result, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (result.Entry.VolumeCache is not null) return WinSysCleaner.Clean(result, progress, token);
+
         int count = 0;
         long bytes = 0;
         var registryExclusions = BuildRegistryExclusions(result.Entry);
@@ -196,6 +200,9 @@ public class CleaningService
                 }
 
                 var size = new FileInfo(file).Length;
+                // read-only (Go module cache, git objects) would throw, del /f does the same
+                if (File.GetAttributes(file).HasFlag(FileAttributes.ReadOnly))
+                    File.SetAttributes(file, FileAttributes.Normal);
                 File.Delete(file);
                 count++;
                 bytes += size;
