@@ -188,7 +188,7 @@ public partial class CleanerPageViewModel : ObservableObject
     public bool   SelectedEntryHasAppIcon      => SelectedResultLine?.HasAppIcon ?? false;
     public string SelectedEntryIconGlyph       => SelectedResultLine?.IconGlyph ?? "\uE71D";
     public string SelectedEntryAccentHex       => SelectedResultLine?.AccentColorHex ?? "#38BDF8";
-    public string SelectedEntryIconBgHex       => SelectedResultLine?.IconBackgroundHex ?? "#2238BDF8";
+    public string SelectedEntryIconBgHex       => SelectedResultLine?.EffectiveIconBackgroundHex ?? "#2238BDF8";
 
     // --- Constructor --------------------------------------------------------
 
@@ -577,7 +577,13 @@ public partial class CleanerPageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanClean))]
     private async Task RunCleanerAsync()
     {
+        bool hadScanBeforePrune = _lastScan.Count > 0;
         PruneUnselectedScanResults();
+        if (hadScanBeforePrune && _lastScan.Count == 0)
+        {
+            StatusText = ResourceService.Get("St_NothingSelected");
+            return;
+        }
 
         if (_lastScan.Count == 0)
             await AnalyzeAsync();
@@ -951,24 +957,53 @@ public partial class CleanerPageViewModel : ObservableObject
         foreach (var cat in Categories.Where(c => c.MacroGroup == macroKey))
         {
             foreach (var entry in cat.Entries)
-                entry.IsSelected = isSelected;
+                entry.IsSelected = isSelected && !cat.IsDangerous && entry.Entry.Default;
             cat.RefreshStats();
         }
         _suppressSave = false;
         SaveSelection();
-        if (!isSelected) PruneUnselectedScanResults();
+        PruneUnselectedScanResults();
         RefreshAllCategoryAndMacroStats();
     }
 
     private void SetCategoryBulkSelected(CleanerCategoryViewModel cat, bool isSelected)
     {
         _suppressSave = true;
-        foreach (var entry in cat.Entries)
-            entry.IsSelected = isSelected;
+        if (isSelected)
+        {
+            bool hasSafeDefaults = !cat.IsDangerous && cat.Entries.Any(e => e.Entry.Default);
+            bool allSafeAlreadySelected = hasSafeDefaults &&
+                cat.Entries.Where(e => e.Entry.Default).All(e => e.IsSelected);
+
+            foreach (var entry in cat.Entries)
+            {
+                entry.IsSelected = hasSafeDefaults && !allSafeAlreadySelected
+                    ? entry.Entry.Default
+                    : true;
+            }
+        }
+        else
+        {
+            foreach (var entry in cat.Entries)
+                entry.IsSelected = false;
+        }
         _suppressSave = false;
-        if (!isSelected) PruneUnselectedScanResults();
         cat.RefreshStats();
         SaveSelection();
+        PruneUnselectedScanResults();
+        RefreshMacroCardsOnly();
+        OnPropertyChanged(nameof(SelectedCountSummary));
+    }
+
+    private void SetCategoryDefaults(CleanerCategoryViewModel cat)
+    {
+        _suppressSave = true;
+        foreach (var entry in cat.Entries)
+            entry.IsSelected = !cat.IsDangerous && entry.Entry.Default;
+        _suppressSave = false;
+        cat.RefreshStats();
+        SaveSelection();
+        PruneUnselectedScanResults();
         RefreshMacroCardsOnly();
         OnPropertyChanged(nameof(SelectedCountSummary));
     }
@@ -1041,7 +1076,8 @@ public partial class CleanerPageViewModel : ObservableObject
                 style.AccentHex,
                 style.BackgroundHex,
                 initialIcon,
-                SetCategoryBulkSelected)
+                SetCategoryBulkSelected,
+                SetCategoryDefaults)
             {
                 IsExpanded = expandedNames.Contains(group.Key.Name)
             };
@@ -1091,9 +1127,8 @@ public partial class CleanerPageViewModel : ObservableObject
                     if (e.PropertyName == nameof(CleanerEntryViewModel.IsSelected))
                     {
                         SaveSelection(entryVm);
-                        if (!_suppressSave && !entryVm.IsSelected)
-                            PruneUnselectedScanResults();
                         catVm.RefreshStats();
+                        PruneUnselectedScanResults();
                         RefreshMacroCardsOnly();
                         OnPropertyChanged(nameof(SelectedCountSummary));
                     }
@@ -1213,8 +1248,26 @@ public partial class CleanerPageViewModel : ObservableObject
         StatusText        = status;
     }
 
-    private List<CleanerEntry> GetSelectedEntries() =>
-        Categories.SelectMany(c => c.Entries).Where(e => e.IsSelected).Select(e => e.Entry).ToList();
+    private HashSet<string> GetEffectiveSelectedNames()
+    {
+        var selected = AppSettings.Instance.HasSavedCleanerSelection
+            ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
+            : _loadedEntries.Where(e => e.Default && !IsDangerousName(e)).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in Categories.SelectMany(c => c.Entries))
+        {
+            if (entry.IsSelected) selected.Add(entry.Name);
+            else selected.Remove(entry.Name);
+        }
+
+        return selected;
+    }
+
+    private List<CleanerEntry> GetSelectedEntries()
+    {
+        var selectedNames = GetEffectiveSelectedNames();
+        return _loadedEntries.Where(e => selectedNames.Contains(e.Name)).ToList();
+    }
 
     private int CountVisibleEntries() =>
         Categories.Sum(c => c.Entries.Count);
@@ -1494,15 +1547,10 @@ public partial class CleanerPageViewModel : ObservableObject
 
     private void PruneUnselectedScanResults()
     {
-        if (IsBusy || _lastScan.Count == 0) return;
+        if (IsBusy || (_lastScan.Count == 0 && ResultLines.Count == 0)) return;
 
-        var selectedEntries = Categories
-            .SelectMany(c => c.Entries)
-            .Where(e => e.IsSelected)
-            .Select(e => e.Entry)
-            .ToHashSet();
-
-        var toRemove = _lastScan.Where(r => !selectedEntries.Contains(r.Entry)).ToList();
+        var selectedNames = GetEffectiveSelectedNames();
+        var toRemove = _lastScan.Where(r => !selectedNames.Contains(r.Entry.Name)).ToList();
         if (toRemove.Count == 0) return;
 
         foreach (var result in toRemove)
@@ -1517,7 +1565,10 @@ public partial class CleanerPageViewModel : ObservableObject
         UpdateTotalsFromLastScan();
         RefreshAllCategoryAndMacroStats();
         SyncScanTimeLockedFiles(showBanner: false);
+        RunCleanerCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(CanClean));
+        if (_lastScan.Count == 0)
+            StatusText = ResourceService.Get("St_Ready");
     }
 
     private void AddDetailGroup(string title, IEnumerable<string> lines, bool isRegistry)
@@ -1630,6 +1681,8 @@ public partial class CleanerPageViewModel : ObservableObject
         foreach (var entry in Categories.SelectMany(c => c.Entries))
             entry.IsSelected = set.Contains(entry.Name);
         _suppressSave = false;
+        PruneUnselectedScanResults();
+        RefreshAllCategoryAndMacroStats();
     }
 }
 
@@ -1683,9 +1736,11 @@ public partial class ScanResultLine : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasAppIcon))]
+    [NotifyPropertyChangedFor(nameof(EffectiveIconBackgroundHex))]
     public partial ImageSource? AppIconBitmap { get; set; }
 
-    public bool HasAppIcon => AppIconBitmap is not null;
+    public bool   HasAppIcon => AppIconBitmap is not null;
+    public string EffectiveIconBackgroundHex => HasAppIcon ? "#00000000" : IconBackgroundHex;
     public bool ShowChevron => Result is not null;
     public bool HasLockedFiles => Result is { LockedFiles.Count: > 0 };
     public string LockedLabel => Result is { LockedFiles.Count: > 0 }
