@@ -128,9 +128,7 @@
 
   <!-- Cleaner Page — Spaltenüberschriften in Ergebnis- und Detailansicht -->
   <data name="ColName.Text"><value>Name</value></data>
-  <data name="ColContents.Text"><value>Inhalt</value></data>
   <data name="ColSize.Text"><value>Größe</value></data>
-  <data name="ColType.Text"><value>Typ</value></data>
   <data name="BtnRestartElevated.Text"><value>Als Administrator neu starten</value></data>
 
   <!-- Cleaner Page — Kategoriebezeichnungen. Nur die generischen aus dem
@@ -141,6 +139,7 @@
   <data name="Cat_Multimedia"><value>Multimedia</value></data>
   <data name="Cat_Utilities"><value>Dienstprogramme</value></data>
   <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Speicher (durch Windows)</value></data>
   <data name="St_UpdatedTo"><value>FluentCleaner wurde auf {0} aktualisiert.</value></data>
   <data name="BtnWhatsNew.Content"><value>Was ist neu</value></data>
   <data name="Cat_OtherApplications"><value>Weitere Anwendungen</value></data>
@@ -155,8 +154,10 @@
   <data name="LblAIDesc.Text"><value>Rechtsklick auf einen Eintrag auf der Cleaner-Seite → Mit KI erklären. Wähle Groq, OpenAI oder Anthropic. Es wird nichts ohne deine ausdrückliche Aktion gesendet. Erfordert einen eigenen API-Schlüssel.</value></data>
   <data name="LblAICustomHint.Text"><value>💡 Sobald dein Schlüssel gespeichert ist, schaltet die Seite „Eigene Reiniger" ebenfalls KI frei — beschreibe was bereinigt werden soll und sie generiert direkt einen fertigen Winapp2-Eintrag.</value></data>
   <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Diese Dateien jetzt löschen</value></data>
+  <data name="BtnCleanDetail.Content"><value>Löschen</value></data>
   <data name="MenuExcludeFile.Text"><value>Datei ausschließen</value></data>
   <data name="MenuExcludeFolder.Text"><value>Ordner ausschließen</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Registry-Schlüssel ausschließen</value></data>
   <data name="BtnAnalyze.Content"><value>Analysieren</value></data>
   <data name="BtnCancel.Content"><value>Abbrechen</value></data>
   <data name="BtnRunCleaner.Content"><value>Bereinigen</value></data>
@@ -214,8 +215,8 @@
   <data name="St_ScanComplete"><value>Analyse abgeschlossen: {2} werden entfernt, {0} Dateien und {1} Registrierungseinträge. Gelöscht wurde noch nichts.</value></data>
   <data name="St_ScanCancelled"><value>Analyse abgebrochen.</value></data>
   <data name="St_Cleaning"><value>Bereinige...</value></data>
-  <data name="St_CleanDone"><value>Fertig — {0} freigegeben · {1} übersprungen (Dateien in Verwendung)</value></data>
-  <data name="St_CleanDoneSimple"><value>Fertig — {0} Einträge entfernt · {1} freigegeben.</value></data>
+  <data name="St_CleanDone"><value>Bereinigung abgeschlossen — {1} übersprungen (Dateien in Verwendung)</value></data>
+  <data name="St_CleanDoneSimple"><value>Bereinigung abgeschlossen — {0} Einträge entfernt</value></data>
   <data name="St_CleanCancelledBytes"><value>Bereinigung abgebrochen — {0} bisher freigegeben.</value></data>
   <data name="St_CleanCancelled"><value>Bereinigung abgebrochen.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} Dateien, {2} Registrierungseinträge</value></data>
@@ -271,7 +272,8 @@
   <data name="SectionPostClean.Text"><value>Aufgaben nach der Bereinigung</value></data>
   <data name="LblPostCleanDesc.Text"><value>Ein Befehl pro Zeile — wird nach jedem Bereinigungsvorgang ausgeführt.</value></data>
   <data name="SectionExclusions.Text"><value>Globale Ausschlüsse</value></data>
-  <data name="LblExclusionsDesc.Text"><value>Pfade hier werden nie bereinigt — überschreibt alle Datenbankregeln.</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Pfade hier werden nie bereinigt und gehen vor alle Datenbankregeln. Am schnellsten per Rechtsklick auf eine Datei oder einen Registry-Eintrag in den Details nach dem Analysieren.
+Eine Regel pro Zeile: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
   <data name="LnkProtectedPaths.Content"><value>Geschützte Pfade anzeigen</value></data>
   <data name="DlgProtectedTitle"><value>Geschützte Pfade</value></data>
   <data name="DlgProtectedDesc"><value>Diese werden immer übersprungen, egal was die Datenbank sagt. Sie enthalten Browser-Erweiterungsdaten, ohne die manche Apps (Passwort-Manager, Werbeblocker) kaputtgehen.</value></data>
@@ -437,7 +439,7 @@
 
   <!-- Main Window — Tableiste und Adressleiste (x:Uid) -->
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Neuer Tab</value></data>
-  <data name="BtnDetailBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Zurück</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Schließen</value></data>
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Einstellungen und mehr</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App-Menü</value></data>
   <data name="AppMenuSettings.Text"><value>Einstellungen</value></data>
