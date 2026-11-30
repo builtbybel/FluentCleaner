@@ -1,10 +1,10 @@
 ﻿{
     "classic":  {
-                    "version":  "1.20.280",
+                    "version":  "1.21.302",
                     "downloadUrl":  "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
                 },
     "modern":  {
-                   "version":  "26.11.126",
+                   "version":  "26.12.02",
                    "downloadUrl":  "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
                }
 }
