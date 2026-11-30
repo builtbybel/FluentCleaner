@@ -109,6 +109,9 @@
     <Content Include="..\Winapp2.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="WindowsSystemRules.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <!-- Ensure PRI resource binary is always deployed to publish output for unpackaged WinUI 3 -->
