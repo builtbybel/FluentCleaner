@@ -25,7 +25,20 @@
     font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
     display:flex; justify-content:center; padding:56px 16px 72px;
   }
-  main{width:100%; max-width:520px}
+  main{width:100%; max-width:940px}
+
+  /* --- layout: content left, donate + X on the right. On phones it's one column,
+         with donate right under the update status instead of at the very bottom --- */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:0 16px; align-items:start}
+  .side{position:sticky; top:24px}
+  @media (max-width:860px){
+    .layout{display:flex; flex-direction:column}
+    .col{display:contents}
+    #statusCard{order:1} #donate{order:2} #whatsNew{order:3}
+    #editions{order:4} .fact{order:5} #xCard{order:6}
+  }
+  .donate{border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+  .donate .row a{flex:1; text-align:center}
 
   /* --- header --- */
   .brand{display:flex; align-items:center; gap:12px; margin-bottom:34px}
@@ -129,6 +142,9 @@
     </div>
   </div>
 
+  <div class="layout">
+  <div class="col">
+
   <section class="card" id="statusCard">
     <div class="status">
       <div class="dot" id="dot"></div>
@@ -165,13 +181,10 @@
     <p id="factText"></p>
   </section>
 
-  <!-- Plain JSON, not the X widget: that one loads X's trackers, and this page promises it doesn't phone home. -->
-  <section class="card" id="xCard" hidden>
-    <h3>Latest on X</h3>
-    <div id="tweets"></div>
-  </section>
+  </div>
+  <aside class="col side">
 
-  <section class="card">
+  <section class="card donate" id="donate">
     <h3>No ads, no telemetry, no price tag</h3>
     <p class="lead">
       Nearly twenty years of Windows tools, written by one person in the evenings. It started
@@ -183,6 +196,15 @@
       <a href="https://ko-fi.com/builtbybel">Buy me a coffee</a>
     </div>
   </section>
+
+  <!-- Plain JSON, not the X widget: that one loads X's trackers, and this page promises it doesn't phone home. -->
+  <section class="card" id="xCard" hidden>
+    <h3>Latest on X</h3>
+    <div id="tweets"></div>
+  </section>
+
+  </aside>
+  </div>
 
   <footer>
     <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
