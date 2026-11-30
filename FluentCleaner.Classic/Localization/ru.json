@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Русский",
     "_Meta_TranslatorName":  "Алексей the_aLeXiS Ситников, Дмитрий Ерохин",
     "_Meta_TranslatorWebsite":  "https://github.com/the-aLeXiS",
@@ -37,7 +37,6 @@
     "Options_TitleAbout":  "О программе",
     "Handoff_Title": "FluentCleaner Handoff",
     "Handoff_Description":  "Функция Handoff позволяет Инспектору и совместимым средствам передавать выбранные параметры очистки в версию Classic. Имена сопоставляются с локальными базами данных и анализируются на этом компьютере.",
-    "Handoff_OpenInspector":  "Открыть Инспектор FluentCleaner →",
     "Handoff_AnalyzeFile":  "Анализ handoff-файла...",
     "Handoff_Temporary":  "Handoff-выбор используется только для этого анализа. Сохранённые параметры очистки не изменяются, ничего не очищается автоматически.",
     "Handoff_DeveloperTitle":  "Для инструментов и скриптов",
