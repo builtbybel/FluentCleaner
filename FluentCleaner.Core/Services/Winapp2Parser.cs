@@ -92,6 +92,40 @@ public class Winapp2Parser
         (e.DetectKeys.Count > 0 || e.DetectFiles.Count > 0 || e.SpecialDetect is not null) &&
         (e.FileKeys.Count > 0 || e.RegKeys.Count > 0);
 
+    // Returns true when this entry may delete browser session data: sync tokens, logins, certificates,
+    // extension storage, service workers, or quota manager databases.
+    // Winapp2.ini marks several of these Default=True but cleaning them would silently destroy:
+    //   - saved passwords and form data (key4.db, logins.json)
+    //   - site TLS certificates and HSTS state (cert9.db, SiteSecurityServiceState.*)
+    //   - browser sync authentication (Sync Data, Storage Quota Manager)
+    //   - installed PWA manifests and their local storage (Progressive Web Apps)
+    // We override Default to false here so the entry appears in the list but is never pre-ticked.
+    private static readonly HashSet<int> SessionRefs = [3006, 3026, 3027, 3028, 3029, 3030, 3033, 3034];
+
+    internal static bool IsSessionBreakingBrowserRule(CleanerEntry entry)
+    {
+        bool isBrowserEntry =
+            ContainsCI(entry.Name, "Firefox")  || ContainsCI(entry.Name, "Edge")   ||
+            ContainsCI(entry.Name, "Chrome")   || ContainsCI(entry.Name, "Brave")  ||
+            ContainsCI(entry.Name, "Opera")    || ContainsCI(entry.Name, "Vivaldi") ||
+            (entry.LangSecRef.HasValue && SessionRefs.Contains(entry.LangSecRef.Value));
+
+        if (!isBrowserEntry) return false;
+
+        return ContainsCI(entry.Name, "Sync Data")               ||
+               ContainsCI(entry.Name, "Synced Tabs")             ||
+               ContainsCI(entry.Name, "Storage Quota Manager")   ||
+               ContainsCI(entry.Name, "Privacy Sandbox")         ||
+               ContainsCI(entry.Name, "Website Permissions")     ||
+               ContainsCI(entry.Name, "Progressive Web Apps")    ||
+               ContainsCI(entry.Name, "Security & Threat Detection") ||
+               ContainsCI(entry.Name, "Web Browsing History")    ||
+               ContainsCI(entry.Name, "Default App Handlers");
+    }
+
+    private static bool ContainsCI(string source, string value) =>
+        source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
+
     public async Task<List<CleanerEntry>> ParseFileAsync(string filePath)
     {
         // netstandard2.0/net48 don't have File.ReadAllTextAsync;StreamReader does the same job
@@ -103,8 +137,26 @@ public class Winapp2Parser
         // Winapp3 has no Default= lines, missing Default = ticked, so everything got ticked (#217).
         // done here, not in the file, Winapp3.ini gets replaced on every update
         if (Path.GetFileName(filePath).Equals("Winapp3.ini", StringComparison.OrdinalIgnoreCase))
+        {
             foreach (var entry in entries)
                 entry.Default = false;
+        }
+        else
+        {
+            // Override Default for entries that would silently delete session-critical browser data.
+            // Winapp2.ini omits Default=False on several browser sync/login/cert entries.
+            // A user who clicks "Select Defaults" and runs the cleaner would lose passwords and
+            // sync state without any visible warning. Force these to unchecked + add a warning.
+            foreach (var entry in entries)
+            {
+                if (entry.Default && IsSessionBreakingBrowserRule(entry))
+                {
+                    entry.Default = false;
+                    if (string.IsNullOrWhiteSpace(entry.Warning))
+                        entry.Warning = "May reset browser sync, site logins, certificates, or extension storage.";
+                }
+            }
+        }
 
         return entries;
     }

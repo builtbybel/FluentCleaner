@@ -4,10 +4,13 @@ using FluentCleaner.ViewModels;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Shapes;
+using Windows.Foundation;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
 
@@ -21,25 +24,36 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
     private bool _isDraggingSplitter;
     private double _dragStartPointerX;
     private double _dragStartColumnWidth;
+    private bool _sortDescending = true;
 
     public CleanerPage()
     {
         InitializeComponent();
         ViewModel.UiDispatcher = DispatcherQueue;
 
+        // Restore remembered pane width from settings
         var savedWidth = AppSettings.Instance.CleanerPaneWidth;
         if (savedWidth >= 240 && savedWidth <= 650)
             LeftPaneColumn.Width = new GridLength(savedWidth);
 
+        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
+
+        UpdateStatusBar();
         Loaded += async (_, _) =>
         {
-            UpdateDonutChart();
+            if (Application.Current is App app && app.MainWindow is { } mainWin)
+            {
+                mainWin.Activated -= MainWindow_Activated;
+                mainWin.Activated += MainWindow_Activated;
+            }
+
             if (_loaded) return;
             _loaded = true;
 
             AppSettings.Reload();
             var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
-            if (paths.Count == 0) paths.Add(Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
+            if (paths.Count == 0) paths.Add(System.IO.Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
             await ViewModel.LoadWinapp2Async(paths);
         };
 
@@ -53,6 +67,18 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
                 DispatcherQueue.TryEnqueue(UpdateDonutChart);
             }
         };
+
+        Unloaded += (_, _) =>
+        {
+            if (Application.Current is App app && app.MainWindow is { } mainWin)
+                mainWin.Activated -= MainWindow_Activated;
+        };
+    }
+
+    private void MainWindow_Activated(object sender, WindowActivatedEventArgs args)
+    {
+        if (args.WindowActivationState != WindowActivationState.Deactivated && _loaded && !ViewModel.IsBusy)
+            _ = ViewModel.RefreshRunningProcessesAsync();
     }
 
     private void UpdateDonutChart()
@@ -168,24 +194,62 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         }
     }
 
+    // --- Status bar ----------------------------------------------------------
+
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => UpdateStatusBar();
+
+    private void OnCategoriesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
+
+    private void EntryCheck_Changed(object sender, RoutedEventArgs e) => UpdateStatusBar();
+
+    private void UpdateStatusBar()
+    {
+        var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
+        var total    = entries.Count;
+        var selected = entries.Count(e => e.IsSelected);
+        // Update status text visible in the footer bar (ViewModel.StatusText is bound in XAML)
+        if (total > 0)
+            ViewModel.StatusText =
+                ResourceService.Fmt("St_StatusEntries", total, ViewModel.CatalogueCount) + "   " +
+                ResourceService.Fmt("St_StatusSelected", selected);
+    }
+
     // --- Inline Filter Pills ---------------------------------------------------
+
+    private bool _isDialogOpen;
 
     private async void ShareSelection_Click(object sender, RoutedEventArgs e)
     {
-        await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
+        if (_isDialogOpen) return;
+        _isDialogOpen = true;
+        try
+        {
+            await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
+        }
+        finally
+        {
+            _isDialogOpen = false;
+        }
     }
 
     private async void UnlockLockedFiles_Click(object sender, RoutedEventArgs e)
     {
-        if (ViewModel.LastLockedFiles.Count == 0) return;
-
-        var dialog = new FileLocksmithDialog(ViewModel.LastLockedFiles)
+        if (_isDialogOpen || ViewModel.LastLockedFiles.Count == 0) return;
+        _isDialogOpen = true;
+        try
         {
-            XamlRoot       = XamlRoot,
-            RequestedTheme = ActualTheme
-        };
-        await dialog.ShowAsync();
-        ViewModel.RecordAdditionalLocksmithClean(dialog.AdditionalRemovedCount, dialog.AdditionalFreedBytes, dialog.RemainingLockedFiles);
+            var dialog = new FileLocksmithDialog(ViewModel.LastLockedFiles)
+            {
+                XamlRoot       = XamlRoot,
+                RequestedTheme = ActualTheme
+            };
+            await dialog.ShowAsync();
+            ViewModel.RecordAdditionalLocksmithClean(dialog.AdditionalRemovedCount, dialog.AdditionalFreedBytes, dialog.RemainingLockedFiles);
+        }
+        finally
+        {
+            _isDialogOpen = false;
+        }
     }
 
     private void RestartElevated_Click(object sender, RoutedEventArgs e)
@@ -262,8 +326,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
     {
         if (string.IsNullOrWhiteSpace(path) || path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
 
-        var dir = Path.GetDirectoryName(path);
-        var file = Path.GetFileName(path);
+        var dir = System.IO.Path.GetDirectoryName(path);
+        var file = System.IO.Path.GetFileName(path);
         if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(file)) return;
 
         AddGlobalExclusion($"FILE|{dir}|{file}", ResourceService.Fmt("St_ExcludedFile", file));
@@ -274,7 +338,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         if (sender is not MenuFlyoutItem { Tag: string path } || string.IsNullOrWhiteSpace(path)) return;
         if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
 
-        var dir = Path.GetDirectoryName(path);
+        var dir = System.IO.Path.GetDirectoryName(path);
         if (string.IsNullOrEmpty(dir)) return;
 
         AddGlobalExclusion($"PATH|{dir}", ResourceService.Fmt("St_ExcludedFolder", dir));
@@ -476,6 +540,56 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
 
     // --- Row Hover Accent -----------------------------------------------------
 
+    private void CatHeader_PointerEntered(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 1.0);
+
+    private void CatHeader_PointerExited(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 0.25);
+
+    private void HistorySparklineFlyout_Opening(object sender, object e)
+    {
+        if (HistorySparklineCanvas is null) return;
+        HistorySparklineCanvas.Children.Clear();
+
+        var recent = AppSettings.Instance.CleanHistory.TakeLast(30).ToList();
+        if (recent.Count == 0)
+        {
+            HistorySparklineCaption.Text = "No completed cleans recorded yet.";
+            return;
+        }
+
+        double w = HistorySparklineCanvas.Width;
+        double h = HistorySparklineCanvas.Height;
+        long maxBytes = Math.Max(1, recent.Max(r => r.BytesFreed));
+        long totalBytes = recent.Sum(r => r.BytesFreed);
+
+        var line = new Polyline
+        {
+            Stroke          = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 56, 189, 248)),
+            StrokeThickness = 2,
+            StrokeLineJoin  = PenLineJoin.Round
+        };
+        var area = new Polygon
+        {
+            Fill = new SolidColorBrush(Windows.UI.Color.FromArgb(42, 56, 189, 248))
+        };
+
+        area.Points.Add(new Point(0, h));
+        for (int i = 0; i < recent.Count; i++)
+        {
+            double xPos = recent.Count == 1 ? w / 2.0 : (i * w / (recent.Count - 1));
+            double yPos = h - 6 - ((recent[i].BytesFreed / (double)maxBytes) * (h - 14));
+            var pt = new Point(xPos, yPos);
+            line.Points.Add(pt);
+            area.Points.Add(pt);
+        }
+        area.Points.Add(new Point(recent.Count == 1 ? w / 2.0 : w, h));
+
+        HistorySparklineCanvas.Children.Add(area);
+        HistorySparklineCanvas.Children.Add(line);
+        HistorySparklineCaption.Text = $"{recent.Count} cleans · Peak: {FluentCleaner.Models.ScanResult.FormatBytes(maxBytes)} · Total: {FluentCleaner.Models.ScanResult.FormatBytes(totalBytes)}";
+    }
+
     private void EntryRow_PointerEntered(object sender, PointerRoutedEventArgs e) =>
         SetMenuButtonOpacity(sender, 1.0);
 
@@ -561,4 +675,30 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         }
         e.Handled = true;
     }
+}
+
+/// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
+public partial class BoolToChevronConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language) =>
+        ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
+
+    public object ConvertBack(object value, Type targetType, object parameter, string language) =>
+        throw new NotImplementedException();
+}
+
+/// <summary>Type column in the detail list.</summary>
+public partial class PathKindConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language)
+    {
+        if (value is not string s || string.IsNullOrWhiteSpace(s)) return "";
+        if (s.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return "Registry";
+
+        var ext = System.IO.Path.GetExtension(s);
+        return string.IsNullOrEmpty(ext) ? "File" : ext.TrimStart('.').ToUpperInvariant();
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, string language) =>
+        throw new NotImplementedException();
 }

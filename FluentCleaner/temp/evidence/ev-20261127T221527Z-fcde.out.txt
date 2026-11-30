@@ -1,0 +1,7 @@
+$ dotnet test FluentCleaner.Tests\FluentCleaner.Tests.csproj -p: Platform=x64 --no-build -v quiet
+[cwd] D:\SentinelLabs\FluentCleaner
+[stdout]
+
+[stderr]
+
+[exit code] 0

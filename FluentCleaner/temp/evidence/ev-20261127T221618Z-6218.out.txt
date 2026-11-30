@@ -1,0 +1,71 @@
+$ dotnet test FluentCleaner.Tests\FluentCleaner.Tests.csproj -p: Platform=x64 --no-build -c Release
+[cwd] D:\SentinelLabs\FluentCleaner
+[stdout]
+Test run for D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\FluentCleaner.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Dangerous Firefox", macro: "Browsers") [156 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "ms-appx:///Assets/Icons/firefox.png"
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(String category, String macro) in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 37
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Windows", macro: "Windows") [< 1 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "ms-appx:///Assets/Icons/windows.png"
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(String category, String macro) in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 37
+   at InvokeStub_AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Microsoft Edge", macro: "Browsers") [< 1 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "ms-appx:///Assets/Icons/edge.png"
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(String category, String macro) in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 37
+   at InvokeStub_AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Google Chrome", macro: "Browsers") [< 1 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "ms-appx:///Assets/Icons/chrome.png"
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(String category, String macro) in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 37
+   at InvokeStub_AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Firefox", macro: "Browsers") [< 1 ms]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "ms-appx:///Assets/Icons/firefox.png"
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(String category, String macro) in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 37
+   at InvokeStub_AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed FluentCleaner.Tests.AuditRemediationTests.FileKeyEntry_Parse_Sets250MsReDoSTimeout [5 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 00:00:00.2500000
+Actual:   -00:00:00.0010000
+  Stack Trace:
+     at FluentCleaner.Tests.AuditRemediationTests.FileKeyEntry_Parse_Sets250MsReDoSTimeout() in D:\SentinelLabs\FluentCleaner\FluentCleaner.Tests\AuditRemediationTests.cs:line 24
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Failed!  - Failed:     6, Passed:    12, Skipped:     0, Total:    18, Duration: 454 ms - FluentCleaner.Tests.dll (net10.0)
+
+[stderr]
+[xUnit.net 00:00:00.71]     FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Dangerous Firefox", macro: "Browsers") [FAIL]
+[xUnit.net 00:00:00.71]     FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Windows", macro: "Windows") [FAIL]
+[xUnit.net 00:00:00.71]     FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Microsoft Edge", macro: "Browsers") [FAIL]
+[xUnit.net 00:00:00.71]     FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Google Chrome", macro: "Browsers") [FAIL]
+[xUnit.net 00:00:00.73]     FluentCleaner.Tests.AuditRemediationTests.CategoryStylingResolver_DoesNotReturnSyntheticPng(category: "Firefox", macro: "Browsers") [FAIL]
+[xUnit.net 00:00:00.99]     FluentCleaner.Tests.AuditRemediationTests.FileKeyEntry_Parse_Sets250MsReDoSTimeout [FAIL]
+
+[exit code] 1

@@ -13,6 +13,7 @@ namespace FluentCleaner.ViewModels;
 public partial class CleanerCategoryViewModel : ObservableObject
 {
     private readonly Action<CleanerCategoryViewModel, bool>? _onBulkSelect;
+    private readonly Action<CleanerCategoryViewModel>? _onSelectDefaults;
     private bool _syncingCheckState;
 
     public string Name { get; }
@@ -34,6 +35,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     [ObservableProperty] public partial bool?        IsCategoryChecked { get; set; } = false;
 
     public bool   HasAppIcon       => AppIconBitmap is not null;
+    public string EffectiveIconBackgroundHex => HasAppIcon ? "#00000000" : IconBackgroundHex;
     public string SelectionSummary => $"{SelectedCount}/{TotalCount}";
     public bool   HasScannedSize   => ScannedBytes > 0;
     public string HeaderBadgeText  => HasScannedSize
@@ -53,7 +55,11 @@ public partial class CleanerCategoryViewModel : ObservableObject
     public string AnalyzeText => ResourceService.Fmt("MenuAnalyzeNamed", DisplayName);
     public string CleanText   => ResourceService.Fmt("MenuCleanNamed", DisplayName);
 
-    partial void OnAppIconBitmapChanged(ImageSource? value) => OnPropertyChanged(nameof(HasAppIcon));
+    partial void OnAppIconBitmapChanged(ImageSource? value)
+    {
+        OnPropertyChanged(nameof(HasAppIcon));
+        OnPropertyChanged(nameof(EffectiveIconBackgroundHex));
+    }
 
     partial void OnIsCategoryCheckedChanged(bool? value)
     {
@@ -106,7 +112,17 @@ public partial class CleanerCategoryViewModel : ObservableObject
     [RelayCommand] private void Toggle()        => IsExpanded = !IsExpanded;
     [RelayCommand] private void SelectAll()     => IsCategoryChecked = true;
     [RelayCommand] private void SelectNone()    => IsCategoryChecked = false;
-    [RelayCommand] private void SelectDefaults() => Entries.ToList().ForEach(e => e.IsSelected = !IsDangerous && e.Entry.Default);
+    [RelayCommand]
+    private void SelectDefaults()
+    {
+        if (_onSelectDefaults is not null)
+        {
+            _onSelectDefaults(this);
+            return;
+        }
+        foreach (var e in Entries)
+            e.IsSelected = !IsDangerous && e.Entry.Default;
+    }
 
     [RelayCommand]
     public async Task<CompactionSummary> CompactDatabasesAsync()
@@ -123,7 +139,8 @@ public partial class CleanerCategoryViewModel : ObservableObject
         string accentColorHex = "#8B5CF6",
         string iconBackgroundHex = "#228B5CF6",
         ImageSource? appIconBitmap = null,
-        Action<CleanerCategoryViewModel, bool>? onBulkSelect = null)
+        Action<CleanerCategoryViewModel, bool>? onBulkSelect = null,
+        Action<CleanerCategoryViewModel>? onSelectDefaults = null)
     {
         Name              = name;
         MacroGroup        = macroGroup;
@@ -133,5 +150,6 @@ public partial class CleanerCategoryViewModel : ObservableObject
         IsDangerous       = name.StartsWith("Dangerous ", StringComparison.OrdinalIgnoreCase);
         AppIconBitmap     = appIconBitmap;
         _onBulkSelect     = onBulkSelect;
+        _onSelectDefaults = onSelectDefaults;
     }
 }

@@ -22,12 +22,18 @@ public partial class CleanerPageViewModel : ObservableObject
     private readonly CustomEntryService _customService = new();
 
     private readonly List<ScanResult> _lastScan = [];       // hand-off between "Analyze" and "Clean"
-    private List<CleanerEntry> _loadedEntries    = [];      // installed main-DB entries + all enabled custom entries
-    private List<string> _lastPaths = [];                   // stored so Refresh can reload without paths re-passed
-    private bool _suppressSave;                             // prevents N disk writes during bulk selection updates
+    private List<CleanerEntry> _loadedEntries    = [];      // installed main-DB entries + all enabled custom entries (custom skips IsInstalled)
+    private List<string> _lastPaths = [];                   // stored so Refresh can reload without the paths being passed again
+    private bool _suppressSave;                             // prevents N disk writes when SelectAll/SelectNone fires per-entry callbacks
     private bool _suppressMacroToggle;                      // prevents re-entrant loops when syncing macro-card switches
-    private CancellationTokenSource? _cts;                  // lives only during an active scan or clean
     private string? _lastAddedExclusionRule;                // supports 1-click Undo Exclusion from InfoBar
+    private CancellationTokenSource? _cts;                  // lives only during an active scan or clean; null = nothing running
+    private CancellationTokenSource? _searchDebounceCts;
+
+    // --- Observable state ---------------------------------------------------
+    [ObservableProperty] public partial int     CatalogueCount { get; set; }
+    [ObservableProperty] public partial bool    OfferElevation { get; set; }
+
     private static readonly bool IsElevated =
         new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
     public DispatcherQueue? UiDispatcher { get; set; }
@@ -44,6 +50,7 @@ public partial class CleanerPageViewModel : ObservableObject
     [ObservableProperty] public partial string  TotalSize  { get; set; } = "";
     [ObservableProperty] public partial long    TotalBytesScanned { get; set; }
     [ObservableProperty] public partial double  ScanProgress { get; set; }
+    [ObservableProperty] public partial string  ScanTelemetryText { get; set; } = "";
     [ObservableProperty] public partial bool    IsBusy { get; set; }
     [ObservableProperty] public partial bool    IsHeroExpanded { get; set; } = AppSettings.Instance.CleanerHeroExpanded;
     [ObservableProperty] public partial bool    IsRuleSourceExpanded { get; set; } = true;
@@ -56,10 +63,19 @@ public partial class CleanerPageViewModel : ObservableObject
     [ObservableProperty] public partial long DevAiBytes    { get; set; }
     [ObservableProperty] public partial long AppsBytes     { get; set; }
 
-    // Real system drive telemetry (System.IO.DriveInfo)
-    [ObservableProperty] public partial string SystemDriveLabel       { get; set; } = "System Drive";
-    [ObservableProperty] public partial string SystemDriveUsageText   { get; set; } = "";
-    [ObservableProperty] public partial double SystemDriveUsedPercent { get; set; }
+    // Real system drive telemetry (System.IO.DriveInfo) + Projected reclaim preview
+    private long _driveFreeBytes;
+    private long _driveTotalBytes;
+
+    [ObservableProperty] public partial string SystemDriveLabel                { get; set; } = "System Drive";
+    [ObservableProperty] public partial string SystemDriveUsageText            { get; set; } = "";
+    [ObservableProperty] public partial double SystemDriveUsedPercent          { get; set; }
+    [ObservableProperty] public partial double SystemDriveProjectedUsedPercent { get; set; }
+
+    public string SystemDriveDisplayText =>
+        TotalBytesScanned > 0 && _driveTotalBytes > 0
+            ? $"{ScanResult.FormatBytes(_driveFreeBytes)} → {ScanResult.FormatBytes(Math.Min(_driveTotalBytes, _driveFreeBytes + TotalBytesScanned))} free"
+            : SystemDriveUsageText;
 
     // Dismissible action feedback InfoBar (Clean outcome / Undo Exclusion)
     [ObservableProperty] public partial bool            BannerOpen        { get; set; }
@@ -172,7 +188,7 @@ public partial class CleanerPageViewModel : ObservableObject
     public bool   SelectedEntryHasAppIcon      => SelectedResultLine?.HasAppIcon ?? false;
     public string SelectedEntryIconGlyph       => SelectedResultLine?.IconGlyph ?? "\uE71D";
     public string SelectedEntryAccentHex       => SelectedResultLine?.AccentColorHex ?? "#38BDF8";
-    public string SelectedEntryIconBgHex       => SelectedResultLine?.IconBackgroundHex ?? "#2238BDF8";
+    public string SelectedEntryIconBgHex       => SelectedResultLine?.EffectiveIconBackgroundHex ?? "#2238BDF8";
 
     // --- Constructor --------------------------------------------------------
 
@@ -207,12 +223,26 @@ public partial class CleanerPageViewModel : ObservableObject
             var drive = new DriveInfo(root);
             if (!drive.IsReady || drive.TotalSize <= 0) return;
 
+            _driveFreeBytes        = drive.AvailableFreeSpace;
+            _driveTotalBytes       = drive.TotalSize;
             long used = drive.TotalSize - drive.AvailableFreeSpace;
             SystemDriveLabel       = $"Local Disk ({root.TrimEnd('\\')})";
             SystemDriveUsageText   = $"{ScanResult.FormatBytes(drive.AvailableFreeSpace)} free of {ScanResult.FormatBytes(drive.TotalSize)}";
             SystemDriveUsedPercent = Math.Clamp(used * 100.0 / drive.TotalSize, 0, 100);
+            UpdateProjectedDriveMetrics();
         }
         catch { }
+    }
+
+    private void UpdateProjectedDriveMetrics()
+    {
+        if (_driveTotalBytes > 0)
+        {
+            long projectedFree = Math.Min(_driveTotalBytes, _driveFreeBytes + TotalBytesScanned);
+            long projectedUsed = Math.Max(0, _driveTotalBytes - projectedFree);
+            SystemDriveProjectedUsedPercent = Math.Clamp(projectedUsed * 100.0 / _driveTotalBytes, 0, 100);
+        }
+        OnPropertyChanged(nameof(SystemDriveDisplayText));
     }
 
     public void ShowBanner(InfoBarSeverity severity, string title, string message, string? undoExclusionRule = null, bool offerElevation = false)
@@ -253,7 +283,7 @@ public partial class CleanerPageViewModel : ObservableObject
             }
             RefreshFooterMetadata();
             RefreshSystemDriveInfo();
-            StatusText = $"File Locksmith freed an additional {ScanResult.FormatBytes(freedBytes)} ({removed:N0} files).";
+            StatusText = $"Unlocked and freed an additional {ScanResult.FormatBytes(freedBytes)} ({removed:N0} files).";
         }
     }
 
@@ -338,15 +368,30 @@ public partial class CleanerPageViewModel : ObservableObject
         RebuildDetailLines(value);
     }
 
+    // Search rebuilds the visible category list from scratch after a 150ms debounce
     partial void OnSearchTextChanged(string value)
     {
-        RebuildVisibleCategories();
-        if (!string.IsNullOrWhiteSpace(value)) SetAllExpanded(true);
-        RefreshCategoryState();
-        StatusText = Categories.Count > 0
-            ? ResourceService.Fmt("St_SearchFound", CountVisibleEntries())
-            : ResourceService.Get("St_SearchNone");
-        OnPropertyChanged(nameof(HasSearchText));
+        OnPropertyChanged(nameof(HasSearchText));   // the footer counts show what the filter left
+        _searchDebounceCts?.Cancel();
+        _searchDebounceCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _searchDebounceCts = cts;
+        _ = ApplyDebouncedSearchAsync(value, cts.Token);
+    }
+
+    private async Task ApplyDebouncedSearchAsync(string value, CancellationToken token)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+                await Task.Delay(150, token);
+            if (token.IsCancellationRequested) return;
+
+            RebuildVisibleCategories();
+            if (!string.IsNullOrWhiteSpace(value)) SetAllExpanded(true); //results are useless if they're all collapsed
+            RefreshCategoryState();
+        }
+        catch (OperationCanceledException) { }
     }
 
     partial void OnFilterModeChanged(string value)
@@ -384,6 +429,7 @@ public partial class CleanerPageViewModel : ObservableObject
         OnPropertyChanged(nameof(HeroSizeDisplay));
         OnPropertyChanged(nameof(HeroSubtitle));
         OnPropertyChanged(nameof(CleanButtonLabel));
+        UpdateProjectedDriveMetrics();
     }
 
     partial void OnIsBusyChanged(bool value)
@@ -489,20 +535,24 @@ public partial class CleanerPageViewModel : ObservableObject
         {
             long totalBytes = 0; int totalFiles = 0; int totalReg = 0; int done = 0;
             int total = selected.Count;
-            var progress = new Progress<string>(msg => StatusText = msg);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            ScanTelemetryText = ScanProgressEstimator.Estimate(0, total, TimeSpan.Zero).DisplayText;
+            var progress = new ThrottledProgress(new Progress<string>(msg => StatusText = msg));
 
-            foreach (var entry in selected)
+            await AnalyzeEntriesParallelAsync(selected, progress, keepDetailSelection: false, cts.Token, result =>
             {
-                var result = await AnalyzeEntryInternalAsync(entry, progress, keepDetailSelection: false, cts.Token);
                 totalBytes += result.TotalBytes;
                 totalFiles += result.FilesToDelete.Count;
                 totalReg   += result.RegistryToDelete.Count;
                 TotalBytesScanned = totalBytes;
                 TotalSize         = ScanResult.FormatBytes(totalBytes);
-                ScanProgress      = ++done * 100.0 / total;
-            }
+                var snap = ScanProgressEstimator.Estimate(++done, total, sw.Elapsed);
+                ScanProgress      = snap.Percent;
+                ScanTelemetryText = snap.DisplayText;
+            });
             SortResultLinesBySize(descending: true);
             RefreshAllCategoryAndMacroStats();
+            SyncScanTimeLockedFiles();
             StatusText = ResourceService.Fmt("St_ScanComplete", totalFiles, totalReg, TotalSize);
             OnPropertyChanged(nameof(CanExportReport));
         }
@@ -516,8 +566,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts              = null;
+            IsBusy            = false;
+            ScanTelemetryText = "";
         }
     }
 
@@ -526,9 +577,18 @@ public partial class CleanerPageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanClean))]
     private async Task RunCleanerAsync()
     {
+        bool hadScanBeforePrune = _lastScan.Count > 0;
+        PruneUnselectedScanResults();
+        if (hadScanBeforePrune && _lastScan.Count == 0)
+        {
+            StatusText = ResourceService.Get("St_NothingSelected");
+            return;
+        }
+
         if (_lastScan.Count == 0)
             await AnalyzeAsync();
 
+        PruneUnselectedScanResults();
         if (_lastScan.Count == 0) return;
 
         IsBusy             = true;
@@ -613,8 +673,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts              = null;
+            IsBusy            = false;
+            ScanTelemetryText = "";
         }
 
         if (AppSettings.Instance.CleanHistoryEnabled && freedBytes > 0)
@@ -689,8 +750,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts              = null;
+            IsBusy            = false;
+            ScanTelemetryText = "";
         }
     }
 
@@ -710,7 +772,20 @@ public partial class CleanerPageViewModel : ObservableObject
 
             if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
             {
-                StatusText = ResourceService.Fmt("St_EntryNothingToClean", entryVm.Name);
+                if (result.LockedFiles.Count > 0)
+                {
+                    LastLockedFiles.Clear();
+                    foreach (var (fp, sz) in result.LockedFiles)
+                        LastLockedFiles.Add(new LockedFileItem(fp, sz, result.Entry.Name, "Locked at scan (in use)"));
+                    HasLockedFiles   = true;
+                    UnlockFilesLabel = $"Unlock Files ({LastLockedFiles.Count:N0} · {ScanResult.FormatBytes(LastLockedFiles.Sum(f => f.SizeBytes))})";
+                    ShowBanner(InfoBarSeverity.Warning, entryVm.Name,
+                        $"{result.LockedFiles.Count:N0} files ({ScanResult.FormatBytes(result.LockedBytes)}) are locked by running processes. Click 'Unlock Files' to close or schedule deletion on reboot.");
+                }
+                else
+                {
+                    StatusText = ResourceService.Fmt("St_EntryNothingToClean", entryVm.Name);
+                }
                 return;
             }
 
@@ -730,6 +805,7 @@ public partial class CleanerPageViewModel : ObservableObject
             HasLockedFiles = LastLockedFiles.Count > 0;
             if (HasLockedFiles)
                 UnlockFilesLabel = $"Unlock Files ({LastLockedFiles.Count:N0} · {ScanResult.FormatBytes(LastLockedFiles.Sum(f => f.SizeBytes))})";
+
             RemoveScanResult(result);
             entryVm.SizeText     = "";
             entryVm.ScannedBytes = 0;
@@ -748,8 +824,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts              = null;
+            IsBusy            = false;
+            ScanTelemetryText = "";
         }
     }
 
@@ -768,17 +845,17 @@ public partial class CleanerPageViewModel : ObservableObject
         {
             var selected = categoryVm.Entries.Where(e => e.IsSelected).ToList();
             int done = 0, total = selected.Count;
-            var progress = new Progress<string>(msg => StatusText = msg);
+            var progress = new ThrottledProgress(new Progress<string>(msg => StatusText = msg));
 
-            foreach (var entryVm in selected)
+            await AnalyzeEntriesParallelAsync(selected.Select(e => e.Entry).ToList(), progress, keepDetailSelection: false, cts.Token, _ =>
             {
-                await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false, cts.Token);
                 ScanProgress = total > 0 ? ++done * 100.0 / total : 100;
-            }
+            });
 
             SortResultLinesBySize(descending: true);
             UpdateTotalsFromLastScan();
             RefreshAllCategoryAndMacroStats();
+            SyncScanTimeLockedFiles();
             StatusText = ResourceService.Fmt("St_CategoryScanned", categoryVm.Name, selected.Count);
         }
         catch (OperationCanceledException)
@@ -789,8 +866,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts              = null;
+            IsBusy            = false;
+            ScanTelemetryText = "";
         }
     }
 
@@ -804,8 +882,9 @@ public partial class CleanerPageViewModel : ObservableObject
         var progress       = new Progress<string>(msg => StatusText = msg);
 
         var selected = categoryVm.Entries.Where(e => e.IsSelected).ToList();
-        foreach (var vm in selected.Where(vm => !_lastScan.Any(r => r.Entry == vm.Entry)))
-            await AnalyzeEntryInternalAsync(vm.Entry, progress, keepDetailSelection: false);
+        var missing  = selected.Where(vm => !_lastScan.Any(r => r.Entry == vm.Entry)).Select(vm => vm.Entry).ToList();
+        if (missing.Count > 0)
+            await AnalyzeEntriesParallelAsync(missing, new ThrottledProgress(progress), keepDetailSelection: false, CancellationToken.None);
 
         LastLockedFiles.Clear();
         HasLockedFiles = false;
@@ -878,22 +957,53 @@ public partial class CleanerPageViewModel : ObservableObject
         foreach (var cat in Categories.Where(c => c.MacroGroup == macroKey))
         {
             foreach (var entry in cat.Entries)
-                entry.IsSelected = isSelected;
+                entry.IsSelected = isSelected && !cat.IsDangerous && entry.Entry.Default;
             cat.RefreshStats();
         }
         _suppressSave = false;
         SaveSelection();
+        PruneUnselectedScanResults();
         RefreshAllCategoryAndMacroStats();
     }
 
     private void SetCategoryBulkSelected(CleanerCategoryViewModel cat, bool isSelected)
     {
         _suppressSave = true;
-        foreach (var entry in cat.Entries)
-            entry.IsSelected = isSelected;
+        if (isSelected)
+        {
+            bool hasSafeDefaults = !cat.IsDangerous && cat.Entries.Any(e => e.Entry.Default);
+            bool allSafeAlreadySelected = hasSafeDefaults &&
+                cat.Entries.Where(e => e.Entry.Default).All(e => e.IsSelected);
+
+            foreach (var entry in cat.Entries)
+            {
+                entry.IsSelected = hasSafeDefaults && !allSafeAlreadySelected
+                    ? entry.Entry.Default
+                    : true;
+            }
+        }
+        else
+        {
+            foreach (var entry in cat.Entries)
+                entry.IsSelected = false;
+        }
         _suppressSave = false;
         cat.RefreshStats();
         SaveSelection();
+        PruneUnselectedScanResults();
+        RefreshMacroCardsOnly();
+        OnPropertyChanged(nameof(SelectedCountSummary));
+    }
+
+    private void SetCategoryDefaults(CleanerCategoryViewModel cat)
+    {
+        _suppressSave = true;
+        foreach (var entry in cat.Entries)
+            entry.IsSelected = !cat.IsDangerous && entry.Entry.Default;
+        _suppressSave = false;
+        cat.RefreshStats();
+        SaveSelection();
+        PruneUnselectedScanResults();
         RefreshMacroCardsOnly();
         OnPropertyChanged(nameof(SelectedCountSummary));
     }
@@ -966,16 +1076,18 @@ public partial class CleanerPageViewModel : ObservableObject
                 style.AccentHex,
                 style.BackgroundHex,
                 initialIcon,
-                SetCategoryBulkSelected)
+                SetCategoryBulkSelected,
+                SetCategoryDefaults)
             {
                 IsExpanded = expandedNames.Contains(group.Key.Name)
             };
 
             var groupEntries = group.Select(x => x.Entry).ToList();
-            if (catVm.AppIconBitmap is null && UiDispatcher is { } dq)
+            if (UiDispatcher is { } dq)
             {
                 string resolvedCatName = group.Key.Name;
-                _ = AppIconResolverService.TryResolveDynamicAppIconAsync(
+                // Always prefer real installed Windows .exe/MSIX app logo or native Windows 11 System32 icon
+                _ = AppIconResolverService.TryResolveNativeIconAsync(
                     resolvedCatName,
                     groupEntries,
                     dq,
@@ -1016,6 +1128,7 @@ public partial class CleanerPageViewModel : ObservableObject
                     {
                         SaveSelection(entryVm);
                         catVm.RefreshStats();
+                        PruneUnselectedScanResults();
                         RefreshMacroCardsOnly();
                         OnPropertyChanged(nameof(SelectedCountSummary));
                     }
@@ -1135,8 +1248,26 @@ public partial class CleanerPageViewModel : ObservableObject
         StatusText        = status;
     }
 
-    private List<CleanerEntry> GetSelectedEntries() =>
-        Categories.SelectMany(c => c.Entries).Where(e => e.IsSelected).Select(e => e.Entry).ToList();
+    private HashSet<string> GetEffectiveSelectedNames()
+    {
+        var selected = AppSettings.Instance.HasSavedCleanerSelection
+            ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
+            : _loadedEntries.Where(e => e.Default && !IsDangerousName(e)).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in Categories.SelectMany(c => c.Entries))
+        {
+            if (entry.IsSelected) selected.Add(entry.Name);
+            else selected.Remove(entry.Name);
+        }
+
+        return selected;
+    }
+
+    private List<CleanerEntry> GetSelectedEntries()
+    {
+        var selectedNames = GetEffectiveSelectedNames();
+        return _loadedEntries.Where(e => selectedNames.Contains(e.Name)).ToList();
+    }
 
     private int CountVisibleEntries() =>
         Categories.Sum(c => c.Entries.Count);
@@ -1152,8 +1283,7 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         foreach (var line in ResultLines)
         {
-            if (string.Equals(line.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase)
-                && line.AppIconBitmap is null)
+            if (string.Equals(line.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase))
             {
                 line.AppIconBitmap = img;
             }
@@ -1166,16 +1296,56 @@ public partial class CleanerPageViewModel : ObservableObject
         }
     }
 
+    private static int MaxScanConcurrency => Math.Clamp(Environment.ProcessorCount, 4, 16);
+
+    private async Task AnalyzeEntriesParallelAsync(
+        IReadOnlyList<CleanerEntry> entries,
+        IProgress<string> progress,
+        bool keepDetailSelection,
+        CancellationToken token,
+        Action<ScanResult>? onEntryCompleted = null)
+    {
+        if (entries.Count == 0) return;
+
+        using var throttle = new SemaphoreSlim(MaxScanConcurrency);
+        var tasks = entries.Select(async entry =>
+        {
+            await throttle.WaitAsync(token);
+            ScanResult result;
+            try
+            {
+                result = await _cleaner.AnalyzeAsync(entry, progress, token);
+            }
+            finally
+            {
+                throttle.Release();
+            }
+
+            CommitScanResult(entry, result, keepDetailSelection);
+            onEntryCompleted?.Invoke(result);
+        });
+
+        await Task.WhenAll(tasks);
+    }
+
+    // Central scan method; called by single-entry, category, and full analyze flows.
+    // keepDetailSelection: if true, opens the detail view for this entry after scanning.
     private async Task<ScanResult> AnalyzeEntryInternalAsync(CleanerEntry entry, IProgress<string> progress, bool keepDetailSelection, CancellationToken token = default)
     {
-        RemoveScanResult(entry);
-
         var result = await _cleaner.AnalyzeAsync(entry, progress, token);
+        CommitScanResult(entry, result, keepDetailSelection);
+        return result;
+    }
+
+    private void CommitScanResult(CleanerEntry entry, ScanResult result, bool keepDetailSelection)
+    {
+        RemoveScanResult(entry);        // Re-analyzing an entry should replace the old result, not stack duplicates forever
+
         _lastScan.Add(result);
         UpdateEntrySize(entry, result.TotalBytes, result.FormattedSize);
 
         ScanResultLine? line = null;
-        if (result.FilesToDelete.Count > 0 || result.RegistryToDelete.Count > 0)
+        if (result.FilesToDelete.Count > 0 || result.RegistryToDelete.Count > 0 || result.LockedFiles.Count > 0)
         {
             var catName = CategoryResolver.TryMapLangSecRef(entry).Name;
             var macro   = ResolveMacroGroup(catName);
@@ -1198,8 +1368,6 @@ public partial class CleanerPageViewModel : ObservableObject
 
         if (keepDetailSelection && line is not null)
             SelectedResultLine = line;
-
-        return result;
     }
 
     private async Task<ScanResult> EnsureEntryScanAsync(CleanerEntryViewModel entryVm, IProgress<string> progress)
@@ -1226,15 +1394,14 @@ public partial class CleanerPageViewModel : ObservableObject
         {
             int files = result.FilesToDelete.Count;
             int regs  = result.RegistryToDelete.Count;
-            if (result.LockedFiles.Count > 0)
-            {
-                foreach (var (fp, sz) in result.LockedFiles)
-                    lockedAccumulator.Add(new LockedFileItem(fp, sz, result.Entry.Name, "Locked at scan"));
-            }
             var outcome = await _cleaner.CleanDetailedAsync(result, progress, token);
             var (c, b) = (outcome.RemovedCount, outcome.FreedBytes);
-            if (outcome.LockedFiles.Count > 0)
-                lockedAccumulator.AddRange(outcome.LockedFiles);
+            foreach (var lf in outcome.LockedFiles)
+                if (!lockedAccumulator.Any(x => x.FilePath.Equals(lf.FilePath, StringComparison.OrdinalIgnoreCase)))
+                    lockedAccumulator.Add(lf);
+            foreach (var (fp, sz) in result.LockedFiles)
+                if (!lockedAccumulator.Any(x => x.FilePath.Equals(fp, StringComparison.OrdinalIgnoreCase)))
+                    lockedAccumulator.Add(new LockedFileItem(fp, sz, result.Entry.Name, "Locked at scan (in use)"));
             count += c;
             bytes += b;
             breakdown.Add((result.Entry, files, regs, files + regs, c, b));
@@ -1247,20 +1414,51 @@ public partial class CleanerPageViewModel : ObservableObject
 
     private async Task<(int count, long bytes)> CleanResultsAsync(List<ScanResult> results, IProgress<string> progress, CancellationToken token = default)
     {
+        if (results.Count == 0) return (0, 0);
+
         int  count = 0;
         long bytes = 0;
         int  done  = 0;
         int  total = results.Count;
-        foreach (var result in results)
+        var  throttled = new ThrottledProgress(progress);
+
+        using var throttle = new SemaphoreSlim(MaxScanConcurrency);
+        var tasks = results.Select(async result =>
         {
-            var (c, b) = await _cleaner.CleanAsync(result, progress, token);
-            count += c;
-            bytes += b;
+            await throttle.WaitAsync(token);
+            (int c, long b) outcome;
+            try
+            {
+                outcome = await _cleaner.CleanAsync(result, throttled, token);
+            }
+            finally
+            {
+                throttle.Release();
+            }
+
+            count += outcome.c;
+            bytes += outcome.b;
             ScanProgress = total > 0 ? ++done * 100.0 / total : 100;
             RemoveScanResult(result);
             UpdateEntrySize(result.Entry, 0, "");
-        }
+        });
+
+        await Task.WhenAll(tasks);
         return (count, bytes);
+    }
+
+    private sealed class ThrottledProgress(IProgress<string> inner, int intervalMs = 50) : IProgress<string>
+    {
+        private long _lastReportTick;
+
+        public void Report(string value)
+        {
+            long now = Environment.TickCount64;
+            long prev = Volatile.Read(ref _lastReportTick);
+            if (now - prev < intervalMs) return;
+            if (Interlocked.CompareExchange(ref _lastReportTick, now, prev) == prev)
+                inner.Report(value);
+        }
     }
 
     private void RemoveScanResult(CleanerEntry entry)
@@ -1309,7 +1507,68 @@ public partial class CleanerPageViewModel : ObservableObject
         if (line?.Result is not { } result) return;
 
         AddDetailGroup(ResourceService.Get("SuffixFiles"),    result.FilesToDelete, isRegistry: false);
+        AddDetailGroup("Locked / In Use",                     result.LockedFiles.Select(l => l.FilePath), isRegistry: false);
         AddDetailGroup(ResourceService.Get("SuffixRegistry"), result.RegistryToDelete.Select(r => r.ToString()), isRegistry: true);
+    }
+
+    private void SyncScanTimeLockedFiles(bool showBanner = true)
+    {
+        LastLockedFiles.Clear();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var result in _lastScan)
+        {
+            foreach (var (fp, sz) in result.LockedFiles)
+            {
+                if (seen.Add(fp))
+                    LastLockedFiles.Add(new LockedFileItem(fp, sz, result.Entry.Name, "Locked at scan (in use)"));
+            }
+        }
+
+        HasLockedFiles = LastLockedFiles.Count > 0;
+        if (HasLockedFiles)
+        {
+            long lockedBytes = LastLockedFiles.Sum(f => f.SizeBytes);
+            UnlockFilesLabel = $"Unlock Files ({LastLockedFiles.Count:N0} · {ScanResult.FormatBytes(lockedBytes)})";
+            if (showBanner)
+            {
+                ShowBanner(
+                    InfoBarSeverity.Warning,
+                    "Locked Files Detected",
+                    $"{LastLockedFiles.Count:N0} files ({ScanResult.FormatBytes(lockedBytes)}) are currently in use. Click Unlock Files to close their handles or exclude them.");
+            }
+        }
+        else
+        {
+            UnlockFilesLabel = "Unlock Files";
+            if (!showBanner && BannerOpen && BannerSeverity == InfoBarSeverity.Warning && BannerTitle == "Locked Files Detected")
+                BannerOpen = false;
+        }
+    }
+
+    private void PruneUnselectedScanResults()
+    {
+        if (IsBusy || (_lastScan.Count == 0 && ResultLines.Count == 0)) return;
+
+        var selectedNames = GetEffectiveSelectedNames();
+        var toRemove = _lastScan.Where(r => !selectedNames.Contains(r.Entry.Name)).ToList();
+        if (toRemove.Count == 0) return;
+
+        foreach (var result in toRemove)
+        {
+            if (SelectedResultLine?.Result == result)
+                SelectedResultLine = null;
+
+            RemoveScanResult(result);
+            UpdateEntrySize(result.Entry, 0, "");
+        }
+
+        UpdateTotalsFromLastScan();
+        RefreshAllCategoryAndMacroStats();
+        SyncScanTimeLockedFiles(showBanner: false);
+        RunCleanerCommand.NotifyCanExecuteChanged();
+        OnPropertyChanged(nameof(CanClean));
+        if (_lastScan.Count == 0)
+            StatusText = ResourceService.Get("St_Ready");
     }
 
     private void AddDetailGroup(string title, IEnumerable<string> lines, bool isRegistry)
@@ -1333,6 +1592,7 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         _suppressSave = false;
         SaveSelection();
+        if (!value) PruneUnselectedScanResults();
         RefreshMacroCardsOnly();
         OnPropertyChanged(nameof(SelectedCountSummary));
     }
@@ -1351,6 +1611,7 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         _suppressSave = false;
         SaveSelection();
+        PruneUnselectedScanResults();
         RefreshMacroCardsOnly();
         OnPropertyChanged(nameof(SelectedCountSummary));
     }
@@ -1420,6 +1681,8 @@ public partial class CleanerPageViewModel : ObservableObject
         foreach (var entry in Categories.SelectMany(c => c.Entries))
             entry.IsSelected = set.Contains(entry.Name);
         _suppressSave = false;
+        PruneUnselectedScanResults();
+        RefreshAllCategoryAndMacroStats();
     }
 }
 
@@ -1473,9 +1736,11 @@ public partial class ScanResultLine : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasAppIcon))]
+    [NotifyPropertyChangedFor(nameof(EffectiveIconBackgroundHex))]
     public partial ImageSource? AppIconBitmap { get; set; }
 
-    public bool HasAppIcon => AppIconBitmap is not null;
+    public bool   HasAppIcon => AppIconBitmap is not null;
+    public string EffectiveIconBackgroundHex => HasAppIcon ? "#00000000" : IconBackgroundHex;
     public bool ShowChevron => Result is not null;
     public bool HasLockedFiles => Result is { LockedFiles.Count: > 0 };
     public string LockedLabel => Result is { LockedFiles.Count: > 0 }

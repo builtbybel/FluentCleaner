@@ -1,0 +1,16 @@
+$ dotnet publish FluentCleaner\FluentCleaner.csproj -c Release -r win-x64 --self-contained true -p: Platform=x64
+[cwd] D:\SentinelLabs\FluentCleaner
+[stdout]
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+D:\SentinelLabs\FluentCleaner\FluentCleaner\Views\CleanerPage.xaml.cs(27,18): warning CS0414: The field 'CleanerPage._sortDescending' is assigned but its value is never used [D:\SentinelLabs\FluentCleaner\FluentCleaner\FluentCleaner.csproj]
+D:\SentinelLabs\FluentCleaner\FluentCleaner\Views\CleanerPage.xaml.cs(27,18): warning CS0414: The field 'CleanerPage._sortDescending' is assigned but its value is never used [D:\SentinelLabs\FluentCleaner\FluentCleaner\FluentCleaner.csproj]
+  FluentCleaner -> D:\SentinelLabs\FluentCleaner\FluentCleaner\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\FCleaner.dll
+WINAPPSDKGENERATEPROJECTPRIFILE : warning : PRI263: 0xdef01051 - No default or neutral resource given for 'Resources/DlgNewCleanerTest'. The application may throw an exception for certain user configurations when retrieving the resources. [D:\SentinelLabs\FluentCleaner\FluentCleaner\FluentCleaner.csproj]
+WINAPPSDKGENERATEPROJECTPRIFILE : warning : PRI263: 0xdef01051 - No default or neutral resource given for 'Resources/RuleLabTitle'. The application may throw an exception for certain user configurations when retrieving the resources. [D:\SentinelLabs\FluentCleaner\FluentCleaner\FluentCleaner.csproj]
+  Generating native code
+  FluentCleaner -> D:\SentinelLabs\FluentCleaner\FluentCleaner\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\publish\
+
+[stderr]
+
+[exit code] 0
