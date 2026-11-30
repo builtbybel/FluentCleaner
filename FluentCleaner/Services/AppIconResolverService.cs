@@ -26,11 +26,11 @@ public static class AppIconResolverService
     private static readonly Dictionary<string, (string Dll, int ResourceId)[]> NativeSystemIcons = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Windows"]            = [("imageres.dll", -109), ("shell32.dll", -15)],   // Colorful Windows PC / Monitor
-        ["Applications"]       = [("imageres.dll", -11),  ("shell32.dll", -2)],    // Colorful Application Window
+        ["Applications"]       = [("imageres.dll", -15),  ("shell32.dll", -3)],    // Colorful Application Window
         ["Developer Tools"]    = [("cmd.exe", 0),         ("imageres.dll", -5377)],// Native Terminal / Dev Tool
         ["Developer & AI"]     = [("cmd.exe", 0),         ("imageres.dll", -5377)],
         ["Command Palette"]    = [("cmd.exe", 0),         ("imageres.dll", -5377)],
-        ["Games"]              = [("ddores.dll", -2029),  ("imageres.dll", -186)], // Colorful Gamepad Controller
+        ["Games"]              = [("gameux.dll", -100),   ("ddores.dll", -2029), ("imageres.dll", -1023), ("shell32.dll", -14)], // Gamepad / Gaming
         ["Internet"]           = [("shell32.dll", -14),   ("imageres.dll", -25)],  // Colorful Globe
         ["Multimedia"]         = [("imageres.dll", -108), ("imageres.dll", -18)],  // Colorful Media / Music-Video
         ["Utilities"]          = [("imageres.dll", -114), ("shell32.dll", -22)],   // Colorful Settings / Tools
@@ -42,8 +42,8 @@ public static class AppIconResolverService
     // Known app category -> candidate executable names AND common install paths
     private static readonly Dictionary<string, (string[] Exes, string[] FallbackPaths)> KnownApps = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Firefox"]                 = (["firefox.exe"], [@"%ProgramFiles%\Mozilla Firefox\firefox.exe", @"%ProgramFiles(x86)%\Mozilla Firefox\firefox.exe", @"%LocalAppData%\Mozilla Firefox\firefox.exe", @"%ProgramFiles%\Firefox Developer Edition\firefox.exe", @"%ProgramFiles%\Firefox Nightly\firefox.exe"]),
-        ["Mozilla Firefox"]         = (["firefox.exe"], [@"%ProgramFiles%\Mozilla Firefox\firefox.exe", @"%ProgramFiles(x86)%\Mozilla Firefox\firefox.exe", @"%LocalAppData%\Mozilla Firefox\firefox.exe", @"%ProgramFiles%\Firefox Developer Edition\firefox.exe", @"%ProgramFiles%\Firefox Nightly\firefox.exe"]),
+        ["Firefox"]                 = (["firefox.exe"], [@"%ProgramFiles%\Mozilla Firefox\firefox.exe", @"%ProgramFiles(x86)%\Mozilla Firefox\firefox.exe", @"%LocalAppData%\Mozilla Firefox\firefox.exe"]),
+        ["Mozilla Firefox"]         = (["firefox.exe"], [@"%ProgramFiles%\Mozilla Firefox\firefox.exe", @"%ProgramFiles(x86)%\Mozilla Firefox\firefox.exe", @"%LocalAppData%\Mozilla Firefox\firefox.exe"]),
         ["Google Chrome"]           = (["chrome.exe"],  [@"%ProgramFiles%\Google\Chrome\Application\chrome.exe", @"%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe", @"%LocalAppData%\Google\Chrome\Application\chrome.exe"]),
         ["Chrome"]                  = (["chrome.exe"],  [@"%ProgramFiles%\Google\Chrome\Application\chrome.exe", @"%LocalAppData%\Google\Chrome\Application\chrome.exe"]),
         ["Microsoft Edge"]          = (["msedge.exe"],  [@"%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe", @"%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"]),
@@ -55,9 +55,9 @@ public static class AppIconResolverService
         ["Vivaldi"]                 = (["vivaldi.exe"], [@"%LocalAppData%\Vivaldi\Application\vivaldi.exe", @"%ProgramFiles%\Vivaldi\Application\vivaldi.exe"]),
         ["Microsoft PowerToys"]     = (["PowerToys.exe"], [@"%ProgramFiles%\PowerToys\PowerToys.exe", @"%LocalAppData%\PowerToys\PowerToys.exe"]),
         ["PowerToys"]               = (["PowerToys.exe"], [@"%ProgramFiles%\PowerToys\PowerToys.exe", @"%LocalAppData%\PowerToys\PowerToys.exe"]),
-        ["Adobe"]                   = (["Acrobat.exe", "AcroRd32.exe"], [@"%ProgramFiles%\Adobe\Acrobat DC\Acrobat\Acrobat.exe", @"%ProgramFiles(x86)%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe"]),
-        ["Adobe Acrobat"]           = (["Acrobat.exe"], [@"%ProgramFiles%\Adobe\Acrobat DC\Acrobat\Acrobat.exe"]),
-        ["Adobe Reader"]            = (["AcroRd32.exe"], [@"%ProgramFiles(x86)%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe"]),
+        ["Adobe"]                   = (["Acrobat.exe", "AcroRd32.exe", "Creative Cloud.exe"], [@"%ProgramFiles%\Adobe\Acrobat DC\Acrobat\Acrobat.exe", @"%ProgramFiles(x86)%\Adobe\Acrobat DC\Acrobat\Acrobat.exe", @"%ProgramFiles%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe", @"%ProgramFiles(x86)%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe", @"%ProgramFiles%\Adobe\Adobe Creative Cloud\ACC\Creative Cloud.exe", @"%ProgramFiles(x86)%\Adobe\Adobe Creative Cloud\ACC\Creative Cloud.exe"]),
+        ["Adobe Acrobat"]           = (["Acrobat.exe"], [@"%ProgramFiles%\Adobe\Acrobat DC\Acrobat\Acrobat.exe", @"%ProgramFiles(x86)%\Adobe\Acrobat DC\Acrobat\Acrobat.exe"]),
+        ["Adobe Reader"]            = (["AcroRd32.exe", "Acrobat.exe"], [@"%ProgramFiles%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe", @"%ProgramFiles(x86)%\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe", @"%ProgramFiles%\Adobe\Acrobat DC\Acrobat\Acrobat.exe"]),
         ["Spotify"]                 = (["Spotify.exe"], [@"%AppData%\Spotify\Spotify.exe"]),
         ["Discord"]                 = (["Discord.exe"], [@"%LocalAppData%\Discord\Update.exe"]),
         ["WhatsApp"]                = (["WhatsApp.exe"], []),
@@ -253,19 +253,13 @@ public static class AppIconResolverService
             return null;
         }
 
-        // 2. Known apps -> Registry App Paths + common install directories
+        // 2. Known apps -> Canonical install paths FIRST (prevents Firefox Developer Edition in App Paths
+        //    from overriding standard release Mozilla Firefox), then Registry App Paths.
+        bool isStandardFirefox = key.Equals("Firefox", StringComparison.OrdinalIgnoreCase)
+                              || key.Equals("Mozilla Firefox", StringComparison.OrdinalIgnoreCase);
+
         if (KnownApps.TryGetValue(key, out var appInfo))
         {
-            foreach (var exe in appInfo.Exes)
-            {
-                var regPath = FindAppPathInRegistry(exe);
-                if (!string.IsNullOrWhiteSpace(regPath) && File.Exists(regPath))
-                {
-                    var bmp = ExtractWin32IconBgra(regPath);
-                    if (bmp is not null) return bmp;
-                }
-            }
-
             foreach (var rawFallback in appInfo.FallbackPaths)
             {
                 var expanded = Environment.ExpandEnvironmentVariables(rawFallback);
@@ -275,13 +269,40 @@ public static class AppIconResolverService
                     if (bmp is not null) return bmp;
                 }
             }
+
+            foreach (var exe in appInfo.Exes)
+            {
+                var regPath = FindAppPathInRegistry(exe);
+                if (!string.IsNullOrWhiteSpace(regPath) && File.Exists(regPath))
+                {
+                    if (isStandardFirefox && (regPath.Contains("Developer Edition", StringComparison.OrdinalIgnoreCase)
+                                           || regPath.Contains("Nightly", StringComparison.OrdinalIgnoreCase)))
+                        continue;
+
+                    var bmp = ExtractWin32IconBgra(regPath);
+                    if (bmp is not null) return bmp;
+                }
+            }
+
+            // Adobe suite fallback: check any installed Adobe app executable under Program Files\Adobe
+            if (key.StartsWith("Adobe", StringComparison.OrdinalIgnoreCase))
+            {
+                var adobeExe = FindFirstVendorExe("Adobe");
+                if (adobeExe is not null)
+                {
+                    var bmp = ExtractWin32IconBgra(adobeExe);
+                    if (bmp is not null) return bmp;
+                }
+            }
         }
 
-        // 3. Uninstall DisplayIcon matching category/app name
-        var uninstallIcon = FindDisplayIconInUninstallRegistry(key);
-        if (!string.IsNullOrWhiteSpace(uninstallIcon) && File.Exists(uninstallIcon))
+        // 3. Uninstall DisplayIcon matching category/app name (preserving ,iconIndex!)
+        var uninstallIcon = FindDisplayIconInUninstallRegistry(key, skipDevChannels: isStandardFirefox);
+        if (uninstallIcon is { } ui && File.Exists(ui.Path))
         {
-            var bmp = ExtractWin32IconBgra(uninstallIcon);
+            var bmp = ui.IconIndex != 0
+                ? ExtractDllResourceIconBgra(ui.Path, ui.IconIndex) ?? ExtractWin32IconBgra(ui.Path)
+                : ExtractWin32IconBgra(ui.Path);
             if (bmp is not null) return bmp;
         }
 
@@ -299,8 +320,8 @@ public static class AppIconResolverService
             }
         }
 
-        // 5. MSIX / Store PackageManager Logo URI (WhatsApp, Microsoft Store, Store Firefox, PowerToys, etc.)
-        var pkgLogo = TryFindPackageLogoUri(key);
+        // 5. MSIX / Store PackageManager Logo URI (only if file is actually readable; WindowsApps ACL failures fall through!)
+        var pkgLogo = TryFindPackageLogoUri(key, skipDevChannels: isStandardFirefox);
         if (pkgLogo is not null)
             return new ExtractedIconData(pkgLogo, 0, 0, null);
 
@@ -343,7 +364,40 @@ public static class AppIconResolverService
         return null;
     }
 
-    private static string? FindDisplayIconInUninstallRegistry(string appName)
+    private static string? FindFirstVendorExe(string vendorFolder)
+    {
+        string[] roots =
+        [
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86)
+        ];
+        foreach (var root in roots)
+        {
+            if (string.IsNullOrWhiteSpace(root)) continue;
+            var vendorDir = Path.Combine(root, vendorFolder);
+            if (!Directory.Exists(vendorDir)) continue;
+            try
+            {
+                foreach (var sub in Directory.EnumerateDirectories(vendorDir))
+                {
+                    foreach (var exe in Directory.EnumerateFiles(sub, "*.exe", SearchOption.TopDirectoryOnly))
+                    {
+                        var fn = Path.GetFileName(exe);
+                        if (fn.Contains("Uninst", StringComparison.OrdinalIgnoreCase)
+                         || fn.Contains("Crash", StringComparison.OrdinalIgnoreCase)
+                         || fn.Contains("Update", StringComparison.OrdinalIgnoreCase)
+                         || fn.Contains("Helper", StringComparison.OrdinalIgnoreCase))
+                            continue;
+                        return exe;
+                    }
+                }
+            }
+            catch { }
+        }
+        return null;
+    }
+
+    private static (string Path, int IconIndex)? FindDisplayIconInUninstallRegistry(string appName, bool skipDevChannels = false)
     {
         string[] paths =
         [
@@ -365,6 +419,10 @@ public static class AppIconResolverService
                         var displayName = key?.GetValue("DisplayName") as string;
                         if (string.IsNullOrWhiteSpace(displayName)) continue;
 
+                        if (skipDevChannels && (displayName.Contains("Developer Edition", StringComparison.OrdinalIgnoreCase)
+                                             || displayName.Contains("Nightly", StringComparison.OrdinalIgnoreCase)))
+                            continue;
+
                         if (!displayName.Equals(appName, StringComparison.OrdinalIgnoreCase) &&
                             !displayName.StartsWith(appName + " ", StringComparison.OrdinalIgnoreCase))
                             continue;
@@ -372,10 +430,20 @@ public static class AppIconResolverService
                         var iconRaw = key?.GetValue("DisplayIcon") as string;
                         if (string.IsNullOrWhiteSpace(iconRaw)) continue;
 
-                        var commaIdx = iconRaw.IndexOf(',');
-                        var cleanPath = (commaIdx >= 0 ? iconRaw[..commaIdx] : iconRaw).Trim().Trim('"');
+                        int iconIdx = 0;
+                        var commaIdx = iconRaw.LastIndexOf(',');
+                        string cleanPath;
+                        if (commaIdx > 0 && int.TryParse(iconRaw[(commaIdx + 1)..].Trim().Trim('"'), out var parsedIdx))
+                        {
+                            iconIdx = parsedIdx;
+                            cleanPath = iconRaw[..commaIdx].Trim().Trim('"');
+                        }
+                        else
+                        {
+                            cleanPath = iconRaw.Trim().Trim('"');
+                        }
                         cleanPath = Environment.ExpandEnvironmentVariables(cleanPath);
-                        if (File.Exists(cleanPath)) return cleanPath;
+                        if (File.Exists(cleanPath)) return (cleanPath, iconIdx);
                     }
                 }
                 catch { }
@@ -384,7 +452,7 @@ public static class AppIconResolverService
         return null;
     }
 
-    private static Uri? TryFindPackageLogoUri(string appName)
+    private static Uri? TryFindPackageLogoUri(string appName, bool skipDevChannels = false)
     {
         var needle = appName.Replace(" ", "", StringComparison.OrdinalIgnoreCase);
         foreach (var (displayName, idName, logo) in _msixPackageSnapshot.Value)
@@ -392,11 +460,32 @@ public static class AppIconResolverService
             var name = !string.IsNullOrWhiteSpace(displayName) ? displayName : idName;
             if (string.IsNullOrWhiteSpace(name)) continue;
 
+            if (skipDevChannels && (name.Contains("Developer", StringComparison.OrdinalIgnoreCase)
+                                 || name.Contains("Nightly", StringComparison.OrdinalIgnoreCase)
+                                 || idName.Contains("Nightly", StringComparison.OrdinalIgnoreCase)))
+                continue;
+
+            // Skip background helper packages (e.g. AdobeNotificationClient) that ship blank/broken logos
+            if (idName.Contains("Notification", StringComparison.OrdinalIgnoreCase)
+             || idName.Contains("Telemetry", StringComparison.OrdinalIgnoreCase)
+             || idName.Contains("Updater", StringComparison.OrdinalIgnoreCase))
+                continue;
+
             if (name.Equals(appName, StringComparison.OrdinalIgnoreCase) ||
                 idName.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
                 name.Replace(" ", "").Contains(needle, StringComparison.OrdinalIgnoreCase))
             {
-                return logo;
+                // Verify the logo file is actually readable before returning (prevents WindowsApps ACL
+                // errors from short-circuiting fallback extraction and leaving a monochrome glyph!).
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(logo.LocalPath) && File.Exists(logo.LocalPath))
+                    {
+                        using var fs = File.OpenRead(logo.LocalPath);
+                        if (fs.Length > 0) return logo;
+                    }
+                }
+                catch { }
             }
         }
         return null;
@@ -464,6 +553,9 @@ public static class AppIconResolverService
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern uint ExtractIconExW(string lpszFile, int nIconIndex, IntPtr[]? phiconLarge, IntPtr[]? phiconSmall, uint nIcons);
 
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern uint PrivateExtractIconsW(string szFileName, int nIconIndex, int cxIcon, int cyIcon, IntPtr[] phicon, uint[] piconid, uint nIcons, uint flags);
+
     [DllImport("user32.dll")]
     private static extern bool DestroyIcon(IntPtr hIcon);
 
@@ -487,6 +579,15 @@ public static class AppIconResolverService
 
     private static ExtractedIconData? ExtractDllResourceIconBgra(string dllPath, int iconIndexOrResId)
     {
+        var icons = new IntPtr[1];
+        var ids   = new uint[1];
+        uint count = PrivateExtractIconsW(dllPath, iconIndexOrResId, 48, 48, icons, ids, 1, 0);
+        if (count > 0 && icons[0] != IntPtr.Zero)
+        {
+            try { return HIconToBgra(icons[0]); }
+            finally { DestroyIcon(icons[0]); }
+        }
+
         var large = new IntPtr[1];
         uint extracted = ExtractIconExW(dllPath, iconIndexOrResId, large, null, 1);
         if (extracted == 0 || large[0] == IntPtr.Zero)
@@ -504,6 +605,16 @@ public static class AppIconResolverService
 
     private static ExtractedIconData? ExtractWin32IconBgra(string filePath)
     {
+        // Prefer crisp 48x48 HiDPI extraction before falling back to 32x32 SHGetFileInfoW
+        var icons = new IntPtr[1];
+        var ids   = new uint[1];
+        uint count = PrivateExtractIconsW(filePath, 0, 48, 48, icons, ids, 1, 0);
+        if (count > 0 && icons[0] != IntPtr.Zero)
+        {
+            try { return HIconToBgra(icons[0]); }
+            finally { DestroyIcon(icons[0]); }
+        }
+
         var shfi = new SHFILEINFO();
         var res = SHGetFileInfoW(filePath, 0, ref shfi, (uint)Marshal.SizeOf<SHFILEINFO>(), SHGFI_ICON | SHGFI_LARGEICON);
         if (res == IntPtr.Zero || shfi.hIcon == IntPtr.Zero)
