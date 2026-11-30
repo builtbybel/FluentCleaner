@@ -39,7 +39,9 @@ public static class SilentRunner
             .AsParallel()
             .AsOrdered()
             .Where(detection.IsInstalled)
-            .Where(e => settings.HasSavedCleanerSelection ? saved.Contains(e.Name) : e.Default)
+            .Where(e => settings.HasSavedCleanerSelection
+                ? saved.Contains(e.Name)
+                : (e.Default && !CategoryResolver.TryMapLangSecRef(e).Name.StartsWith("Dangerous ", StringComparison.OrdinalIgnoreCase)))
             .ToList();
 
         var log          = new StringBuilder();
