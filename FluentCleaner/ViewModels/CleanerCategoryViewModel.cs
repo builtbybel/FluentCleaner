@@ -125,14 +125,6 @@ public partial class CleanerCategoryViewModel : ObservableObject
         RefreshStats();
     }
 
-    [RelayCommand]
-    public async Task<CompactionSummary> CompactDatabasesAsync()
-    {
-        var targets = SqliteCompactorTargets.DiscoverExistingDatabases();
-        var service = new SqliteCompactorService();
-        return await service.CompactAllAsync(targets);
-    }
-
     public CleanerCategoryViewModel(
         string name,
         string macroGroup = "Apps",

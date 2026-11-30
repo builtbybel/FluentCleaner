@@ -74,9 +74,19 @@ public sealed partial class NewCleanerDialog : ContentDialog
 
         generateBtn.IsEnabled = false;
         generateBtn.Content   = ResourceService.Get("DlgNewCleanerGenerating");
-        contentBox.Text       = await AiExplainer.GenerateEntryAsync(desc);
-        generateBtn.IsEnabled = true;
-        generateBtn.Content   = ResourceService.Get("DlgNewCleanerGenerateBtn");
+        try
+        {
+            contentBox.Text = await AiExplainer.GenerateEntryAsync(desc);
+        }
+        catch (Exception ex)
+        {
+            contentBox.Text = $"; Generation failed: {ex.Message}";
+        }
+        finally
+        {
+            generateBtn.IsEnabled = true;
+            generateBtn.Content   = ResourceService.Get("DlgNewCleanerGenerateBtn");
+        }
     }
 
     // --- Templates -------------------------------------------------------

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="ff_globe" cx="62%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#9059FF"/>
+      <stop offset="55%" stop-color="#5B3FD6"/>
+      <stop offset="100%" stop-color="#2B1A78"/>
+    </radialGradient>
+    <linearGradient id="ff_tail" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFF44F"/>
+      <stop offset="45%" stop-color="#FF980E"/>
+      <stop offset="100%" stop-color="#FF298A"/>
+    </linearGradient>
+    <linearGradient id="ff_wrap" x1="80%" y1="20%" x2="20%" y2="90%">
+      <stop offset="0%" stop-color="#FFBD4F"/>
+      <stop offset="55%" stop-color="#FF5500"/>
+      <stop offset="100%" stop-color="#D92215"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="16" fill="url(#ff_globe)"/>
+  <path d="M40.5 16.5C38.2 11.4 33.4 8 28 7.4c3.4 2.2 4.8 5.2 4.2 8.2-1.8-2.2-4.8-3.2-7.8-2.6 2.8 1.5 4.2 3.8 4.2 6.4 0 4.6-3.7 8.4-8.4 8.4-3.7 0-6.8-2.3-8-5.6-.8-2.4-.2-5.4 1.8-7.4-3.8 1.2-6.5 4.6-7.2 8.8-1 6.4 2.4 13.4 9.2 16.8 9.2 4.6 20.6.8 25.1-8.4 2.4-4.8 2.2-10.5-.6-15.1z" fill="url(#ff_tail)"/>
+  <path d="M16.2 11.2c-5.4 3.4-9 9.5-8.4 16.2.8 9.2 9 16 18.2 15.2 7.2-.6 13-5.6 14.8-12.2-3.4 4.8-9.2 7.2-15.2 6.2-7.4-1.2-12.6-7.6-12-14.8.3-3.6 1.8-6.8 4.4-9.1l-1.8-1.5z" fill="url(#ff_wrap)" opacity="0.92"/>
+  <path d="M17.5 14.2c1.2-2.2 3.4-3.6 5.6-3.8-1.4 1.6-1.8 3.6-.8 5.2 1.2 1.8 3.4 2.2 5.2 1.8-2.2 2.4-5.6 3-8.4 1.6-1.8-.9-2.6-2.8-1.6-4.8z" fill="#FFE900"/>
+</svg>

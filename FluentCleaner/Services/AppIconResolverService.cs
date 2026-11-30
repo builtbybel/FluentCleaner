@@ -83,6 +83,63 @@ public static class AppIconResolverService
         ["Windows Store"]           = ([], []),
     };
 
+    // Tier 2 Curated Bundled SVG Icon Repository (WinUI 3 SvgImageSource — crisp HiDPI, frameless, works even when app is uninstalled!)
+    private static readonly Dictionary<string, string> BundledSvgIcons = new(StringComparer.OrdinalIgnoreCase)
+    {
+        // Browsers
+        ["Firefox"]              = "ms-appx:///Assets/AppIcons/firefox.svg",
+        ["Mozilla Firefox"]      = "ms-appx:///Assets/AppIcons/firefox.svg",
+        ["Microsoft Edge"]       = "ms-appx:///Assets/AppIcons/edge.svg",
+        ["Edge"]                 = "ms-appx:///Assets/AppIcons/edge.svg",
+        ["Edge Chromium"]        = "ms-appx:///Assets/AppIcons/edge.svg",
+        ["Google Chrome"]        = "ms-appx:///Assets/AppIcons/chrome.svg",
+        ["Chrome"]               = "ms-appx:///Assets/AppIcons/chrome.svg",
+        ["Brave"]                = "ms-appx:///Assets/AppIcons/brave.svg",
+        ["Opera"]                = "ms-appx:///Assets/AppIcons/opera.svg",
+        ["Opera GX"]             = "ms-appx:///Assets/AppIcons/opera.svg",
+        ["Vivaldi"]              = "ms-appx:///Assets/AppIcons/vivaldi.svg",
+        ["Internet Explorer"]    = "ms-appx:///Assets/AppIcons/internet-explorer.svg",
+        // Popular Apps
+        ["Adobe"]                = "ms-appx:///Assets/AppIcons/adobe.svg",
+        ["Adobe Acrobat"]        = "ms-appx:///Assets/AppIcons/adobe.svg",
+        ["Adobe Reader"]         = "ms-appx:///Assets/AppIcons/adobe.svg",
+        ["Microsoft PowerToys"]  = "ms-appx:///Assets/AppIcons/powertoys.svg",
+        ["PowerToys"]            = "ms-appx:///Assets/AppIcons/powertoys.svg",
+        ["Microsoft OneDrive"]   = "ms-appx:///Assets/AppIcons/onedrive.svg",
+        ["OneDrive"]             = "ms-appx:///Assets/AppIcons/onedrive.svg",
+        ["Spotify"]              = "ms-appx:///Assets/AppIcons/spotify.svg",
+        ["Discord"]              = "ms-appx:///Assets/AppIcons/discord.svg",
+        ["VS Code"]              = "ms-appx:///Assets/AppIcons/vscode.svg",
+        ["Visual Studio Code"]   = "ms-appx:///Assets/AppIcons/vscode.svg",
+        ["Steam"]                = "ms-appx:///Assets/AppIcons/steam.svg",
+        ["VLC"]                  = "ms-appx:///Assets/AppIcons/vlc.svg",
+        ["VLC Media Player"]     = "ms-appx:///Assets/AppIcons/vlc.svg",
+        ["Docker"]               = "ms-appx:///Assets/AppIcons/docker.svg",
+        ["Docker Desktop"]       = "ms-appx:///Assets/AppIcons/docker.svg",
+        ["Telegram"]             = "ms-appx:///Assets/AppIcons/telegram.svg",
+        ["WhatsApp"]             = "ms-appx:///Assets/AppIcons/whatsapp.svg",
+        ["Slack"]                = "ms-appx:///Assets/AppIcons/slack.svg",
+        ["Zoom"]                 = "ms-appx:///Assets/AppIcons/zoom.svg",
+        ["NVIDIA"]               = "ms-appx:///Assets/AppIcons/nvidia.svg",
+        ["7-Zip"]                = "ms-appx:///Assets/AppIcons/7zip.svg",
+        ["Notepad++"]            = "ms-appx:///Assets/AppIcons/notepadpp.svg",
+        ["Microsoft Store"]      = "ms-appx:///Assets/AppIcons/store.svg",
+        ["Windows Store"]        = "ms-appx:///Assets/AppIcons/store.svg",
+        // Cohesive Fluent Non-App Categories (replaces Games yellow folder & generic DLL icons)
+        ["Games"]                = "ms-appx:///Assets/AppIcons/games.svg",
+        ["Applications"]         = "ms-appx:///Assets/AppIcons/applications.svg",
+        ["Other Applications"]   = "ms-appx:///Assets/AppIcons/applications.svg",
+        ["Developer Tools"]      = "ms-appx:///Assets/AppIcons/developer-tools.svg",
+        ["Developer & AI"]       = "ms-appx:///Assets/AppIcons/developer-tools.svg",
+        ["Command Palette"]      = "ms-appx:///Assets/AppIcons/developer-tools.svg",
+        ["Multimedia"]           = "ms-appx:///Assets/AppIcons/multimedia.svg",
+        ["Internet"]             = "ms-appx:///Assets/AppIcons/internet.svg",
+        ["Utilities"]            = "ms-appx:///Assets/AppIcons/utilities.svg",
+        ["Windows"]              = "ms-appx:///Assets/AppIcons/windows.svg",
+        ["Language Files"]       = "ms-appx:///Assets/AppIcons/language-files.svg",
+        ["Long"]                 = "ms-appx:///Assets/AppIcons/long.svg",
+    };
+
     // UI-thread cache: normalized category key -> ImageSource (preferring native extracted icons)
     private static readonly ConcurrentDictionary<string, ImageSource> _nativeIconCache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly ConcurrentDictionary<string, ImageSource> _bundledIconCache = new(StringComparer.OrdinalIgnoreCase);
@@ -200,11 +257,22 @@ public static class AppIconResolverService
                 ImageSource? source = null;
                 if (extracted.LogoUri is not null)
                 {
-                    source = new BitmapImage(extracted.LogoUri)
+                    if (extracted.LogoUri.AbsolutePath.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
                     {
-                        DecodePixelWidth  = 48,
-                        DecodePixelHeight = 48
-                    };
+                        source = new SvgImageSource(extracted.LogoUri)
+                        {
+                            RasterizePixelWidth  = 48,
+                            RasterizePixelHeight = 48
+                        };
+                    }
+                    else
+                    {
+                        source = new BitmapImage(extracted.LogoUri)
+                        {
+                            DecodePixelWidth  = 48,
+                            DecodePixelHeight = 48
+                        };
+                    }
                 }
                 else if (extracted.BgraPixels is not null && extracted.Width > 0 && extracted.Height > 0)
                 {
@@ -239,9 +307,13 @@ public static class AppIconResolverService
 
     private static ExtractedIconData? ExtractIconDataBackground(string key, IReadOnlyList<CleanerEntry> entries)
     {
-        // 1. Non-app categories -> extract genuine native multi-color Windows 11 system icon from System32 DLLs
+        // 1. Non-app categories -> prefer crisp cohesive bundled Fluent SVG (fixes Games yellow folder),
+        //    falling back to native Windows 11 System32 DLL icons if unavailable.
         if (NativeSystemIcons.TryGetValue(key, out var sysCandidates))
         {
+            if (BundledSvgIcons.TryGetValue(key, out var catSvg))
+                return new ExtractedIconData(new Uri(catSvg), 0, 0, null);
+
             var sysDir = Environment.SystemDirectory;
             foreach (var (dll, resId) in sysCandidates)
             {
@@ -325,7 +397,25 @@ public static class AppIconResolverService
         if (pkgLogo is not null)
             return new ExtractedIconData(pkgLogo, 0, 0, null);
 
-        // 6. Native Windows 11 multi-color fallback for leftover/uninstalled apps (never a crude synthetic PNG!)
+        // 5b. Firefox secondary fallback: if standard Release wasn't installed, allow Developer Edition / Nightly before falling back to bundled SVG
+        if (isStandardFirefox)
+        {
+            foreach (var devPath in new[] { @"%ProgramFiles%\Firefox Developer Edition\firefox.exe", @"%ProgramFiles%\Firefox Nightly\firefox.exe" })
+            {
+                var expanded = Environment.ExpandEnvironmentVariables(devPath);
+                if (File.Exists(expanded))
+                {
+                    var bmp = ExtractWin32IconBgra(expanded);
+                    if (bmp is not null) return bmp;
+                }
+            }
+        }
+
+        // 5c. Tier 2: Curated bundled SVG icon repository (works even when app is uninstalled and only leftover cache exists!)
+        if (BundledSvgIcons.TryGetValue(key, out var appSvg))
+            return new ExtractedIconData(new Uri(appSvg), 0, 0, null);
+
+        // 6. Tier 3: Native Windows 11 multi-color fallback for obscure/uninstalled apps not in the SVG repository
         var sysDirFallback = Environment.SystemDirectory;
         bool isBrowser = key.Contains("Firefox", StringComparison.OrdinalIgnoreCase)
                       || key.Contains("Chrome", StringComparison.OrdinalIgnoreCase)
