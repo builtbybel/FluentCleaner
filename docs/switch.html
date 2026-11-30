@@ -122,7 +122,7 @@
     <h1>Still on CCleaner?<br><span>Here's the one that doesn't nag.</span></h1>
     <p>I built FluentCleaner because I wanted a cleaner I'd actually trust on my own PC.
        Same junk gone, browser caches, temp files, logs, all of it. No price, no ads, no "upgrade now",
-       nothing phoning home. Code's on GitHub if you want to check.</p>
+       and it only goes online when you click something. Code's on GitHub if you want to check.</p>
     <div class="cta">
       <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download FluentCleaner</a>
       <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic for older PCs · 2 MB</a>
@@ -134,9 +134,9 @@
   <p class="lead">CCleaner cleans fine. It's everything around it.</p>
   <div class="grid">
     <div class="card">
-      <h3>That 2017 thing</h3>
-      <p>An official CCleaner build, 5.33, shipped with malware inside. Not a fake download, the real one.
-         Hard to forget. FluentCleaner is open source, you can see what it deletes before it does.</p>
+      <h3>You can read it</h3>
+      <p>Every rule is plain text, the code is on GitHub. Right-click any entry, Show source, and you see
+         exactly what it's about to delete. Before it does.</p>
     </div>
     <div class="card">
       <h3>The Pro reminders</h3>
@@ -160,9 +160,9 @@
       <tbody>
         <tr><th>Price</th><td class="us yes">Free. All of it</td><td>Free, plus a paid Professional</td></tr>
         <tr><th>Ads &amp; upgrade popups</th><td class="us yes">None</td><td>Upgrade prompts in Free</td></tr>
-        <tr><th>Tracking</th><td class="us yes">None. No account, no analytics</td><td>Collects usage data, you can turn parts of it off</td></tr>
+        <tr><th>Tracking</th><td class="us yes">None. No account, no analytics. Online only when you click (<a href="privacy.html">what exactly</a>)</td><td>Collects usage data, you can turn parts of it off</td></tr>
         <tr><th>Source code</th><td class="us yes">Open, on GitHub</td><td class="no">Closed</td></tr>
-        <tr><th>Cleaning rules</th><td class="us">4,100+ from Winapp2, built in, one click to update</td><td>Own rules, Winapp2 if you add it yourself</td></tr>
+        <tr><th>Cleaning rules</th><td class="us">4,100+ from Winapp2, built in, one click to update</td><td>Own rules. Version 7 stopped loading winapp2.ini, it now needs a <a href="https://github.com/MoscaDotTo/Winapp2#ccleaner-7">patcher</a>, again after every update</td></tr>
         <tr><th>Windows.old &amp; update leftovers</th><td class="us">Asks Windows' own Disk Cleanup handlers. Same numbers as Settings &gt; Storage, to the KB</td><td>Own engine</td></tr>
         <tr><th>Portable</th><td class="us yes">Yes, just unzip</td><td>Portable build available</td></tr>
         <tr><th>Old or locked-down PCs</th><td class="us yes">Classic edition, 2 MB, only needs .NET 4.8</td><td>Same app everywhere</td></tr>
@@ -172,6 +172,16 @@
   </div>
 
   <h2>Stuff people ask me</h2>
+  <details>
+    <summary>Why build another cleaner at all?</summary>
+    <p>Honestly? I've been at this as long as CCleaner 😄 My very first tool was Xleaner, a cleaner
+       written in VB6, back in 2004. The same year CCleaner showed up, still called Crap Cleaner back then.
+       FluentCleaner is basically me coming back to where it all started.
+       Then in 2017 an official CCleaner build (5.33) shipped with malware inside
+       (<a href="https://blog.talosintelligence.com/avast-distributes-malware/">Cisco Talos wrote it up</a>).
+       That's long fixed. But it stuck with me that a cleaner has the keys to your whole PC, and you can't
+       look inside. So I built one you can.</p>
+  </details>
   <details>
     <summary>Will it kill my passwords or log me out everywhere?</summary>
     <p>Only if you tell it to. Rules that cost you logins, site permissions or sync are off by default,
@@ -183,7 +193,7 @@
   </details>
   <details>
     <summary>Free, really? Where's the catch?</summary>
-    <p>There isn't one. No paid version, no ads, no data. If it saved you a few GB and you're in the mood,
+    <p>There isn't one. No paid version, no ads, nothing collected. If it saved you a few GB and you're in the mood,
        there's a <a href="https://ko-fi.com/builtbybel">coffee button</a>. That's the whole business model.</p>
   </details>
   <details>
