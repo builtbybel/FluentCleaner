@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName": "Български",
     "Handoff_Title": "FluentCleaner Handoff",
     "Handoff_Received": "Handoff: проверени са {0} записа с помощта на локалните сигнатури. Нищо не е почистено.",
@@ -42,7 +42,6 @@
     "Options_SubtitleHandoff": "Анализиране на избрани елементи от Inspector и съвместими инструменти",
     "Options_TitleAbout": "Относно",
     "Handoff_Description": "FluentCleaner Handoff позволява на Inspector и съвместими инструменти да предават избрани елементи за почистване към Classic. Имената се сравняват с локалните бази данни и се анализират на този компютър.",
-    "Handoff_OpenInspector": "Open FluentCleaner Inspector →",
     "Handoff_AnalyzeFile": "Анализиране на Handoff файл...",
     "Handoff_Temporary": "Изборът от Handoff се използва само за този анализ. Запазеният избор на Cleaner не се променя и нищо не се почиства автоматично.",
     "Handoff_DeveloperTitle": "За инструменти и скриптове",
