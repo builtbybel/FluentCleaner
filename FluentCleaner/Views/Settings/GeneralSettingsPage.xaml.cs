@@ -31,30 +31,26 @@ public sealed partial class GeneralSettingsPage : Page
     {
         if (!_pageReady || ViewModel.IsRefreshing) return;
 
-        try
+        // Only one ContentDialog at a time; the choice is saved either way.
+        if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(XamlRoot)
+                .Any(p => p.Child is ContentDialog)) return;
+
+        var result = await new ContentDialog
         {
-            // Only one ContentDialog at a time; the choice is saved either way.
-            if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(XamlRoot)
-                    .Any(p => p.Child is ContentDialog)) return;
+            XamlRoot          = XamlRoot,
+            RequestedTheme    = ActualTheme,
+            Title             = ResourceService.Get("DlgRestartTitle"),
+            Content           = ResourceService.Get("DlgRestartMessage"),
+            PrimaryButtonText = ResourceService.Get("DlgRestartNow"),
+            CloseButtonText   = ResourceService.Get("DlgRestartLater"),
+            DefaultButton     = ContentDialogButton.Primary
+        }.ShowAsync();
 
-            var result = await new ContentDialog
-            {
-                XamlRoot          = XamlRoot,
-                RequestedTheme    = ActualTheme,
-                Title             = ResourceService.Get("DlgRestartTitle"),
-                Content           = ResourceService.Get("DlgRestartMessage"),
-                PrimaryButtonText = ResourceService.Get("DlgRestartNow"),
-                CloseButtonText   = ResourceService.Get("DlgRestartLater"),
-                DefaultButton     = ContentDialogButton.Primary
-            }.ShowAsync();
-
-            if (result == ContentDialogResult.Primary)
-            {
-                Process.Start(AppPaths.ExePath!);
-                Application.Current.Exit();
-            }
+        if (result == ContentDialogResult.Primary)
+        {
+            Process.Start(AppPaths.ExePath!);
+            Application.Current.Exit();
         }
-        catch { }
     }
 
     private async void BrowseButton_Click(object sender, RoutedEventArgs e)
@@ -69,5 +65,12 @@ public sealed partial class GeneralSettingsPage : Page
                 ViewModel.CustomPath = file.Path;
         }
         catch { }
+    }
+
+    private void OpenSettingsFolder_Click(object sender, RoutedEventArgs e)
+    {
+        var dir = Path.GetDirectoryName(AppSettings.ActiveSettingsPath);
+        if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return;
+        using var _ = Process.Start(new ProcessStartInfo("explorer.exe", $"\"{dir}\"") { UseShellExecute = true });
     }
 }
