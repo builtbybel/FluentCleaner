@@ -1,19 +1,19 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]
 
-> [!CAUTION]
-> ## ⚠️ Beware of Fake FluentCleaner Websites
->
-> **FluentCleaner has no affiliation with `fluentcleaner.org`**
->
-> The **only official source** for FluentCleaner is **this GitHub repository**. I do not own, operate, or endorse that website or any other third-party download site.
->
-> **For your safety, only download FluentCleaner from the official releases published here on GitHub.**
->
-> A polished website doesn't make it official, **always verify the source. 🛡️**
+> [!TIP]
+> **still on CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
+> why people come over, side by side, no marketing math.
+
+> [!WARNING]
+> **fake download sites exist.** the only official places are this repo ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) and winget. anything else, no matter how polished (looking at you, old fluentcleaner.org), isn't me. 🛡️
 ---
 
 # FluentCleaner
 ### modern, transparent, no spyware, no scareware, no dark patterns, no upsell garbage, no fake registry magic
+
+<a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
+&nbsp;
+<a href="https://github.com/builtbybel/FluentCleaner/releases/latest"><img src="https://img.shields.io/badge/or_grab_the_ZIP-GitHub-1b1a1f?style=for-the-badge&logo=github" height="56" alt="Download ZIP from GitHub" /></a>
 
 
 <img width="1536" height="1024" alt="FluentCleaner" src="FluentCleaner/Assets/Banner.png" />
@@ -60,6 +60,14 @@ FluentCleaner comes in two flavors. Same cleaning engine and winapp2.ini parser 
 | Download | [⬇ Latest](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) | [⬇ Latest](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · [more info](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0) |
 
 **Not sure which one to grab?** If you want the modern look and don't mind installing the Windows App SDK once, go with the main version. If you want something tiny, portable, and framework-dependent (or you're on an older/locked-down machine), grab Classic.
+
+### Get it from the Microsoft Store
+
+The modern edition is in the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T) too. one click, Windows keeps it updated, no runtime to install by hand.
+
+two things are different from the ZIP, both because of how Store apps work:
+- it never asks for admin rights by itself. for Windows.old and the other system stuff, right-click it > **Run as administrator**
+- Windows Update Cleanup isn't there. Windows won't let Store apps talk to the component store, it just spins for 2 minutes and finds nothing. ZIP only
 
 ### Install with WinGet
 

@@ -1,14 +1,11 @@
-using System.Collections.Specialized;
+﻿using System.Collections.Specialized;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
-using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
 namespace FluentCleaner.Views;
@@ -19,24 +16,19 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     public CleanerPageViewModel ViewModel { get; } = new();
 
     private bool _loaded;
-    private bool _isDraggingSplitter;
-    private double _dragStartPointerX;
-    private double _dragStartColumnWidth;
+    private bool _sortByName;
     private bool _sortDescending = true;
 
     public CleanerPage()
     {
         InitializeComponent();
 
-        // Restore remembered pane width from settings
-        var savedWidth = AppSettings.Instance.CleanerPaneWidth;
-        if (savedWidth >= 180 && savedWidth <= 650)
-            LeftPaneColumn.Width = new GridLength(savedWidth);
-
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
 
         UpdateStatusBar();
+
+        // On Loaded, not in the ctor: measured 20 ms faster. The catalogue is preloaded at launch.
         Loaded += async (_, _) =>
         {
             if (_loaded) return;
@@ -71,7 +63,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         UpdateNotice.IsOpen = false;
         await AppLinks.OpenAsync(AppLinks.LatestRelease);
     }
-
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
@@ -108,7 +99,17 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     // --- Status bar ----------------------------------------------------------
 
-    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e) => UpdateStatusBar();
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        // a new scan sorts biggest first again, so the arrow goes back to Size
+        if (e.PropertyName == nameof(ViewModel.IsBusy) && ViewModel.IsBusy)
+        {
+            _sortByName = false;
+            _sortDescending = true;
+            ShowSortGlyph();
+        }
+        UpdateStatusBar();
+    }
 
     private void OnCategoriesChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
 
@@ -127,7 +128,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     // Offered in the run header after a clean that skipped files (OfferElevation).
     private void RestartElevated_Click(object sender, RoutedEventArgs e)
     {
-        var exe = Environment.ProcessPath;
+        var exe = AppPaths.ExePath;
         if (string.IsNullOrEmpty(exe)) return;
 
         try
@@ -145,32 +146,33 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     // --- Sorting -------------------------------------------------------------
 
-    private void SortBySize_Click(object sender, RoutedEventArgs e)
+    private void SortBySize_Click(object sender, RoutedEventArgs e) => Sort(byName: false);
+    private void SortByName_Click(object sender, RoutedEventArgs e) => Sort(byName: true);
+
+    // same column again flips the order, a new column starts with biggest first or A-Z, like Explorer
+    private void Sort(bool byName)
     {
-        _sortDescending = !_sortDescending;
-        SortGlyph.Glyph = _sortDescending ? "" : "";
-        ViewModel.SortResultLinesBySize(_sortDescending);
+        _sortDescending = byName == _sortByName ? !_sortDescending : !byName;
+        _sortByName = byName;
+        ViewModel.SortResultLines(_sortByName, _sortDescending);
+        ShowSortGlyph();
     }
 
-    private void SortByName_Click(object sender, RoutedEventArgs e)
+    // arrow only on the column that sorts, down = descending
+    private void ShowSortGlyph()
     {
-        var sorted = ViewModel.ResultLines
-            .OrderBy(l => l.AppName, StringComparer.CurrentCultureIgnoreCase)
-            .ToList();
-
-        for (int i = 0; i < sorted.Count; i++)
-        {
-            int from = ViewModel.ResultLines.IndexOf(sorted[i]);
-            if (from != i) ViewModel.ResultLines.Move(from, i);
-        }
+        NameSortGlyph.Glyph = SizeSortGlyph.Glyph = _sortDescending ? "" : "";
+        NameSortGlyph.Visibility = _sortByName ? Visibility.Visible : Visibility.Collapsed;
+        SizeSortGlyph.Visibility = _sortByName ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // --- List interaction ----------------------------------------------------
 
     private void ResultsListView_ItemClick(object sender, ItemClickEventArgs e)
     {
+        // click the open one again = close the panel
         if (e.ClickedItem is ScanResultLine line && line.Result is not null)
-            ViewModel.SelectedResultLine = line;
+            ViewModel.SelectedResultLine = line == ViewModel.SelectedResultLine ? null : line;
     }
 
     private void DetailList_ItemClick(object sender, ItemClickEventArgs e)
@@ -205,6 +207,16 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         if (string.IsNullOrEmpty(dir)) return;
 
         AddGlobalExclusion($"PATH|{dir}", ResourceService.Fmt("St_ExcludedFolder", dir));
+    }
+
+    // "HKCU\Software\X → Value" excludes the key, value lines included
+    private void ExcludeRegKey_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuFlyoutItem { Tag: string path } || !path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+
+        var arrow = path.IndexOf(" → ", StringComparison.Ordinal);
+        var key = arrow >= 0 ? path[..arrow] : path;
+        AddGlobalExclusion($"REG|{key}", ResourceService.Fmt("St_ExcludedFolder", key));
     }
 
     private void AddGlobalExclusion(string rule, string status)
@@ -366,84 +378,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
-
-    // --- Interactive Pane Splitter --------------------------------------------
-
-    private void PaneSplitter_PointerEntered(object sender, PointerRoutedEventArgs e)
-    {
-        ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.SizeWestEast);
-        if (!_isDraggingSplitter && Application.Current.Resources.TryGetValue("AccentFillColorDefaultBrush", out var brush))
-            PaneSplitterLine.Fill = (Brush)brush;
-    }
-
-    private void PaneSplitter_PointerExited(object sender, PointerRoutedEventArgs e)
-    {
-        if (!_isDraggingSplitter)
-        {
-            ProtectedCursor = null;
-            if (Application.Current.Resources.TryGetValue("DividerStrokeColorDefaultBrush", out var brush))
-                PaneSplitterLine.Fill = (Brush)brush;
-        }
-    }
-
-    private void PaneSplitter_PointerPressed(object sender, PointerRoutedEventArgs e)
-    {
-        if (!e.GetCurrentPoint(PaneSplitter).Properties.IsLeftButtonPressed) return;
-
-        _isDraggingSplitter = true;
-        PaneSplitter.CapturePointer(e.Pointer);
-        _dragStartPointerX = e.GetCurrentPoint(this).Position.X;
-        _dragStartColumnWidth = LeftPaneColumn.ActualWidth;
-
-        if (Application.Current.Resources.TryGetValue("AccentFillColorDefaultBrush", out var brush))
-            PaneSplitterLine.Fill = (Brush)brush;
-
-        e.Handled = true;
-    }
-
-    private void PaneSplitter_PointerMoved(object sender, PointerRoutedEventArgs e)
-    {
-        if (!_isDraggingSplitter) return;
-
-        var currentX = e.GetCurrentPoint(this).Position.X;
-        var delta = currentX - _dragStartPointerX;
-        var maxAllowed = Math.Max(250, ActualWidth - 320);
-        var targetWidth = Math.Clamp(_dragStartColumnWidth + delta, 180, Math.Min(650, maxAllowed));
-
-        LeftPaneColumn.Width = new GridLength(targetWidth);
-        e.Handled = true;
-    }
-
-    private void PaneSplitter_PointerReleased(object sender, PointerRoutedEventArgs e)
-    {
-        EndSplitterDrag(e);
-    }
-
-    private void PaneSplitter_PointerCaptureLost(object sender, PointerRoutedEventArgs e)
-    {
-        EndSplitterDrag(e);
-    }
-
-    private void EndSplitterDrag(PointerRoutedEventArgs e)
-    {
-        if (!_isDraggingSplitter) return;
-
-        _isDraggingSplitter = false;
-        try { PaneSplitter.ReleasePointerCapture(e.Pointer); } catch { }
-
-        ProtectedCursor = null;
-        if (Application.Current.Resources.TryGetValue("DividerStrokeColorDefaultBrush", out var brush))
-            PaneSplitterLine.Fill = (Brush)brush;
-
-        // Persist new pane width to settings
-        var newWidth = LeftPaneColumn.ActualWidth;
-        if (newWidth >= 180)
-        {
-            AppSettings.Instance.CleanerPaneWidth = newWidth;
-            AppSettings.Instance.Save();
-        }
-        e.Handled = true;
-    }
 }
 
 /// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
@@ -451,22 +385,6 @@ public partial class BoolToChevronConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language) =>
         ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
-
-    public object ConvertBack(object value, Type targetType, object parameter, string language) =>
-        throw new NotImplementedException();
-}
-
-/// <summary>Type column in the detail list.</summary>
-public partial class PathKindConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, string language)
-    {
-        if (value is not string s || string.IsNullOrWhiteSpace(s)) return "";
-        if (s.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return "Registry";
-
-        var ext = Path.GetExtension(s);
-        return string.IsNullOrEmpty(ext) ? "File" : ext.TrimStart('.').ToUpperInvariant();
-    }
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
         throw new NotImplementedException();
