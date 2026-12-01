@@ -36,9 +36,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         if (savedWidth >= 240 && savedWidth <= 650)
             LeftPaneColumn.Width = new GridLength(savedWidth);
 
-        var savedWidth = AppSettings.Instance.CleanerPaneWidth;
-        if (savedWidth >= 240 && savedWidth <= 650)
-            LeftPaneColumn.Width = new GridLength(savedWidth);
+        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
 
         UpdateStatusBar();
         Loaded += async (_, _) =>
@@ -678,7 +677,11 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
     }
 }
 
-    // --- Row Hover Accent -----------------------------------------------------
+/// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
+public partial class BoolToChevronConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language) =>
+        ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
         throw new NotImplementedException();
