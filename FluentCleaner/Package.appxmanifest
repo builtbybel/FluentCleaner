@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Store package only (dotnet publish -p:StoreBuild=true). The ZIP build never reads this file.
+     Identity Name and Publisher come from Partner Center > Product identity; the Store rejects anything else.
+     Version: four parts, the last one must stay 0 for the Store. Keep it in step with the csproj. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap5 rescap">
+
+  <Identity
+    Name="36220Builtbybel.FluentCleaner"
+    Publisher="CN=F13E031E-96EC-4477-B06B-C12218AAE0DC"
+    Version="26.11.126.0" />
+
+  <Properties>
+    <DisplayName>FluentCleaner</DisplayName>
+    <PublisherDisplayName>Builtbybel</PublisherDisplayName>
+    <Logo>Assets\Store\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="FluentCleaner"
+        Description="Free Windows cleaner, no ads, no upsell."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Store\Square150x150Logo.png"
+        Square44x44Logo="Assets\Store\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Store\Wide310x150Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!-- fixed path for restart, "run as admin" and the scheduler (AppPaths.ExePath) -->
+        <uap5:Extension Category="windows.appExecutionAlias"
+                        Executable="FCleaner.exe"
+                        EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias>
+            <uap5:ExecutionAlias Alias="fluentcleaner.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <!-- "Restart as administrator" after a clean that skipped files -->
+    <rescap:Capability Name="allowElevation" />
+  </Capabilities>
+</Package>

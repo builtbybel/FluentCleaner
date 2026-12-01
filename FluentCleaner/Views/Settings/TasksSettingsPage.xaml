@@ -1,0 +1,54 @@
+<Page
+    x:Class="FluentCleaner.Views.Settings.TasksSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Enabled"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,0,32,32" Spacing="8">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock x:Name="PostCleanLabel" x:Uid="SectionPostClean" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="LblPostCleanDesc"
+                               FontSize="12" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <ToggleSwitch Grid.Column="1"
+                              IsOn="{x:Bind ViewModel.PostCleanEnabled, Mode=TwoWay}"
+                              AutomationProperties.LabeledBy="{x:Bind PostCleanLabel}"
+                              OnContent=""
+                              OffContent=""
+                              MinWidth="0"
+                              Margin="12,0,-8,0"
+                              VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- One command per line. -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <TextBox Text="{x:Bind ViewModel.PostCleanCommands, Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         MinHeight="116"
+                         IsEnabled="{x:Bind ViewModel.PostCleanEnabled, Mode=OneWay}"
+                         AutomationProperties.LabeledBy="{x:Bind PostCleanLabel}"
+                         TextWrapping="NoWrap"
+                         BorderThickness="0"
+                         Padding="12"
+                         PlaceholderText="cleanmgr.exe /sageset:1&#x0a;cleanmgr.exe /sagerun:1&#x0a;start &quot;&quot; ms-settings:storagesense&#x0a;taskkill /f /im explorer.exe &amp; start explorer.exe" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

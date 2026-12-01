@@ -28,6 +28,8 @@ public class CleaningService
        inflate the reported size for no reason. */
     private ScanResult Analyze(CleanerEntry entry, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (entry.VolumeCache is not null) return WinSysCleaner.Analyze(entry, token);
+
         var result = new ScanResult { Entry = entry };
         var fileExclusions = BuildFileExclusions(entry);
         var registryExclusions = BuildRegistryExclusions(entry);
@@ -170,9 +172,10 @@ public class CleaningService
      Also returns the count of successfully deleted items and the total bytes freed.*/
     private (int count, long bytes) Clean(ScanResult result, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (result.Entry.VolumeCache is not null) return WinSysCleaner.Clean(result, progress, token);
+
         int count = 0;
         long bytes = 0;
-        bool shellRefreshNeeded = ShellNotification.ShouldNotify(result);
         var registryExclusions = BuildRegistryExclusions(result.Entry);
 
         foreach (var file in result.FilesToDelete)
@@ -197,15 +200,13 @@ public class CleaningService
                 }
 
                 var size = new FileInfo(file).Length;
+                // read-only (Go module cache, git objects) would throw, del /f does the same
+                if (File.GetAttributes(file).HasFlag(FileAttributes.ReadOnly))
+                    File.SetAttributes(file, FileAttributes.Normal);
                 File.Delete(file);
                 count++;
                 bytes += size;
                 progress?.Report(ResourceService.Fmt("Prog_Deleted", file));
-
-                if (!shellRefreshNeeded && ShellNotification.IsShellCacheFile(file))
-                {
-                    shellRefreshNeeded = true;
-                }
             }
             catch { } //in use or already gone; skip silently
         }
@@ -218,10 +219,6 @@ public class CleaningService
                 {
                     count++;
                     progress?.Report(ResourceService.Fmt("Prog_Registry", regItem));
-                    if (!shellRefreshNeeded && ShellNotification.IsShellRegistryKey(regItem.KeyPath))
-                    {
-                        shellRefreshNeeded = true;
-                    }
                 }
             }
             catch { }
@@ -235,14 +232,6 @@ public class CleaningService
         // Recycle Bin only: desktop icon stayed full after cleaning until you opened it, so tell Explorer
         if (result.FilesToDelete.Any(f => f.Contains(@"\$Recycle.Bin\", StringComparison.OrdinalIgnoreCase)))
             SHUpdateRecycleBinIcon();
-
-        // Windows Shell live notification hook (BleachBit WinShellChangeNotify)
-        // Flushes and refreshes Explorer icon and thumbnail caches without restart
-        if (shellRefreshNeeded)
-        {
-            ShellNotification.RefreshIconCache();
-            progress?.Report(ResourceService.Get("Prog_ShellRefreshed"));
-        }
 
         return (count, bytes);
     }

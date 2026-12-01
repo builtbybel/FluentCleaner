@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FluentCleaner · the cleaner that doesn't nag</title>
+<meta name="description" content="FluentCleaner cleans your PC and asks for nothing. Free, no ads, no Pro version, open source. A CCleaner alternative with 4,100+ cleaning rules." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d6007f%22/><path d=%22M18 14h30v9H29v8h16v9H29v14H18z%22 fill=%22white%22/></svg>" />
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root{
+    --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
+    --text:#17151a; --dim:#6b6671; --faint:#938d99;
+    --accent:#d6007f; --ok:#0f8a4a; --no:#b3261e;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+      --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+      --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+    }
+  }
+  /* clicked the moon/sun? that wins over windows */
+  :root[data-theme="dark"]{
+    --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+    --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+    --accent:#ff2e9a; --ok:#4ad58a; --no:#ff8a80;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  a{color:var(--accent)}
+
+  /* --- first screen. always night, the orb lives here --- */
+  .space{
+    --text:#f2f0f4; --dim:#a8a2b3; --line:rgba(255,255,255,.14);
+    position:relative; min-height:100vh; min-height:100svh; overflow:hidden; color:var(--text);
+    background:radial-gradient(ellipse at 50% 42%,#1c1030 0%,#0c0913 55%,#060509 100%);
+    display:flex; flex-direction:column; align-items:center; padding:0 16px;
+  }
+  #sky{position:absolute; inset:0; width:100%; height:100%; display:block}
+
+  .top{position:relative; width:100%; max-width:1100px; display:flex; justify-content:space-between; align-items:center; padding:24px 0}
+  .mark{width:32px; height:32px; border-radius:9px; background:#ff2e9a; display:grid; place-items:center;
+        color:#fff; font-weight:700; font-size:17px; text-decoration:none}
+  .theme{width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.04);
+         color:var(--text); cursor:pointer; display:grid; place-items:center; padding:0; transition:transform .3s}
+  .theme:hover{border-color:#ff2e9a; color:#ff2e9a}
+  .theme:active{transform:rotate(40deg)}
+  .theme svg{width:17px; height:17px}
+  .theme .sun{display:none}
+  [data-dark="1"] .theme .sun{display:block}
+  [data-dark="1"] .theme .moon{display:none}
+
+  .stage{position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:70px}
+
+  /* teh orb */
+  .orb-wrap{position:relative; width:min(64vh,82vw,560px); aspect-ratio:1; margin-bottom:34px}
+  .orb-wrap::before{   /* glow leaking out into space */
+    content:""; position:absolute; inset:-45%; border-radius:50%; z-index:-1; pointer-events:none;
+    background:radial-gradient(circle,rgba(255,46,154,.38) 0%,rgba(139,92,255,.22) 35%,rgba(46,197,255,.06) 55%,transparent 70%);
+    filter:blur(30px); animation:breathe 7s ease-in-out infinite;
+  }
+  .orb{
+    position:absolute; inset:0; border-radius:50%; overflow:hidden; isolation:isolate; background:#2a0b3d;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 60px rgba(255,255,255,.18), 0 0 90px rgba(255,46,154,.3);
+    transition:transform 1.4s cubic-bezier(.3,0,.2,1), filter 1.4s;
+    animation:breathe 7s ease-in-out infinite;
+  }
+  .orb-wrap:hover .orb{filter:brightness(1.15) saturate(1.1)}
+  .cloud{position:absolute; inset:-6%; animation:hue 20s ease-in-out infinite; --spd:1}
+  .cloud span{position:absolute; border-radius:50%; filter:blur(min(4vw,32px))}
+  .b1{width:70%; height:70%; left:15%; top:15%; background:#ff2e9a; animation:spinA calc(13s / var(--spd)) linear infinite}
+  .b2{width:58%; height:58%; left:21%; top:21%; background:#8b5cff; opacity:.9; animation:spinA calc(17s / var(--spd)) linear infinite reverse}
+  .b3{width:48%; height:48%; left:26%; top:26%; background:#2ec5ff; opacity:.85; animation:spinB calc(21s / var(--spd)) linear infinite}
+  .b4{width:36%; height:36%; left:32%; top:32%; background:#ffd84d; opacity:.85; animation:spinB calc(11s / var(--spd)) linear infinite reverse}
+  @keyframes spinA{from{transform:rotate(0deg) translate(30%) rotate(0deg)} to{transform:rotate(360deg) translate(30%) rotate(-360deg)}}
+  @keyframes spinB{from{transform:rotate(0deg) translate(-34%,14%)} to{transform:rotate(360deg) translate(-34%,14%)}}
+  @keyframes hue{0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(-40deg)}}
+  @keyframes breathe{0%,100%{transform:scale(1)} 50%{transform:scale(1.025)}}
+
+  /* the "pupil". hot core that follows your mouse around, kinda creepy, love it */
+  .core{position:absolute; left:50%; top:50%; width:34%; height:34%; margin:-17% 0 0 -17%; border-radius:50%;
+        background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,240,250,.55) 30%,rgba(255,180,230,0) 70%);
+        mix-blend-mode:screen; will-change:transform}
+  .dust{position:absolute; inset:0;
+    background:
+      radial-gradient(1.5px 1.5px at 22% 30%,#fff,transparent), radial-gradient(1px 1px at 64% 22%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 75% 58%,#fff,transparent), radial-gradient(1px 1px at 38% 72%,#fff,transparent),
+      radial-gradient(1px 1px at 55% 40%,#fff,transparent), radial-gradient(1.5px 1.5px at 30% 52%,#fff,transparent),
+      radial-gradient(1px 1px at 82% 38%,#fff,transparent), radial-gradient(1px 1px at 48% 84%,#fff,transparent);
+    animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.85} 50%{opacity:.3}}
+  .shine{position:absolute; inset:0; background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 30%)}
+
+  /* number shows up inside the orb */
+  .readout{position:absolute; inset:0; display:grid; place-content:center; text-align:center; pointer-events:none;
+           opacity:0; transition:opacity .6s; text-shadow:0 2px 30px rgba(0,0,0,.45)}
+  .readout b{font:700 clamp(34px,7vh,64px)/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .readout small{display:block; margin-top:8px; font-size:13px; letter-spacing:.24em; text-transform:uppercase; opacity:.85}
+  .show-readout .readout{opacity:1}
+  .show-readout .core{opacity:.3; transition:opacity .6s}   /* white core eats the number otherwise */
+
+  /* big exhale, ring of light running out */
+  .pulse{position:absolute; left:50%; top:50%; width:100%; aspect-ratio:1; border-radius:50%; pointer-events:none;
+         transform:translate(-50%,-50%) scale(.9); border:2px solid rgba(255,255,255,.7); opacity:0}
+  .exhale .pulse{animation:pulse 1.6s cubic-bezier(.1,.6,.2,1) forwards}
+  @keyframes pulse{0%{opacity:.9; transform:translate(-50%,-50%) scale(.95)} 100%{opacity:0; transform:translate(-50%,-50%) scale(3.2); border-width:1px}}
+
+  /* breathe owns transform so it has to get out of the way while inhaling. took me a while */
+  .inhale .orb{animation:none; transform:scale(.8); filter:brightness(.65) saturate(1.3)}
+  .inhale .cloud{--spd:4}
+  .exhale .orb{animation:pop 1.1s cubic-bezier(.2,.8,.2,1), breathe 7s ease-in-out 1.1s infinite}
+  @keyframes pop{0%{transform:scale(.8)} 45%{transform:scale(1.1)} 100%{transform:scale(1)}}
+
+  .ver{min-height:16px; margin:-18px 0 24px; font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.2em; color:var(--dim)}
+  .name{margin:0 0 26px; font:300 clamp(15px,2.2vw,21px)/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+        letter-spacing:.5em; padding-left:.5em; text-transform:uppercase}
+
+  .go{
+    font:inherit; font-weight:600; font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+    padding:13px 34px; border-radius:40px; cursor:pointer; color:#fff;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(8px); transition:background .25s, border-color .25s, box-shadow .25s, opacity .3s;
+  }
+  .go:hover{background:rgba(255,46,154,.18); border-color:#ff2e9a; box-shadow:0 0 30px rgba(255,46,154,.35)}
+  .go:disabled{opacity:.35; cursor:default}
+
+  .hero-cta{margin-top:16px; height:0; overflow:hidden; opacity:0; transition:opacity .6s}
+  .hero-cta.open{height:auto; opacity:1}
+  .hero-cta a{display:inline-block; padding:11px 22px; border-radius:40px; background:#ff2e9a; color:#fff;
+              text-decoration:none; font-weight:600; box-shadow:0 8px 30px rgba(255,46,154,.4)}
+
+  .down{position:absolute; bottom:20px; left:50%; transform:translateX(-50%); color:var(--dim); text-decoration:none;
+        font-size:20px; animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,6px)}}
+
+  /* --- below the fold. normal page again, follows the theme --- */
+  main{max-width:760px; margin:0 auto; padding:0 16px 72px}
+  .get{padding:64px 0 8px; text-align:center}
+  .get h2{margin:0 0 6px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:18px 0 12px}
+  .cta a{padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
+         border:1px solid var(--line); color:var(--text); background:var(--card)}
+  .cta a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .cta a:hover{filter:brightness(1.08)}
+  .small{font-size:12.5px; color:var(--faint)}
+  /* store or zip, side by side. you choose */
+  .pick{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:22px 0 18px; text-align:left}
+  .way{position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+       display:flex; flex-direction:column; overflow:hidden}
+  .way::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
+  .way h3{margin:0 0 6px; font-size:16px}
+  .way p{margin:0 0 16px; font-size:14px; color:var(--dim); flex:1}
+  .way .badge{display:inline-block; line-height:0; border-radius:8px; transition:transform .15s}
+  .way .badge:hover{transform:translateY(-1px)}
+  .cta.left{justify-content:flex-start; margin:0}
+  .kicker{display:inline-block; margin-top:14px; font-size:13.5px; color:var(--faint); text-decoration:none}
+  .kicker:hover{color:var(--accent)}
+
+  h2{margin:52px 0 6px; font-size:21px; letter-spacing:-.01em}
+  .lead{margin:0 0 18px; color:var(--dim)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:hidden}
+  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
+  .log{display:block; font:600 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.08em; color:var(--accent); margin-bottom:10px}
+  .card h3{margin:0 0 6px; font-size:15px}
+  .card p{margin:0; font-size:14px; color:var(--dim)}
+  .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s}
+  .js .reveal.in{opacity:1; transform:none}
+  .grid .reveal:nth-child(2){transition-delay:.12s}
+  .grid .reveal:nth-child(3){transition-delay:.24s}
+
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:520px}
+  th,td{padding:12px 16px; text-align:left; vertical-align:top}
+  thead th{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint); font-weight:600}
+  thead th.us{color:var(--accent)}
+  tbody tr{border-top:1px solid var(--line)}
+  tbody th{font-weight:600; width:30%}
+  td.us{font-weight:600}
+  .yes{color:var(--ok)} .no{color:var(--no)}
+
+  details{border-top:1px solid var(--line); padding:14px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer; font-weight:600; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+"; display:inline-block; width:18px; color:var(--accent); font-weight:700}
+  details[open] summary::before{content:"–"}
+  details p{margin:8px 0 0 18px; color:var(--dim); font-size:14.5px}
+
+  .final{margin-top:64px; text-align:center}
+  .launch{position:relative; display:inline-block; margin:10px 0 14px; padding:15px 34px; border-radius:40px;
+          color:#fff; text-decoration:none; font-weight:650; isolation:isolate}
+  .launch::before{content:""; position:absolute; inset:-3px; border-radius:inherit; z-index:-1;
+                  background:conic-gradient(from 0deg,#ff2e9a,#8b5cff,#2ec5ff,#ffd84d,#ff2e9a); animation:spin 4s linear infinite}
+  .launch::after{content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:#0b0a0f}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .final .alt{display:block; font-size:13.5px}
+
+  footer{margin-top:40px; font-size:12.5px; color:var(--faint); text-align:center}
+  footer a{color:var(--faint); text-decoration:none; margin:0 7px}
+  footer a:hover{color:var(--accent)}
+
+  @media (prefers-reduced-motion:reduce){
+    .orb, .cloud, .cloud span, .dust, .orb-wrap::before, .launch::before, .down, .exhale .pulse{animation:none !important}
+    .orb{transition:none}
+    .js .reveal{opacity:1; transform:none; transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="space" id="space">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <div class="top">
+    <a class="mark" href="./" aria-label="FluentCleaner home">F</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="orb-wrap" id="orbWrap" aria-hidden="true">
+      <div class="orb">
+        <div class="cloud"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+        <div class="core" id="core"></div>
+        <div class="dust"></div>
+        <div class="shine"></div>
+      </div>
+      <div class="readout" id="readout"><b id="gb">0</b><small id="sub">rules checked</small></div>
+      <div class="pulse"></div>
+    </div>
+
+    <h1 class="name">FluentCleaner</h1>
+    <div class="ver" id="ver"></div>
+    <button class="go" id="analyze" type="button">Analyze</button>
+    <div class="hero-cta" id="heroCta">
+      <a href="#get">Get it, it's free</a>
+    </div>
+  </div>
+
+  <a class="down" href="#get" aria-label="More">↓</a>
+</header>
+
+<main>
+
+  <section class="get" id="get">
+    <h2>Cleans your PC. Asks for nothing.</h2>
+    <p class="lead">Free, open source, no ads, no Pro version. Pick how you want it.</p>
+
+    <div class="pick">
+      <div class="way">
+        <span class="log">MICROSOFT STORE</span>
+        <h3>One click, updates itself</h3>
+        <p>Installs like any other app, Windows keeps it up to date. For Windows.old and the system stuff,
+           right-click it and run as admin.</p>
+        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">
+          <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" />
+        </a>
+      </div>
+      <div class="way">
+        <span class="log">GITHUB · ZIP</span>
+        <h3>Portable, the full thing</h3>
+        <p>Unzip and run, no install, works from a USB stick. Gets everything, Windows Update Cleanup included.</p>
+        <div class="cta left">
+          <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a>
+          <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic · 2 MB</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="small">Or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
+    <a class="kicker" href="#why">Coming from CCleaner? See why people switch ↓</a>
+  </section>
+
+  <h2 id="why">Why people come over</h2>
+  <p class="lead">CCleaner cleans fine. It's everything around it. I built FluentCleaner because I wanted
+     a cleaner I'd actually trust on my own PC. Same junk gone, no price, no ads, no "upgrade now",
+     and it only goes online when you click something.</p>
+  <div class="grid">
+    <div class="card reveal">
+      <span class="log">LOG 01</span>
+      <h3>You can read it</h3>
+      <p>Every rule is plain text, the code is on GitHub. Right-click any entry, Show source, and you see
+         exactly what it's about to delete. Before it does.</p>
+    </div>
+    <div class="card reveal">
+      <span class="log">LOG 02</span>
+      <h3>The Pro reminders</h3>
+      <p>CCleaner Free keeps nudging you towards Pro. There's no Pro here. You get everything, and I don't
+         ask you for anything.</p>
+    </div>
+    <div class="card reveal">
+      <span class="log">LOG 03</span>
+      <h3>Who's behind it</h3>
+      <p>CCleaner is Gen Digital now, same house as Norton and Avast. FluentCleaner is me. One person,
+         way too many evenings, close to 20 years of Windows tools.</p>
+    </div>
+  </div>
+
+  <h2>Side by side</h2>
+  <p class="lead">No marketing math, just what's true right now (Nov 2026).</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th class="us">FluentCleaner</th><th>CCleaner</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Price</th><td class="us yes">Free. All of it</td><td>Free, plus a paid Professional</td></tr>
+        <tr><th>Ads &amp; upgrade popups</th><td class="us yes">None</td><td>Upgrade prompts in Free</td></tr>
+        <tr><th>Tracking</th><td class="us yes">None. No account, no analytics. Online only when you click (<a href="privacy.html">what exactly</a>)</td><td>Collects usage data, you can turn parts of it off</td></tr>
+        <tr><th>Source code</th><td class="us yes">Open, on GitHub</td><td class="no">Closed</td></tr>
+        <tr><th>Cleaning rules</th><td class="us">4,100+ from Winapp2, built in, one click to update</td><td>Own rules. Version 7 stopped loading winapp2.ini, it now needs a <a href="https://github.com/MoscaDotTo/Winapp2#ccleaner-7">patcher</a>, again after every update</td></tr>
+        <tr><th>Windows.old &amp; update leftovers</th><td class="us">Asks Windows' own Disk Cleanup handlers. Same numbers as Settings &gt; Storage, to the KB</td><td>Own engine</td></tr>
+        <tr><th>Portable</th><td class="us yes">Yes, just unzip</td><td>Portable build available</td></tr>
+        <tr><th>Old or locked-down PCs</th><td class="us yes">Classic edition, 2 MB, only needs .NET 4.8</td><td>Same app everywhere</td></tr>
+        <tr><th>Extras</th><td class="us">Tweaks, debloater, Rule Lab for your own rules, AI explains any rule</td><td>Driver &amp; software updater (Pro)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Stuff people ask me</h2>
+  <details>
+    <summary>Why build another cleaner at all?</summary>
+    <p>Honestly? I've been at this as long as CCleaner 😄 My very first tool was Xleaner, a cleaner
+       written in VB6, back in 2004. The same year CCleaner showed up, still called Crap Cleaner back then.
+       FluentCleaner is basically me coming back to where it all started.
+       Then in 2017 an official CCleaner build (5.33) shipped with malware inside
+       (<a href="https://blog.talosintelligence.com/avast-distributes-malware/">Cisco Talos wrote it up</a>).
+       That's long fixed. But it stuck with me that a cleaner has the keys to your whole PC, and you can't
+       look inside. So I built one you can.</p>
+  </details>
+  <details>
+    <summary>Will it kill my passwords or log me out everywhere?</summary>
+    <p>Only if you tell it to. Rules that cost you logins, site permissions or sync are off by default,
+       and they tell you exactly what you lose before you tick them.</p>
+  </details>
+  <details>
+    <summary>I've got my own winapp2.ini from CCleaner. Works?</summary>
+    <p>Yep, same format. Settings &gt; General, point it at your file, done.</p>
+  </details>
+  <details>
+    <summary>Free, really? Where's the catch?</summary>
+    <p>There isn't one. No paid version, no ads, nothing collected. If it saved you a few GB and you're in the mood,
+       there's a <a href="https://ko-fi.com/builtbybel">coffee button</a>. That's the whole business model.</p>
+  </details>
+  <details>
+    <summary>Does it clean Windows.old?</summary>
+    <p>Yes, start it as admin. It asks the same handlers Disk Cleanup and Storage Sense use, so it sees
+       what Windows sees, and Windows does the deleting.</p>
+  </details>
+  <details>
+    <summary>Modern or Classic?</summary>
+    <p>Windows 10 or 11 and you want tabs, tweaks, the debloater: Modern. Old laptop, USB stick, a work PC
+       where you can't install stuff: Classic. Same cleaning engine underneath.</p>
+  </details>
+
+  <section class="final">
+    <h2>Give it five minutes.</h2>
+    <p class="lead">Hit Analyze. Look at the number. You'll see.</p>
+    <a class="launch" href="#get">Launch FluentCleaner</a>
+    <a class="alt" href="https://github.com/builtbybel/FluentCleaner">or read the code first</a>
+  </section>
+
+  <footer>
+    <a href="./">Update check</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
+    <a href="privacy.html">Privacy</a>·
+    <a href="https://x.com/builtbybel">X</a>
+    <p>CCleaner is a trademark of its owner. FluentCleaner has nothing to do with it.</p>
+  </footer>
+
+</main>
+
+<script>
+// theme: follows windows until you click moon/sun, then remembers it (only this browser)
+// first screen stays dark no matter what
+(function () {
+  var root = document.documentElement;
+  var sys  = window.matchMedia("(prefers-color-scheme: dark)");
+  var saved = null;
+  try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
+
+  function apply(theme) {
+    if (theme) root.setAttribute("data-theme", theme); else root.removeAttribute("data-theme");
+    var dark = theme ? theme === "dark" : sys.matches;
+    root.setAttribute("data-dark", dark ? "1" : "0");
+  }
+  apply(saved);
+  sys.addEventListener("change", function () { if (!saved) apply(null); });
+
+  document.getElementById("theme").addEventListener("click", function () {
+    saved = root.getAttribute("data-dark") === "1" ? "light" : "dark";
+    try { localStorage.setItem("fc-theme", saved); } catch (e) {}
+    apply(saved);
+  });
+})();
+
+// cards slide in when you scroll there
+(function () {
+  var cards = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { cards.forEach(function (c) { c.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .2 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+
+// it lives. stars, dust falling into the orb and a core that watches you
+// reduced motion = still sky, orb doesnt look at you, analyze just shows the number
+(function () {
+  var space = document.getElementById("space"), canvas = document.getElementById("sky"), ctx = canvas.getContext("2d");
+  var wrap  = document.getElementById("orbWrap"), core = document.getElementById("core");
+  var btn   = document.getElementById("analyze"), gbEl = document.getElementById("gb"), sub = document.getElementById("sub");
+  var cta   = document.getElementById("heroCta");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var W, H, ox, oy, orbR, stars = [], motes = [], rocks = [], comets = [], mouse = null, look = { x: 0, y: 0 };
+  var pull = 1, visible = true, last = 0, nextComet = 2500, flash = 0, text = null;
+
+  // junk floating around, gets eaten on analyze. windows.old is the fat one obviously
+  var ROCKS = [["temp", 15], ["cache", 14], [".log", 11], ["thumbcache.db", 12], ["crash.dmp", 14],
+               ["Prefetch", 11], ["Delivery Optimization", 16], ["Windows.old · 20 GB", 30]];
+  // every few sec one of these flys in and lands in the orb
+  var COMETS = ["Windows.old", "Update Cleanup", "Chrome cache", "Discord cache", "npm cache",
+                "Steam shader cache", "Error reports", "Edge cache", "Teams cache", "Temp files"];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function measure() {
+    var c = canvas.getBoundingClientRect(), o = wrap.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.width; H = c.height;
+    canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    ox = o.left + o.width / 2 - c.left; oy = o.top + o.height / 2 - c.top; orbR = o.width / 2;
+    // name + button under the orb, keep junk off them
+    var a = document.querySelector(".name").getBoundingClientRect(), b = btn.getBoundingClientRect();
+    text = { l: Math.min(a.left, b.left) - c.left - 30, r: Math.max(a.right, b.right) - c.left + 30,
+             t: a.top - c.top - 20, b: b.bottom - c.top + 70 };
+    stars = [];
+    for (var i = 0, n = Math.min(360, W * H / 3200); i < n; i++) stars.push([rand(0, W), rand(0, H), rand(.2, 1)]);
+  }
+
+  function blocked(x, y, pad) {   // too close to orb or text?
+    return Math.hypot(x - ox, y - oy) < orbR * 1.25 + pad ||
+           (x > text.l - pad && x < text.r + pad && y > text.t - pad && y < text.b + pad);
+  }
+
+  function lumps(r) { var p = []; for (var i = 0; i < 9; i++) p.push(r * rand(.72, 1.08)); return p; }
+
+  function rock(def, fromEdge) {
+    var small = W < 640, r = def[1] * (small ? .8 : 1.2), x, y, n = 0;
+    do {
+      if (fromEdge) { var side = Math.random() < .5; x = side ? (Math.random() < .5 ? -40 : W + 40) : rand(0, W); y = side ? rand(0, H) : (Math.random() < .5 ? -40 : H + 40); }
+      else { x = rand(30, W - 30); y = rand(60, H - 30); }
+    } while (!fromEdge && blocked(x, y, r + 30) && ++n < 60);
+    return { label: def[0], r: r, shape: lumps(r), x: x, y: y, vx: rand(-.15, .15), vy: rand(-.1, .1),
+             a: rand(0, 6.28), va: rand(-.005, .005), heavy: r > 30 ? 3 : 1, falling: false, s: 1 };
+  }
+
+  function spawnRocks(fromEdge) {
+    rocks = [];
+    ROCKS.forEach(function (d, i) { if (!(W < 640 && (i === 2 || i === 5))) rocks.push(rock(d, fromEdge)); });
+    if (fromEdge) rocks.forEach(function (p) {   // drift in towards the middle then chill
+      p.vx = (W / 2 - p.x) / W * .9; p.vy = (H / 2 - p.y) / H * .6;
+    });
+  }
+
+  function comet() {   // starts offscreen, curves into the orb
+    var a = rand(0, 6.283), d = Math.hypot(W, H) / 2 + 60;
+    return { label: COMETS[Math.floor(Math.random() * COMETS.length)], a: a, r: d, spin: rand(.003, .006) * (Math.random() < .5 ? -1 : 1),
+             speed: rand(2.2, 3.4), trail: [] };
+  }
+
+  function mote(anywhere) {   // grain of dust, slowly falling in
+    var a = rand(0, 6.283), r = anywhere ? rand(orbR * 1.3, Math.hypot(W, H) / 2) : Math.hypot(W, H) / 2 + 20;
+    return { a: a, r: r, s: rand(.3, 1), spin: rand(.0006, .0018) };
+  }
+
+  function draw(dt) {
+    ctx.clearRect(0, 0, W, H);
+    // stars
+    ctx.fillStyle = "#fff";
+    for (var i = 0; i < stars.length; i++) {
+      ctx.globalAlpha = .75 * stars[i][2];
+      ctx.fillRect(stars[i][0], stars[i][1], stars[i][2] * 1.5, stars[i][2] * 1.5);
+    }
+    // dust spiraling in, faster while it inhales
+    for (var j = 0; j < motes.length; j++) {
+      var m = motes[j];
+      if (!still) {
+        m.r -= (.18 + 26 / (m.r - orbR + 30)) * pull * dt;
+        m.a += m.spin * pull * dt;
+        if (m.r < orbR * .98) { motes[j] = mote(false); continue; }
+      }
+      var x = ox + Math.cos(m.a) * m.r, y = oy + Math.sin(m.a) * m.r;
+      var near = Math.max(0, Math.min(1, (m.r - orbR) / (orbR * .6)));   // fades out when it hits the glow
+      ctx.globalAlpha = .9 * m.s * near;
+      ctx.fillStyle = j % 3 ? "#ffd1ec" : "#bfe9ff";
+      ctx.fillRect(x, y, 1.4 * m.s + .4, 1.4 * m.s + .4);
+    }
+    ctx.globalAlpha = 1;
+
+    // asteroids: drift + stay out of the way, or spiral in while inhaling
+    rocks.forEach(function (p) {
+      if (p.s <= 0) return;
+      if (!still) {
+        if (p.falling) {
+          if (p.rad === undefined) { p.rad = Math.hypot(p.x - ox, p.y - oy); p.ang = Math.atan2(p.y - oy, p.x - ox); }
+          p.rad *= Math.pow(1 - .03 / Math.sqrt(p.heavy), dt);
+          p.ang += (.01 + 2 / (p.rad + 30)) * dt;
+          p.x = ox + Math.cos(p.ang) * p.rad; p.y = oy + Math.sin(p.ang) * p.rad;
+          if (p.rad < orbR * 1.1) p.s = Math.max(0, p.s - .08 * dt);
+        } else {
+          if (blocked(p.x, p.y, p.r + 14)) {   // push away from orb + text
+            var dx = p.x - ox, dy = p.y - oy, d = Math.hypot(dx, dy) || 1;
+            p.vx += dx / d * .03 * dt; p.vy += dy / d * .03 * dt;
+          }
+          var sp = Math.hypot(p.vx, p.vy), max = p.heavy > 2 ? .14 : .3;
+          if (sp > max) { p.vx *= max / sp; p.vy *= max / sp; }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.x < -60) p.x = W + 60; if (p.x > W + 60) p.x = -60;
+          if (p.y < -60) p.y = H + 60; if (p.y > H + 60) p.y = -60;
+        }
+        p.a += p.va * dt * (p.falling ? 6 : 1);
+      }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.s, p.s); ctx.rotate(p.a);
+      ctx.beginPath();
+      for (var k = 0; k < p.shape.length; k++) {
+        var ang = k / p.shape.length * 6.283;
+        k ? ctx.lineTo(Math.cos(ang) * p.shape[k], Math.sin(ang) * p.shape[k]) : ctx.moveTo(p.shape[k], 0);
+      }
+      ctx.closePath();
+      var g = ctx.createRadialGradient(-p.r * .3, -p.r * .3, 1, 0, 0, p.r);
+      g.addColorStop(0, "#4d4660"); g.addColorStop(1, "#1d1928");
+      ctx.fillStyle = g; ctx.shadowColor = "rgba(255,46,154,.4)"; ctx.shadowBlur = 8; ctx.fill();
+      ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+      if (p.s > .5) {
+        ctx.globalAlpha = p.s * .85;
+        ctx.font = (p.heavy > 2 ? "600 12.5px" : "500 11px") + " 'Cascadia Mono',Consolas,monospace";
+        ctx.fillStyle = "#f2f0f4"; ctx.textAlign = "center";
+        var half = ctx.measureText(p.label).width / 2 + 6;
+        ctx.fillText(p.label, Math.min(Math.max(p.x, half), W - half), p.y + p.r * p.s + 15);
+        ctx.globalAlpha = 1;
+      }
+    });
+
+    // comets: glowing head, tail, a name. land in the orb, orb flares up
+    for (var c = comets.length - 1; c >= 0; c--) {
+      var q = comets[c];
+      if (!still) {
+        q.r -= q.speed * pull * dt;
+        q.a += q.spin * dt * (1 + 160 / (q.r + 40));
+        q.x = ox + Math.cos(q.a) * q.r; q.y = oy + Math.sin(q.a) * q.r;
+        q.trail.unshift([q.x, q.y]); if (q.trail.length > 26) q.trail.pop();
+        if (q.r < orbR * .95) { comets.splice(c, 1); flash = 1; continue; }
+      }
+      for (var tI = 1; tI < q.trail.length; tI++) {
+        ctx.globalAlpha = (1 - tI / q.trail.length) * .7;
+        ctx.strokeStyle = tI < 6 ? "#ffffff" : "#ff7ac6";
+        ctx.lineWidth = Math.max(.5, 3.2 - tI * .12);
+        ctx.beginPath(); ctx.moveTo(q.trail[tI - 1][0], q.trail[tI - 1][1]); ctx.lineTo(q.trail[tI][0], q.trail[tI][1]); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      var hg = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 9);
+      hg.addColorStop(0, "#fff"); hg.addColorStop(.4, "rgba(255,180,230,.9)"); hg.addColorStop(1, "rgba(255,46,154,0)");
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(q.x, q.y, 9, 0, 6.283); ctx.fill();
+      if (q.r > orbR * 1.3) {
+        ctx.globalAlpha = Math.min(1, (q.r - orbR * 1.3) / 80) * .8;
+        ctx.font = "500 11px 'Cascadia Mono',Consolas,monospace"; ctx.fillStyle = "#ffd1ec"; ctx.textAlign = "center";
+        ctx.fillText(q.label, q.x, q.y - 14);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // orb flares a bit when it eats something
+    if (flash > 0) {
+      var fg = ctx.createRadialGradient(ox, oy, orbR * .9, ox, oy, orbR * 1.5);
+      fg.addColorStop(0, "rgba(255,170,230," + (.35 * flash).toFixed(3) + ")"); fg.addColorStop(1, "rgba(255,46,154,0)");
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(ox, oy, orbR * 1.5, 0, 6.283); ctx.fill();
+      flash = Math.max(0, flash - .03 * dt);
+    }
+  }
+
+  function frame(t) {
+    var dt = last ? Math.min(4, (t - last) / 16.67) : 1; last = t;
+    if (visible) {
+      nextComet -= dt * 16.67;
+      if (nextComet <= 0) { comets.push(comet()); nextComet = rand(5000, 9000); }
+      draw(dt);
+      // core drifts to the mouse. lazy, like its curious
+      var tx = 0, ty = 0;
+      if (mouse) {
+        var dx = mouse.x - ox, dy = mouse.y - oy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (orbR * 3));
+        tx = dx / d * k * orbR * .38; ty = dy / d * k * orbR * .38;
+      }
+      look.x += (tx - look.x) * (1 - Math.pow(.96, dt));
+      look.y += (ty - look.y) * (1 - Math.pow(.96, dt));
+      core.style.transform = "translate(" + look.x.toFixed(1) + "px," + look.y.toFixed(1) + "px)";
+    }
+    requestAnimationFrame(frame);
+  }
+
+  measure();
+  for (var i = 0, n = W < 640 ? 45 : 110; i < n; i++) motes.push(mote(true));
+  spawnRocks(false);
+  if (still) draw(1); else requestAnimationFrame(frame);
+
+  window.addEventListener("resize", function () { measure(); spawnRocks(false); if (still) draw(1); });
+  window.addEventListener("pointermove", function (e) {
+    var c = canvas.getBoundingClientRect(); mouse = { x: e.clientX - c.left, y: e.clientY - c.top };
+  });
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(space);
+
+  // --- analyze: inhale, count, exhale ---
+  // a website cant scan your pc so no fake number. the scan counts the real winapp2 rules,
+  // result is what it actually freed on my own dev pc (history, 3 days, 50 runs)
+  var RULES = 4105, FREED = "118 GB", FREED_WHERE = "freed on my own PC in 3 days", TIME = 3000;
+
+  // version under the name from versions.json, so its always right after a release
+  fetch("versions.json", { cache: "no-store" }).then(function (r) { return r.json(); })
+    .then(function (v) { if (v.modern && v.modern.version) document.getElementById("ver").textContent = "v" + v.modern.version; })
+    .catch(function () {});
+
+  function exhale() {
+    space.classList.remove("inhale");
+    void space.offsetWidth;
+    space.classList.add("exhale", "show-readout");
+    pull = 1;
+    flash = 1;
+    rocks.forEach(function (p) { if (p.falling) p.s = 0; });   // whatever didnt make it in yet just vanishes
+    if (!still) setTimeout(function () { spawnRocks(true); }, 1600);   // new junk drifts in, windows never stops making it lol
+    gbEl.textContent = FREED; sub.textContent = FREED_WHERE;
+    cta.classList.add("open");
+    btn.textContent = "Again"; btn.disabled = false;
+  }
+
+  btn.addEventListener("click", function () {
+    space.classList.remove("exhale");
+    btn.disabled = true;
+    if (still) { space.classList.add("show-readout"); exhale(); return; }
+
+    space.classList.add("inhale", "show-readout");
+    sub.textContent = "rules checked";
+    pull = 7;
+    rocks.forEach(function (p) { p.falling = true; p.rad = undefined; });   // everything out there gets pulled in
+    comets.push(comet(), comet());
+    var t0 = performance.now();
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / TIME), e = 1 - Math.pow(1 - k, 2);
+      gbEl.textContent = Math.round(e * RULES).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(tick); else exhale();
+    })(t0);
+  });
+})();
+</script>
+</body>
+</html>

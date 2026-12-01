@@ -39,8 +39,10 @@ public static class CategoryResolver
         if (entry.LangSecRef is int code && Categories.TryGetValue(code, out var category))
             return category;
 
+        // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
+        // Winsys.ini entries (VolumeCache=) are the exception: their category goes right after Windows.
         if (!string.IsNullOrWhiteSpace(entry.Section))
-            return new CategoryInfo(entry.Section, 1000); // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
+            return new CategoryInfo(entry.Section, entry.VolumeCache is not null ? 2 : 1000);
 
         return new CategoryInfo("Other Applications", 2000);
     }
