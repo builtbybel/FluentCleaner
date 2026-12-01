@@ -35,6 +35,17 @@ public partial class App : Application
             e.Handled = true; //stop the app from dying silently(0xC000027B)
             LogCrash(e.Exception);
         };
+
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            if (e.ExceptionObject is Exception ex) LogCrash(ex);
+        };
+
+        TaskScheduler.UnobservedTaskException += (_, e) =>
+        {
+            LogCrash(e.Exception);
+            e.SetObserved();
+        };
     }
 
     //when the app blows up, dump it to crash.log so users can send it over.

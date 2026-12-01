@@ -12,28 +12,35 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Donation banner -->
-        <InfoBar x:Name="DonationBanner"
-                 x:Uid="DonationBar"
-                 IsOpen="True"
-                 IsClosable="True"
-                 Severity="Warning">
-            <InfoBar.Content>
-                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
-                    <ComboBox x:Name="DonationAmountBox"
-                              Width="120"
-                              SelectionChanged="DonationAmountBox_SelectionChanged" />
-                    <ComboBox x:Name="DonationCurrencyBox"
-                              Width="86"
-                              SelectionChanged="DonationCurrencyBox_SelectionChanged" />
-                    <Button x:Uid="BtnDonatePayPal"
-                            Click="Link_Donate"
-                            Style="{StaticResource AccentButtonStyle}" />
-                    <Button x:Uid="BtnDonateKoFi" Click="Link_KoFi" />
-                    <Button x:Uid="BtnDonateLater" Click="DonationBanner_Dismiss" />
-                </StackPanel>
-            </InfoBar.Content>
-        </InfoBar>
+        <StackPanel Grid.Row="0">
+            <InfoBar x:Name="UpdateBar"
+                     IsOpen="False"
+                     IsClosable="True"
+                     Severity="Informational" />
+
+            <!-- Donation banner -->
+            <InfoBar x:Name="DonationBanner"
+                     x:Uid="DonationBar"
+                     IsOpen="True"
+                     IsClosable="True"
+                     Severity="Warning">
+                <InfoBar.Content>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                        <ComboBox x:Name="DonationAmountBox"
+                                  Width="120"
+                                  SelectionChanged="DonationAmountBox_SelectionChanged" />
+                        <ComboBox x:Name="DonationCurrencyBox"
+                                  Width="86"
+                                  SelectionChanged="DonationCurrencyBox_SelectionChanged" />
+                        <Button x:Uid="BtnDonatePayPal"
+                                Click="Link_Donate"
+                                Style="{StaticResource AccentButtonStyle}" />
+                        <Button x:Uid="BtnDonateKoFi" Click="Link_KoFi" />
+                        <Button x:Uid="BtnDonateLater" Click="DonationBanner_Dismiss" />
+                    </StackPanel>
+                </InfoBar.Content>
+            </InfoBar>
+        </StackPanel>
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -41,18 +48,19 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Section navigation;the Tag is the key in Sections (code-behind) -->
+            <!-- Section navigation; alphabetical with About always last -->
             <ListView x:Name="SettingsNav"
                       Margin="12,20,0,20"
                       Padding="0"
+                      SelectedIndex="3"
                       SelectionChanged="SettingsNav_SelectionChanged">
-                <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
+                <ListViewItem x:Uid="SettingsNavAI" Tag="AI" />
                 <ListViewItem x:Uid="SettingsNavCookies" Tag="Cookies" />
                 <ListViewItem x:Uid="SettingsNavExclusions" Tag="Exclusions" />
-                <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />
+                <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
                 <ListViewItem x:Uid="SettingsNavHistory" Tag="History" />
-                <ListViewItem x:Uid="SettingsNavAI" Tag="AI" />
                 <ListViewItem x:Uid="SettingsNavScheduler" Tag="Scheduler" />
+                <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />
                 <ListViewItem x:Uid="SettingsNavAbout" Tag="About" />
             </ListView>
 

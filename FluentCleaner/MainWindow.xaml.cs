@@ -51,6 +51,8 @@ public sealed partial class MainWindow : Window
 
         SizeChanged += (_, _) => UpdateCaptionInset();
         UpdateCaptionInset();
+
+        AppWindow.Closing += (_, _) => Environment.Exit(0);
     }
 
     // --- Tabs -----------------------------------------------------------------
