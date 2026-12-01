@@ -101,6 +101,7 @@
     <Compile Include="..\FluentCleaner.Core\Services\SqliteCompactorTargets.cs" Link="Services\SqliteCompactorTargets.cs" />
     <Compile Include="..\FluentCleaner.Core\Services\SqliteCompactorService.cs" Link="Services\SqliteCompactorService.cs" />
     <Compile Include="..\FluentCleaner.Core\Services\UninstallCommandParser.cs" Link="Services\UninstallCommandParser.cs" />
+    <Compile Include="..\FluentCleaner.Core\Services\LockedFileFilter.cs" Link="Services\LockedFileFilter.cs" />
   </ItemGroup>
 
   <!-- Localization: every Strings/{lang}/Resources.resw is compiled into the .pri for       -->

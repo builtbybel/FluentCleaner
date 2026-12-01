@@ -54,7 +54,14 @@ public sealed partial class FileLocksmithDialog : ContentDialog
         SetBusy(true);
         try
         {
-            _remaining = await Task.Run(() => _remaining.AsParallel().Where(f => File.Exists(f.FilePath)).ToList(), token);
+            _remaining = await Task.Run(() => _remaining
+                .AsParallel()
+                .Select(f => LockedFileFilter.HasNonZeroFileOnDisk(f.FilePath, out long size)
+                    ? (f.SizeBytes == size ? f : f with { SizeBytes = size })
+                    : null)
+                .Where(f => f is not null)
+                .Select(f => f!)
+                .ToList(), token);
             UpdateSummaryText();
 
             if (_remaining.Count == 0)
@@ -134,7 +141,7 @@ public sealed partial class FileLocksmithDialog : ContentDialog
                     : "Files remained locked after closing. Try running as administrator or schedule delete on reboot.");
 
             var deletedPaths = await Task.Run(() => snapshot
-                .Where(item => !File.Exists(item.FilePath))
+                .Where(item => !LockedFileFilter.HasNonZeroFileOnDisk(item.FilePath, out _))
                 .Select(item => item.FilePath)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase));
 
