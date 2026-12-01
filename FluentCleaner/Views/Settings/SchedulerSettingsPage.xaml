@@ -1,0 +1,76 @@
+<Page
+    x:Class="FluentCleaner.Views.Settings.SchedulerSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Enabled"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,0,32,32" Spacing="8">
+            <StackPanel Spacing="2">
+                <TextBlock x:Uid="SectionScheduler" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock x:Uid="LblSchedulerDesc"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ToggleSwitch x:Name="SchedulerEnabledToggle"
+                                      x:Uid="SchedulerEnabled"
+                                      OnContent="" OffContent=""
+                                      Toggled="SchedulerEnabled_Toggled" />
+                        <TextBlock x:Name="SchedulerStatusText"
+                                   Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="SchedulerFrequencyBox"
+                                  x:Uid="SchedulerFrequency"
+                                  SelectionChanged="SchedulerFrequency_SelectionChanged" />
+                        <TimePicker x:Name="SchedulerTimePicker"
+                                    x:Uid="SchedulerTime"
+                                    Grid.Column="1"
+                                    ClockIdentifier="24HourClock" />
+                        <CheckBox x:Name="SchedulerShutdownCheck"
+                                  x:Uid="SchedulerShutdown"
+                                  Grid.Column="2"
+                                  VerticalAlignment="Bottom"
+                                  Margin="0,0,0,7" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:Name="SchedulerApplyButton"
+                                x:Uid="SchedulerApply"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Click="SchedulerApply_Click" />
+                        <HyperlinkButton x:Uid="SchedulerOpen"
+                                         Padding="0"
+                                         Click="SchedulerOpen_Click" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="SchedulerResultText"
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

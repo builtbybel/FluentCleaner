@@ -11,8 +11,14 @@ public partial class App : Application
 {
     public MainWindow? MainWindow { get; private set; }
 
+    // Owner for the file pickers (Microsoft.Windows.Storage.Pickers, which unlike the old UWP ones also work as admin)
+    public static WindowId MainWindowId => (Current as App)!.MainWindow!.AppWindow.Id;
+
     public App()
     {
+        // ZIP: same folder as before. Store: %LocalAppData%\FluentCleaner\Custom
+        CustomEntryService.CustomDir = AppPaths.Writable("Custom");
+
         //Language must be applied BEFORE InitializeComponent so WinUI reads it once at startup
         try
         {
@@ -104,7 +110,7 @@ public partial class App : Application
         }
     }
 
-    //Picks up the saved size from settings, falls back to 960x620 on first run
+    //Picks up the saved size from settings, falls back to 1200x720 on first run
     private void RestoreWindowSize()
     {
         var w = AppSettings.Instance.WindowWidth;
@@ -114,9 +120,10 @@ public partial class App : Application
         if (DisplayArea.GetFromWindowId(MainWindow.AppWindow.Id, DisplayAreaFallback.Primary) is { } display)
         {
             var area = display.WorkArea;
+            //Max(0) so the title bar never ends up above a small screen
             MainWindow.AppWindow.Move(new PointInt32(
-                area.X + (area.Width  - w) / 2,
-                area.Y + (area.Height - h) / 2));
+                area.X + Math.Max(0, (area.Width  - w) / 2),
+                area.Y + Math.Max(0, (area.Height - h) / 2)));
         }
     }
 
