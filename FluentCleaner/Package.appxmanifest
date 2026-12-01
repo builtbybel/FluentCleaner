@@ -12,7 +12,7 @@
   <Identity
     Name="36220Builtbybel.FluentCleaner"
     Publisher="CN=F13E031E-96EC-4477-B06B-C12218AAE0DC"
-    Version="26.11.126.0" />
+    Version="26.12.04.0" />
 
   <Properties>
     <DisplayName>FluentCleaner</DisplayName>
