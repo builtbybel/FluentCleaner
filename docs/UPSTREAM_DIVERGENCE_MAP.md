@@ -32,6 +32,8 @@ Path convention: local paths are relative to the project root; the checker match
 - `FluentCleaner.Core/Services/UninstallCommandParser.cs`
 - `FluentCleaner/Views/FileLocksmithDialog.xaml(.cs)` & `FluentCleaner/Services/FileLocksmithService.cs` (PR #261)
 - `FluentCleaner.Core/Services/SqliteCompactorService.cs` & `SqliteCompactorTargets.cs`
+- `FluentCleaner.Core/Services/LockedFileFilter.cs`
+- `FluentCleaner/WindowsSystemRules.ini`
 - `FluentCleaner/ViewModels/CleanerPageViewModel.cs` (`DonutChart` byte buckets, `CatalogueCount`, `CleanHistory`, `_suppressSave`)
 - `FluentCleaner.Tests/AuditRemediationTests.cs` & `FluentCleaner.Tests/UpstreamWinsysTests.cs`
 

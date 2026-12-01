@@ -125,14 +125,15 @@ public class AuditRemediationTests
         Assert.NotNull(sysIniPath);
 
         var entries = await new Winapp2Parser().ParseFileAsync(sysIniPath!);
-        Assert.Equal(7, entries.Count);
+        Assert.Equal(8, entries.Count);
+        Assert.Contains(entries, e => e.Name == "Remote Desktop Cache" && e.Default);
 
         var certCache = entries.Single(e => e.Name == "Windows Network Certificate Cache");
         var jumpLists = entries.Single(e => e.Name == "Windows Usage Traces (Jump Lists)");
         Assert.False(certCache.Default);
         Assert.False(jumpLists.Default);
 
-        Assert.Equal(5, entries.Count(e => e.Default));
+        Assert.Equal(6, entries.Count(e => e.Default));
     }
 
     private static string FindFluentCleanerAppDir()
