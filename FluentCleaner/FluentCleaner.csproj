@@ -15,8 +15,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>26.11.123</AssemblyVersion>
-    <FileVersion>26.11.123</FileVersion>
+    <AssemblyVersion>26.12.03</AssemblyVersion>
+    <FileVersion>26.12.03</FileVersion>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -26,6 +26,29 @@
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <PublishAot>true</PublishAot>
   </PropertyGroup>
+  <!-- Store package (MSIX), only with -p:StoreBuild=true. Without it nothing here applies and
+       the ZIP build stays exactly as it is. The Store signs the package itself, no certificate. -->
+  <PropertyGroup Condition="'$(StoreBuild)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <AppxPackageDir>$(MSBuildProjectDirectory)\bin\store\</AppxPackageDir>
+    <!-- own obj/bin, so a Store build never leaves packaged leftovers in the ZIP build -->
+    <IntermediateOutputPath>obj\store\$(Platform)\$(Configuration)\</IntermediateOutputPath>
+    <OutputPath>bin\storebuild\$(Platform)\$(Configuration)\</OutputPath>
+    <!-- the Strings glob further down already adds every .resw, the MSIX tooling would add them twice -->
+    <EnableDefaultPriItems>false</EnableDefaultPriItems>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(StoreBuild)' == 'true'">
+    <Content Include="Assets\Store\*.png" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StoreBuild)' != 'true'">
+    <None Remove="Package.appxmanifest" />
+    <AppxManifest Remove="Package.appxmanifest" />
+  </ItemGroup>
+
   <PropertyGroup>
     <!-- CsWinRT generates its AOT interop for collections as unsafe code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -60,6 +83,7 @@
        on the Services/Models namespaces this app keeps its own copies of (AppSettings,
        AiExplainer, CleaningService differ by the localized/bound UI bits). -->
   <ItemGroup>
+    <Compile Include="..\FluentCleaner.Core\AppChannel.cs" Link="AppChannel.cs" />
     <Compile Include="..\FluentCleaner.Core\Models\CleanerEntry.cs" Link="Models\CleanerEntry.cs" />
     <Compile Include="..\FluentCleaner.Core\Models\ExcludeKeyEntry.cs" Link="Models\ExcludeKeyEntry.cs" />
     <Compile Include="..\FluentCleaner.Core\Models\FileKeyEntry.cs" Link="Models\FileKeyEntry.cs" />
@@ -71,6 +95,7 @@
     <Compile Include="..\FluentCleaner.Core\Services\PathExpander.cs" Link="Services\PathExpander.cs" />
     <Compile Include="..\FluentCleaner.Core\Services\RegistryHelpers.cs" Link="Services\RegistryHelpers.cs" />
     <Compile Include="..\FluentCleaner.Core\Services\Winapp2Parser.cs" Link="Services\Winapp2Parser.cs" />
+    <Compile Include="..\FluentCleaner.Core\Services\WinSysCleaner.cs" Link="Services\WinSysCleaner.cs" />
   </ItemGroup>
 
   <!-- Localization: every Strings/{lang}/Resources.resw is compiled into the .pri for       -->
@@ -105,6 +130,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\Winapp2.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Winsys.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
