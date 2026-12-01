@@ -286,7 +286,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="SectionPostClean.Text"><value>Tareas posteriores a la limpieza</value></data>
   <data name="LblPostCleanDesc.Text"><value>Permite introducir comandos de tareas a ejecutar secuencialmente después de cada limpieza. Un comando por línea.</value></data>
   <data name="SectionExclusions.Text"><value>Exclusiones globales</value></data>
-  <data name="LblExclusionsDesc.Text"><value>Permite intoducir rutas excluidas de la limpieza. Tienen prioridad sobre las bases de datos. 
+  <data name="LblExclusionsDesc.Text"><value>Permite introducir rutas excluidas de la limpieza. Tienen prioridad sobre las bases de datos. 
 Se pueden agregar rutas fácilmente desde el menú contextual de los elementos del panel de detalles de cada carpeta analizada.
 Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
   <data name="LnkProtectedPaths.Content"><value>Ver rutas protegidas</value></data>
