@@ -1471,6 +1471,11 @@ public partial class CleanerPageViewModel : ObservableObject
         PruneUnselectedScanResults();
         RefreshAllCategoryAndMacroStats();
     }
+
+    public static void StartPreload()
+    {
+        _ = Task.Run(() => { _ = AppSettings.Instance.ResolveDatabasePaths().ToList(); });
+    }
 }
 
 public partial class MacroCategoryCardViewModel : ObservableObject
