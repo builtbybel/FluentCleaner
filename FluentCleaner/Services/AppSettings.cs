@@ -69,8 +69,8 @@ public class AppSettings
     public string Backdrop { get; set; } = "mica";
 
     // remembered window size;restored on next launch
-    public int WindowWidth  { get; set; } = 960;
-    public int WindowHeight { get; set; } = 620;
+    public int WindowWidth  { get; set; } = 1200;   // wide enough for list + details side by side
+    public int WindowHeight { get; set; } = 720;
 
     //Junk growth tracker;logged after every successful clean run
     public bool CleanHistoryEnabled { get; set; } = true;
@@ -114,14 +114,18 @@ public class AppSettings
     {
         if (EnableWinapp2)
         {
-            var p = Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
+            var p = AppPaths.Resolve("Winapp2.ini");
             if (File.Exists(p)) yield return p;
         }
         if (EnableWinapp3)
         {
-            var p = Path.Combine(AppContext.BaseDirectory, "Winapp3.ini");
+            var p = AppPaths.Resolve("Winapp3.ini");
             if (File.Exists(p)) yield return p;
         }
+        // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini
+        var winSys = AppPaths.Resolve("Winsys.ini");
+        if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
+        if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             yield return CustomWinapp2Path;
     }
@@ -131,7 +135,7 @@ public class AppSettings
     {
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             return CustomWinapp2Path;
-        return Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
+        return AppPaths.Resolve("Winapp2.ini");
     }
 
     public void Save()

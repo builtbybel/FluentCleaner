@@ -3,12 +3,10 @@ using FluentCleaner.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using System.Security.Principal;
 
 namespace FluentCleaner.ViewModels;
 
-// Main state holder for the Cleaner page.
-// It keeps the page dumb: XAML binds to plain properties, services do the actual work.
+// Everything the Cleaner page shows lives here. XAML stays dumb, the services do the dirty work
 public partial class CleanerPageViewModel : ObservableObject
 {
     // --- Services & fields --------------------------------------------------
@@ -33,31 +31,31 @@ public partial class CleanerPageViewModel : ObservableObject
     [ObservableProperty] public partial double  ScanProgress  { get; set; }                                               // 0–100; drives the real progress bar
     [ObservableProperty] public partial bool    IsBusy        { get; set; }                                               // locked while a scan or clean is running
     [ObservableProperty] public partial bool    OfferElevation { get; set; }                                              // last clean skipped files and we're not admin: header offers a restart
+    [ObservableProperty] public partial bool    IsCleanDone    { get; set; }                                              // Run Cleaner finished: header shows the check
+    [ObservableProperty] public partial bool    IsIndeterminate { get; set; }                                             // single entry runs have no steps, bar just moves
 
-    private static readonly bool IsElevated =
-        new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
     public string ProgressLabel => $"{ScanProgress:0}%";                                                                   // text next to progress bar
 
-    // Derived; no own state, everything computed from the observable properties above
+    //worked out from the stuff above, no state of their own
     public bool   IsEmpty       => Categories.Count == 0;                          // left panel is empty (nothing loaded yet)
     public bool   IsNotEmpty    => Categories.Count > 0;                           // left panel has content
-    public bool   HasSearchText => !string.IsNullOrWhiteSpace(SearchText);         // search box is filled
-    public bool   IsShowingDetail  => SelectedResultLine is not null;              // right panel: detail view showing file paths for one entry
-    public bool   IsShowingList    => SelectedResultLine is null;                  // right panel: normal results list after Analyze
+    public bool   IsShowingDetail  => SelectedResultLine is not null;              // detail panel right of the results is open
     public string SelectedAppName  => SelectedResultLine?.AppName ?? "";           // name of the open entry shown in the detail header
+    public string SelectedWarning  => SelectedResultLine?.Result?.Entry.Warning ?? ""; // Winapp2 warning of the open entry, next to Delete
+    public bool   HasSelectedWarning => SelectedWarning.Length > 0;
     public bool   CanRunCleaner    => !IsBusy && Categories.Count > 0;            // bound to IsEnabled on Run Cleaner: Click handler can't disable the button itself
     public bool   IsNotBusy        => !IsBusy;                                     // flips the Analyze/Cancel button: true =show Analyze, false =show Cancel
-    public bool   HasRun           => TotalSize.Length > 0 || ResultLines.Count > 0; // run header: from the first Analyze on, not during the start-up load
+    public bool   HasRun           => TotalSize.Length > 0 || ResultLines.Count > 0 || (IsBusy && Categories.Count > 0); // run header: from the first run on (also single entry), not during the start-up load
 
     // --- Property change hooks ----------------------------------------------
 
-    // When the user clicks a result row, the right panel flips from summary mode to detail mode.
+    // click on a result row opens the detail panel next to the list
     partial void OnSelectedResultLineChanged(ScanResultLine? value)
     {
         OnPropertyChanged(nameof(IsShowingDetail));
-        OnPropertyChanged(nameof(IsShowingList));
         OnPropertyChanged(nameof(SelectedAppName));
-        RebuildDetailLines(value);
+        OnPropertyChanged(nameof(SelectedWarning));
+        OnPropertyChanged(nameof(HasSelectedWarning));        RebuildDetailLines(value);
     }
 
     // Search rebuilds the visible category list from scratch; just simple, no weird state to debug
@@ -66,7 +64,6 @@ public partial class CleanerPageViewModel : ObservableObject
         RebuildVisibleCategories();
         if (!string.IsNullOrWhiteSpace(value)) SetAllExpanded(true); //results are useless if they're all collapsed
         RefreshCategoryState();
-        OnPropertyChanged(nameof(HasSearchText));   // the footer counts show what the filter left
     }
 
     // keep the progress/1-100 label in sync with the bar
@@ -87,9 +84,9 @@ public partial class CleanerPageViewModel : ObservableObject
 
     // --- Commands -----------------------------------------------------------
     [RelayCommand] private void Cancel() => _cts?.Cancel();  // Abort the active scan or clean; the running async method catches OperationCanceledException and resets IsBusy
-    [RelayCommand] private void SelectAll()      => SetAllSelected(true);
-    [RelayCommand] private void SelectNone()     => SetAllSelected(false);
-    [RelayCommand] private void SelectDefaults() => SetAllDefaults();
+    [RelayCommand] private void SelectAll()      => SetAll(_ => true);
+    [RelayCommand] private void SelectNone()     => SetAll(_ => false);
+    [RelayCommand] private void SelectDefaults() => SetAll(e => e.Entry.Default);   // the Default=True/False values from the database
 
     // Back button in the detail pane.
     [RelayCommand] private void ClearDetail() => SelectedResultLine = null;
@@ -163,7 +160,7 @@ public partial class CleanerPageViewModel : ObservableObject
     public static List<string> DatabasePaths()
     {
         var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
-        if (paths.Count == 0) paths.Add(Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
+        if (paths.Count == 0) paths.Add(AppPaths.Resolve("Winapp2.ini"));
         return paths;
     }
 
@@ -226,7 +223,6 @@ public partial class CleanerPageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanAnalyze))]
     private async Task AnalyzeAsync()
     {
-        // Analyze only what is currently checked in the left pane.
         var selected = GetSelectedEntries();
         if (selected.Count == 0) { StatusText = ResourceService.Get("St_NothingSelected"); return; }
 
@@ -251,7 +247,7 @@ public partial class CleanerPageViewModel : ObservableObject
                 TotalSize    = ScanResult.FormatBytes(totalBytes);                      //live size counter
                 ScanProgress = ++done * 100.0 / total;                                  //progress per entry
             }
-            SortResultLinesBySize(descending: true);  //biggest entries first
+            SortResultLines();  //biggest entries first
             StatusText = ResourceService.Fmt("St_ScanComplete", totalFiles, totalReg, TotalSize);
         }
         catch (OperationCanceledException)
@@ -266,24 +262,24 @@ public partial class CleanerPageViewModel : ObservableObject
         }
     }
 
-    // Analyze is only useful once we actually have something loaded.
+    // nothing loaded, nothing to analyze
     private bool CanAnalyze() => !IsBusy && Categories.Count > 0;
 
     // Full clean pass over the last scan results.
     [RelayCommand(CanExecute = nameof(CanClean))]
     private async Task RunCleanerAsync()
     {
-        // Hitting Clean without a scan first is okay.
-        // We quietly do the scan and then continue.
+        //no scan yet? fine, we just do one first
         if (_lastScan.Count == 0)
             await AnalyzeAsync();
 
-        // If analyze was cancelled (or found nothing), bail out before we start deleting.
+        // scan cancelled or found nothing: don't start deleting
         if (_lastScan.Count == 0) return;
 
         IsBusy             = true;
         SelectedResultLine = null;
         ScanProgress       = 0;                                                     // reset from Analyze's 100%
+        IsCleanDone        = false;
         StatusText         = ResourceService.Get("St_Cleaning");
 
         using var cts = new CancellationTokenSource();
@@ -294,33 +290,23 @@ public partial class CleanerPageViewModel : ObservableObject
         try
         {
             var scannedBytes          = _lastScan.Sum(r => r.TotalBytes);
-            var cleanedLines          = ResultLines.ToList();   // the clean loop removes each row as it goes
-            var freedPerEntry         = new Dictionary<ScanResult, long>();
-            (removed, freedBytes)     = await CleanResultsAsync(_lastScan.ToList(), new Progress<string>(msg => StatusText = msg), cts.Token,
-                                                                (result, bytes) => freedPerEntry[result] = bytes);
+            (removed, freedBytes)     = await CleanResultsAsync(_lastScan.ToList(), new Progress<string>(msg => StatusText = msg), cts.Token);
             var skippedBytes          = scannedBytes - freedBytes;
 
-            // list stays after cleaning (like CCleaner), each row shows what it really freed.
-            // Contents stays empty, the engine counts files/registry/cookies as one number
-            foreach (var line in cleanedLines)
-                ResultLines.Add(line with
-                {
-                    FileCount = 0, RegCount = 0,
-                    Size = ScanResult.FormatBytes(line.Result is { } r ? freedPerEntry.GetValueOrDefault(r) : 0)
-                });
+            // list stays empty after cleaning (like Classic), header shows the check and what got freed
             _lastScan.Clear();
             ClearAllEntrySizes();
 
-            TotalSize      = "";
-            OfferElevation = skippedBytes > 0 && !IsElevated;   // admin rights might get the rest
+            TotalSize      = ScanResult.FormatBytes(freedBytes);
+            IsCleanDone    = true;
+            OfferElevation = skippedBytes > 0 && !WinSysCleaner.IsElevated;   // admin rights might get the rest
             StatusText = skippedBytes > 0
                 ? ResourceService.Fmt("St_CleanDone", ScanResult.FormatBytes(freedBytes), ScanResult.FormatBytes(skippedBytes))
                 : ResourceService.Fmt("St_CleanDoneSimple", removed, ScanResult.FormatBytes(freedBytes));
         }
         catch (OperationCanceledException)
         {
-            //Partial clean is fine;whatever got deleted is gone.
-            //just leaving the remaining results in the list so the user can see what was not cleaned yet
+            //cancelled halfway. what's gone is gone, the rest stays in the list so you see what's left
             UpdateTotalsFromLastScan();
             StatusText = freedBytes > 0
                 ? ResourceService.Fmt("St_CleanCancelledBytes", ScanResult.FormatBytes(freedBytes))
@@ -332,50 +318,9 @@ public partial class CleanerPageViewModel : ObservableObject
             IsBusy = false;
         }
 
-        // Log the clean run in HISTORY so the user can track their junk growth over time if they want
-        if (AppSettings.Instance.CleanHistoryEnabled && freedBytes > 0)
-        {
-            var history = AppSettings.Instance.CleanHistory;
-            history.Add(new CleanHistoryEntry(DateTime.Now, freedBytes, removed));
-            while (history.Count > 50) history.RemoveAt(0);             // cap at 50; oldest out
-            AppSettings.Instance.Save();
-        }
-
-        // After the clean run, if the user configured any post-clean commands
-        await RunPostCleanTasksAsync();
-    }
-
-    // --- Post-clean tasks -----------------------------------------------------
-
-    // Splits the free-text command box and runs each line via cmd so pipes work
-    private static async Task RunPostCleanTasksAsync()
-    {
-        if (!AppSettings.Instance.PostCleanEnabled)
-            return;
-
-        var lines = AppSettings.Instance.PostCleanCommands
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-        if (lines.Length == 0)
-            return;
-
-        foreach (var line in lines)
-        {
-            try
-            {
-                using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName    = "cmd.exe",
-                    Arguments   = $"/c {line}",
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                });
-
-                if (process is not null)
-                    await process.WaitForExitAsync();
-            }
-            catch { /* broken command never crashes the app */ }
-        }
+        // history line + the user's post-clean commands, see PostCleanService
+        PostCleanService.RecordHistory(freedBytes, removed);
+        await PostCleanService.RunTasksAsync();
     }
 
     // Same rule as Analyze: no loaded entries, no cleaning.
@@ -389,6 +334,9 @@ public partial class CleanerPageViewModel : ObservableObject
         if (IsBusy) return;
 
         IsBusy             = true;
+        IsIndeterminate    = true;
+        IsCleanDone        = false;
+        ScanProgress       = 0;
         SelectedResultLine = null;
 
         using var cts = new CancellationTokenSource();
@@ -399,7 +347,8 @@ public partial class CleanerPageViewModel : ObservableObject
             var result = await AnalyzeEntryInternalAsync(entryVm.Entry,
                 new Progress<string>(msg => StatusText = msg), keepDetailSelection: true, cts.Token);
 
-            StatusText = ResourceService.Fmt("St_EntryScanned", entryVm.Name, result.FilesToDelete.Count, result.RegistryToDelete.Count);
+            StatusText   = ResourceService.Fmt("St_EntryScanned", entryVm.Name, result.FilesToDelete.Count, result.RegistryToDelete.Count);
+            ScanProgress = 100;
             UpdateTotalsFromLastScan();
         }
         catch (OperationCanceledException)
@@ -408,8 +357,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts            = null;
+            IsIndeterminate = false;
+            IsBusy          = false;
         }
     }
 
@@ -419,6 +369,9 @@ public partial class CleanerPageViewModel : ObservableObject
         if (IsBusy) return;
 
         IsBusy             = true;
+        IsIndeterminate    = true;
+        IsCleanDone        = false;
+        ScanProgress       = 0;
         SelectedResultLine = null;
 
         using var cts = new CancellationTokenSource();
@@ -430,7 +383,8 @@ public partial class CleanerPageViewModel : ObservableObject
 
             if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
             {
-                StatusText = ResourceService.Fmt("St_EntryNothingToClean", entryVm.Name);
+                StatusText   = ResourceService.Fmt("St_EntryNothingToClean", entryVm.Name);
+                ScanProgress = 100;
                 return;
             }
 
@@ -439,7 +393,9 @@ public partial class CleanerPageViewModel : ObservableObject
             entryVm.SizeText = "";
 
             UpdateTotalsFromLastScan();
-            StatusText = ResourceService.Fmt("St_EntryCleanDone", entryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
+            StatusText   = ResourceService.Fmt("St_EntryCleanDone", entryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
+            ScanProgress = 100;
+            IsCleanDone  = true;   // green like Run Cleaner
         }
         catch (OperationCanceledException)
         {
@@ -448,8 +404,9 @@ public partial class CleanerPageViewModel : ObservableObject
         }
         finally
         {
-            _cts   = null;
-            IsBusy = false;
+            _cts            = null;
+            IsIndeterminate = false;
+            IsBusy          = false;
         }
     }
 
@@ -498,20 +455,40 @@ public partial class CleanerPageViewModel : ObservableObject
         if (IsBusy) return;
 
         IsBusy             = true;
+        IsCleanDone        = false;
+        ScanProgress       = 0;
         SelectedResultLine = null;
         StatusText         = ResourceService.Fmt("St_CategoryCleaning", categoryVm.Name);
         var progress       = new Progress<string>(msg => StatusText = msg);
 
-        var selected = categoryVm.Entries.Where(e => e.IsSelected).ToList();
-        foreach (var vm in selected.Where(vm => !_lastScan.Any(r => r.Entry == vm.Entry)))
-            await AnalyzeEntryInternalAsync(vm.Entry, progress, keepDetailSelection: false);
+        // same frame as the other runs: Cancel works, and IsBusy can't get stuck if something throws
+        using var cts = new CancellationTokenSource();
+        _cts = cts;
 
-        var results               = _lastScan.Where(r => selected.Any(vm => vm.Entry == r.Entry)).ToList();
-        var (removed, freedBytes) = await CleanResultsAsync(results, progress);
+        try
+        {
+            var selected = categoryVm.Entries.Where(e => e.IsSelected).ToList();
+            foreach (var vm in selected.Where(vm => !_lastScan.Any(r => r.Entry == vm.Entry)))
+                await AnalyzeEntryInternalAsync(vm.Entry, progress, keepDetailSelection: false, cts.Token);
 
-        UpdateTotalsFromLastScan();
-        StatusText = ResourceService.Fmt("St_CategoryCleanDone", categoryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
-        IsBusy     = false;
+            var results               = _lastScan.Where(r => selected.Any(vm => vm.Entry == r.Entry)).ToList();
+            var (removed, freedBytes) = await CleanResultsAsync(results, progress, cts.Token);
+
+            UpdateTotalsFromLastScan();
+            StatusText   = ResourceService.Fmt("St_CategoryCleanDone", categoryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
+            ScanProgress = 100;
+            IsCleanDone  = true;   // green like Run Cleaner
+        }
+        catch (OperationCanceledException)
+        {
+            UpdateTotalsFromLastScan();
+            StatusText = ResourceService.Get("St_CleanCancelled");
+        }
+        finally
+        {
+            _cts   = null;
+            IsBusy = false;
+        }
     }
 
     // --- Warnings -----------------------------------------------------------
@@ -528,7 +505,7 @@ public partial class CleanerPageViewModel : ObservableObject
     public IReadOnlyList<string> GetWarningsForCategory(CleanerCategoryViewModel categoryVm) =>
         BuildWarnings(categoryVm.Entries.Where(e => e.IsSelected));
 
-    // Collect warning text once and dedupe it so the dialog does not spam duplicates.
+    // same warning from 5 entries? show it once, not 5 times
     private static IReadOnlyList<string> BuildWarnings(IEnumerable<CleanerEntryViewModel> entries) =>
         entries
             .Where(e => !string.IsNullOrWhiteSpace(e.Warning))
@@ -538,12 +515,13 @@ public partial class CleanerPageViewModel : ObservableObject
 
     // --- Private helpers ----------------------------------------------------
 
-    // Also called by the size column header in CleanerPage.
-    public void SortResultLinesBySize(bool descending = true)
+    // Also called by the Name and Size column headers in CleanerPage.
+    public void SortResultLines(bool byName = false, bool descending = true)
     {
-        var sorted = descending
-            ? ResultLines.OrderByDescending(l => l.Result?.TotalBytes ?? 0).ToList()
+        var sorted = byName
+            ? ResultLines.OrderBy(l => l.AppName, StringComparer.CurrentCultureIgnoreCase).ToList()
             : ResultLines.OrderBy(l => l.Result?.TotalBytes ?? 0).ToList();
+        if (descending) sorted.Reverse();
         for (int i = 0; i < sorted.Count; i++)
         {
             int from = ResultLines.IndexOf(sorted[i]);
@@ -551,8 +529,7 @@ public partial class CleanerPageViewModel : ObservableObject
         }
     }
 
-    // Search just rebuilds the category list from the original loaded entries.
-    // That sounds brute-force, but at this scale it is simple and fast enough
+    //Search just rebuilds the whole list. Brute force, I know. A few thousand entries, nobody notices
     private void RebuildVisibleCategories()
     {
         var visible = string.IsNullOrWhiteSpace(SearchText)
@@ -587,9 +564,8 @@ public partial class CleanerPageViewModel : ObservableObject
                     ? saved.Contains(item.Entry.Name)
                     : item.Entry.Default;
 
-                // Auto-save whenever the user toggles a single checkbox.
-                // Important: pass the changed row so search results don't overwrite
-                // the full saved selection with only the currently visible entries.
+                // every click saves right away. hand over the one row, not the visible list,
+                // or a search would eat everything it hides
                 entryVm.PropertyChanged += (_, e) =>
                 {
                     if (e.PropertyName == nameof(CleanerEntryViewModel.IsSelected))
@@ -600,32 +576,6 @@ public partial class CleanerPageViewModel : ObservableObject
             }
             Categories.Add(catVm);
         }
-
-        _ = RefreshRunningProcessesAsync();
-    }
-
-    /// <summary>
-    /// Asynchronously updates running process warning badges across all loaded entries without blocking UI.
-    /// </summary>
-    public async Task RefreshRunningProcessesAsync()
-    {
-        try
-        {
-            var snapshot = await ProcessDetectionService.GetRunningProcessesAsync();
-            foreach (var category in Categories)
-            {
-                foreach (var entryVm in category.Entries)
-                {
-                    bool isRunning = ProcessDetectionService.IsProcessRunning(entryVm.Entry, out var procName, snapshot);
-                    entryVm.IsProcessRunning = isRunning;
-                    entryVm.RunningProcessName = procName;
-                    entryVm.RunningWarningText = isRunning
-                        ? ResourceService.Fmt("St_ProcessRunningWarning", procName)
-                        : string.Empty;
-                }
-            }
-        }
-        catch { }
     }
 
     // All the little "derived state" toggles live here so we do not forget one
@@ -633,7 +583,6 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(IsNotEmpty));
-        OnPropertyChanged(nameof(HasSearchText));
         OnPropertyChanged(nameof(CanRunCleaner));
         AnalyzeCommand.NotifyCanExecuteChanged();
         RunCleanerCommand.NotifyCanExecuteChanged();
@@ -648,6 +597,7 @@ public partial class CleanerPageViewModel : ObservableObject
         _lastScan.Clear();
         TotalSize    = "0 B";                                                           // visible immediately so the user sees the counter start
         OfferElevation = false;                                                         // a new run starts without the last clean's offer
+        IsCleanDone  = false;
         ScanProgress = 0;                                                               // reset progress bar to zero
         StatusText   = status;
     }
@@ -658,8 +608,8 @@ public partial class CleanerPageViewModel : ObservableObject
 
     // --- Engine (shared by all three scopes above) --------------------------
 
-    // Central scan method; called by single-entry, category, and full analyze flows.
-    // keepDetailSelection: if true, opens the detail view for this entry after scanning.
+    // The one place that actually scans, all three flavors end up here.
+    //keepDetailSelection = open the detail view right after
     private async Task<ScanResult> AnalyzeEntryInternalAsync(CleanerEntry entry, IProgress<string> progress, bool keepDetailSelection, CancellationToken token = default)
     {
         RemoveScanResult(entry);        // Re-analyzing an entry should replace the old result, not stack duplicates forever
@@ -693,10 +643,8 @@ public partial class CleanerPageViewModel : ObservableObject
         return await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false);
     }
 
-    // Shared clean loop; used by single-entry, category, and full RunCleaner flows.
-    // onCleaned reports what each entry actually freed; only Run Cleaner listens.
-    private async Task<(int count, long bytes)> CleanResultsAsync(List<ScanResult> results, IProgress<string> progress, CancellationToken token = default,
-                                                                  Action<ScanResult, long>? onCleaned = null)
+    // the delete loop, shared by all three
+    private async Task<(int count, long bytes)> CleanResultsAsync(List<ScanResult> results, IProgress<string> progress, CancellationToken token = default)
     {
         int  count = 0;
         long bytes = 0;
@@ -707,7 +655,6 @@ public partial class CleanerPageViewModel : ObservableObject
             var (c, b) = await _cleaner.CleanAsync(result, progress, token);
             count += c;
             bytes += b;
-            onCleaned?.Invoke(result, b);
             ScanProgress = ++done * 100.0 / total;                                  //live clean progress
             RemoveScanResult(result);
             UpdateEntrySize(result.Entry, "");
@@ -715,14 +662,14 @@ public partial class CleanerPageViewModel : ObservableObject
         return (count, bytes);
     }
 
-    // Convenience overload when all we have is the entry object.
+    //same thing when all we've got is the entry
     private void RemoveScanResult(CleanerEntry entry)
     {
         var existing = _lastScan.FirstOrDefault(r => r.Entry == entry);
         if (existing is not null) RemoveScanResult(existing);
     }
 
-    // Remove a stale scan result from both backing stores; memory and visible results list.
+    // stale result out of both places, memory and screen
     private void RemoveScanResult(ScanResult result)
     {
         _lastScan.Remove(result);
@@ -769,7 +716,7 @@ public partial class CleanerPageViewModel : ObservableObject
     // display only, cleaning still deletes everything from the scan result
     private const int MaxDetailRows = 10_000;
 
-    // The detail panel is just header rows plus plain text rows.
+    // The detail panel is just header rows plus plain text rows
     private static void AddDetailGroup(List<DetailLine> rows, string title, IEnumerable<string> lines)
     {
         var list = lines.ToList();
@@ -785,22 +732,12 @@ public partial class CleanerPageViewModel : ObservableObject
             rows.Add(new DetailLine(ResourceService.Fmt("St_DetailMore", list.Count - MaxDetailRows), IsHeader: true));
     }
 
-    private void SetAllSelected(bool value)
+    // Select all / none / defaults: one write for the whole batch instead of one per checkbox
+    private void SetAll(Func<CleanerEntryViewModel, bool> pick)
     {
         _suppressSave = true;
         foreach (var entry in Categories.SelectMany(c => c.Entries))
-            entry.IsSelected = value;
-        _suppressSave = false;
-        SaveSelection();
-    }
-
-    // Restores every entry to its Default=True/False value from the database.
-    // Uses the same suppress-save pattern as SetAllSelected to avoid N disk writes.
-    private void SetAllDefaults()
-    {
-        _suppressSave = true;
-        foreach (var entry in Categories.SelectMany(c => c.Entries))
-            entry.IsSelected = entry.Entry.Default;
+            entry.IsSelected = pick(entry);
         _suppressSave = false;
         SaveSelection();
     }
@@ -811,68 +748,38 @@ public partial class CleanerPageViewModel : ObservableObject
             cat.IsExpanded = value;
     }
 
+    //select all/none/defaults. start from what's saved, only touch what's visible.
+    //otherwise a search wipes the picks it hides (#268 found that one)
     private void SaveSelection()
     {
         if (_suppressSave) return;
-        AppSettings.Instance.SelectedEntries = Categories
-            .SelectMany(c => c.Entries)
-            .Where(e => e.IsSelected)
-            .Select(e => e.Name)
-            .ToHashSet();
-        AppSettings.Instance.CleanerSelectionInitialized = true;
-        AppSettings.Instance.Save();
+        var selected = SavedSelection();
+        foreach (var entry in Categories.SelectMany(c => c.Entries))
+            if (entry.IsSelected) selected.Add(entry.Name); else selected.Remove(entry.Name);
+        StoreSelection(selected);
     }
 
-    // Single-entry save, in think this is the only correct way to persist a checkbox toggle
-    // Search decouples whats **visible* (Categories) from whats *saved* (AppSettings).
-    // During a search, Categories only holds the matching subset, so writing back
-    // Categories.SelectMany(...) would silently drop every entry not in the results.
-    // Instead we read here the full persisted set, apply exactly one add/remove, write it back.
-    // The visible list is never used as the source of truth, only the one changed row is.
+    // One checkbox clicked: read the saved set, flip that one entry, write it back.
+    // Never save the visible list. During a search that's only the hits and everything
+    // else would be gone. Learned that the hard way
     private void SaveSelection(CleanerEntryViewModel entry)
     {
         if (_suppressSave) return;
-
-        // Seed from defaults only until the user saves a selection for the first time.
-        var selected = AppSettings.Instance.HasSavedCleanerSelection
-            ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
-            : _loadedEntries.Where(e => e.Default).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
+        var selected = SavedSelection();
         if (entry.IsSelected) selected.Add(entry.Name);
         else                  selected.Remove(entry.Name);
+        StoreSelection(selected);
+    }
 
+    // The saved selection; seeded from the database defaults until the user saves one for the first time.
+    private HashSet<string> SavedSelection() => AppSettings.Instance.HasSavedCleanerSelection
+        ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
+        : _loadedEntries.Where(e => e.Default).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    private static void StoreSelection(HashSet<string> selected)
+    {
         AppSettings.Instance.SelectedEntries = selected;
         AppSettings.Instance.CleanerSelectionInitialized = true;
         AppSettings.Instance.Save();
     }
-}
-
-public record ScanResultLine(string AppName, int FileCount, int RegCount, string Size, ScanResult? Result = null)
-{
-    // Its category's icon, so the list shows at a glance where the space comes from.
-    private string Category => Result is null ? "" : CategoryResolver.TryMapLangSecRef(Result.Entry).Name;
-    public string Glyph => CleanerCategoryViewModel.GlyphFor(Category);
-    public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => CleanerCategoryViewModel.BrushFor(Category);
-
-    // "3988 files | 2 registry"
-    public string CountSummary
-    {
-        get
-        {
-            var parts = new List<string>();
-            if (FileCount > 0) parts.Add($"{FileCount} {ResourceService.Get("SuffixFiles")}");
-            if (RegCount  > 0) parts.Add($"{RegCount} {ResourceService.Get("SuffixRegistry")}");
-            return string.Join(" · ", parts);
-        }
-    }
-
-    // Compact single-line used in the detail panel header
-    public string Summary => FileCount > 0 || RegCount > 0
-        ? $"{FileCount} {ResourceService.Get("SuffixFilesSingular")}, {RegCount} {ResourceService.Get("SuffixRegistryItems")}  {Size}"
-        : ResourceService.Get("LabelCleaningComplete");
-}
-
-public record DetailLine(string Text, bool IsHeader)
-{
-    public bool IsNotHeader => !IsHeader;
 }
