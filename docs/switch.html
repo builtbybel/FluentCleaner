@@ -148,6 +148,16 @@
   .cta a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   .cta a:hover{filter:brightness(1.08)}
   .small{font-size:12.5px; color:var(--faint)}
+  /* store or zip, side by side. you choose */
+  .pick{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:22px 0 18px; text-align:left}
+  .way{position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+       display:flex; flex-direction:column; overflow:hidden}
+  .way::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
+  .way h3{margin:0 0 6px; font-size:16px}
+  .way p{margin:0 0 16px; font-size:14px; color:var(--dim); flex:1}
+  .way .badge{display:inline-block; line-height:0; border-radius:8px; transition:transform .15s}
+  .way .badge:hover{transform:translateY(-1px)}
+  .cta.left{justify-content:flex-start; margin:0}
   .kicker{display:inline-block; margin-top:14px; font-size:13.5px; color:var(--faint); text-decoration:none}
   .kicker:hover{color:var(--accent)}
 
@@ -232,7 +242,7 @@
     <div class="ver" id="ver"></div>
     <button class="go" id="analyze" type="button">Analyze</button>
     <div class="hero-cta" id="heroCta">
-      <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Get it, it's free</a>
+      <a href="#get">Get it, it's free</a>
     </div>
   </div>
 
@@ -243,11 +253,29 @@
 
   <section class="get" id="get">
     <h2>Cleans your PC. Asks for nothing.</h2>
-    <p class="lead">Free, open source, no ads, no Pro version. Portable, it's just a ZIP.</p>
-    <div class="cta">
-      <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download FluentCleaner</a>
-      <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic for older PCs · 2 MB</a>
+    <p class="lead">Free, open source, no ads, no Pro version. Pick how you want it.</p>
+
+    <div class="pick">
+      <div class="way">
+        <span class="log">MICROSOFT STORE</span>
+        <h3>One click, updates itself</h3>
+        <p>Installs like any other app, Windows keeps it up to date. For Windows.old and the system stuff,
+           right-click it and run as admin.</p>
+        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">
+          <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" />
+        </a>
+      </div>
+      <div class="way">
+        <span class="log">GITHUB · ZIP</span>
+        <h3>Portable, the full thing</h3>
+        <p>Unzip and run, no install, works from a USB stick. Gets everything, Windows Update Cleanup included.</p>
+        <div class="cta left">
+          <a class="primary" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a>
+          <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic · 2 MB</a>
+        </div>
+      </div>
     </div>
+
     <div class="small">Or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
     <a class="kicker" href="#why">Coming from CCleaner? See why people switch ↓</a>
   </section>
@@ -337,7 +365,7 @@
   <section class="final">
     <h2>Give it five minutes.</h2>
     <p class="lead">Hit Analyze. Look at the number. You'll see.</p>
-    <a class="launch" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Launch FluentCleaner</a>
+    <a class="launch" href="#get">Launch FluentCleaner</a>
     <a class="alt" href="https://github.com/builtbybel/FluentCleaner">or read the code first</a>
   </section>
 
