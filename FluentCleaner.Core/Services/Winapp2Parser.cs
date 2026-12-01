@@ -64,6 +64,7 @@ public class Winapp2Parser
             else if (key.Equals("SpecialDetect", StringComparison.OrdinalIgnoreCase)) current.SpecialDetect = value;
             else if (key.Equals("Warning", StringComparison.OrdinalIgnoreCase)) current.Warning = value;
             else if (key.Equals("Default", StringComparison.OrdinalIgnoreCase)) current.Default = value.Equals("True", StringComparison.OrdinalIgnoreCase);
+            else if (key.Equals("VolumeCache", StringComparison.OrdinalIgnoreCase)) current.VolumeCache = value;
             else if (RxDetect.IsMatch(key)) current.DetectKeys.Add(value);
             else if (RxDetectFile.IsMatch(key)) current.DetectFiles.Add(value);
             else if (RxFileKey.IsMatch(key)) current.FileKeys.Add(FileKeyEntry.Parse(value));
@@ -78,7 +79,7 @@ public class Winapp2Parser
     // An entry is only useful if it can be detected AND has something to clean
     private static bool IsValid(CleanerEntry e) =>
         (e.DetectKeys.Count > 0 || e.DetectFiles.Count > 0 || e.SpecialDetect is not null) &&
-        (e.FileKeys.Count > 0 || e.RegKeys.Count > 0);
+        (e.FileKeys.Count > 0 || e.RegKeys.Count > 0 || e.VolumeCache is not null);
 
     public async Task<List<CleanerEntry>> ParseFileAsync(string filePath)
     {

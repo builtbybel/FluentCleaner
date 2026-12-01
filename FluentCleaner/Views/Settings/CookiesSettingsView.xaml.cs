@@ -2,13 +2,12 @@ using FluentCleaner.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using Windows.Storage.Pickers;
-using WinRT.Interop;
+using Microsoft.Windows.Storage.Pickers;
 
 namespace FluentCleaner.Views.Settings;
 
-// Modern front end for the Cookie Manager. Browser SQL stays inside CookieService.
-public sealed partial class CookiesSettingsView : UserControl
+// Modern front end for the Cookie Manager, Settings > Cookies. Browser SQL stays inside CookieService.
+public sealed partial class CookiesSettingsView : Page
 {
     private readonly HashSet<string> _detected = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _kept = new(StringComparer.OrdinalIgnoreCase);
@@ -22,7 +21,8 @@ public sealed partial class CookiesSettingsView : UserControl
         LoadFromSettings();
         Loaded += async (_, _) =>
         {
-            if (_loadedOnce) return;
+            // cached page shown again: just re-read the keep list (an import may have changed it)
+            if (_loadedOnce) { ReloadSettings(); return; }
             _loadedOnce = true;
             await RefreshDomainsAsync();
         };
@@ -36,13 +36,12 @@ public sealed partial class CookiesSettingsView : UserControl
         KeptLabel.Text = ResourceService.Get("Cookies_Kept");
         AvailableSearch.PlaceholderText = KeptSearch.PlaceholderText = ResourceService.Get("Cookies_Search");
         RefreshButton.Content = ResourceService.Get("Cookies_Refresh");
-        IntelligentScanButton.Content = ResourceService.Get("Cookies_IntelligentScan");
         KeepMenuItem.Text = ResourceService.Get("Cookies_MiKeep");
-        IntelligentScanMenuItem.Text = ResourceService.Get("Cookies_MiIntelligentScan");
         DeleteMenuItem.Text = ResourceService.Get("Cookies_MiDelete");
         RemoveMenuItem.Text = ResourceService.Get("Cookies_MiRemove");
         ImportMenuItem.Text = ResourceService.Get("Cookies_MiImport");
         ExportMenuItem.Text = ResourceService.Get("Cookies_MiExport");
+        SelectAllAvailableItem.Text = SelectAllKeptItem.Text = ResourceService.Get("St_MenuSelectAll");
         ToolTipService.SetToolTip(KeepButton, KeepMenuItem.Text);
         ToolTipService.SetToolTip(RemoveButton, RemoveMenuItem.Text);
     }
@@ -74,7 +73,6 @@ public sealed partial class CookiesSettingsView : UserControl
         if (_loading) return;
         _loading = true;
         RefreshButton.IsEnabled = false;
-        IntelligentScanButton.IsEnabled = false;
         StatusText.Text = ResourceService.Get("Cookies_Scanning");
 
         try
@@ -91,41 +89,6 @@ public sealed partial class CookiesSettingsView : UserControl
         {
             _loading = false;
             RefreshButton.IsEnabled = true;
-            IntelligentScanButton.IsEnabled = true;
-        }
-    }
-
-    private async void IntelligentScan_Click(object sender, RoutedEventArgs e)
-    {
-        if (_loading) return;
-        _loading = true;
-        RefreshButton.IsEnabled = false;
-        IntelligentScanButton.IsEnabled = false;
-        StatusText.Text = ResourceService.Get("Cookies_IntelligentScanning");
-
-        try
-        {
-            var detectedAuth = await Task.Run(CookieService.DetectIntelligentDomains);
-            int addedCount = 0;
-            foreach (var domain in detectedAuth)
-            {
-                if (_kept.Add(domain))
-                    addedCount++;
-            }
-
-            if (addedCount > 0)
-            {
-                SaveKeepList();
-                RefreshLists();
-            }
-
-            StatusText.Text = ResourceService.Fmt("Cookies_IntelligentResult", addedCount, detectedAuth.Count);
-        }
-        finally
-        {
-            _loading = false;
-            RefreshButton.IsEnabled = true;
-            IntelligentScanButton.IsEnabled = true;
         }
     }
 
@@ -151,7 +114,6 @@ public sealed partial class CookiesSettingsView : UserControl
 
         _loading = true;
         RefreshButton.IsEnabled = false;
-        IntelligentScanButton.IsEnabled = false;
         StatusText.Text = ResourceService.Get("Cookies_Scanning");
         var unavailable = 0;
         try { unavailable = await Task.Run(() => CookieService.DeleteDomains(domains, kept)); }
@@ -159,7 +121,6 @@ public sealed partial class CookiesSettingsView : UserControl
         {
             _loading = false;
             RefreshButton.IsEnabled = true;
-            IntelligentScanButton.IsEnabled = true;
         }
 
         await RefreshDomainsAsync();
@@ -169,9 +130,8 @@ public sealed partial class CookiesSettingsView : UserControl
 
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
+        var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
         picker.FileTypeFilter.Add(".txt");
-        InitializePicker(picker);
 
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
@@ -195,13 +155,12 @@ public sealed partial class CookiesSettingsView : UserControl
 
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileSavePicker
+        var picker = new FileSavePicker(App.MainWindowId)
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
             SuggestedFileName = "cookies"
         };
         picker.FileTypeChoices.Add(ResourceService.Get("Cookies_TextFiles"), [".txt"]);
-        InitializePicker(picker);
 
         var file = await picker.PickSaveFileAsync();
         if (file is null) return;
@@ -211,12 +170,6 @@ public sealed partial class CookiesSettingsView : UserControl
             File.WriteAllLines(file.Path, _kept.OrderBy(domain => domain, StringComparer.OrdinalIgnoreCase));
         }
         catch (Exception ex) { StatusText.Text = ex.Message; }
-    }
-
-    private static void InitializePicker(object picker)
-    {
-        var hwnd = WindowNative.GetWindowHandle((Application.Current as App)?.MainWindow);
-        InitializeWithWindow.Initialize(picker, hwnd);
     }
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshDomainsAsync();
@@ -238,7 +191,6 @@ public sealed partial class CookiesSettingsView : UserControl
     {
         var enabled = AvailableList.SelectedItems.Count > 0;
         KeepMenuItem.IsEnabled = DeleteMenuItem.IsEnabled = enabled;
-        IntelligentScanMenuItem.IsEnabled = !_loading;
     }
 
     private void KeptMenu_Opening(object sender, object e)
@@ -246,6 +198,10 @@ public sealed partial class CookiesSettingsView : UserControl
         RemoveMenuItem.IsEnabled = KeptList.SelectedItems.Count > 0;
         ExportMenuItem.IsEnabled = _kept.Count > 0;
     }
+
+    // selects only what the search lets through
+    private void SelectAllAvailable_Click(object sender, RoutedEventArgs e) => AvailableList.SelectAll();
+    private void SelectAllKept_Click(object sender, RoutedEventArgs e) => KeptList.SelectAll();
 
     private void RefreshLists()
     {

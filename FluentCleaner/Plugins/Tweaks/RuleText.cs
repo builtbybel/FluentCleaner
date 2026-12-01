@@ -62,8 +62,7 @@ internal static class RuleText
     private static Dictionary<string, Dictionary<string, string>> Read(string language)
     {
         var empty = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
-        var dir = Path.Combine(PluginPaths.Dir("Tweaks"), "Lang");
-        if (language.Length == 0 || !Directory.Exists(dir)) return empty;
+        if (language.Length == 0) return empty;
 
         var candidates = new List<string> { language };
         var dash = language.IndexOf('-');
@@ -71,7 +70,7 @@ internal static class RuleText
 
         foreach (var candidate in candidates)
         {
-            var file = Path.Combine(dir, candidate + ".ini");
+            var file = PluginPaths.FilePath("Tweaks", Path.Combine("Lang", candidate + ".ini"));
             if (File.Exists(file)) return Parse(file);
         }
         return empty;
