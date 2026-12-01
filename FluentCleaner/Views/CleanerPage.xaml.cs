@@ -58,14 +58,14 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         };
 
         ActualThemeChanged += (_, _) => UpdateDonutChart();
-        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
-        UpdateStatusBar();
-
-        Unloaded += (_, _) =>
+        ViewModel.PropertyChanged += (_, e) =>
         {
-            ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
-            ViewModel.Categories.CollectionChanged -= OnCategoriesChanged;
+            if (e.PropertyName is null or nameof(ViewModel.WindowsBytes) or nameof(ViewModel.BrowsersBytes)
+                or nameof(ViewModel.DevAiBytes) or nameof(ViewModel.AppsBytes) or nameof(ViewModel.ScanProgress)
+                or nameof(ViewModel.IsBusy))
+            {
+                DispatcherQueue.TryEnqueue(UpdateDonutChart);
+            }
         };
 
         Unloaded += (_, _) =>
@@ -79,40 +79,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
     {
         if (args.WindowActivationState != WindowActivationState.Deactivated && _loaded && !ViewModel.IsBusy)
             _ = ViewModel.RefreshRunningProcessesAsync();
-    }
-
-    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName is null or nameof(ViewModel.WindowsBytes) or nameof(ViewModel.BrowsersBytes)
-            or nameof(ViewModel.DevAiBytes) or nameof(ViewModel.AppsBytes) or nameof(ViewModel.ScanProgress)
-            or nameof(ViewModel.IsBusy))
-        {
-            DispatcherQueue.TryEnqueue(UpdateDonutChart);
-        }
-
-        // Never overwrite active scan/clean/error StatusText messages on unrelated property changes
-        if (e.PropertyName is nameof(ViewModel.SelectedCountSummary)
-            or nameof(ViewModel.TotalDatabaseRules)
-            or nameof(ViewModel.CatalogueCount))
-        {
-            UpdateStatusBar();
-        }
-    }
-
-    private void OnCategoriesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
-
-    private void UpdateStatusBar()
-    {
-        if (ViewModel.IsBusy || ViewModel.ResultLines.Count > 0) return;
-
-        var entries  = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
-        var total    = entries.Count;
-        var selected = entries.Count(e => e.IsSelected);
-        var catalog  = ViewModel.TotalDatabaseRules > 0 ? ViewModel.TotalDatabaseRules : ViewModel.CatalogueCount;
-        if (total > 0)
-            ViewModel.StatusText =
-                ResourceService.Fmt("St_StatusEntries", total, catalog) + "   " +
-                ResourceService.Fmt("St_StatusSelected", selected);
     }
 
     private void UpdateDonutChart()
@@ -228,6 +194,26 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         }
     }
 
+    // --- Status bar ----------------------------------------------------------
+
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => UpdateStatusBar();
+
+    private void OnCategoriesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
+
+    private void EntryCheck_Changed(object sender, RoutedEventArgs e) => UpdateStatusBar();
+
+    private void UpdateStatusBar()
+    {
+        var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
+        var total    = entries.Count;
+        var selected = entries.Count(e => e.IsSelected);
+        // Update status text visible in the footer bar (ViewModel.StatusText is bound in XAML)
+        if (total > 0)
+            ViewModel.StatusText =
+                ResourceService.Fmt("St_StatusEntries", total, ViewModel.CatalogueCount) + "   " +
+                ResourceService.Fmt("St_StatusSelected", selected);
+    }
+
     // --- Inline Filter Pills ---------------------------------------------------
 
     private bool _isDialogOpen;
@@ -240,7 +226,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
         {
             await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
         }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
         finally
         {
             _isDialogOpen = false;
@@ -261,7 +246,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
             await dialog.ShowAsync();
             ViewModel.RecordAdditionalLocksmithClean(dialog.AdditionalRemovedCount, dialog.AdditionalFreedBytes, dialog.RemainingLockedFiles);
         }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
         finally
         {
             _isDialogOpen = false;
@@ -377,12 +361,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
 
     private async void DetailExplain_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (ViewModel.SelectedEntryVm is { } vm)
-                await ShowAiExplanationAsync(vm);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        if (ViewModel.SelectedEntryVm is { } vm)
+            await ShowAiExplanationAsync(vm);
     }
 
     private void DetailRuleLab_Click(object sender, RoutedEventArgs e)
@@ -393,52 +373,36 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
 
     private async void DetailClean_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (ViewModel.SelectedEntryVm is not { } vm) return;
-            if (!await CheckRunningBrowsersAsync([vm])) return;
-            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
+        if (ViewModel.SelectedEntryVm is not { } vm) return;
+        if (!await CheckRunningBrowsersAsync([vm])) return;
+        if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
 
-            await ViewModel.CleanSingleEntryAsync(vm);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        await ViewModel.CleanSingleEntryAsync(vm);
     }
 
     // --- Entry & Category Flyout Handlers -------------------------------------
 
     private async void EntryAnalyze_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
-                await ViewModel.AnalyzeSingleEntryAsync(vm);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+            await ViewModel.AnalyzeSingleEntryAsync(vm);
     }
 
     private async void EntryClean_Click(object sender, RoutedEventArgs e)
     {
-        try
+        if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
         {
-            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
-            {
-                if (!await CheckRunningBrowsersAsync([vm])) return;
-                if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
+            if (!await CheckRunningBrowsersAsync([vm])) return;
+            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
 
-                await ViewModel.CleanSingleEntryAsync(vm);
-            }
+            await ViewModel.CleanSingleEntryAsync(vm);
         }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private async void EntryExplain_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
-                await ShowAiExplanationAsync(vm);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+            await ShowAiExplanationAsync(vm);
     }
 
     private async Task ShowAiExplanationAsync(CleanerEntryViewModel vm)
@@ -473,44 +437,32 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
 
     private async void CatAnalyze_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
-                await ViewModel.AnalyzeCategoryAsync(vm);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
+            await ViewModel.AnalyzeCategoryAsync(vm);
     }
 
     private async void CatClean_Click(object sender, RoutedEventArgs e)
     {
-        try
+        if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
         {
-            if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
-            {
-                var selected = vm.Entries.Where(e => e.IsSelected).ToList();
-                if (!await CheckRunningBrowsersAsync(selected)) return;
-                if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForCategory(vm))) return;
+            var selected = vm.Entries.Where(e => e.IsSelected).ToList();
+            if (!await CheckRunningBrowsersAsync(selected)) return;
+            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForCategory(vm))) return;
 
-                await ViewModel.CleanCategoryAsync(vm);
-            }
+            await ViewModel.CleanCategoryAsync(vm);
         }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private async void RunCleaner_Click(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            if (!ViewModel.RunCleanerCommand.CanExecute(null))
-                return;
+        if (!ViewModel.RunCleanerCommand.CanExecute(null))
+            return;
 
-            if (!await CheckRunningBrowsersAsync()) return;
-            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForSelectedEntries()))
-                return;
+        if (!await CheckRunningBrowsersAsync()) return;
+        if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForSelectedEntries()))
+            return;
 
-            await ((IAsyncRelayCommand)ViewModel.RunCleanerCommand).ExecuteAsync(null);
-        }
-        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        await ((IAsyncRelayCommand)ViewModel.RunCleanerCommand).ExecuteAsync(null);
     }
 
     // --- Safety Dialogs -------------------------------------------------------

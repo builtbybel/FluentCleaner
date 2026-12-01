@@ -1,6 +1,5 @@
-using FluentCleaner.Services;
+﻿using FluentCleaner.Services;
 using Microsoft.UI;
-using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -12,19 +11,13 @@ public partial class App : Application
 {
     public MainWindow? MainWindow { get; private set; }
 
+    // Owner for the file pickers (Microsoft.Windows.Storage.Pickers, which unlike the old UWP ones also work as admin)
+    public static WindowId MainWindowId => (Current as App)!.MainWindow!.AppWindow.Id;
+
     public App()
     {
-        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-        {
-            if (e.ExceptionObject is Exception ex)
-                LogCrash(ex);
-        };
-
-        TaskScheduler.UnobservedTaskException += (_, e) =>
-        {
-            LogCrash(e.Exception);
-            e.SetObserved();
-        };
+        // ZIP: same folder as before. Store: %LocalAppData%\FluentCleaner\Custom
+        CustomEntryService.CustomDir = AppPaths.Writable("Custom");
 
         //Language must be applied BEFORE InitializeComponent so WinUI reads it once at startup
         try
@@ -55,22 +48,8 @@ public partial class App : Application
                 "FluentCleaner", "crash.log");
 
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var sb = new System.Text.StringBuilder();
-            sb.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
-            sb.AppendLine($"Exception Type: {ex.GetType().FullName}");
-            sb.AppendLine($"HResult: 0x{ex.HResult:X8}");
-            sb.AppendLine($"Message: {ex.Message}");
-            sb.AppendLine($"StackTrace:\n{ex.StackTrace}");
-            var inner = ex.InnerException;
-            while (inner != null)
-            {
-                sb.AppendLine($"--- InnerException ({inner.GetType().FullName}): {inner.Message}");
-                sb.AppendLine(inner.StackTrace);
-                inner = inner.InnerException;
-            }
-            sb.AppendLine(new string('-', 60));
-            sb.AppendLine();
-            File.AppendAllText(path, sb.ToString());
+            File.AppendAllText(path,
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{ex}\n{new string('-', 60)}\n\n");
         }
         catch { /* logging must never be the thing that crashes us */ }
     }
@@ -96,57 +75,31 @@ public partial class App : Application
             return;
         }
 
-        try
-        {
-            MainWindow = new MainWindow();
-            SetupTitleBar();
-            RestoreWindowSize();
-            ApplyBackdrop(AppSettings.Instance.Backdrop);
-            ApplyTheme(AppSettings.Instance.Theme);
-            MainWindow.Activate();
-        }
-        catch (Exception ex)
-        {
-            LogCrash(ex);
-            throw;
-        }
+        MainWindow = new MainWindow();
+        SetupTitleBar();
+        RestoreWindowSize();
+        ApplyBackdrop(AppSettings.Instance.Backdrop);
+        ApplyTheme(AppSettings.Instance.Theme);
+        MainWindow.Activate();
 
-        //Remember size for next launch and guarantee complete process termination on close
+        // window first, then read Winapp2 in the background while the first tab gets built.
+        // before Activate the window came up 66 ms later
+        ViewModels.CleanerPageViewModel.StartPreload();
+
+        //Remember size for next launch
         MainWindow.Closed += (_, _) =>
         {
-            try
-            {
-                var size = MainWindow.AppWindow.Size;
-                AppSettings.Instance.WindowWidth  = size.Width;
-                AppSettings.Instance.WindowHeight = size.Height;
-                AppSettings.Instance.Save();
-            }
-            catch { }
-            finally
-            {
-                Microsoft.UI.Xaml.Application.Current.Exit();
-                Environment.Exit(0);
-            }
-        };
-
-        MainWindow.AppWindow.Closing += (_, _) =>
-        {
-            try
-            {
-                var size = MainWindow.AppWindow.Size;
-                AppSettings.Instance.WindowWidth  = size.Width;
-                AppSettings.Instance.WindowHeight = size.Height;
-                AppSettings.Instance.Save();
-            }
-            catch { }
-            finally
-            {
-                Microsoft.UI.Xaml.Application.Current.Exit();
-                Environment.Exit(0);
-            }
+            var size = MainWindow.AppWindow.Size;
+            AppSettings.Instance.WindowWidth  = size.Width;
+            AppSettings.Instance.WindowHeight = size.Height;
+            AppSettings.Instance.Save();
         };
     }
-
+    // idea from John Gage Faulkner's WinUI3SampleStarterApp
+    // https://github.com/johngagefaulkner/WinUI3SampleStarterApp
+    // remove idle background only;so it lets TitleBar blend with Mica
+    // don't touch hover/pressed, PreferredTheme handles it
+    // overriding all states breaks hover (learned that the hard way)
     private void SetupTitleBar()
     {
         if (AppWindowTitleBar.IsCustomizationSupported())
@@ -157,23 +110,24 @@ public partial class App : Application
         }
     }
 
-    //Picks up the saved size from settings, falls back to 1160x740 on first run
+    //Picks up the saved size from settings, falls back to 1200x720 on first run
     private void RestoreWindowSize()
     {
-        var w = Math.Max(720, AppSettings.Instance.WindowWidth);
-        var h = Math.Max(540, AppSettings.Instance.WindowHeight);
+        var w = AppSettings.Instance.WindowWidth;
+        var h = AppSettings.Instance.WindowHeight;
         MainWindow!.AppWindow.Resize(new SizeInt32(w, h));
 
         if (DisplayArea.GetFromWindowId(MainWindow.AppWindow.Id, DisplayAreaFallback.Primary) is { } display)
         {
             var area = display.WorkArea;
+            //Max(0) so the title bar never ends up above a small screen
             MainWindow.AppWindow.Move(new PointInt32(
                 area.X + Math.Max(0, (area.Width  - w) / 2),
                 area.Y + Math.Max(0, (area.Height - h) / 2)));
         }
     }
 
-    // Switches light/dark/system
+    // Switches light/dark/system 
     public void ApplyTheme(string? theme)
     {
         var elementTheme = theme switch
@@ -196,7 +150,7 @@ public partial class App : Application
         };
     }
 
-    // MicaAlt by default for authentic Windows 11 tabbed/nav depth; Mica or Acrylic supported
+    // Settings > Appearance > Backdrop. Mica is default, Mica Alt is more colorful
     public void ApplyBackdrop(string? backdrop)
     {
         if (MainWindow is null) return;
@@ -204,8 +158,8 @@ public partial class App : Application
         MainWindow.SystemBackdrop = backdrop?.ToLowerInvariant() switch
         {
             "acrylic" => new DesktopAcrylicBackdrop(),
-            "mica"    => new MicaBackdrop { Kind = MicaKind.Base },
-            _         => new MicaBackdrop { Kind = MicaKind.BaseAlt }
+            "micaalt" => new MicaBackdrop { Kind = Microsoft.UI.Composition.SystemBackdrops.MicaKind.BaseAlt },
+            _         => new MicaBackdrop()
         };
     }
 }

@@ -15,7 +15,7 @@ public static class SilentRunner
     {
         var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
         if (paths.Count == 0)
-            paths.Add(Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
+            paths.Add(AppPaths.Resolve("Winapp2.ini"));
 
         var parser    = new Winapp2Parser();
         var detection = new DetectionService();
@@ -97,7 +97,7 @@ public static class SilentRunner
         log.AppendLine();
 
         await WriteLogAsync(log.ToString());
-        await RunPostCleanTasksAsync();
+        await PostCleanService.RunTasksAsync(TimeSpan.FromSeconds(10));   // capped, nobody's watching
 
         if (shutdown)
         {
@@ -105,35 +105,6 @@ public static class SilentRunner
         }
 
         Microsoft.UI.Xaml.Application.Current.Exit();
-    }
-
-    // Runs post-clean commands from settings, if enabled
-    private static async Task RunPostCleanTasksAsync()
-    {
-        if (!AppSettings.Instance.PostCleanEnabled) return;
-
-        var lines = AppSettings.Instance.PostCleanCommands
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-        foreach (var line in lines)
-        {
-            try
-            {
-                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName        = "cmd.exe",
-                    Arguments       = $"/c {line}",
-                    UseShellExecute = false,
-                    CreateNoWindow  = true
-                });
-                if (p is not null)
-                {
-                    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-                    try { await p.WaitForExitAsync(cts.Token); } catch (OperationCanceledException) { }
-                }
-            }
-            catch { }
-        }
     }
 
     // Writes the log to a file

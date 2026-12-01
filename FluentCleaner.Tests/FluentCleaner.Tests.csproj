@@ -20,6 +20,7 @@
     <Compile Include="..\FluentCleaner\Services\CategoryStylingResolver.cs" Link="Services\CategoryStylingResolver.cs" />
     <Compile Include="..\FluentCleaner\Services\ScanProgressEstimator.cs" Link="Services\ScanProgressEstimator.cs" />
     <Compile Include="..\FluentCleaner\Services\AppSettings.cs" Link="Services\AppSettings.cs" />
+    <Compile Include="..\FluentCleaner\Services\AppPaths.cs" Link="Services\AppPaths.cs" />
   </ItemGroup>
 
 </Project>

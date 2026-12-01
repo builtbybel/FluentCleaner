@@ -1,10 +1,16 @@
-﻿{
-    "classic":  {
-                    "version":  "1.21.302",
-                    "downloadUrl":  "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
-                },
-    "modern":  {
-                   "version":  "26.12.02",
-                   "downloadUrl":  "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
-               }
+{
+  "classic": {
+    "version": "1.21.302",
+    "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
+  },
+  "modern": {
+    "version": "26.12.02",
+    "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
+  },
+  "whatsNew": {
+    "tag": "New in 26.12.02",
+    "title": "Windows' own cleaners, built in",
+    "text": "Windows.old, update leftovers, old drivers. The stuff nobody could delete, not even as admin. FluentCleaner now asks the same handlers Disk Cleanup and Storage Sense use. Same numbers, down to the KB.",
+    "url": "https://github.com/builtbybel/FluentCleaner/releases/latest"
+  }
 }

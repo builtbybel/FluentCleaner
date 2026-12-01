@@ -1127,11 +1127,9 @@ public partial class CleanerPageViewModel : ObservableObject
                 {
                     if (e.PropertyName == nameof(CleanerEntryViewModel.IsSelected))
                     {
-                        if (_suppressSave) return;
                         SaveSelection(entryVm);
                         catVm.RefreshStats();
-                        if (!entryVm.IsSelected)
-                            PruneUnselectedScanResults();
+                        PruneUnselectedScanResults();
                         RefreshMacroCardsOnly();
                         OnPropertyChanged(nameof(SelectedCountSummary));
                     }
@@ -1660,6 +1658,12 @@ public partial class CleanerPageViewModel : ObservableObject
         AppSettings.Instance.SelectedEntries = selected;
         AppSettings.Instance.CleanerSelectionInitialized = true;
         AppSettings.Instance.Save();
+    }
+
+    public static void StartPreload()
+    {
+        // Preload database paths on background thread during app startup
+        _ = Task.Run(() => { _ = AppSettings.Instance.ResolveDatabasePaths().ToList(); });
     }
 
     // --- Compatibility with FluentSeed & Upstream Extensions ---

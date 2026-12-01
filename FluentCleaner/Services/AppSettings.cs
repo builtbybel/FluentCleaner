@@ -125,7 +125,7 @@ public class AppSettings
     {
         if (EnableWinapp2)
         {
-            var p = Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
+            var p = AppPaths.Resolve("Winapp2.ini");
             if (File.Exists(p)) yield return p;
 
             var sysRules = Path.Combine(AppContext.BaseDirectory, "WindowsSystemRules.ini");
@@ -133,9 +133,13 @@ public class AppSettings
         }
         if (EnableWinapp3)
         {
-            var p = Path.Combine(AppContext.BaseDirectory, "Winapp3.ini");
+            var p = AppPaths.Resolve("Winapp3.ini");
             if (File.Exists(p)) yield return p;
         }
+        // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini
+        var winSys = AppPaths.Resolve("Winsys.ini");
+        if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
+        if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             yield return CustomWinapp2Path;
     }
@@ -144,7 +148,7 @@ public class AppSettings
     {
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             return CustomWinapp2Path;
-        return Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
+        return AppPaths.Resolve("Winapp2.ini");
     }
 
     public void Save()

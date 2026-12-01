@@ -42,19 +42,23 @@ public static class CategoryResolver
                 new CategoryInfo("Other Applications", 2000),
             })
             .ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
+
     public static CategoryInfo TryMapLangSecRef(CleanerEntry entry)
     {
         if (entry.LangSecRef is int code && Categories.TryGetValue(code, out var category))
             return category;
 
+        // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
+        // Winsys.ini entries (VolumeCache=) are the exception: their category goes right after Windows.
         if (!string.IsNullOrWhiteSpace(entry.Section))
         {
+            if (entry.VolumeCache is not null)
+                return new CategoryInfo(entry.Section, 2);
             var section = entry.Section!.Trim();
             return CategoriesByName.TryGetValue(section, out var known)
                 ? known
-                : new CategoryInfo(section, 1000); // Put custom sections after all known LangSecRef categories.
+                : new CategoryInfo(section, 1000);
         }
-
 
         return new CategoryInfo("Other Applications", 2000);
     }
