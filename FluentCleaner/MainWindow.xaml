@@ -17,8 +17,8 @@
         </Grid.KeyboardAccelerators>
 
         <!-- Plain Grid instead of the TitleBar control, which gave the tab strip no real width.
-             48 px: the caption buttons take the top 32, the tabs sit below them. -->
-        <Grid Grid.Row="0" Height="48">
+             40 px like Edge: tabs sit up high, next to the caption buttons rather than below them. -->
+        <Grid Grid.Row="0" Height="40">
             <TabView x:Name="Tabs"
                      VerticalAlignment="Bottom"
                      Background="Transparent"
@@ -58,17 +58,17 @@
                 <TabView.TabStripHeader>
                     <Button x:Name="AppMenuButton"
                             x:Uid="BtnAppMenu"
-                            Width="32"
-                            Height="28"
+                            Width="36"
+                            Height="32"
                             Padding="0"
-                            Margin="8,0,6,0"
+                            Margin="4,0,2,0"
                             VerticalAlignment="Center"
                             Background="{ThemeResource ControlFillColorDefaultBrush}"
                             Style="{StaticResource SubtleButtonStyle}">
                         <!-- Accent chevron while a filter is active. -->
                         <Grid>
-                            <FontIcon x:Name="MenuGlyph" Glyph="&#xE70D;" FontSize="12" />
-                            <FontIcon x:Name="MenuGlyphActive" Glyph="&#xE70D;" FontSize="12"
+                            <FontIcon x:Name="MenuGlyph" Glyph="&#xE70D;" FontSize="14" />
+                            <FontIcon x:Name="MenuGlyphActive" Glyph="&#xE70D;" FontSize="14"
                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                       Visibility="Collapsed" />
                         </Grid>

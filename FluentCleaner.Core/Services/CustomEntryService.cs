@@ -7,7 +7,8 @@ namespace FluentCleaner.Services;
 // CustomPage lists and edits the files, the cleaner and SilentRunner load the enabled ones.
 public class CustomEntryService
 {
-    public static readonly string CustomDir =
+    // next to the exe; Modern points it elsewhere when installed from the Store
+    public static string CustomDir { get; set; } =
         Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom");
 
     private const string On = ".ini", Off = ".ini.disabled";

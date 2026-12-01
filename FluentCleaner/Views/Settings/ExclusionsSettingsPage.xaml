@@ -1,0 +1,56 @@
+<Page
+    x:Class="FluentCleaner.Views.Settings.ExclusionsSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Enabled"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,0,32,32" Spacing="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock x:Name="ExclusionsLabel" x:Uid="SectionExclusions" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="LblExclusionsDesc"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <ToggleSwitch Grid.Column="1"
+                              IsOn="{x:Bind ViewModel.GlobalExclusionsEnabled, Mode=TwoWay}"
+                              AutomationProperties.LabeledBy="{x:Bind ExclusionsLabel}"
+                              OnContent=""
+                              OffContent=""
+                              MinWidth="0"
+                              Margin="12,0,-8,0"
+                              VerticalAlignment="Center" />
+            </Grid>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <TextBox Text="{x:Bind ViewModel.GlobalExclusionsText, Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True"
+                         FontFamily="Consolas"
+                         FontSize="12"
+                         MinHeight="116"
+                         IsEnabled="{x:Bind ViewModel.GlobalExclusionsEnabled, Mode=OneWay}"
+                         AutomationProperties.LabeledBy="{x:Bind ExclusionsLabel}"
+                         TextWrapping="NoWrap"
+                         BorderThickness="0"
+                         Padding="12"
+                         PlaceholderText="PATH|%LocalAppData%\Microsoft\Edge*\User Data\*\Service Worker&#x0a;FILE|%AppData%\Mozilla\Firefox\Profiles\|places.sqlite&#x0a;REG|HKCU\Software\Example" />
+            </Border>
+
+            <!-- Built-in protected paths, read-only. -->
+            <HyperlinkButton x:Uid="LnkProtectedPaths" Padding="0" Click="ProtectedPaths_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

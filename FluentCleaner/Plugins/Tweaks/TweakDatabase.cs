@@ -22,25 +22,22 @@ internal static class TweakDatabase
     private static List<Tweak> Read()
     {
         var byName = new Dictionary<string, Tweak>(StringComparer.OrdinalIgnoreCase);
-        if (!Directory.Exists(Dir)) return new List<Tweak>();
 
-        foreach (var file in Files())
+        foreach (var file in PluginPaths.Dirs("Tweaks").Where(Directory.Exists).SelectMany(Files))
             foreach (var tweak in Parse(file))
                 byName[tweak.Name] = tweak;
 
         return byName.Values.OrderBy(tweak => tweak.Category).ThenBy(tweak => tweak.Name).ToList();
     }
 
-    //Plugins\Tweaks next to the exe;Lang\ below is not read here (GetFiles isn't recursive)
-    private static string Dir => PluginPaths.Dir("Tweaks");
-
-    //WinRules.ini first, then the other ini files by name.
+    //per folder (Plugins\Tweaks next to the exe, plus the Store data copy): WinRules.ini first,
+    //then the other ini files by name. Lang\ below is not read here (GetFiles isn't recursive).
     //AppRules.ini is in the Apps folder, so nothing to exclude here
-    private static IEnumerable<string> Files()
+    private static IEnumerable<string> Files(string dir)
     {
-        var own = Path.Combine(Dir, "WinRules.ini");
+        var own = Path.Combine(dir, "WinRules.ini");
         if (File.Exists(own)) yield return own;
-        foreach (var file in Directory.GetFiles(Dir, "*.ini").OrderBy(name => name))
+        foreach (var file in Directory.GetFiles(dir, "*.ini").OrderBy(name => name))
             if (!file.Equals(own, StringComparison.OrdinalIgnoreCase)) yield return file;
     }
 

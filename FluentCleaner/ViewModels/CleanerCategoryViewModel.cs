@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using FluentCleaner.Services;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using FluentCleaner.Services;
 
 namespace FluentCleaner.ViewModels;
 
@@ -24,14 +23,6 @@ public partial class CleanerCategoryViewModel : ObservableObject
 
     [RelayCommand] private void SelectDefaults() => Entries.ToList().ForEach(e => e.IsSelected = e.Entry.Default); // restore the Default=True/False values from the database
 
-    [RelayCommand]
-    public async Task<CompactionSummary> CompactDatabasesAsync()
-    {
-        var targets = SqliteCompactorTargets.DiscoverExistingDatabases();
-        var service = new SqliteCompactorService();
-        return await service.CompactAllAsync(targets);
-    }
-
     public CleanerCategoryViewModel(string name) => Name = name;
 
     // What the tree shows. Generic categories are localised by convention ("Utilities" ->
@@ -41,7 +32,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     {
         get
         {
-            var key = "Cat_" + Name.Replace(" ", "");
+            var key = "Cat_" + new string(Name.Where(char.IsLetterOrDigit).ToArray());   // "Storage (by Windows)" -> Cat_StoragebyWindows
             var text = ResourceService.Get(key);
             return text == key ? Name : text;
         }
@@ -64,7 +55,8 @@ public partial class CleanerCategoryViewModel : ObservableObject
         ["Applications"]           = ("", 0x9C7BE8),   // app tiles
         ["Multimedia"]             = ("", 0xE8669B),   // video
         ["Utilities"]              = ("", 0x67C98B),   // wrench
-        ["Windows"]                = ("", 0x3FA7E0),   // monitor
+        ["Storage (by Windows)"]   = ("", 0x3FA7E0),   // hard drive, like Settings > Storage
+        ["Windows"]                =("", 0x3FA7E0),   // monitor
         ["Firefox"]                = ("", 0xFF8A3D),
         ["Opera"]                  = ("", 0xE8544C),
         ["Opera GX"]               = ("", 0xE8544C),

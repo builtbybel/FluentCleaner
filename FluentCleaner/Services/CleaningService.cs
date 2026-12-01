@@ -28,6 +28,8 @@ public class CleaningService
        inflate the reported size for no reason. */
     private ScanResult Analyze(CleanerEntry entry, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (entry.VolumeCache is not null) return WinSysCleaner.Analyze(entry, token);
+
         var result = new ScanResult { Entry = entry };
         var fileExclusions = BuildFileExclusions(entry);
         var registryExclusions = BuildRegistryExclusions(entry);
@@ -53,11 +55,6 @@ public class CleaningService
 
                     // Skip files that are truly inaccessible (hard lock / no permissions).
                     var size = TryGetDeletableSize(file);
-                    if (size < 0 && entry.IsCompactionOnly && File.Exists(file))
-                    {
-                        try { size = new FileInfo(file).Length; }
-                        catch { size = -1; }
-                    }
                     if (size < 0) continue;
 
                     result.FilesToDelete.Add(file);
@@ -175,6 +172,8 @@ public class CleaningService
      Also returns the count of successfully deleted items and the total bytes freed.*/
     private (int count, long bytes) Clean(ScanResult result, IProgress<string>? progress, CancellationToken token = default)
     {
+        if (result.Entry.VolumeCache is not null) return WinSysCleaner.Clean(result, progress, token);
+
         int count = 0;
         long bytes = 0;
         var registryExclusions = BuildRegistryExclusions(result.Entry);
@@ -184,18 +183,6 @@ public class CleaningService
             token.ThrowIfCancellationRequested(); //stop between files so we never delete half an entry
             try
             {
-                if (result.Entry.IsCompactionOnly)
-                {
-                    var vacuum = WinSqlite.VacuumDatabase(file);
-                    if (vacuum.Success)
-                    {
-                        count++;
-                        bytes += vacuum.ReclaimedBytes;
-                        progress?.Report($"Compacted {Path.GetFileName(file)}: Reclaimed {vacuum.ReclaimedBytes:N0} bytes");
-                    }
-                    continue;
-                }
-
                 // A keep-list replaces Winapp2's whole-file delete for known browser stores.
                 // CookieService owns the SQL work and blocks unsafe fallback deletion.
                 var cookieClean = CookieService.TryCleanProtectedStore(
@@ -213,6 +200,9 @@ public class CleaningService
                 }
 
                 var size = new FileInfo(file).Length;
+                // read-only (Go module cache, git objects) would throw, del /f does the same
+                if (File.GetAttributes(file).HasFlag(FileAttributes.ReadOnly))
+                    File.SetAttributes(file, FileAttributes.Normal);
                 File.Delete(file);
                 count++;
                 bytes += size;
