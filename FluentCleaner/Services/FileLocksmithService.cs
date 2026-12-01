@@ -516,11 +516,8 @@ public static class FileLocksmithService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            if (size > 0 && CleaningService.TryTruncateFile(path))
-            {
-                freedBytes = size;
-                return true;
-            }
+            // Do not truncate locked binary/memory-mapped files in-place; leave for process unlock or reboot-delete.
+            _ = ex;
             return false;
         }
         catch

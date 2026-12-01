@@ -21,6 +21,11 @@
     <Compile Include="..\FluentCleaner\Services\ScanProgressEstimator.cs" Link="Services\ScanProgressEstimator.cs" />
     <Compile Include="..\FluentCleaner\Services\AppSettings.cs" Link="Services\AppSettings.cs" />
     <Compile Include="..\FluentCleaner\Services\AppPaths.cs" Link="Services\AppPaths.cs" />
+    <Compile Include="..\FluentCleaner\Services\CleaningService.cs" Link="Services\CleaningService.cs" />
+    <Compile Include="..\FluentCleaner\Services\FileLocksmithService.cs" Link="Services\FileLocksmithService.cs" />
+    <Compile Include="..\FluentCleaner\Services\CookieService.cs" Link="Services\CookieService.cs" />
+    <Compile Include="..\FluentCleaner\Services\IntelligentDomains.cs" Link="Services\IntelligentDomains.cs" />
+    <Compile Include="..\FluentCleaner\Services\ShellNotification.cs" Link="Services\ShellNotification.cs" />
   </ItemGroup>
 
 </Project>

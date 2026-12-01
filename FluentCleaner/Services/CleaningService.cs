@@ -407,8 +407,8 @@ public class CleaningService
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    // Fallback to in-place truncation on locked files (ReadWrite | Delete sharing)
-                    if (TryTruncateFile(file))
+                    // Never truncate locked files unless FileKeyFlag.Truncate was explicitly requested.
+                    if (entryRequestsTruncate && TryTruncateFile(file))
                     {
                         Interlocked.Increment(ref count);
                         Interlocked.Add(ref bytes, size);
