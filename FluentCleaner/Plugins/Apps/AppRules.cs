@@ -17,7 +17,7 @@ internal sealed class AppRules
     //no AppRules.ini = all Personal (nothing pre-ticked), Required still applies
     public static AppRules Load()
     {
-        var path = Path.Combine(PluginPaths.Dir("Apps"), "AppRules.ini");
+        var path = PluginPaths.FilePath("Apps", "AppRules.ini");
         return File.Exists(path) ? Parse(File.ReadAllLines(path)) : new AppRules();
     }
 

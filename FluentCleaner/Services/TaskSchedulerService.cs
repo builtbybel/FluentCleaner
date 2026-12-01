@@ -15,7 +15,7 @@ public static class TaskSchedulerService
     public static (bool Ok, string Message) CreateOrUpdate(
         SchedulerFrequency frequency, TimeSpan time, bool shutdownAfter)
     {
-        var exePath = Environment.ProcessPath;
+        var exePath = AppPaths.ExePath;
         if (string.IsNullOrWhiteSpace(exePath))
             return (false, ResourceService.Get("Scheduler_ErrorExecutablePath"));
 
