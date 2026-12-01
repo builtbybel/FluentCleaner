@@ -15,16 +15,15 @@ public static class SilentRunner
     {
         var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
         if (paths.Count == 0)
-            paths.Add(Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
+            paths.Add(AppPaths.Resolve("Winapp2.ini"));
 
         var parser    = new Winapp2Parser();
         var detection = new DetectionService();
         var cleaner   = new CleaningService();
 
         var allEntries = new List<CleanerEntry>();
-        var parsedDbs = await Task.WhenAll(paths.Select(p => parser.ParseFileAsync(p)));
-        foreach (var db in parsedDbs)
-            allEntries.AddRange(db);
+        foreach (var p in paths)
+            allEntries.AddRange(await parser.ParseFileAsync(p));
 
         // Custom/ folder entries;same as the GUI does via CustomEntryService
         allEntries.AddRange(await new CustomEntryService().LoadEnabledEntriesAsync());
@@ -36,8 +35,6 @@ public static class SilentRunner
         var settings = AppSettings.Instance;
         var saved    = settings.SelectedEntries;
         var selected = allEntries
-            .AsParallel()
-            .AsOrdered()
             .Where(detection.IsInstalled)
             .Where(e => settings.HasSavedCleanerSelection
                 ? saved.Contains(e.Name)
@@ -51,45 +48,28 @@ public static class SilentRunner
         log.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm}]  FluentCleaner /AUTO{(shutdown ? " /SHUTDOWN" : "")}");
         log.AppendLine(new string('─', 60));
 
-        var entryLogs = new string?[selected.Count];
-        int maxConcurrency = Math.Clamp(Environment.ProcessorCount, 4, 16);
-        using var throttle = new SemaphoreSlim(maxConcurrency);
-
-        await Task.WhenAll(selected.Select(async (entry, idx) =>
+        foreach (var entry in selected)
         {
-            await throttle.WaitAsync().ConfigureAwait(false);
-            try
-            {
-                var result = await cleaner.AnalyzeAsync(entry).ConfigureAwait(false);
-                if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
-                    return;
+            var result = await cleaner.AnalyzeAsync(entry);
 
-                var (count, bytes) = await cleaner.CleanAsync(result).ConfigureAwait(false);
-                Interlocked.Add(ref totalItems, count);
-                Interlocked.Add(ref totalBytes, bytes);
+            if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
+                continue;
 
-                var sb = new StringBuilder();
-                sb.AppendLine();
-                sb.AppendLine(entry.Name);
+            var (count, bytes) = await cleaner.CleanAsync(result);
+            totalItems += count;
+            totalBytes += bytes;
 
-                foreach (var file in result.FilesToDelete)
-                    sb.AppendLine($"  {file}");
+            log.AppendLine();
+            log.AppendLine(entry.Name);
 
-                foreach (var reg in result.RegistryToDelete)
-                    sb.AppendLine($"  {reg}");
+            foreach (var file in result.FilesToDelete)
+                log.AppendLine($"  {file}");
 
-                sb.AppendLine($"  → {count} items · {ScanResult.FormatBytes(bytes)}");
-                entryLogs[idx] = sb.ToString();
-            }
-            finally
-            {
-                throttle.Release();
-            }
-        })).ConfigureAwait(false);
+            foreach (var reg in result.RegistryToDelete)
+                log.AppendLine($"  {reg}");
 
-        foreach (var chunk in entryLogs)
-            if (chunk is not null)
-                log.Append(chunk);
+            log.AppendLine($"  → {count} items · {ScanResult.FormatBytes(bytes)}");
+        }
 
         log.AppendLine();
         log.AppendLine(new string('─', 60));
@@ -97,43 +77,12 @@ public static class SilentRunner
         log.AppendLine();
 
         await WriteLogAsync(log.ToString());
-        await RunPostCleanTasksAsync();
+        await PostCleanService.RunTasksAsync(TimeSpan.FromSeconds(10));   // capped, nobody's watching
 
         if (shutdown)
-        {
-            using var _ = System.Diagnostics.Process.Start("shutdown.exe", "/s /t 0");
-        }
+            System.Diagnostics.Process.Start("shutdown.exe", "/s /t 0");
 
         Microsoft.UI.Xaml.Application.Current.Exit();
-    }
-
-    // Runs post-clean commands from settings, if enabled
-    private static async Task RunPostCleanTasksAsync()
-    {
-        if (!AppSettings.Instance.PostCleanEnabled) return;
-
-        var lines = AppSettings.Instance.PostCleanCommands
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-        foreach (var line in lines)
-        {
-            try
-            {
-                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName        = "cmd.exe",
-                    Arguments       = $"/c {line}",
-                    UseShellExecute = false,
-                    CreateNoWindow  = true
-                });
-                if (p is not null)
-                {
-                    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-                    try { await p.WaitForExitAsync(cts.Token); } catch (OperationCanceledException) { }
-                }
-            }
-            catch { }
-        }
     }
 
     // Writes the log to a file

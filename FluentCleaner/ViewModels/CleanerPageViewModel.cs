@@ -1660,6 +1660,12 @@ public partial class CleanerPageViewModel : ObservableObject
         AppSettings.Instance.Save();
     }
 
+    public static void StartPreload()
+    {
+        // Preload database paths on background thread during app startup
+        _ = Task.Run(() => { _ = AppSettings.Instance.ResolveDatabasePaths().ToList(); });
+    }
+
     // --- Compatibility with FluentSeed & Upstream Extensions ---
     public Task Ready => Task.CompletedTask;
     public IReadOnlyList<CleanerEntry> LoadedEntries => _loadedEntries;

@@ -18,8 +18,9 @@ public partial class SettingsPageViewModel : ObservableObject
     private const string Winapp2Url  = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini";
     private const string Winapp3Url  = "https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini";
 
-    private static string Winapp2LocalPath  => Path.Combine(AppContext.BaseDirectory, "Winapp2.ini");
-    private static string Winapp3LocalPath  => Path.Combine(AppContext.BaseDirectory, "Winapp3.ini");
+    // read from Resolve, downloads go to Writable (both next to the exe in the ZIP)
+    private static string Winapp2LocalPath  => AppPaths.Resolve("Winapp2.ini");
+    private static string Winapp3LocalPath  => AppPaths.Resolve("Winapp3.ini");
 
     // --- Observable state -----------------------------------------------------
 
@@ -61,7 +62,6 @@ public partial class SettingsPageViewModel : ObservableObject
     public ObservableCollection<LanguageOption> Languages { get; } = [];
     [ObservableProperty] public partial LanguageOption? SelectedLanguage { get; set; }
     [ObservableProperty] public partial bool   IsPortable { get; set; }         // true when settings.json sits next to exe
-    [ObservableProperty] public partial string ActiveSettingsPath { get; set; } = AppSettings.ActiveSettingsPath;
 
     private bool _refreshing;
 
@@ -97,21 +97,6 @@ public partial class SettingsPageViewModel : ObservableObject
         AppSettings.Instance.Save();
         ResourceService.SetLanguage(value.Code); // applies PrimaryLanguageOverride; code-side strings switch immediately
         // restart prompt is shown by SettingsPage code-behind via PropertyChanged
-    }
-
-    partial void OnIsPortableChanged(bool value)
-    {
-        if (_refreshing) return;
-        if (!AppSettings.SetPortableMode(value, out var error))
-        {
-            _refreshing = true;
-            IsPortable = AppSettings.IsPortable;
-            _refreshing = false;
-            StatusText = $"Could not change settings location: {error}";
-            return;
-        }
-        ActiveSettingsPath = AppSettings.ActiveSettingsPath;
-        StatusText = "";
     }
 
     // Builds the dropdown: a "System default" entry first, then every discovered language shown in
@@ -252,6 +237,9 @@ public partial class SettingsPageViewModel : ObservableObject
 
     // --- Refresh --------------------------------------------------------------
 
+    // true while Refresh() fills the controls, so pages can tell that apart from a user change
+    public bool IsRefreshing => _refreshing;
+
     public void Refresh()
     {
         AppSettings.Reload();
@@ -271,7 +259,6 @@ public partial class SettingsPageViewModel : ObservableObject
         GlobalExclusionsText     = string.Join("\n", s.GlobalExclusions);
         CleanHistoryEnabled      = s.CleanHistoryEnabled;
         IsPortable          = AppSettings.IsPortable;
-        ActiveSettingsPath  = AppSettings.ActiveSettingsPath;
         ThemeIndex          = s.Theme    switch { "Light" => 1, "Dark"  => 2,    _ => 0 };
         BackdropIndex       = s.Backdrop?.ToLowerInvariant() switch { "micaalt" => 1, "acrylic" => 2, _ => 0 };
         BuildLanguageList();
@@ -320,14 +307,14 @@ public partial class SettingsPageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanDownload))]
     private async Task DownloadLatestAsync()
     {
-        if (await DownloadFileAsync(Winapp2Url, Winapp2LocalPath, "Winapp2"))
+        if (await DownloadFileAsync(Winapp2Url, AppPaths.Writable("Winapp2.ini"), "Winapp2"))
             Refresh();
     }
 
     [RelayCommand(CanExecute = nameof(CanDownload))]
     private async Task DownloadWinapp3Async()
     {
-        if (await DownloadFileAsync(Winapp3Url, Winapp3LocalPath, "Winapp3"))
+        if (await DownloadFileAsync(Winapp3Url, AppPaths.Writable("Winapp3.ini"), "Winapp3"))
         {
             AppSettings.Instance.EnableWinapp3 = true;
             AppSettings.Instance.Save();
@@ -346,6 +333,7 @@ public partial class SettingsPageViewModel : ObservableObject
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
             var content = await http.GetStringAsync(url);
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);   // Store: data folder may not exist yet
             await File.WriteAllTextAsync(destination, content);
             StatusText      = ResourceService.Fmt("St_Downloaded", label, content.Length / 1024);
             RestartRequired = true;

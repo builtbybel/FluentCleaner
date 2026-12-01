@@ -44,7 +44,6 @@ public class Winapp2Parser
                 }
 
                 //Strip the trailing " *" Winapp2 uses to mark community entries
-                current = new CleanerEntry { Name = name.TrimEnd('*').TrimEnd() };
                 var cleanName = name.TrimEnd('*').TrimEnd();
                 bool isCompaction = cleanName.IndexOf("VACUUM", StringComparison.OrdinalIgnoreCase) >= 0 ||
                                    cleanName.IndexOf("Compact Databases", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -65,7 +64,6 @@ public class Winapp2Parser
             if (value.Length == 0) continue;
 
             if (key.Equals("LangSecRef", StringComparison.OrdinalIgnoreCase)) { if (int.TryParse(value, out var n)) current.LangSecRef = n; }
-            else if (key.Equals("Section", StringComparison.OrdinalIgnoreCase)) current.Section = value;
             else if (key.Equals("Section", StringComparison.OrdinalIgnoreCase))
             {
                 current.Section = value;
@@ -76,6 +74,7 @@ public class Winapp2Parser
             else if (key.Equals("Warning", StringComparison.OrdinalIgnoreCase)) current.Warning = value;
             else if (key.Equals("Default", StringComparison.OrdinalIgnoreCase)) current.Default = value.Equals("True", StringComparison.OrdinalIgnoreCase);
             else if (key.Equals("RunningProcess", StringComparison.OrdinalIgnoreCase) || key.Equals("CloseProcesses", StringComparison.OrdinalIgnoreCase)) current.RunningProcess = value;
+            else if (key.Equals("VolumeCache", StringComparison.OrdinalIgnoreCase)) current.VolumeCache = value;
             else if (RxDetect.IsMatch(key)) current.DetectKeys.Add(value);
             else if (RxDetectFile.IsMatch(key)) current.DetectFiles.Add(value);
             else if (RxFileKey.IsMatch(key)) current.FileKeys.Add(FileKeyEntry.Parse(value));
@@ -90,7 +89,7 @@ public class Winapp2Parser
     // An entry is only useful if it can be detected AND has something to clean
     private static bool IsValid(CleanerEntry e) =>
         (e.DetectKeys.Count > 0 || e.DetectFiles.Count > 0 || e.SpecialDetect is not null) &&
-        (e.FileKeys.Count > 0 || e.RegKeys.Count > 0);
+        (e.FileKeys.Count > 0 || e.RegKeys.Count > 0 || e.VolumeCache is not null);
 
     // Returns true when this entry may delete browser session data: sync tokens, logins, certificates,
     // extension storage, service workers, or quota manager databases.

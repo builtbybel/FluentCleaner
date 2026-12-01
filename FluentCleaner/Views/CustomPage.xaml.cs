@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using FluentCleaner.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -67,19 +67,6 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
         lblStatus.Text = any ? ResourceService.Fmt("St_CustomStatus", _entries.Count, _entries.Count(e => e.IsEnabled)) : "";
     }
 
-    private async void NewCleanerHeader_Click(object sender, RoutedEventArgs e) =>
-        await ShowEditorAsync(null);
-
-    private void OpenFolderHeader_Click(object sender, RoutedEventArgs e)
-    {
-        Directory.CreateDirectory(CustomEntryService.CustomDir);
-        using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName        = CustomEntryService.CustomDir,
-            UseShellExecute = true
-        });
-    }
-
     // --- IPageActions ----------------------------------------------------------
 
     public void BuildActions(MenuFlyout flyout)
@@ -89,7 +76,7 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
         flyout.AddItem(ResourceService.Get("St_CustomMenuOpenFolder"), () =>
         {
             Directory.CreateDirectory(CustomEntryService.CustomDir);
-            using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
             {
                 FileName        = CustomEntryService.CustomDir,
                 UseShellExecute = true

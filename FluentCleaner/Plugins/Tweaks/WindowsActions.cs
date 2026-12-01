@@ -10,13 +10,10 @@ internal static class WindowsActions
     private const uint WmSettingChange = 0x001A;    // setting changed, reread it
     private const uint SmtoAbortIfHung = 0x0002;    // skip hung apps
 
-    //asks Explorer and open apps to pick up theme and taskbar registry changes
-    public static void NotifyShellSettingsChanged()
-    {
+    //tells Explorer and open apps to reload theme/taskbar settings
+    public static void NotifyShellSettingsChanged() =>
         SendMessageTimeout(new IntPtr(HwndBroadcast), WmSettingChange, IntPtr.Zero,
             "ImmersiveColorSet", SmtoAbortIfHung, 100, out _);
-        Services.ShellNotification.NotifyAssocChanged();
-    }
 
     //kills explorer in this session and waits for it to come back;
     //some values are only read at startup. errors are ignored
@@ -38,9 +35,7 @@ internal static class WindowsActions
             foreach (var process in running) process.Dispose();
             //windows usually restarts it by itself, this is just the fallback
             if (!shellReturned)
-            {
-                using var _ = Process.Start(new ProcessStartInfo("explorer.exe") { UseShellExecute = true });
-            }
+                Process.Start(new ProcessStartInfo("explorer.exe") { UseShellExecute = true });
         }
         catch { }
     }
