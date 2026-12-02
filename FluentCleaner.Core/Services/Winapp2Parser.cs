@@ -73,6 +73,17 @@ public class Winapp2Parser
         }
 
         if (current is not null && IsValid(current)) { current.RawText = raw.ToString().TrimEnd(); entries.Add(current); }
+
+        foreach (var entry in entries)
+        {
+            if (entry.Default && IsSessionBreakingBrowserRule(entry))
+            {
+                entry.Default = false;
+                if (string.IsNullOrWhiteSpace(entry.Warning))
+                    entry.Warning = "May reset browser sync, site logins, certificates, or extension storage.";
+            }
+        }
+
         return entries;
     }
 
@@ -80,6 +91,61 @@ public class Winapp2Parser
     private static bool IsValid(CleanerEntry e) =>
         (e.DetectKeys.Count > 0 || e.DetectFiles.Count > 0 || e.SpecialDetect is not null) &&
         (e.FileKeys.Count > 0 || e.RegKeys.Count > 0 || e.VolumeCache is not null);
+
+    // Returns true when this entry may delete browser session data: sync tokens, logins, certificates,
+    // extension storage, service workers, or quota manager databases.
+    public static bool IsSessionBreakingBrowserRule(CleanerEntry entry)
+    {
+        if (!string.IsNullOrWhiteSpace(entry.Warning))
+            return true;
+
+        bool nameMatchesSession =
+            ContainsCI(entry.Name, "Sync Data")                   ||
+            ContainsCI(entry.Name, "Synced Tabs")                 ||
+            ContainsCI(entry.Name, "Storage Quota Manager")       ||
+            ContainsCI(entry.Name, "Privacy Sandbox")             ||
+            ContainsCI(entry.Name, "Website Permissions")         ||
+            ContainsCI(entry.Name, "Progressive Web Apps")        ||
+            ContainsCI(entry.Name, "Security & Threat Detection") ||
+            ContainsCI(entry.Name, "Web Browsing History")        ||
+            ContainsCI(entry.Name, "Web Browsing Cookies")        ||
+            ContainsCI(entry.Name, "Web Browsing Session")        ||
+            ContainsCI(entry.Name, "Saved Usernames")             ||
+            ContainsCI(entry.Name, "Passwords")                   ||
+            ContainsCI(entry.Name, "Cookies")                     ||
+            ContainsCI(entry.Name, "Web Storage")                 ||
+            ContainsCI(entry.Name, "Local Storage")               ||
+            ContainsCI(entry.Name, "Session Storage")             ||
+            ContainsCI(entry.Name, "IndexedDB")                   ||
+            ContainsCI(entry.Name, "Default App Handlers");
+
+        if (nameMatchesSession)
+            return true;
+
+        foreach (var fk in entry.FileKeys)
+        {
+            var combined = $"{fk.Path}|{fk.Pattern}";
+            if (ContainsCI(combined, "Login Data")        ||
+                ContainsCI(combined, "Web Data")          ||
+                ContainsCI(combined, "cookies.sqlite")    ||
+                ContainsCI(combined, "sessionstore")      ||
+                ContainsCI(combined, @"\Network\Cookies") ||
+                ContainsCI(combined, "|Cookies")          ||
+                ContainsCI(combined, @"\Local Storage")   ||
+                ContainsCI(combined, @"\Session Storage") ||
+                ContainsCI(combined, @"\IndexedDB")       ||
+                ContainsCI(combined, @"\storage\default") ||
+                (ContainsCI(combined, "EBWebView") && (ContainsCI(combined, "Cookies") || ContainsCI(combined, "Session") || ContainsCI(combined, "Storage") || ContainsCI(combined, "Login Data") || ContainsCI(combined, "Web Data"))))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool ContainsCI(string source, string value) =>
+        source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
 
     public async Task<List<CleanerEntry>> ParseFileAsync(string filePath)
     {

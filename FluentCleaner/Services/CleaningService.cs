@@ -52,6 +52,7 @@ public class CleaningService
                 foreach (var file in FindFiles(fileKey, fileExclusions, entryProgress, token))
                 {
                     if (!seen.Add(file)) continue;
+                    if (IsProtectedBrowserSessionFile(entry, file)) continue;
 
                     // Skip files that are truly inaccessible (hard lock / no permissions).
                     var size = TryGetDeletableSize(file);
@@ -306,7 +307,7 @@ public class CleaningService
 
     /* Cleans up empty folders left behind by a REMOVESELF clean.
        Order matters: deepest first, so parent directories become empty before we try to delete them.
-       The root folder itself is deleted last if it ends up empty too. */
+       The root folder itself is deleted last if it ends up empty too, unless it is a protected base/env dir. */
     private static void TryPruneEmptyDirs(string path)
     {
         if (!Directory.Exists(path)) return;
@@ -315,15 +316,51 @@ public class CleaningService
             foreach (var sub in Directory.GetDirectories(path, "*", SearchOption.AllDirectories)
                                          .OrderByDescending(d => d.Length))
             {
-                if (Directory.GetFileSystemEntries(sub).Length == 0)
+                if (!IsProtectedRootDirectory(sub) && Directory.GetFileSystemEntries(sub).Length == 0)
                     Directory.Delete(sub);
             }
 
-            //Delete the root folder itself if it's now empty
-            if (Directory.GetFileSystemEntries(path).Length == 0)
+            //Delete the root folder itself if it's now empty and not a protected base/env directory
+            if (!IsProtectedRootDirectory(path) && Directory.GetFileSystemEntries(path).Length == 0)
                 Directory.Delete(path);
         }
         catch { }
+    }
+
+    public static bool IsProtectedRootDirectory(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return true;
+        try
+        {
+            var full = Path.GetFullPath(path).TrimEnd('\\');
+            var root = Path.GetPathRoot(full)?.TrimEnd('\\');
+            if (string.Equals(full, root, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            string[] protectedBases =
+            [
+                Path.GetTempPath(),
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+            ];
+
+            foreach (var baseDir in protectedBases)
+            {
+                if (string.IsNullOrWhiteSpace(baseDir)) continue;
+                if (string.Equals(full, Path.GetFullPath(baseDir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+        catch
+        {
+            return true;
+        }
     }
 
     // --- Helpers --------------------------------------------------
@@ -449,6 +486,70 @@ public class CleaningService
         // normal site storage ("https_...") stays cleanable, only "chrome-extension_" is off-limits
         @"\IndexedDB\chrome-extension_",
     };
+
+    // Protect browser session, profile lock, and credential files across ALL non-explicit session/cookie/password rules.
+    private static bool IsExplicitSessionOrCookieRule(CleanerEntry entry) =>
+        entry.Name.Contains("Cookie", StringComparison.OrdinalIgnoreCase) ||
+        entry.Name.Contains("Session", StringComparison.OrdinalIgnoreCase) ||
+        entry.Name.Contains("Password", StringComparison.OrdinalIgnoreCase) ||
+        entry.Name.Contains("Login", StringComparison.OrdinalIgnoreCase) ||
+        entry.Name.Contains("Web Storage", StringComparison.OrdinalIgnoreCase);
+
+    // True when the file is a browser session / credential / profile lock file that must never be deleted by cache/telemetry rules.
+    public static bool IsProtectedBrowserSessionFile(CleanerEntry entry, string filePath)
+    {
+        if (IsExplicitSessionOrCookieRule(entry)) return false;
+
+        var fileName = Path.GetFileName(filePath);
+        if (fileName.Equals("cert9.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("key4.db", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("logins.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("parent.lock", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("AlternateServices.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("notificationstore.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ClientAuthRememberList.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("SiteSecurityServiceState", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("serviceworker.txt", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("credentialstate.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("permissions.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("cookies.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("sessionstore", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("places.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("webappsstore.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("storage.sqlite", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("containers.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("signedInUser.json", StringComparison.OrdinalIgnoreCase) ||
+            fileName.StartsWith("Login Data", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("QuotaManager", StringComparison.OrdinalIgnoreCase) ||
+            fileName.Equals("ServerCertificate", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (filePath.Contains(@"\security_state\", StringComparison.OrdinalIgnoreCase) ||
+            filePath.Contains(@"\sessionstore-backups\", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // Firefox profile storage (IndexedDB, service-worker caches)
+        if (filePath.Contains(@"\Profiles\", StringComparison.OrdinalIgnoreCase) &&
+            filePath.Contains(@"\storage\", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // Edge sync and service-worker data
+        if (filePath.Contains(@"\Microsoft\Edge", StringComparison.OrdinalIgnoreCase) &&
+            (filePath.Contains(@"\Sync Data\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Storage\ext\", StringComparison.OrdinalIgnoreCase) ||
+             filePath.Contains(@"\Service Worker\", StringComparison.OrdinalIgnoreCase)))
+        {
+            return true;
+        }
+
+        return false;
+    }
 
     // Same list, read-only;lets the Settings page show users exactly what's protected
     public static IReadOnlyList<string> ProtectedPaths => ProtectedSegments;
