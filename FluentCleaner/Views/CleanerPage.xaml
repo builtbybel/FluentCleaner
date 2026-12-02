@@ -610,6 +610,16 @@
                         Click="RunCleaner_Click"
                         IsEnabled="{x:Bind ViewModel.CanRunCleaner, Mode=OneWay}"
                         MinWidth="104" Height="30" Padding="12,0" />
+
+                <Button Command="{x:Bind ViewModel.CompactSqliteCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                        Height="30" Padding="12,0"
+                        ToolTipService.ToolTip="VACUUM idle browser and IDE SQLite databases to reclaim space">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE770;" FontSize="12" />
+                        <TextBlock Text="Compact SQLite DBs" FontSize="12" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Grid>
     </Grid>

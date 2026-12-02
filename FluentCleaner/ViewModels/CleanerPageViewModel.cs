@@ -492,6 +492,32 @@ public partial class CleanerPageViewModel : ObservableObject
         }
     }
 
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task CompactSqliteAsync()
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        StatusText = "Scanning SQLite databases...";
+        try
+        {
+            var targets = await Task.Run(SqliteCompactorTargets.DiscoverExistingDatabases);
+            if (targets.Count == 0)
+            {
+                StatusText = "No SQLite databases found.";
+                return;
+            }
+
+            var progress = new Progress<CompactionProgress>(p =>
+                StatusText = $"Compacting {p.CompletedCount}/{p.TotalCount}: {Path.GetFileName(p.CurrentDatabase)}");
+            var summary = await new SqliteCompactorService().CompactAllAsync(targets, progress);
+            StatusText = $"SQLite Compactor: {summary.SucceededCount}/{summary.TotalDatabases} compacted · Reclaimed {ScanResult.FormatBytes(summary.TotalReclaimedBytes)} ({summary.FailedOrLockedCount} locked/skipped)";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
     // --- Warnings -----------------------------------------------------------
 
     // Warnings for the main "Run Cleaner" button.
