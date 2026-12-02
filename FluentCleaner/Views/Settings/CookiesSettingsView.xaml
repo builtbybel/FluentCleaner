@@ -114,7 +114,10 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Button x:Name="RefreshButton" Click="Refresh_Click" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RefreshButton" Click="Refresh_Click" />
+                <Button x:Name="IntelligentScanButton" Content="Intelligent Scan" Click="IntelligentScan_Click" />
+            </StackPanel>
             <TextBlock x:Name="StatusText" Grid.Column="1"
                        FontSize="12"
                        VerticalAlignment="Center"

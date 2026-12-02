@@ -97,6 +97,15 @@ internal static class CookieService
         return unavailable;
     }
 
+    public static IReadOnlyList<string> DetectIntelligentDomains()
+    {
+        var scan = ScanDomains();
+        return scan.Domains
+            .Where(IntelligentDomains.IsAuthDomain)
+            .OrderBy(domain => domain, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+    }
+
     public static CleanAttempt TryCleanProtectedStore(string path, IEnumerable<string> domainsToKeep)
     {
         //CleaningService calls this for every file; ordinary results leave immediately
