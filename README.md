@@ -51,7 +51,7 @@ same cleaning engine in both, pick how you want it.
 | 📦 **GitHub · portable ZIP** | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 2 MB |
 | 💻 **winget** | `winget install --id Builtbybel.FluentCleaner -e` | – |
 | **needs** | Windows 10 1809+ · Windows App SDK runtime ¹ | nothing, .NET 4.8 is already on Windows |
-| **size** | ~140 MB | ~3.5 MB |
+| **size** | ~6 MB download · ~17 MB unpacked | ~2 MB download · ~4.5 MB unpacked |
 
 ¹ the Store version brings it along by itself. the ZIP needs it [installed once](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 
@@ -67,9 +67,9 @@ the Store version never asks for admin by itself (right-click > Run as administr
 
 |  | FluentCleaner | Classic |
 |---|---|---|
-| framework | .NET 10 + Windows App SDK, NativeAOT | .NET Framework 4.8 (WinForms) |
-| deployment | self-contained | framework-dependent |
-| files | 243 | 20 |
+| framework | .NET 10 + Windows App SDK | .NET Framework 4.8 (WinForms) |
+| deployment | NativeAOT, compiled to native code, no .NET runtime needed | framework-dependent |
+| files | 53 | 40 |
 | shared engine | `FluentCleaner.Core` (netstandard2.0): scan/clean logic, Winapp2.ini parser | same |
 
 update via winget: `winget upgrade --id Builtbybel.FluentCleaner -e`. winget installs the modern edition only, Classic stays a portable download. more on Classic: [release notes](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0)
