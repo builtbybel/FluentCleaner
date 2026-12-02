@@ -11,10 +11,6 @@
 # FluentCleaner
 ### modern, transparent, no spyware, no scareware, no dark patterns, no upsell garbage, no fake registry magic
 
-<a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
-&nbsp;
-<a href="https://github.com/builtbybel/FluentCleaner/releases/latest"><img src="https://img.shields.io/badge/or_grab_the_ZIP-GitHub-1b1a1f?style=for-the-badge&logo=github" height="56" alt="Download ZIP from GitHub" /></a>
-
 
 <img width="1536" height="1024" alt="FluentCleaner" src="FluentCleaner/Assets/Banner.png" />
 
@@ -45,43 +41,39 @@ here's a first preview so you can get a feel for the direction. i might end up f
 
 if you like it, cool. if not, also fair
 
-## 🚀 Download Latest Stable
-FluentCleaner comes in two flavors. Same cleaning engine and winapp2.ini parser underneath, different UI and runtime story.
+## 🚀 Download
 
-|  | **FluentCleaner** (WinUI 3) | **FluentCleaner Classic** |
+same cleaning engine in both, pick how you want it.
+
+|  | **FluentCleaner** · WinUI 3 | **FluentCleaner Classic** · WinForms |
 |---|---|---|
-| Framework | .NET 10 + Windows App SDK | .NET Framework 4.8 (WinForms) |
-| Deployment | self-contained (runtime bundled) | framework-dependent (uses the runtime already on your system) |
-| Unpacked size | ~140 MB | ~3.57 MB |
-| Files | 243 | 20 |
-| Platform | x64 / ARM64, Windows 10 build 17763+ | practically any Windows |
-| Shared engine | `FluentCleaner.Core` (netstandard2.0) — scan/clean logic, Winapp2.ini parser | same |
-| Requirements | Windows 10 2004 (Build 19041) or later + [Windows App SDK 2.0.1 runtime](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe) (installed once, separately) | none — uses whatever .NET Framework is already on your system |
-| Download | [⬇ Latest](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) | [⬇ Latest](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · [more info](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0) |
+| 🛍️ **Microsoft Store** | <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft" /></a><br>one click, updates itself · x64 + ARM64 | – |
+| 📦 **GitHub · portable ZIP** | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 2 MB |
+| 💻 **winget** | `winget install --id Builtbybel.FluentCleaner -e` | – |
+| **needs** | Windows 10 1809+ · Windows App SDK runtime ¹ | nothing, .NET 4.8 is already on Windows |
+| **size** | ~140 MB | ~3.5 MB |
 
-**Not sure which one to grab?** If you want the modern look and don't mind installing the Windows App SDK once, go with the main version. If you want something tiny, portable, and framework-dependent (or you're on an older/locked-down machine), grab Classic.
+¹ the Store version brings it along by itself. the ZIP needs it [installed once](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 
-### Get it from the Microsoft Store
+**which one?**
+- just want it to work and update itself → **Store**
+- portable, USB stick, everything incl. Windows Update Cleanup → **ZIP**
+- old or locked-down PC → **Classic**
 
-The modern edition is in the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T) too. one click, Windows keeps it updated, no runtime to install by hand.
+the Store version never asks for admin by itself (right-click > Run as administrator for Windows.old & co.) and has no Windows Update Cleanup, Windows doesn't let Store apps do that one.
 
-two things are different from the ZIP, both because of how Store apps work:
-- it never asks for admin rights by itself. for Windows.old and the other system stuff, right-click it > **Run as administrator**
-- Windows Update Cleanup isn't there. Windows won't let Store apps talk to the component store, it just spins for 2 minutes and finds nothing. ZIP only
+<details>
+<summary>under the hood</summary>
 
-### Install with WinGet
+|  | FluentCleaner | Classic |
+|---|---|---|
+| framework | .NET 10 + Windows App SDK, NativeAOT | .NET Framework 4.8 (WinForms) |
+| deployment | self-contained | framework-dependent |
+| files | 243 | 20 |
+| shared engine | `FluentCleaner.Core` (netstandard2.0): scan/clean logic, Winapp2.ini parser | same |
 
-The modern **WinUI 3 edition** is also available through Windows Package Manager:
-
-```powershell
-winget install --id Builtbybel.FluentCleaner --exact
-```
-
-Already installed? Update to the latest release with:
-```powershell
-winget upgrade --id Builtbybel.FluentCleaner --exact
-```
-_WinGet currently installs the modern edition. FluentCleaner Classic remains available as a portable download._
+update via winget: `winget upgrade --id Builtbybel.FluentCleaner -e`. winget installs the modern edition only, Classic stays a portable download. more on Classic: [release notes](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0)
+</details>
 
 > 💬 **Classic or Modern?** [Vote here](https://github.com/builtbybel/FluentCleaner/discussions/100) — curious which one people actually end up using day to day.
 
