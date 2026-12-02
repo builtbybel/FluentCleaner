@@ -77,6 +77,22 @@ update via winget: `winget upgrade --id Builtbybel.FluentCleaner -e`. winget ins
 
 > 💬 **Classic or Modern?** [Vote here](https://github.com/builtbybel/FluentCleaner/discussions/100) — curious which one people actually end up using day to day.
 
+## 🗂️ The databases
+
+FluentCleaner doesn't guess what to delete. every rule comes from one of these files, all plain text, all readable before anything runs.
+
+| file | what's in it | default | works in | get it |
+|---|---|---|---|---|
+| **Winapp2.ini** | 4,100+ rules for apps and Windows, the community classic | ✅ ships with the app, update it from Settings | Modern · Store · Classic | [download](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini) |
+| **Winsys.ini** | Windows' own Disk Cleanup handlers: Windows.old, update leftovers, old drivers. shows up as *Storage (by Windows)* | ✅ ships, appears when run as admin | Modern 26.12.02+ · Classic 1.21.302+ · Store ¹ | [download](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winsys.ini) |
+| **Winsys2.ini** | the rest of Disk Cleanup: Recycle Bin, Thumbnails, Temp, Delivery Optimization, crash dumps… works without admin | ➕ optional, drop it in ² | Modern 26.12.04+ · Classic 1.21.304+ · Store 26.12.4+ | [download](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winsys2.ini) |
+| **Winapp3.ini** | the aggressive stuff from the [Winapp2 project](https://github.com/MoscaDotTo/Winapp2), labeled "Dangerous" for a reason | ⚠️ off, switch it on in Settings (downloads itself) | Modern · Store · Classic | [upstream](https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini) |
+
+¹ Store: right-click > Run as administrator. everything except Windows Update Cleanup, Windows doesn't let Store apps talk to the component store.<br>
+² ZIP and Classic: next to the exe. Store: `%LocalAppData%\FluentCleaner`.
+
+right-click > save as on the links, they point straight at the raw file.
+
 ## ❤️ Support
 
 no company behind this, no investors, no marketing department. just one person building a tool because the alternative got worse every year. every bit of support helps keep it going
