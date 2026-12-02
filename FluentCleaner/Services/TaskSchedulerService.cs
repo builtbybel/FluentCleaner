@@ -71,8 +71,10 @@ public static class TaskSchedulerService
             if (process is null)
                 return (-1, ResourceService.Get("Scheduler_ErrorSchtasks"));
 
-            var output = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();
-            process.WaitForExit();
+            var stdoutTask = process.StandardOutput.ReadToEndAsync();
+            var stderrTask = process.StandardError.ReadToEndAsync();
+            process.WaitForExit(15000);
+            var output = stdoutTask.GetAwaiter().GetResult() + stderrTask.GetAwaiter().GetResult();
             return (process.ExitCode, output);
         }
         catch (Exception ex)

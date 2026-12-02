@@ -21,9 +21,13 @@ public sealed partial class SchedulerSettingsPage : Page
         };
         Loaded += async (_, _) =>
         {
-            _pageReady = false;
-            await LoadSchedulerSettingsAsync();
-            _pageReady = true;
+            try
+            {
+                _pageReady = false;
+                await LoadSchedulerSettingsAsync();
+                _pageReady = true;
+            }
+            catch (Exception ex) { SchedulerResultText.Text = $"✗ {ex.Message}"; }
         };
     }
 
@@ -123,7 +127,7 @@ public sealed partial class SchedulerSettingsPage : Page
     {
         try
         {
-            Process.Start(new ProcessStartInfo("taskschd.msc") { UseShellExecute = true });
+            using var _ = Process.Start(new ProcessStartInfo("taskschd.msc") { UseShellExecute = true });
         }
         catch { }
     }

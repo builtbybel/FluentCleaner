@@ -48,7 +48,7 @@ public sealed partial class GeneralSettingsPage : Page
 
         if (result == ContentDialogResult.Primary)
         {
-            Process.Start(AppPaths.ExePath!);
+            using var _ = Process.Start(AppPaths.ExePath!);
             Application.Current.Exit();
         }
     }

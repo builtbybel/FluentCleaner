@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Net.Http;
 using System.Text;
@@ -11,8 +12,8 @@ namespace FluentCleaner.Services;
 // selected in Settings. Results are cached per provider, language and rule.
 public static class AiExplainer
 {
-    private static readonly HttpClient _http = new();
-    private static readonly Dictionary<string, string> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(20) };
+    private static readonly ConcurrentDictionary<string, string> _cache = new(StringComparer.OrdinalIgnoreCase);
 
     private static (string BaseUrl, string Model) ProviderInfo(string provider) => provider switch
     {
@@ -71,7 +72,7 @@ public static class AiExplainer
                 "Output ONLY raw INI — no explanation, no markdown, no code fences.\n" +
                 "STRUCTURE: [App Name]\n" +
                 "DETECTION (include at least one):\n" +
-                "  DetectKey=HKLM\\Software\\App  or  HKLM\\Software\\App|ValueName\n" +
+                "  Detect=HKLM\\Software\\App  or  HKLM\\Software\\App|ValueName\n" +
                 "  DetectFile=%LocalAppData%\\App\\*\n" +
                 "  SpecialDetect=DET_CHROME|DET_FIREFOX|DET_EDGE|DET_OPERA|DET_THUNDERBIRD|DET_IE|DET_WINSTORE\n" +
                 "  Multiple detect lines use OR logic.\n" +
@@ -201,7 +202,8 @@ public static class AiExplainer
 
         try
         {
-            var name = CultureInfo.GetCultureInfo(lang).Parent.EnglishName;
+            var ci = CultureInfo.GetCultureInfo(lang);
+            var name = ci.IsNeutralCulture ? ci.EnglishName : ci.Parent.EnglishName;
             return $" Please respond in {name}.";
         }
         catch { return string.Empty; }

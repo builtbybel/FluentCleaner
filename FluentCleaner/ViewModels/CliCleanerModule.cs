@@ -73,21 +73,42 @@ public class CliCleanerModule
 
         setBusy(true);
         int totalCount = 0; long totalBytes = 0;
+        var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        void AddLine(string line) { if (dq is not null) dq.TryEnqueue(() => output.Add(line)); else lock (output) output.Add(line); }
+        using var throttle = new SemaphoreSlim(Math.Clamp(Environment.ProcessorCount, 4, 16));
 
-        foreach (var entry in entries)
+        try
         {
-            var result = await _cleaner.AnalyzeAsync(entry);
-            if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0) continue;
-            var (count, bytes) = await _cleaner.CleanAsync(result);
-            totalCount += count;
-            totalBytes += bytes;
-            output.Add(ResourceService.Fmt("CLI_CleanEntry", entry.Name, count, ScanResult.FormatBytes(bytes)));
-        }
+            await Task.WhenAll(entries.Select(async entry =>
+            {
+                await throttle.WaitAsync();
+                ScanResult result;
+                (int count, long bytes) outcome = default;
+                try
+                {
+                    result = await _cleaner.AnalyzeAsync(entry);
+                    if (result.FilesToDelete.Count > 0 || result.RegistryToDelete.Count > 0)
+                        outcome = await _cleaner.CleanAsync(result);
+                }
+                finally
+                {
+                    throttle.Release();
+                }
 
-        output.Add(totalCount > 0
-            ? ResourceService.Fmt("CLI_CleanDone", totalCount, ScanResult.FormatBytes(totalBytes))
-            : ResourceService.Get("CLI_NothingToClean"));
-        setBusy(false);
+                if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0) return;
+                Interlocked.Add(ref totalCount, outcome.count);
+                Interlocked.Add(ref totalBytes, outcome.bytes);
+                AddLine(ResourceService.Fmt("CLI_CleanEntry", entry.Name, outcome.count, ScanResult.FormatBytes(outcome.bytes)));
+            }));
+
+            AddLine(totalCount > 0
+                ? ResourceService.Fmt("CLI_CleanDone", totalCount, ScanResult.FormatBytes(totalBytes))
+                : ResourceService.Get("CLI_NothingToClean"));
+        }
+        finally
+        {
+            setBusy(false);
+        }
     }
 
     // Scans only, nothing gets deleted;single entry, whole category, or everything
@@ -98,19 +119,38 @@ public class CliCleanerModule
 
         setBusy(true);
         long totalBytes = 0;
+        var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        void AddLine(string line) { if (dq is not null) dq.TryEnqueue(() => output.Add(line)); else lock (output) output.Add(line); }
+        using var throttle = new SemaphoreSlim(Math.Clamp(Environment.ProcessorCount, 4, 16));
 
-        foreach (var entry in entries)
+        try
         {
-            var result = await _cleaner.AnalyzeAsync(entry);
-            if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0) continue;
-            totalBytes += result.TotalBytes;
-            output.Add(ResourceService.Fmt("CLI_AnalyzeEntry", entry.Name, result.FilesToDelete.Count, result.RegistryToDelete.Count, result.FormattedSize));
-        }
+            await Task.WhenAll(entries.Select(async entry =>
+            {
+                await throttle.WaitAsync();
+                ScanResult result;
+                try
+                {
+                    result = await _cleaner.AnalyzeAsync(entry);
+                }
+                finally
+                {
+                    throttle.Release();
+                }
 
-        output.Add(totalBytes > 0
-            ? ResourceService.Fmt("CLI_AnalyzeTotal", ScanResult.FormatBytes(totalBytes))
-            : ResourceService.Get("CLI_NothingFound"));
-        setBusy(false);
+                if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0) return;
+                Interlocked.Add(ref totalBytes, result.TotalBytes);
+                AddLine(ResourceService.Fmt("CLI_AnalyzeEntry", entry.Name, result.FilesToDelete.Count, result.RegistryToDelete.Count, result.FormattedSize));
+            }));
+
+            AddLine(totalBytes > 0
+                ? ResourceService.Fmt("CLI_AnalyzeTotal", ScanResult.FormatBytes(totalBytes))
+                : ResourceService.Get("CLI_NothingFound"));
+        }
+        finally
+        {
+            setBusy(false);
+        }
     }
 
     // Dumps all (or filtered) entry names
@@ -144,7 +184,9 @@ public class CliCleanerModule
             var settings = AppSettings.Instance;
             var saved = settings.SelectedEntries;
             return _entries
-                .Where(e => settings.HasSavedCleanerSelection ? saved.Contains(e.Name) : e.Default)
+                .Where(e => settings.HasSavedCleanerSelection
+                    ? saved.Contains(e.Name)
+                    : e.Default && !CategoryResolver.TryMapLangSecRef(e).Name.StartsWith("Dangerous ", StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 
