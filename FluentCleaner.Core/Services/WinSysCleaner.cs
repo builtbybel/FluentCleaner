@@ -37,7 +37,7 @@ public static partial class WinSysCleaner
     // Nothing to free = no line, the entry drops out like an empty Winapp2 one.
     public static ScanResult Analyze(CleanerEntry entry, CancellationToken token)
     {
-        var result = new ScanResult { Entry = entry };
+        var result = new ScanResult { Entry = entry, IsVirtualComHandler = true };
         long size = OnSta(() => Run(entry.VolumeCache!, purge: false, token));
         if (size <= 0) return result;
         result.TotalBytes = size;
@@ -80,11 +80,14 @@ public static partial class WinSysCleaner
         {
             // newer handlers take InitializeEx, older ones (Update Cleanup, Defender) only Initialize
             var regKey = key.Handle.DangerousGetHandle();
-            IntPtr displayName, description, buttonText = IntPtr.Zero;
+            IntPtr displayName = IntPtr.Zero, description = IntPtr.Zero, buttonText = IntPtr.Zero;
+            uint flags = 0;
             int hr = com is IEmptyVolumeCache2 ex
-                ? ex.InitializeEx(regKey, Drive, name, out displayName, out description, out buttonText, out _)
-                : cache.Initialize(regKey, Drive, out displayName, out description, out _);
-            Marshal.FreeCoTaskMem(displayName); Marshal.FreeCoTaskMem(description); Marshal.FreeCoTaskMem(buttonText);
+                ? ex.InitializeEx(regKey, Drive, name, out displayName, out description, out buttonText, ref flags)
+                : cache.Initialize(regKey, Drive, out displayName, out description, ref flags);
+            if (displayName != IntPtr.Zero) Marshal.FreeCoTaskMem(displayName);
+            if (description != IntPtr.Zero) Marshal.FreeCoTaskMem(description);
+            if (buttonText != IntPtr.Zero) Marshal.FreeCoTaskMem(buttonText);
             if (hr != 0) return 0;   // S_FALSE included: the handler has nothing to do here
 
             if (cache.GetSpaceUsed(out long used, callback) < 0 || used <= 0) return 0;
@@ -92,7 +95,12 @@ public static partial class WinSysCleaner
 
             hr = cache.Purge(used, callback);
             token.ThrowIfCancellationRequested();
-            return hr >= 0 || hr == STG_E_NOMOREFILES ? used : 0;
+            if (hr < 0 && hr != STG_E_NOMOREFILES)
+            {
+                System.Diagnostics.Debug.WriteLine($"[WinSysCleaner] Purge failed for '{name}' with HRESULT 0x{hr:X8}");
+                return 0;
+            }
+            return callback.LastSpaceFreed > 0 ? callback.LastSpaceFreed : used;
         }
         finally
         {
@@ -156,7 +164,7 @@ public static partial class WinSysCleaner
 [Guid("8FCE5227-04DA-11d1-A004-00805F8ABE06")]
 public partial interface IEmptyVolumeCache
 {
-    [PreserveSig] int Initialize(IntPtr regKey, [MarshalAs(UnmanagedType.LPWStr)] string volume, out IntPtr displayName, out IntPtr description, out uint flags);
+    [PreserveSig] int Initialize(IntPtr regKey, [MarshalAs(UnmanagedType.LPWStr)] string volume, out IntPtr displayName, out IntPtr description, ref uint flags);
     [PreserveSig] int GetSpaceUsed(out long spaceUsed, IEmptyVolumeCacheCallBack callback);
     [PreserveSig] int Purge(long spaceToFree, IEmptyVolumeCacheCallBack callback);
     [PreserveSig] int ShowProperties(IntPtr hwnd);
@@ -171,13 +179,13 @@ public partial interface IEmptyVolumeCache
 [Guid("02b7e3ba-4db3-11d2-b2d9-00c04f8eec8c")]
 public partial interface IEmptyVolumeCache2
 {
-    [PreserveSig] int Initialize(IntPtr regKey, [MarshalAs(UnmanagedType.LPWStr)] string volume, out IntPtr displayName, out IntPtr description, out uint flags);
+    [PreserveSig] int Initialize(IntPtr regKey, [MarshalAs(UnmanagedType.LPWStr)] string volume, out IntPtr displayName, out IntPtr description, ref uint flags);
     [PreserveSig] int GetSpaceUsed(out long spaceUsed, IEmptyVolumeCacheCallBack callback);
     [PreserveSig] int Purge(long spaceToFree, IEmptyVolumeCacheCallBack callback);
     [PreserveSig] int ShowProperties(IntPtr hwnd);
     [PreserveSig] int Deactivate(out uint flags);
     [PreserveSig] int InitializeEx(IntPtr regKey, [MarshalAs(UnmanagedType.LPWStr)] string volume, [MarshalAs(UnmanagedType.LPWStr)] string keyName,
-                                   out IntPtr displayName, out IntPtr description, out IntPtr buttonText, out uint flags);
+                                   out IntPtr displayName, out IntPtr description, out IntPtr buttonText, ref uint flags);
 }
 
 #if NET
@@ -205,8 +213,11 @@ public sealed partial class VolumeCacheCallBack : IEmptyVolumeCacheCallBack
     public VolumeCacheCallBack(CancellationToken token, Action<long, long>? onPurge = null) { _token = token; _onPurge = onPurge; }
 
     public int ScanProgress(long spaceUsed, uint flags, IntPtr status) => _token.IsCancellationRequested ? WinSysCleaner.E_ABORT : 0;
+    public long LastSpaceFreed { get; private set; }
+
     public int PurgeProgress(long spaceFreed, long spaceToFree, uint flags, IntPtr status)
     {
+        if (spaceFreed > LastSpaceFreed) LastSpaceFreed = spaceFreed;
         _onPurge?.Invoke(spaceFreed, spaceToFree);
         return _token.IsCancellationRequested ? WinSysCleaner.E_ABORT : 0;
     }

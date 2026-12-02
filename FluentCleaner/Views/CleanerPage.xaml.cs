@@ -178,8 +178,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private void DetailList_ItemClick(object sender, ItemClickEventArgs e)
     {
         if (e.ClickedItem is not DetailLine { IsHeader: false } line) return;
+        if (ViewModel.SelectedResultLine?.Result?.IsVirtualComHandler == true) return;
         var path = line.Text;
-        if (string.IsNullOrWhiteSpace(path) || path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+        if (string.IsNullOrWhiteSpace(path) || path.StartsWith("HK", StringComparison.OrdinalIgnoreCase) || !System.IO.Path.IsPathRooted(path)) return;
 
         System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\"");
     }
@@ -188,8 +189,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private void ExcludeFile_Click(object sender, RoutedEventArgs e)
     {
+        if (ViewModel.SelectedResultLine?.Result?.IsVirtualComHandler == true) return;
         if (sender is not MenuFlyoutItem { Tag: string path } || string.IsNullOrWhiteSpace(path)) return;
-        if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+        if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase) || !Path.IsPathRooted(path)) return;
 
         var dir = Path.GetDirectoryName(path);
         var file = Path.GetFileName(path);
@@ -200,8 +202,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private void ExcludeFolder_Click(object sender, RoutedEventArgs e)
     {
+        if (ViewModel.SelectedResultLine?.Result?.IsVirtualComHandler == true) return;
         if (sender is not MenuFlyoutItem { Tag: string path } || string.IsNullOrWhiteSpace(path)) return;
-        if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+        if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase) || !System.IO.Path.IsPathRooted(path)) return;
 
         var dir = Path.GetDirectoryName(path);
         if (string.IsNullOrEmpty(dir)) return;

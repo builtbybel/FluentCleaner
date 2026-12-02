@@ -9,6 +9,7 @@ public class ScanResult
     public Dictionary<string, long> FileSizes { get; set; } = new(StringComparer.OrdinalIgnoreCase); // Size captured during analysis; avoids touching every file again in detail views.
     public List<RegistryItemToDelete> RegistryToDelete { get; set; } = new(); // Registry keys/values collected during analysis that are safe to delete.
     public long TotalBytes { get; set; }                                    // Sum of file sizes at scan time, updated incrementally as files are found.
+    public bool IsVirtualComHandler { get; set; }                           // True for WinSysCleaner VolumeCaches COM handlers (not filesystem paths).
     public string FormattedSize => FormatBytes(TotalBytes);                 // Just the human-readable size string (e.g. "1.2 MB") derived from TotalBytes.
 
     public static string FormatBytes(long bytes)

@@ -123,8 +123,9 @@ public class AppSettings
             if (File.Exists(p)) yield return p;
         }
         // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini
+        // Always load Winsys.ini metadata so system-file handlers are visible even before UAC elevation.
         var winSys = AppPaths.Resolve("Winsys.ini");
-        if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
+        if (winSys is not null && File.Exists(winSys)) yield return winSys;
         if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             yield return CustomWinapp2Path;
