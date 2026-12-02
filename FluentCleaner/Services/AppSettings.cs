@@ -1,4 +1,6 @@
-﻿using System.Text.Json;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace FluentCleaner.Services;
@@ -17,21 +19,23 @@ internal partial class SettingsJson : JsonSerializerContext;
 // here never strips them out of the shared file.
 public class AppSettings
 {
-    // set in the static ctor (below), not "= Load()" here: the load path is built
-    // from the fields further down, which aren't set yet at this point.
     public static AppSettings Instance { get; private set; } = null!;
 
-    // Portable mode: if settings.json sits next to the exe, use it instead of %AppData%.
-    // Drop a settings.json next to FluentCleaner.exe and the app becomes fully portable.
     private static readonly string PortablePath = Path.Combine(AppContext.BaseDirectory, "settings.json");
     private static readonly string RoamingPath  = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "FluentCleaner", "settings.json");
 
-    private static readonly string SettingsFile = File.Exists(PortablePath) ? PortablePath : RoamingPath;
+    private static string SettingsFile = ResolveSettingsPath(PortablePath, RoamingPath);
 
     [JsonIgnore]
     public static bool IsPortable => SettingsFile == PortablePath;
+
+    [JsonIgnore]
+    public static string ActiveSettingsPath => SettingsFile;
+
+    public static string ResolveSettingsPath(string portablePath, string roamingPath) =>
+        File.Exists(portablePath) ? portablePath : roamingPath;
 
     static AppSettings() => Instance = Load();
 
@@ -64,15 +68,23 @@ public class AppSettings
     // Website domains protected by the Cookie Manager during browser cleaning.
     public List<string> CookieDomainsToKeep { get; set; } = [];
 
-    // backdrop style;terminal-only tweak, no Settings UI on purpose.
     // Window material, chosen in Settings: "mica" (default), "micaalt" or "acrylic".
-    public string Backdrop { get; set; } = "mica";
+    public string Backdrop { get; set; } = "micaalt";
 
-    // remembered window size;restored on next launch
-    public int WindowWidth  { get; set; } = 1200;   // wide enough for list + details side by side
-    public int WindowHeight { get; set; } = 720;
+    // remembered window size; restored on next launch
+    public int WindowWidth  { get; set; } = 1160;
+    public int WindowHeight { get; set; } = 740;
 
-    //Junk growth tracker;logged after every successful clean run
+    // remembered cleaner left pane width; resizable via mouse drag
+    public double CleanerPaneWidth { get; set; } = 360;
+
+    // remembered hero summary expanded state on CleanerPage
+    public bool CleanerHeroExpanded { get; set; } = true;
+
+    // remembered navigation rail pin state (false = 48px icon rail, true = pinned 232px inline)
+    public bool IsNavPanePinned { get; set; } = false;
+
+    // Junk growth tracker; logged after every successful clean run
     public bool CleanHistoryEnabled { get; set; } = true;
     public List<CleanHistoryEntry> CleanHistory { get; set; } = [];
 
@@ -103,19 +115,23 @@ public class AppSettings
     [JsonExtensionData]
     public Dictionary<string, JsonElement> Extra { get; set; } = [];
 
-
     // -----------------------------------------------------------------------
 
-    // re-reads settings.json from disk and replaces the current instance;useful shit after external edits, called after the user saves changes in Settings
+    [JsonIgnore]
+    public bool HasCustomPath =>
+        !string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path);
+
     public static void Reload() => Instance = Load();
 
-    // yields all active database paths in load order (built-ins first, custom last)
     public IEnumerable<string> ResolveDatabasePaths()
     {
         if (EnableWinapp2)
         {
             var p = AppPaths.Resolve("Winapp2.ini");
             if (File.Exists(p)) yield return p;
+
+            var sysRules = Path.Combine(AppContext.BaseDirectory, "WindowsSystemRules.ini");
+            if (File.Exists(sysRules)) yield return sysRules;
         }
         // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini.
         // before Winapp3 on purpose: same name in both = first one wins, and Winapp3's version is the "Dangerous" one
@@ -131,7 +147,6 @@ public class AppSettings
             yield return CustomWinapp2Path;
     }
 
-    // returns the custom path if set and valid, otherwise falls back to the bundled Winapp2.ini
     public string ResolveWinapp2Path()
     {
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
@@ -139,43 +154,179 @@ public class AppSettings
         return AppPaths.Resolve("Winapp2.ini");
     }
 
-    public void Save()
+    public void Save() => SaveTo(SettingsFile);
+
+    public void SaveTo(string path)
     {
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(SettingsFile)!);
-            File.WriteAllText(SettingsFile, JsonSerializer.Serialize(this, SettingsJson.Default.AppSettings));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var copy = CloneWithTransformedKeys(this, ProtectSecret);
+            File.WriteAllText(path, JsonSerializer.Serialize(copy, SettingsJson.Default.AppSettings));
         }
         catch { }
     }
 
-    private static AppSettings Load()
+    private static AppSettings Load() => LoadFrom(SettingsFile);
+
+    public static AppSettings LoadFrom(string path)
     {
         try
         {
-            if (!File.Exists(SettingsFile)) return new();
-            var s = JsonSerializer.Deserialize(File.ReadAllText(SettingsFile), SettingsJson.Default.AppSettings) ?? new();
+            if (!File.Exists(path)) return new();
+            var s = JsonSerializer.Deserialize(File.ReadAllText(path), SettingsJson.Default.AppSettings) ?? new();
             s.CustomWinapp2Path = NormalizePath(s.CustomWinapp2Path);
+            s.GroqApiKey = UnprotectSecret(s.GroqApiKey);
+            s.OpenAiApiKey = UnprotectSecret(s.OpenAiApiKey);
+            s.AnthropicApiKey = UnprotectSecret(s.AnthropicApiKey);
             return s;
         }
-        catch { return new(); }  // corrupted file;just start fresh
+        catch { return new(); }
     }
 
-    // Export current settings to a file (for backup or sharing)
-    public static void ExportTo(string path)
-        => File.WriteAllText(path, JsonSerializer.Serialize(Instance, SettingsJson.Default.AppSettings));
+    public static bool SetPortableMode(bool enable, out string? error)
+        => SwitchStorageLocation(Instance, enable, PortablePath, RoamingPath, ref SettingsFile, out error);
 
-    // Import settings from a file and replace the current instance
+    public static bool SwitchStorageLocation(
+        AppSettings instance,
+        bool enablePortable,
+        string portablePath,
+        string roamingPath,
+        ref string activeFile,
+        out string? error)
+    {
+        error = null;
+        string target = enablePortable ? portablePath : roamingPath;
+        try
+        {
+            var dir = Path.GetDirectoryName(target);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllText(target, JsonSerializer.Serialize(instance, SettingsJson.Default.AppSettings));
+            if (!enablePortable && File.Exists(portablePath))
+                File.Delete(portablePath);
+            activeFile = target;
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
+
+    public static void ExportTo(string path) => ExportTo(Instance, path);
+
+    public static void ExportTo(AppSettings source, string path)
+    {
+        var sanitized = CloneWithTransformedKeys(source, _ => null);
+        sanitized.PostCleanEnabled = false;
+        sanitized.PostCleanCommands = "";
+        File.WriteAllText(path, JsonSerializer.Serialize(sanitized, SettingsJson.Default.AppSettings));
+    }
+
     public static void ImportFrom(string path)
+    {
+        Instance = ParseImportedFile(path);
+        Instance.Save();
+    }
+
+    public static AppSettings ParseImportedFile(string path)
     {
         var json = File.ReadAllText(path);
         var s = JsonSerializer.Deserialize(json, SettingsJson.Default.AppSettings) ?? new();
         s.CustomWinapp2Path = NormalizePath(s.CustomWinapp2Path);
-        Instance = s;
-        Instance.Save();
+        // Never silently import arbitrary cmd.exe /c post-clean commands from external JSON files.
+        s.PostCleanEnabled = false;
+        s.PostCleanCommands = "";
+        s.GroqApiKey = UnprotectSecret(s.GroqApiKey);
+        s.OpenAiApiKey = UnprotectSecret(s.OpenAiApiKey);
+        s.AnthropicApiKey = UnprotectSecret(s.AnthropicApiKey);
+        return s;
     }
 
-    // strips quotes and expands %env% variables so paths from the JSON always work
+    private static AppSettings CloneWithTransformedKeys(AppSettings src, Func<string?, string?> transformKey)
+    {
+        var json = JsonSerializer.Serialize(src, SettingsJson.Default.AppSettings);
+        var clone = JsonSerializer.Deserialize(json, SettingsJson.Default.AppSettings) ?? new();
+        clone.GroqApiKey = transformKey(src.GroqApiKey);
+        clone.OpenAiApiKey = transformKey(src.OpenAiApiKey);
+        clone.AnthropicApiKey = transformKey(src.AnthropicApiKey);
+        return clone;
+    }
+
+    private const string DpapiPrefix = "dpapi:";
+
+    private static string? ProtectSecret(string? plain)
+    {
+        if (string.IsNullOrWhiteSpace(plain)) return plain;
+        if (plain.StartsWith(DpapiPrefix, StringComparison.Ordinal)) return plain;
+        try
+        {
+            var bytes = Encoding.UTF8.GetBytes(plain);
+            var protectedBytes = DpapiProtect(bytes, protect: true);
+            return protectedBytes is null ? plain : DpapiPrefix + Convert.ToBase64String(protectedBytes);
+        }
+        catch { return plain; }
+    }
+
+    private static string? UnprotectSecret(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || !value.StartsWith(DpapiPrefix, StringComparison.Ordinal))
+            return value;
+        try
+        {
+            var cipher = Convert.FromBase64String(value[DpapiPrefix.Length..]);
+            var plainBytes = DpapiProtect(cipher, protect: false);
+            return plainBytes is null ? null : Encoding.UTF8.GetString(plainBytes);
+        }
+        catch { return null; }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct DataBlob
+    {
+        public int cbData;
+        public IntPtr pbData;
+    }
+
+    [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool CryptProtectData(
+        ref DataBlob pDataIn, string? szDataDescr, IntPtr pOptionalEntropy,
+        IntPtr pvReserved, IntPtr pPromptStruct, int dwFlags, out DataBlob pDataOut);
+
+    [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool CryptUnprotectData(
+        ref DataBlob pDataIn, IntPtr ppszDataDescr, IntPtr pOptionalEntropy,
+        IntPtr pvReserved, IntPtr pPromptStruct, int dwFlags, out DataBlob pDataOut);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr hMem);
+
+    private static byte[]? DpapiProtect(byte[] input, bool protect)
+    {
+        if (input.Length == 0) return input;
+        var inHandle = GCHandle.Alloc(input, GCHandleType.Pinned);
+        var inBlob = new DataBlob { cbData = input.Length, pbData = inHandle.AddrOfPinnedObject() };
+        var outBlob = new DataBlob();
+        try
+        {
+            const int CRYPTPROTECT_UI_FORBIDDEN = 0x1;
+            bool ok = protect
+                ? CryptProtectData(ref inBlob, null, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, CRYPTPROTECT_UI_FORBIDDEN, out outBlob)
+                : CryptUnprotectData(ref inBlob, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, CRYPTPROTECT_UI_FORBIDDEN, out outBlob);
+            if (!ok || outBlob.pbData == IntPtr.Zero || outBlob.cbData <= 0)
+                return null;
+            var result = new byte[outBlob.cbData];
+            Marshal.Copy(outBlob.pbData, result, 0, outBlob.cbData);
+            return result;
+        }
+        finally
+        {
+            inHandle.Free();
+            if (outBlob.pbData != IntPtr.Zero) LocalFree(outBlob.pbData);
+        }
+    }
+
     private static string? NormalizePath(string? path)
     {
         if (string.IsNullOrWhiteSpace(path)) return null;

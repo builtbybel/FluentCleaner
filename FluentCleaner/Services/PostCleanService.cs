@@ -21,7 +21,7 @@ public static class PostCleanService
 
     // One command per line, each through cmd so pipes and && work. A broken command never crashes the app.
     // timeout: /AUTO runs unattended, so a hanging command can't hold up the shutdown after it.
-    public static async Task RunTasksAsync(TimeSpan? timeout = null)
+    public static async Task RunTasksAsync(TimeSpan? timeout = null, CancellationToken token = default)
     {
         if (!AppSettings.Instance.PostCleanEnabled) return;
 
@@ -30,6 +30,7 @@ public static class PostCleanService
 
         foreach (var line in lines)
         {
+            token.ThrowIfCancellationRequested();
             try
             {
                 using var p = Process.Start(new ProcessStartInfo("cmd.exe", $"/c {line}")
@@ -39,9 +40,13 @@ public static class PostCleanService
                 });
                 if (p is null) continue;
 
-                using var cts = timeout is { } t ? new CancellationTokenSource(t) : new CancellationTokenSource();
+                using var cts = timeout is { } t
+                    ? CancellationTokenSource.CreateLinkedTokenSource(token)
+                    : CancellationTokenSource.CreateLinkedTokenSource(token);
+                if (timeout is { } limit) cts.CancelAfter(limit);
                 await p.WaitForExitAsync(cts.Token);
             }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
             catch { }   // broken command or timed out: on to the next one
         }
     }

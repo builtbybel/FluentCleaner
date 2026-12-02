@@ -55,11 +55,22 @@ public sealed partial class GeneralSettingsPage : Page
 
     private async void BrowseButton_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Downloads };
-        picker.FileTypeFilter.Add(".ini");
+        try
+        {
+            var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Downloads };
+            picker.FileTypeFilter.Add(".ini");
 
-        var file = await picker.PickSingleFileAsync();
-        if (file is not null)
-            ViewModel.CustomPath = file.Path;
+            var file = await picker.PickSingleFileAsync();
+            if (file is not null)
+                ViewModel.CustomPath = file.Path;
+        }
+        catch { }
+    }
+
+    private void OpenSettingsFolder_Click(object sender, RoutedEventArgs e)
+    {
+        var dir = Path.GetDirectoryName(AppSettings.ActiveSettingsPath);
+        if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return;
+        using var _ = Process.Start(new ProcessStartInfo("explorer.exe", $"\"{dir}\"") { UseShellExecute = true });
     }
 }
