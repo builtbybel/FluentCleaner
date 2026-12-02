@@ -259,4 +259,37 @@ public class AuditRemediationTests
                 e.Name.LocalName == "script");
         }
     }
+
+    // ── SettingsPage initialization order & General default index ────────────────────────────────
+    [Fact]
+    public void SettingsPage_Xaml_DoesNotSetSelectedIndexBeforeSectionFrame()
+    {
+        var appDir = FindFluentCleanerAppDir();
+        var xamlPath = Path.Combine(appDir, "Views", "SettingsPage.xaml");
+        var doc = System.Xml.Linq.XDocument.Load(xamlPath);
+        System.Xml.Linq.XNamespace xNs = "http://schemas.microsoft.com/winfx/2006/xaml";
+
+        var settingsNav = doc.Descendants().FirstOrDefault(e =>
+            e.Name.LocalName == "ListView" &&
+            (string?)e.Attribute(xNs + "Name") == "SettingsNav");
+        Assert.NotNull(settingsNav);
+
+        // SelectedIndex in XAML fires SelectionChanged during InitializeComponent() before SectionFrame is instantiated.
+        Assert.Null(settingsNav!.Attribute("SelectedIndex"));
+
+        var items = settingsNav.Elements().Where(e => e.Name.LocalName == "ListViewItem").ToList();
+        var generalIndex = items.FindIndex(e => (string?)e.Attribute("Tag") == "General");
+        Assert.Equal(3, generalIndex);
+    }
+
+    [Fact]
+    public void SettingsPage_CodeBehind_SelectsGeneralIndexAndGuardsNullSectionFrame()
+    {
+        var appDir = FindFluentCleanerAppDir();
+        var csPath = Path.Combine(appDir, "Views", "SettingsPage.xaml.cs");
+        var code = File.ReadAllText(csPath);
+
+        Assert.Contains("SettingsNav.SelectedIndex = 3;", code);
+        Assert.Contains("SectionFrame is null", code);
+    }
 }

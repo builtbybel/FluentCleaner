@@ -42,7 +42,7 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         InitializeDonationOptions();
-        SettingsNav.SelectedIndex = 0;   // opens General
+        SettingsNav.SelectedIndex = 3;   // opens General
 
         // every time the tab shows: re-read settings.json (a right-click exclusion may have changed it)
         Loaded += (_, _) => ViewModel.Refresh();
@@ -50,6 +50,7 @@ public sealed partial class SettingsPage : Page
 
     private void SettingsNav_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (SectionFrame is null) return;
         if (SettingsNav.SelectedItem is not ListViewItem { Tag: string tag } || !Sections.TryGetValue(tag, out var page)) return;
         SectionFrame.Navigate(page, ViewModel, new SuppressNavigationTransitionInfo());
     }
