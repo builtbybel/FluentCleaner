@@ -215,8 +215,8 @@
   <data name="St_ScanComplete"><value>Analyse abgeschlossen: {2} werden entfernt, {0} Dateien und {1} Registrierungseinträge. Gelöscht wurde noch nichts.</value></data>
   <data name="St_ScanCancelled"><value>Analyse abgebrochen.</value></data>
   <data name="St_Cleaning"><value>Bereinige...</value></data>
-  <data name="St_CleanDone"><value>Bereinigung abgeschlossen — {1} übersprungen (Dateien in Verwendung)</value></data>
-  <data name="St_CleanDoneSimple"><value>Bereinigung abgeschlossen — {0} Einträge entfernt</value></data>
+  <data name="St_CleanDone"><value>Bereinigung abgeschlossen — {0} freigegeben, {1} übersprungen (Dateien in Verwendung)</value></data>
+  <data name="St_CleanDoneSimple"><value>Bereinigung abgeschlossen — {0} Einträge entfernt · {1} freigegeben</value></data>
   <data name="St_CleanCancelledBytes"><value>Bereinigung abgebrochen — {0} bisher freigegeben.</value></data>
   <data name="St_CleanCancelled"><value>Bereinigung abgebrochen.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} Dateien, {2} Registrierungseinträge</value></data>

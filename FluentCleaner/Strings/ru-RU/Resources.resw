@@ -218,9 +218,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Ошибка Groq API: {0}</value></data>
+  <data name="AI_ApiError"><value>Ошибка API {0}: {1}</value></data>
   <data name="AI_NoResponse"><value>Ответ не получен.</value></data>
-  <data name="AI_NetworkError"><value>Не удалось связаться с Groq API: {0}</value></data>
+  <data name="AI_NetworkError"><value>Не удалось связаться с {0}: {1}</value></data>
   <data name="AI_NoKeyShort"><value>Ключ API не настроен — перейдите в «Настройки» → «Объяснения ИИ».</value></data>
 
   <!-- ============================================================

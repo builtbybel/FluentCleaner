@@ -226,8 +226,8 @@
   <data name="St_ScanComplete"><value>Analysis complete: {2} to be removed, {0} files and {1} registry items. Nothing has been deleted yet.</value></data>
   <data name="St_ScanCancelled"><value>Scan cancelled.</value></data>
   <data name="St_Cleaning"><value>Cleaning...</value></data>
-  <data name="St_CleanDone"><value>Cleaning complete — {1} skipped (files in use)</value></data>
-  <data name="St_CleanDoneSimple"><value>Cleaning complete — {0} items removed</value></data>
+  <data name="St_CleanDone"><value>Cleaning complete — {0} freed, {1} skipped (files in use)</value></data>
+  <data name="St_CleanDoneSimple"><value>Cleaning complete — {0} items removed · {1} freed</value></data>
   <data name="St_CleanCancelledBytes"><value>Clean cancelled — {0} freed so far.</value></data>
   <data name="St_CleanCancelled"><value>Clean cancelled.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} files, {2} registry items</value></data>

@@ -223,9 +223,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Groq API-feil: {0}</value></data>
+  <data name="AI_ApiError"><value>{0} API-feil: {1}</value></data>
   <data name="AI_NoResponse"><value>Ingen svar mottatt.</value></data>
-  <data name="AI_NetworkError"><value>Kunne ikke nå Groq API: {0}</value></data>
+  <data name="AI_NetworkError"><value>Kunne ikke nå {0}: {1}</value></data>
   <data name="AI_NoKeyShort"><value>Ingen API-nøkkel konfigurert — gå til Innstillinger → AI-forklaringer.</value></data>
 
   <!-- ============================================================

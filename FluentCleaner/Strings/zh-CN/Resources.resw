@@ -260,9 +260,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Groq 接口请求出错：{0}</value></data>
+  <data name="AI_ApiError"><value>{0} 接口请求出错：{1}</value></data>
   <data name="AI_NoResponse"><value>未收到服务返回数据。</value></data>
-  <data name="AI_NetworkError"><value>无法连接 Groq 接口：{0}</value></data>
+  <data name="AI_NetworkError"><value>无法连接 {0} 接口：{1}</value></data>
   <data name="AI_NoKeyShort"><value>未配置 API 密钥，请前往设置 → AI 条目解读。</value></data>
 
   <!-- ============================================================

@@ -11,7 +11,7 @@
        Each translator fills this in their own Strings\{lang}\Resources.resw,
        e.g.: Translation: Jane Doe · jane.example.com
   ============================================================ -->
-  <data name="LblTranslatorCredit"><value></value>翻譯: 謝慶憲</data>
+  <data name="LblTranslatorCredit"><value>翻譯: 謝慶憲</value></data>
 
   <!-- ============================================================
        MAIN WINDOW
@@ -259,9 +259,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Groq API 錯誤: {0}</value></data>
+  <data name="AI_ApiError"><value>{0} API 錯誤: {1}</value></data>
   <data name="AI_NoResponse"><value>未收到回應。</value></data>
-  <data name="AI_NetworkError"><value>無法連線至 Groq API: {0}</value></data>
+  <data name="AI_NetworkError"><value>無法連線至 {0} API: {1}</value></data>
   <data name="AI_NoKeyShort"><value>未設定 API 金鑰 — 請前往「設定」→「AI 解讀」。</value></data>
 
   <!-- ============================================================

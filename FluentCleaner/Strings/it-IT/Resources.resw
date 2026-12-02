@@ -222,9 +222,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Errore API Groq: {0}</value></data>
+  <data name="AI_ApiError"><value>Errore API {0}: {1}</value></data>
   <data name="AI_NoResponse"><value>Nessuna risposta ricevuta.</value></data>
-  <data name="AI_NetworkError"><value>Impossibile raggiungere l'API di Groq: {0}</value></data>
+  <data name="AI_NetworkError"><value>Impossibile raggiungere {0}: {1}</value></data>
   <data name="AI_NoKeyShort"><value>Nessuna chiave API configurata: vai su Impostazioni → Spiegazioni IA.</value></data>
 
   <!-- ============================================================

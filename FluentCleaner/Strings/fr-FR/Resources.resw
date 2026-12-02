@@ -218,9 +218,9 @@
   <!-- ============================================================
        AI EXPLAINER
   ============================================================ -->
-  <data name="AI_ApiError"><value>Groq API error: {0}</value></data>
+  <data name="AI_ApiError"><value>Erreur API {0} : {1}</value></data>
   <data name="AI_NoResponse"><value>Aucune réponse reçue.</value></data>
-  <data name="AI_NetworkError"><value>Ne sait pas joindre l'API Groq: {0}</value></data>
+  <data name="AI_NetworkError"><value>Impossible de joindre {0} : {1}</value></data>
   <data name="AI_NoKeyShort"><value>Aucune clé API configurée — accédez à Paramètres → Explications IA.</value></data>
 
   <!-- ============================================================

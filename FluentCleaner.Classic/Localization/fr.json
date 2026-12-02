@@ -189,7 +189,7 @@
     "Exclusions_ChkEnabled":  "Activer les exclusions globales",
     "Exclusions_LnkProtectedPaths":  "Afficher les chemins protégés",
     "Exclusions_Tip":  "Conseil : Faites un clic droit sur un résultat d'analyse pour l'exclure automatiquement.",
-    "Exclusions_Examples":  "Exemples: Chemin|C:\\Temp · Fichier|C:\\Logs|*.log · Registre|HKCU\\Software\\Example",
+    "Exclusions_Examples":  "Exemples: PATH|C:\\Temp · FILE|C:\\Logs|*.log · REG|HKCU\\Software\\Example",
     "Exclusions_ProtectedPathsDesc":  "Ces éléments sont toujours ignorés, quelle que soit l'indication de la base de données. Ils contiennent des données d'extensions de navigateur dont certaines applications (gestionnaires de mots de passe, bloqueurs de publicités) ont besoin pour fonctionner correctement.",
     "Exclusions_ProtectedPathsTitle":  "Chemins Protégés",
     "PostClean_ChkEnabled":  "Lancer les commandes post-nettoyage",

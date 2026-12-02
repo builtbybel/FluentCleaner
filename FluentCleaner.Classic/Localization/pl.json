@@ -180,7 +180,7 @@
     "Exclusions_ChkEnabled":  "Włącz ogólne wykluczenia",
     "Exclusions_LnkProtectedPaths":  "Wyświetl ścieżki chronione",
     "Exclusions_Tip":  "Wskazówka: Kliknij prawym przyciskiem myszy wynik analizy, aby automatycznie go wykluczyć.",
-    "Exclusions_Examples":  "Przykłady: ŚCIEŻKA|C:\\Temp · PLIK|C:\\Logs|*.log · REG|HKCU\\Software\\Example",
+    "Exclusions_Examples":  "Przykłady: PATH|C:\\Temp · FILE|C:\\Logs|*.log · REG|HKCU\\Software\\Example",
     "Exclusions_ProtectedPathsDesc":  "Są one zawsze pomijane, niezależnie od tego, co mówi baza danych. Zawierają dane rozszerzeń przeglądarki, które niektóre aplikacje (menedżery haseł, programy blokujące reklamy) bez przerwy.",
     "Exclusions_ProtectedPathsTitle":  "Ścieżki Chronione",
     "PostClean_ChkEnabled":  "Opublikuj wpis-polecenia czyszczenia",
