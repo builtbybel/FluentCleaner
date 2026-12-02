@@ -312,26 +312,17 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     // --- Safety prompts ------------------------------------------------------
 
-    private static readonly (string Process, string DisplayName, int[] LangSecRefs)[] KnownBrowsers =
-    [
-        ("chrome",  "Google Chrome",   [3029]),
-        ("firefox", "Mozilla Firefox", [3026]),
-        ("msedge",  "Microsoft Edge",  [3006]),
-        ("opera",   "Opera",           [3027, 3035]),
-        ("brave",   "Brave",           [3034]),
-        ("vivaldi", "Vivaldi",         [3033]),
-    ];
-
     private async Task<bool> CheckRunningBrowsersAsync(IEnumerable<CleanerEntryViewModel>? selectedEntries = null)
     {
-        var selectedCodes = (selectedEntries ?? ViewModel.Categories.SelectMany(c => c.Entries).Where(entry => entry.IsSelected))
-            .Select(entry => entry.Entry.LangSecRef ?? -1)
-            .ToHashSet();
+        var active = (selectedEntries ?? ViewModel.Categories.SelectMany(c => c.Entries).Where(entry => entry.IsSelected)).ToList();
+        if (active.Count == 0)
+            return true;
 
-        var running = KnownBrowsers
-            .Where(b => b.LangSecRefs.Any(selectedCodes.Contains))
-            .Where(b => System.Diagnostics.Process.GetProcessesByName(b.Process).Length > 0)
-            .Select(b => b.DisplayName)
+        var snapshot = await ProcessDetectionService.GetRunningProcessesAsync(forceRefresh: true);
+        var running = active
+            .Select(e => ProcessDetectionService.IsProcessRunning(e.Entry, out var procName, snapshot) ? procName : null)
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         if (running.Count == 0) return true;
