@@ -23,6 +23,7 @@
 
   <!-- Main Window — tab strip and address bar (x:Uid) -->
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Nauja kortelė</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Uždaryti</value></data>
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Patinka „FluentCleaner“?</value></data>
   <data name="DonationBanner.Subtitle"><value>Jei ši programa padeda jums sutaupyti laiko, apsvarstykite galimybę paremti jos kūrimą.</value></data>
@@ -44,8 +45,8 @@
   <data name="ColApp.Text"><value>Programa</value></data>
   <data name="ColPublisher.Text"><value>Leidėjas</value></data>
   <data name="ColKind.Text"><value>Rūšis</value></data>
-  <data name="ColSafety.Text"><value>Reitingas</value></data>
-  <data name="CmbSafety.PlaceholderText"><value>Reitingas</value></data>
+  <data name="ColSafety.Text"><value>Vertinimas</value></data>
+  <data name="CmbSafety.PlaceholderText"><value>Vertinimas</value></data>
   <data name="ChkOnlyRemovable.Content"><value>Tik tai, ką galima išdiegti</value></data>
   <data name="BtnAppsScan.Content"><value>Tikrinti dar kartą</value></data>
   <data name="BtnAppsRemove.Content"><value>Išdiegti pasirinktas</value></data>
@@ -143,18 +144,25 @@
   <data name="Cat_Multimedia"><value>Multimedija</value></data>
   <data name="Cat_Utilities"><value>Priemonės</value></data>
   <data name="Cat_Windows"><value>„Windows“</value></data>
+  <data name="Cat_StoragebyWindows"><value>Saugykla (naudojama „Windows“)</value></data>
+  <data name="St_UpdatedTo"><value>„FluentCleaner“ buvo atnaujinta į {0}.</value></data>
+  <data name="BtnWhatsNew.Content"><value>Kas naujo</value></data>
   <data name="Cat_OtherApplications"><value>Kitos programos</value></data>
 
   <data name="MenuSelectAll.Text"><value>Pažymėti viską</value></data>
   <data name="MenuSelectNone.Text"><value>Nuimti pažymėjimą</value></data>
-  <data name="MenuSelectDefaults.Text"><value>Pažymėti numatytuosius</value></data>
+  <data name="MenuSelectDefaults.Text"><value>Atkurti numatytąją būseną</value></data>
+  <data name="MenuAnalyzeNamed"><value>Analizuoti {0}</value></data>
+  <data name="MenuCleanNamed"><value>Valyti {0}</value></data>
   <data name="MenuExplainEntry.Text"><value>Paaiškinti naudojant DI</value></data>
   <data name="MenuShowSource.Text"><value>Rodyti kodą</value></data>
   <data name="LblAIDesc.Text"><value>Dešiniuoju pelės mygtuku spustelėkite bet kurį įrašą „Valytojo“ puslapyje → Paaiškinimai naudojant DI. Pasirinkite „Groq“, „OpenAI“ arba „Anthropic“. Nieko nesiunčiama be jūsų aiškaus veiksmo. Reikia asmeninio API rakto.</value></data>
-  <data name="LblAICustomHint.Text"><value>💡 Išsaugojus raktą, DI funkcija tampa prieinama ir puslapyje „Personalizuoti valytojai“ – apibūdinkite, ką reikia išvalyti, ir ji jums sukurs parengtą naudoti „Winapp2“ įrašą arba „PowerShell“ scenarijų.</value></data>
+  <data name="LblAICustomHint.Text"><value>💡 Išsaugojus raktą, DI funkcija tampa prieinama ir puslapyje „Personalizuoti valytojai“ – apibūdinkite, ką reikia išvalyti, ir ji jums sukurs parengtą naudoti „Winapp2“ įrašą.</value></data>
   <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Pašalinti šiuos failus dabar</value></data>
+  <data name="BtnCleanDetail.Content"><value>Ištrinti</value></data>
   <data name="MenuExcludeFile.Text"><value>Neįtraukti failo</value></data>
   <data name="MenuExcludeFolder.Text"><value>Neįtraukti aplanko</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Neįtraukti registro rekto</value></data>
   <data name="BtnAnalyze.Content"><value>Analizuoti</value></data>
   <data name="BtnCancel.Content"><value>Atšaukti</value></data>
   <data name="BtnRunCleaner.Content"><value>Paleisti valymą</value></data>
@@ -162,14 +170,14 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pažymėti viską</value></data>
   <data name="St_MenuSelectNone"><value>Nuimti pažymėjimą</value></data>
-  <data name="St_MenuSelectDefaults"><value>Pažymėti numatytuosius</value></data>
+  <data name="St_MenuSelectDefaults"><value>Atkurti numatytąją būseną</value></data>
   <data name="St_MenuRefresh"><value>Atnaujinti</value></data>
 
   <!-- Cleaner Page — detail view labels -->
 
   <!-- Cleaner Page — result line suffixes (used in code) -->
   <data name="SuffixFiles"><value>failas(-ų)</value></data>
-  <data name="SuffixRegistry"><value>registras</value></data>
+  <data name="SuffixRegistry"><value>registras(-ų)</value></data>
   <data name="SuffixFilesSingular"><value>failas(-ų)</value></data>
   <data name="SuffixRegistryItems"><value>registro elementas(-ų)</value></data>
   <data name="LabelCleaningComplete"><value>Valymas baigtas.</value></data>
@@ -209,16 +217,17 @@
   <!-- Cleaner Page — status bar (built in code from these parts) -->
   <data name="St_StatusEntries"><value>{0} iš {1} įrašų</value></data>
   <data name="St_StatusSelected"><value>{0} pasirinktas(-a)</value></data>
+  <data name="St_DetailMore"><value>… ir {0:N0} daugiau</value></data>
 
   <data name="St_ParsingDatabases"><value>Analizuojamos duomenų bazės...</value></data>
   <data name="St_AnalysisReady"><value>Analizė paruošta — {0} programa(-os) rasta(-os) {1} įraše(-uose).</value></data>
   <data name="St_NothingSelected"><value>Nieko nepasirinkta.</value></data>
   <data name="St_Scanning"><value>Skenuojama...</value></data>
-  <data name="St_ScanComplete"><value>Skenavimas baigtas — {0} failas(-ų), {1} registro elementas(-ai) ({2})</value></data>
+  <data name="St_ScanComplete"><value>Analizė baigta: bus pašalinta {2}, {0} failas(-ų) ir {1} registro įrašas(-ų). Kol kas nieko nebuvo ištrinta.</value></data>
   <data name="St_ScanCancelled"><value>Skenavimas atšauktas.</value></data>
   <data name="St_Cleaning"><value>Valymas...</value></data>
-  <data name="St_CleanDone"><value>Baigtas — {0} atlaisvintas(-i) · {1} praleistas(-i) (naudojami failai)</value></data>
-  <data name="St_CleanDoneSimple"><value>Baigtas — {0} elementas(-ai) pašalintas(-i) · {1} atlaisvintas(-i).</value></data>
+  <data name="St_CleanDone"><value>Valymas baigtas — {1} praleistas(-i) (naudojami failai)</value></data>
+  <data name="St_CleanDoneSimple"><value>Valymas baigtas — {0} elementas(-ai) pašalintas(-i)</value></data>
   <data name="St_CleanCancelledBytes"><value>Valymas atšauktas — {0} atlaisvintas(-i) iki to.</value></data>
   <data name="St_CleanCancelled"><value>Valymas atšauktas.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} failas(-ai), {2} registro įrašas(-ai)</value></data>
@@ -252,6 +261,11 @@
   <data name="ThemeSystem.Content"><value>Kaip sistemos</value></data>
   <data name="ThemeLight.Content"><value>Šviesi</value></data>
   <data name="ThemeDark.Content"><value>Tamsi</value></data>
+  <data name="LblBackdrop.Text"><value>Langų fonas</value></data>
+  <data name="LblBackdropDesc.Text"><value>Už skirtukų ir įrankių juostų esantis fonas. „Mica Alt“ yra spalvingesnė, o „Acrylic“ – permatoma.</value></data>
+  <data name="BackdropMica.Content"><value>Mica</value></data>
+  <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
+  <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
   <data name="LblLanguage.Text"><value>Kalba</value></data>
   <data name="LblLanguageDesc.Text"><value>Pakeisti sąsajos kalbą. Kad pakeitimai įsigaliotų, reikia restartuoti programą.</value></data>
   <data name="St_LangAuto"><value>Kaip sistemos</value></data>
@@ -260,8 +274,8 @@
   <data name="LblWinapp2.Text"><value>„Winapp2“</value></data>
   <data name="BtnUpdateWinapp2.Content"><value>Atnaujinti</value></data>
   <data name="LblWinapp3.Text"><value>„Winapp3“</value></data>
-  <data name="LblWinapp3Tag.Text"><value>ekperimentinė</value></data>
-  <data name="LblWinapp3Desc.Text"><value>  —  agresyvesni įrašai – naudokite atsargiai.</value></data>
+  <data name="LblWinapp3Tag.Text"><value>agresyvesni įrašai · naudokite atsargiai</value></data>
+  <data name="LblWinapp3Desc.Text"><value>  —  kai kurios taisyklės ištrina duomenis iš viso disko. Nė viena iš jų nėra pažymėta iš anksto: pažymėkite tik tai, ko reikia, ir prieš valymą atlikite patikrinimą.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Atsisiųsti</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Atnaujinti</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Kelias iki personalizuotos DB (.ini)</value></data>
@@ -271,7 +285,8 @@
   <data name="SectionPostClean.Text"><value>Veiksmai po valymo</value></data>
   <data name="LblPostCleanDesc.Text"><value>Viena komanda eilutėje — vykdoma paeiliui po kiekvieno valymo ciklo.</value></data>
   <data name="SectionExclusions.Text"><value>Globalios išimtys</value></data>
-  <data name="LblExclusionsDesc.Text"><value>Čia išvardyti keliai nebus valomi — tai turi viršenybę prieš visas DB taisykles.</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Čia išvardyti keliai niekada nėra valomi ir turi viršenybę prieš visas DB taisykles. Greičiausias būdas: po „Analizė“ dešiniuoju pelės mygtuku spustelėkite failą arba registro eilutę išsamios informacijos skiltyje.
+Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
   <data name="LnkProtectedPaths.Content"><value>Peržiūrėti apsaugotus kelius</value></data>
   <data name="DlgProtectedTitle"><value>Apsaugoti keliai</value></data>
   <data name="DlgProtectedDesc"><value>Jie visada praleidžiami, nepriklausomai nuo to, ką rodo duomenų bazė. Juose saugomi naršyklės plėtinių duomenys, be kurių kai kurios programos (slaptažodžių tvarkyklės, reklamų blokatoriai) neveikia.</value></data>
@@ -305,7 +320,7 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>„GitHub“</value></data>
   <data name="BtnReportIssue.Content"><value>Pranešti apie problemą</value></data>
-  <data name="BtnIconCredit.Content"><value>Piktogramos autorius naderi</value></data>
+  <data name="BtnIconCredit.Content"><value>Piktogramos autorius „naderi“</value></data>
   <data name="BtnFAQ.Content"><value>DUK</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 
@@ -374,6 +389,9 @@
   <data name="DlgNewCleanerGenerateBtn"><value>Generuoti</value></data>
   <data name="DlgNewCleanerContentLabel"><value>Turinys</value></data>
   <data name="DlgNewCleanerLoadTemplate.Content"><value>Įkelti šabloną</value></data>
+  <data name="DlgNewCleanerNameTaken"><value>Jau yra personalizuotas valytojas tokiu pavadinimu.</value></data>
+  <data name="DlgNewCleanerNameInvalid"><value>Pavadinime negali būti \ / : * ? " &lt; &gt; | simbolių</value></data>
+  <data name="DlgNewCleanerSaveFailed"><value>Nepavyko išsaugoti: „{0}“</value></data>
   <data name="DlgNewCleanerTitleNew"><value>Naujas personalizuotas valytojas</value></data>
   <data name="DlgNewCleanerTitleEdit"><value>Redaguoti — {0}</value></data>
   <data name="DlgNewCleanerGenerating"><value>…</value></data>
@@ -409,7 +427,7 @@
   <data name="CLI_ListCategories"><value>  — {0} kategorija(-os).</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
-  <data name="SettingsNavGeneral.Content"><value>General</value></data>
+  <data name="SettingsNavGeneral.Content"><value>Bendros</value></data>
   <data name="SettingsNavCookies.Content"><value>Slapukai</value></data>
   <data name="SettingsNavExclusions.Content"><value>Išimtys</value></data>
   <data name="SettingsNavTasks.Content"><value>Veiksmai po valymo</value></data>
@@ -435,9 +453,30 @@
   <data name="Cookies_TextFiles"><value>Tekstiniai failai</value></data>
   <data name="Cleaning_CleanedCookies"><value>Išvalyta {0} slapukų: {1}</value></data>
 
-  <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Programos meniu</value></data>
+  <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Nuostatos ir kita</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>Programos meniu</value></data>
   <data name="AppMenuSettings.Text"><value>Nuostatos</value></data>
   <data name="AppMenuDonate.Text"><value>Paremti projektą</value></data>
   <data name="AppMenuUpdates.Text"><value>Tikrinti, ar yra naujinimų</value></data>
+  <data name="ShareSelection.Text"><value>Bendrinti pasirinkimus</value></data>
+  <data name="SC_Title"><value>„FluentSeed“</value></data>
+  <data name="SC_Intro"><value>„FluentSeed“ – tai visi jūsų pasirinkimai pateikti viena teksto eilute. Tas, kas ją įdės čia, gaus tuos pačius pasirinktus įrašus. Jokių failų, jokių kelių, nieko, kas susiję su jūsų kompiuteriu.</value></data>
+  <data name="SC_OwnHeader"><value>Jūsų pasirinkimai</value></data>
+  <data name="SC_OwnSummary"><value>{0} pasirinkta</value></data>
+  <data name="SC_OwnEmpty"><value>Kol kas valytojuje nieko nepasirinkta.</value></data>
+  <data name="SC_Copy"><value>Kopijuoti</value></data>
+  <data name="SC_Copied"><value>Nukopijuota</value></data>
+  <data name="SC_CopyLink"><value>Kopijuoti kaip nuorodą</value></data>
+  <data name="SC_PasteHeader"><value>Naudoti „FluentSeed“</value></data>
+  <data name="SC_PastePlaceholder"><value>Įdėkite „FluentSeed“, pradedant FC1-</value></data>
+  <data name="SC_Invalid"><value>Tai nėra „FluentSeed“.</value></data>
+  <data name="SC_Match"><value>{0} iš {1} įrašų rasta šiame kompiuteryje</value></data>
+  <data name="SC_None"><value>Nė vienas iš šių įrašų netinka šiam kompiuteriui.</value></data>
+  <data name="SC_NotInstalled"><value>{0} skirti programoms, kurių neturite.</value></data>
+  <data name="SC_Unknown"><value>{0} nežinomi jūsų „Winapp2“. Naujesnė versija gali juos turėti.</value></data>
+  <data name="SC_ApplyNote"><value>„Taikyti“ pakeičia jūsų pasirinkimus ir atlieka analizę. Niekas nebus ištrinta, kol nepaspausite mygtuko „Paleisti valymą“.</value></data>
+  <data name="SC_Busy"><value>Palaukite, kol baigsis vykstantis nuskaitymas, tada vėl atidarykite.</value></data>
+  <data name="SC_Apply"><value>Taikyti ir analizuoti</value></data>
+  <data name="SC_Restore"><value>Ankstesni pasirinkimai</value></data>
+  <data name="SC_Close"><value>Uždaryti</value></data>
 </root>
