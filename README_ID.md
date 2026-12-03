@@ -1,15 +1,11 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]
 
-> [!CAUTION]
-> ## ⚠️ Waspada Situs Palsu FluentCleaner
->
-> **FluentCleaner tidak memiliki afiliasi apa pun dengan `fluentcleaner.org`**
->
-> **Satu-satunya sumber resmi** untuk FluentCleaner adalah **repositori GitHub ini**. Saya tidak memiliki, mengoperasikan, atau mendukung situs tersebut maupun situs download pihak ketiga lainnya.
->
-> **Demi keamanan Anda, unduh FluentCleaner hanya dari rilis resmi yang dipublikasikan di sini di GitHub.**
->
-> Tampilan situs yang rapi bukan jaminan resmi, **selalu verifikasi sumbernya. 🛡️**
+> [!TIP]
+> **masih pakai CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
+> alasan orang-orang beralih, perbandingan langsung, tanpa hitungan marketing.
+
+> [!WARNING]
+> **situs download palsu benar-benar ada.** satu-satunya sumber resmi hanyalah repo ini ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner), dan winget. selain itu, serapi apa pun tampilannya (termasuk fluentcleaner.org yang lama), bukan dari saya. 🛡️
 ---
 
 # FluentCleaner
@@ -45,37 +41,57 @@ here's a first preview so you can get a feel for the direction. i might end up f
 
 if you like it, cool. if not, also fair
 
-## 🚀 Unduh Versi Stabil Terbaru
-FluentCleaner hadir dalam dua varian. Di balik layar, mesin pembersih dan parser winapp2.ini-nya sama persis, yang membedakan hanyalah UI dan kebutuhan runtime-nya.
+## 🚀 Unduh
 
-|  | **FluentCleaner** (WinUI 3) | **FluentCleaner Classic** |
+mesin pembersihnya sama di kedua versi, tinggal pilih sesuai kebutuhan Anda.
+
+|  | **FluentCleaner** · WinUI 3 | **FluentCleaner Classic** · WinForms |
 |---|---|---|
-| Framework | .NET 10 + Windows App SDK | .NET Framework 4.8 (WinForms) |
-| Deployment | self-contained (runtime sudah disertakan) | framework-dependent (memakai runtime yang sudah ada di sistem) |
-| Ukuran setelah diekstrak | ~140 MB | ~3.57 MB |
-| File | 243 | 20 |
-| Platform | x64 / ARM64, Windows 10 build 17763+ | hampir semua versi Windows |
-| Mesin bersama | `FluentCleaner.Core` (netstandard2.0) — logika pemindaian/pembersihan, parser Winapp2.ini | sama |
-| Persyaratan | Windows 10 2004 (Build 19041) atau lebih baru + [runtime Windows App SDK 2.0.1](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe) (diinstal sekali, terpisah) | tidak ada — memakai versi .NET Framework apa pun yang sudah ada di sistem Anda |
-| Unduh | [⬇ Terbaru](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) | [⬇ Terbaru](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · [info selengkapnya](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0) |
+| 🛍️ **Microsoft Store** | <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Dapatkan dari Microsoft" /></a><br>sekali klik, update otomatis · x64 + ARM64 | – |
+| 📦 **GitHub · ZIP portabel** | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 2 MB |
+| 💻 **winget** | `winget install --id Builtbybel.FluentCleaner -e` | – |
+| **kebutuhan** | Windows 10 1809+ · runtime Windows App SDK ¹ | tidak ada, .NET 4.8 sudah terpasang di Windows |
+| **ukuran** | ~6 MB unduhan · ~17 MB diekstrak | ~2 MB unduhan · ~4,5 MB diekstrak |
 
-**Bingung mau pilih yang mana?** Kalau Anda ingin tampilan modern dan tidak keberatan menginstal Windows App SDK sekali saja, pilih versi utama. Kalau Anda ingin yang sangat kecil, portable, dan framework-dependent (atau Anda memakai komputer lama/terkunci perizinannya), pilih Classic.
+¹ versi Store sudah membawanya sendiri. versi ZIP perlu [diinstal sekali](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 
-### Instal dengan WinGet
+**pilih yang mana?**
+- cuma ingin langsung jalan dan update otomatis → **Store**
+- portabel, flashdisk USB, lengkap termasuk Windows Update Cleanup → **ZIP**
+- PC lama atau dibatasi izinnya → **Classic**
 
-Edisi modern **WinUI 3** juga tersedia melalui Windows Package Manager:
+versi Store tidak pernah meminta akses admin dengan sendirinya (klik kanan > Run as administrator untuk Windows.old dkk.) dan tidak memiliki Windows Update Cleanup, karena Windows tidak mengizinkan aplikasi Store melakukannya.
 
-```powershell
-winget install --id Builtbybel.FluentCleaner --exact
-```
+<details>
+<summary>di balik layar</summary>
 
-Sudah terinstal? Perbarui ke rilis terbaru dengan:
-```powershell
-winget upgrade --id Builtbybel.FluentCleaner --exact
-```
-_Saat ini WinGet menginstal edisi modern. FluentCleaner Classic tetap tersedia sebagai unduhan portable._
+|  | FluentCleaner | Classic |
+|---|---|---|
+| framework | .NET 10 + Windows App SDK | .NET Framework 4.8 (WinForms) |
+| deployment | NativeAOT, dikompilasi ke kode native, tanpa perlu runtime .NET | framework-dependent |
+| file | 53 | 40 |
+| mesin bersama | `FluentCleaner.Core` (netstandard2.0): logika pemindaian/pembersihan, parser Winapp2.ini | sama |
+
+perbarui lewat winget: `winget upgrade --id Builtbybel.FluentCleaner -e`. winget hanya menginstal edisi modern, Classic tetap tersedia sebagai unduhan portabel. info lebih lanjut tentang Classic: [catatan rilis](https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0)
+</details>
 
 > 💬 **Classic atau Modern?** [Beri suara di sini](https://github.com/builtbybel/FluentCleaner/discussions/100) — penasaran mana yang akhirnya beneran dipakai orang sehari-hari.
+
+## 🗂️ Database
+
+FluentCleaner tidak asal menebak apa yang harus dihapus. setiap aturan berasal dari salah satu file berikut, semuanya teks biasa, semuanya bisa Anda baca sebelum ada yang dijalankan.
+
+| file | isinya | bawaan | berjalan di | unduh |
+|---|---|---|---|---|
+| **Winapp2.ini** | 4.100+ aturan untuk aplikasi dan Windows, andalan komunitas sejak lama | ✅ disertakan di aplikasi, perbarui lewat Settings | Modern · Store · Classic | [unduh](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini) |
+| **Winsys.ini** | handler Disk Cleanup bawaan Windows: Windows.old, sisa update, driver lama. muncul sebagai *Storage (by Windows)* | ✅ disertakan, muncul saat dijalankan sebagai admin | Modern 26.12.02+ · Classic 1.21.302+ · Store ¹ | [unduh](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winsys.ini) |
+| **Winsys2.ini** | sisa Disk Cleanup lainnya: Recycle Bin, Thumbnails, Temp, Delivery Optimization, crash dump… berjalan tanpa admin | ➕ opsional, cukup taruh filenya ² | Modern 26.12.04+ · Classic 1.22.312+ · Store 26.12.4+ | [unduh](https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winsys2.ini) |
+| **Winapp3.ini** | aturan agresif dari [proyek Winapp2](https://github.com/MoscaDotTo/Winapp2), dilabeli "Dangerous" bukan tanpa alasan | ⚠️ nonaktif, aktifkan dari Settings (mengunduh otomatis) | Modern · Store · Classic | [upstream](https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini) |
+
+¹ Store: klik kanan > Run as administrator. semuanya kecuali Windows Update Cleanup, karena Windows tidak mengizinkan aplikasi Store mengakses component store.<br>
+² ZIP dan Classic: sejajar dengan file exe. Store: `%LocalAppData%\FluentCleaner`.
+
+klik kanan > save as pada tautan di atas, semuanya mengarah langsung ke file mentahnya.
 
 ## ❤️ Dukungan
 
