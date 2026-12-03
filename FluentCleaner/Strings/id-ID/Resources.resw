@@ -33,12 +33,12 @@
   <data name="CleanerHint.Text"><value>Winapp2.ini otomatis dimuat saat startup.</value></data>
   <data name="MenuSelectAll.Text"><value>Pilih semua</value></data>
   <data name="MenuSelectNone.Text"><value>Batal pilih semua</value></data>
-  <data name="MenuSelectDefaults.Text"><value>Pilih bawaan</value></data>
+  <data name="MenuSelectDefaults.Text"><value>Pulihkan pengaturan bawaan</value></data>
   <data name="MenuExplainEntry.Text"><value>Jelaskan dengan AI</value></data>
   <data name="MenuShowSource.Text"><value>Lihat sumber</value></data>
   <data name="LblAIDesc.Text"><value>Klik kanan entri apa pun di halaman Pembersih → Jelaskan dengan AI. Pilih Groq, OpenAI, atau Anthropic. Tidak ada data yang dikirim tanpa tindakan eksplisit Anda. Memerlukan kunci API Anda sendiri.</value></data>
-  <data name="LblAICustomHint.Text"><value>💡 Setelah kunci API disimpan, halaman Pembersih Kustom juga mengaktifkan AI — jelaskan apa yang ingin dibersihkan dan AI akan menghasilkan entri Winapp2 atau skrip PowerShell yang siap digunakan.</value></data>
-  <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Hapus file-file ini sekarang</value></data>
+  <data name="LblAICustomHint.Text"><value>💡 Setelah kunci API disimpan, halaman Pembersih Kustom juga mengaktifkan AI — jelaskan apa yang ingin dibersihkan dan AI akan menghasilkan entri Winapp2 yang siap digunakan.</value></data>
+  <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Hapus file ini sekarang</value></data>
   <data name="MenuExcludeFile.Text"><value>Kecualikan file</value></data>
   <data name="MenuExcludeFolder.Text"><value>Kecualikan folder</value></data>
   <data name="BtnAnalyze.Content"><value>Analisis</value></data>
@@ -48,7 +48,7 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pilih semua</value></data>
   <data name="St_MenuSelectNone"><value>Batal pilih semua</value></data>
-  <data name="St_MenuSelectDefaults"><value>Pilih bawaan</value></data>
+  <data name="St_MenuSelectDefaults"><value>Pulihkan pengaturan bawaan</value></data>
   <data name="St_MenuRefresh"><value>Segarkan</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -95,11 +95,11 @@
   <data name="St_AnalysisReady"><value>Analisis siap — {0} aplikasi ditemukan dalam {1} entri.</value></data>
   <data name="St_NothingSelected"><value>Tidak ada yang dipilih.</value></data>
   <data name="St_Scanning"><value>Memindai...</value></data>
-  <data name="St_ScanComplete"><value>Pemindaian selesai — {0} file, {1} item registri ({2})</value></data>
+  <data name="St_ScanComplete"><value>Analisis selesai: {2} akan dihapus, {0} file dan {1} item registri. Belum ada yang dihapus.</value></data>
   <data name="St_ScanCancelled"><value>Pemindaian dibatalkan.</value></data>
   <data name="St_Cleaning"><value>Membersihkan...</value></data>
-  <data name="St_CleanDone"><value>Selesai — {0} dibebaskan · {1} dilewati (file sedang digunakan)</value></data>
-  <data name="St_CleanDoneSimple"><value>Selesai — {0} item dihapus · {1} dibebaskan.</value></data>
+  <data name="St_CleanDone"><value>Pembersihan selesai — {1} dilewati (file sedang digunakan)</value></data>
+  <data name="St_CleanDoneSimple"><value>Pembersihan selesai — {0} item dihapus</value></data>
   <data name="St_CleanCancelledBytes"><value>Pembersihan dibatalkan — {0} berhasil dibebaskan sejauh ini.</value></data>
   <data name="St_CleanCancelled"><value>Pembersihan dibatalkan.</value></data>
   <data name="St_EntryScanned"><value>{0}: {1} file, {2} item registri</value></data>
@@ -138,8 +138,8 @@
   <data name="LblWinapp2.Text"><value>Winapp2</value></data>
   <data name="BtnUpdateWinapp2.Content"><value>Perbarui</value></data>
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
-  <data name="LblWinapp3Tag.Text"><value>eksperimental</value></data>
-  <data name="LblWinapp3Desc.Text"><value>  —  entri lebih agresif, gunakan dengan risiko sendiri.</value></data>
+  <data name="LblWinapp3Tag.Text"><value>agresif · risiko sendiri</value></data>
+  <data name="LblWinapp3Desc.Text"><value>  —  beberapa aturan menghapus file di seluruh drive. Tidak ada yang dicentang otomatis: centang seperlunya dan periksa pratinjau sebelum membersihkan.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Unduh</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Perbarui</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Jalur database kustom (.ini)</value></data>
@@ -149,7 +149,8 @@
   <data name="SectionPostClean.Text"><value>Tugas setelah pembersihan</value></data>
   <data name="LblPostCleanDesc.Text"><value>Satu perintah per baris — dijalankan berurutan setelah setiap pembersihan.</value></data>
   <data name="SectionExclusions.Text"><value>Pengecualian global</value></data>
-  <data name="LblExclusionsDesc.Text"><value>Jalur yang tercantum di sini tidak akan pernah dibersihkan — menggantikan semua aturan database.</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Jalur yang tercantum di sini tidak akan pernah dibersihkan dan mengesampingkan semua aturan database. Cara tercepat: klik kanan baris file atau registri di detail setelah Analisis.
+Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
   <data name="LnkProtectedPaths.Content"><value>Lihat jalur yang dilindungi</value></data>
   <data name="DlgProtectedTitle"><value>Jalur yang dilindungi</value></data>
   <data name="DlgProtectedDesc"><value>Jalur ini selalu dilewati, apa pun yang ditentukan database. Jalur ini menyimpan data ekstensi browser yang krusial bagi beberapa aplikasi (pengelola kata sandi, pemblokir iklan).</value></data>
@@ -314,8 +315,153 @@
   <data name="Cleaning_CleanedCookies"><value>{0} cookie dibersihkan: {1}</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Pengaturan dan lainnya</value></data>
-  <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
+  <data name="BtnAppMenu.AutomationProperties.Name"><value>Menu aplikasi</value></data>
   <data name="AppMenuSettings.Text"><value>Pengaturan</value></data>
   <data name="AppMenuDonate.Text"><value>Dukung proyek ini</value></data>
   <data name="AppMenuUpdates.Text"><value>Periksa pembaruan</value></data>
+
+  <!-- Tabs & Donation -->
+  <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Tab baru</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Tutup</value></data>
+  <data name="Donation_OtherAmount"><value>Nominal lain…</value></data>
+
+  <!-- Apps Page -->
+  <data name="NavApps.Content"><value>Aplikasi</value></data>
+  <data name="AppsHint.Text"><value>Memeriksa aplikasi yang terpasang di Windows.</value></data>
+  <data name="ColApp.Text"><value>Aplikasi</value></data>
+  <data name="ColPublisher.Text"><value>Penerbit</value></data>
+  <data name="ColKind.Text"><value>Jenis</value></data>
+  <data name="ColSafety.Text"><value>Penilaian</value></data>
+  <data name="CmbSafety.PlaceholderText"><value>Penilaian</value></data>
+  <data name="ChkOnlyRemovable.Content"><value>Hanya yang dapat dihapus</value></data>
+  <data name="BtnAppsScan.Content"><value>Periksa lagi</value></data>
+  <data name="BtnAppsRemove.Content"><value>Hapus instalasi pilihan</value></data>
+  <data name="St_AppPackage"><value>Aplikasi Store</value></data>
+  <data name="St_AppProgram"><value>Program</value></data>
+  <data name="St_AppProtected"><value>Dilindungi</value></data>
+  <data name="St_AppCandidate"><value>Aman dihapus</value></data>
+  <data name="St_AppPersonal"><value>Milik Anda</value></data>
+  <data name="St_AppRemoved"><value>Dihapus</value></data>
+  <data name="St_AppsAllLevels"><value>Semua penilaian</value></data>
+  <data name="St_AppsFound"><value>{0} aplikasi ditampilkan.</value></data>
+  <data name="St_AppsRemoved"><value>{0} dihapus instalasinya.</value></data>
+  <data name="St_AppsStarted"><value>{0} masih membuka jendela penghapus instalasi.</value></data>
+  <data name="St_AppsFailedList"><value>Gagal: {0}</value></data>
+  <data name="St_AppsPartialTitle"><value>Aplikasi Store tidak dapat ditampilkan</value></data>
+  <data name="St_AppsNothingPicked"><value>Tidak ada yang dipilih.</value></data>
+  <data name="St_AppsConfirmTitle"><value>Hapus instalasi {0} aplikasi?</value></data>
+  <data name="St_AppsConfirmTitleOne"><value>Hapus instalasi {0}?</value></data>
+  <data name="St_AppsAndMore"><value>… dan {0} lainnya</value></data>
+  <data name="St_AppsConfirmRemove"><value>Hapus instalasi</value></data>
+  <data name="St_AppsConfirmCancel"><value>Batal</value></data>
+  <data name="Apps_Protected"><value>Windows melindungi aplikasi ini.</value></data>
+  <data name="Apps_Failed"><value>Penghapusan instalasi tidak berhasil.</value></data>
+  <data name="Apps_Timeout"><value>Penghapusan instalasi memakan waktu terlalu lama dan dihentikan.</value></data>
+  <data name="Apps_Removing"><value>Menghapus {0}…</value></data>
+  <data name="Apps_RemovingProgram"><value>Menjalankan penghapus instalasi {0}…</value></data>
+  <data name="Progress_Apps"><value>Memeriksa aplikasi yang terpasang di Windows…</value></data>
+  <data name="Progress_AppChecking"><value>Membaca {0} ({1}/{2})…</value></data>
+  <data name="Progress_AppsFound"><value>{0} aplikasi ditampilkan.</value></data>
+
+  <!-- Tweaks Page -->
+  <data name="NavTweaks.Content"><value>Tweak</value></data>
+  <data name="TweaksHint.Text"><value>Memeriksa pengaturan yang sudah ada di PC ini.</value></data>
+  <data name="Where_Ads"><value>Iklan</value></data>
+  <data name="Where_AI"><value>AI</value></data>
+  <data name="Where_Appearance"><value>Tampilan</value></data>
+  <data name="Where_Edge"><value>Edge</value></data>
+  <data name="Where_Explorer"><value>File Explorer</value></data>
+  <data name="Where_Gaming"><value>Gaming</value></data>
+  <data name="Where_Privacy"><value>Privasi</value></data>
+  <data name="Where_System"><value>Sistem</value></data>
+  <data name="Where_Taskbar"><value>Taskbar</value></data>
+  <data name="Where_Updates"><value>Pembaruan</value></data>
+  <data name="MenuCopyRegPath.Text"><value>Salin jalur registri</value></data>
+  <data name="MenuOpenRegedit.Text"><value>Buka di Registry Editor</value></data>
+  <data name="MenuUninstallOne.Text"><value>Hapus instalasi aplikasi ini</value></data>
+  <data name="MenuCopyAppId.Text"><value>Salin pengenal</value></data>
+  <data name="St_TweaksPathCopied"><value>Jalur registri disalin.</value></data>
+  <data name="St_AppsIdCopied"><value>Pengenal disalin.</value></data>
+  <data name="ColTweak.Text"><value>Pengaturan</value></data>
+  <data name="ColCategory.Text"><value>Kategori</value></data>
+  <data name="ColState.Text"><value>Status</value></data>
+  <data name="TweakStateApplied.Text"><value>Diterapkan</value></data>
+  <data name="TweakStateOpen.Text"><value>Tersedia</value></data>
+  <data name="CmbCategory.PlaceholderText"><value>Kategori</value></data>
+  <data name="ChkOnlyOpen.Content"><value>Hanya yang tersedia</value></data>
+  <data name="BtnRestartExplorer.Content"><value>Mulai ulang Explorer</value></data>
+  <data name="St_TweaksAllCategories"><value>Semua kategori</value></data>
+  <data name="St_TweaksNeedAdmin"><value>Beberapa pengaturan memerlukan hak administrator.</value></data>
+  <data name="St_TweaksNeedReboot"><value>Windows perlu dimulai ulang.</value></data>
+  <data name="St_TweaksNeedExplorer"><value>Explorer perlu dimulai ulang agar perubahan terlihat.</value></data>
+  <data name="St_TweaksFailedList"><value>Gagal: {0}</value></data>
+  <data name="BtnTweaksScan.Content"><value>Periksa lagi</value></data>
+  <data name="BtnTweaksApply.Content"><value>Terapkan pilihan</value></data>
+  <data name="St_TweakApply"><value>Terapkan</value></data>
+  <data name="St_TweakReset"><value>Reset</value></data>
+  <data name="St_TweaksChecked"><value>{0} pengaturan diperiksa.</value></data>
+  <data name="St_TweaksScanFailed"><value>Katalog tidak dapat diperiksa</value></data>
+  <data name="St_TweaksApplied"><value>{0} diterapkan, {1} direset.</value></data>
+  <data name="St_TweaksPartly"><value>{0} diterapkan, {1} direset, {2} gagal.</value></data>
+  <data name="Tweak_Conflict"><value>bentrok dengan pengaturan lain yang dipilih</value></data>
+  <data name="Progress_Checking"><value>Memeriksa {0} ({1}/{2})…</value></data>
+  <data name="Progress_Checked"><value>{0} pengaturan diperiksa.</value></data>
+  <data name="Progress_Applying"><value>Menerapkan {0}…</value></data>
+  <data name="Progress_Resetting"><value>Mereset {0}…</value></data>
+  <data name="Progress_Completed"><value>{0} dari {1} selesai.</value></data>
+
+  <!-- Cleaner Page Additions -->
+  <data name="ColName.Text"><value>Nama</value></data>
+  <data name="ColSize.Text"><value>Ukuran</value></data>
+  <data name="BtnRestartElevated.Text"><value>Mulai ulang sebagai administrator</value></data>
+  <data name="Cat_Applications"><value>Aplikasi</value></data>
+  <data name="Cat_Internet"><value>Internet</value></data>
+  <data name="Cat_Multimedia"><value>Multimedia</value></data>
+  <data name="Cat_Utilities"><value>Utilitas</value></data>
+  <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Penyimpanan (oleh Windows)</value></data>
+  <data name="St_UpdatedTo"><value>FluentCleaner diperbarui ke {0}.</value></data>
+  <data name="BtnWhatsNew.Content"><value>Yang baru</value></data>
+  <data name="Cat_OtherApplications"><value>Aplikasi Lainnya</value></data>
+  <data name="MenuAnalyzeNamed"><value>Analisis {0}</value></data>
+  <data name="MenuCleanNamed"><value>Bersihkan {0}</value></data>
+  <data name="BtnCleanDetail.Content"><value>Hapus</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Kecualikan kunci registri</value></data>
+  <data name="St_StatusEntries"><value>{0} dari {1} entri</value></data>
+  <data name="St_StatusSelected"><value>{0} dipilih</value></data>
+  <data name="St_DetailMore"><value>… dan {0:N0} lainnya</value></data>
+
+  <!-- Settings & Custom Cleaner Additions -->
+  <data name="LblDownloading.Text"><value>Mengunduh…</value></data>
+  <data name="LblBackdrop.Text"><value>Latar jendela</value></data>
+  <data name="LblBackdropDesc.Text"><value>Material di balik tab dan toolbar. Mica Alt lebih berwarna, Acrylic tembus pandang.</value></data>
+  <data name="BackdropMica.Content"><value>Mica</value></data>
+  <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
+  <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="DlgNewCleanerNameTaken"><value>Sudah ada pembersih kustom dengan nama tersebut.</value></data>
+  <data name="DlgNewCleanerNameInvalid"><value>Nama tidak boleh mengandung \ / : * ? " &lt; &gt; |</value></data>
+  <data name="DlgNewCleanerSaveFailed"><value>Tidak dapat menyimpan: {0}</value></data>
+
+  <!-- FluentSeed -->
+  <data name="ShareSelection.Text"><value>Bagikan pilihan</value></data>
+  <data name="SC_Title"><value>FluentSeed</value></data>
+  <data name="SC_Intro"><value>FluentSeed adalah pilihan Anda dalam satu baris teks. Siapa pun yang menempelkannya di sini akan mendapatkan pilihan entri yang sama. Tanpa file, tanpa jalur, dan tanpa info tentang PC Anda.</value></data>
+  <data name="SC_OwnHeader"><value>Pilihan Anda</value></data>
+  <data name="SC_OwnSummary"><value>{0} dipilih</value></data>
+  <data name="SC_OwnEmpty"><value>Belum ada yang dipilih di pembersih.</value></data>
+  <data name="SC_Copy"><value>Salin</value></data>
+  <data name="SC_Copied"><value>Disalin</value></data>
+  <data name="SC_CopyLink"><value>Salin sebagai tautan</value></data>
+  <data name="SC_PasteHeader"><value>Gunakan FluentSeed</value></data>
+  <data name="SC_PastePlaceholder"><value>Tempel FluentSeed yang diawali dengan FC1-</value></data>
+  <data name="SC_Invalid"><value>Itu bukan FluentSeed.</value></data>
+  <data name="SC_Match"><value>{0} dari {1} entri ditemukan di PC ini</value></data>
+  <data name="SC_None"><value>Tidak ada entri tersebut yang berlaku di PC ini.</value></data>
+  <data name="SC_NotInstalled"><value>{0} ditujukan untuk aplikasi yang tidak terpasang di PC Anda.</value></data>
+  <data name="SC_Unknown"><value>{0} tidak dikenali di Winapp2 Anda. Versi yang lebih baru mungkin sudah menyertakannya.</value></data>
+  <data name="SC_ApplyNote"><value>Menerapkan akan mengganti pilihan Anda dan menjalankan analisis. Tidak ada yang dihapus sebelum Anda mengeklik Jalankan Pembersih.</value></data>
+  <data name="SC_Busy"><value>Tunggu pemindaian yang sedang berjalan selesai, lalu buka kembali dialog ini.</value></data>
+  <data name="SC_Apply"><value>Terapkan dan analisis</value></data>
+  <data name="SC_Restore"><value>Pilihan sebelumnya</value></data>
+  <data name="SC_Close"><value>Tutup</value></data>
 </root>
