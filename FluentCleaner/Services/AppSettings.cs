@@ -117,15 +117,16 @@ public class AppSettings
             var p = AppPaths.Resolve("Winapp2.ini");
             if (File.Exists(p)) yield return p;
         }
+        // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini.
+        // before Winapp3 on purpose: same name in both = first one wins, and Winapp3's version is the "Dangerous" one
+        var winSys = AppPaths.Resolve("Winsys.ini");
+        if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
+        if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (EnableWinapp3)
         {
             var p = AppPaths.Resolve("Winapp3.ini");
             if (File.Exists(p)) yield return p;
         }
-        // Windows' own cleanup handlers (Windows.old, update leftovers), see Winsys.ini
-        var winSys = AppPaths.Resolve("Winsys.ini");
-        if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
-        if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             yield return CustomWinapp2Path;
     }

@@ -7,17 +7,23 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap5 rescap">
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  IgnorableNamespaces="uap uap5 rescap desktop6">
 
   <Identity
     Name="36220Builtbybel.FluentCleaner"
     Publisher="CN=F13E031E-96EC-4477-B06B-C12218AAE0DC"
-    Version="26.11.126.0" />
+    Version="26.12.4.0" />
 
   <Properties>
     <DisplayName>FluentCleaner</DisplayName>
     <PublisherDisplayName>Builtbybel</PublisherDisplayName>
     <Logo>Assets\Store\StoreLogo.png</Logo>
+    <!-- without these two every tweak went into a private copy of HKCU only the app could see. "Applied",
+         says the app, Windows never noticed. found the fix by peeking into Wintoys' manifest, see tools\STORE.md -->
+
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
   </Properties>
 
   <Dependencies>
@@ -56,7 +62,10 @@
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
-    <!-- "Restart as administrator" after a clean that skipped files -->
-    <rescap:Capability Name="allowElevation" />
+    <!-- no allowElevation: certification turned it down (10.6.3, Dec 2026). The app doesn't elevate itself
+         anymore, but a user can still right-click > Run as administrator (tested with the dev-registered
+         package, Winsys shows up) -->
+    <!-- needed for the two virtualization switches in Properties -->
+    <rescap:Capability Name="unvirtualizedResources" />
   </Capabilities>
 </Package>

@@ -299,7 +299,8 @@ public partial class CleanerPageViewModel : ObservableObject
 
             TotalSize      = ScanResult.FormatBytes(freedBytes);
             IsCleanDone    = true;
-            OfferElevation = skippedBytes > 0 && !WinSysCleaner.IsElevated;   // admin rights might get the rest
+            // admin rights might get the rest. not in the Store build, it can't elevate (no allowElevation)
+            OfferElevation = skippedBytes > 0 && !WinSysCleaner.IsElevated && !AppPaths.IsPackaged;
             StatusText = skippedBytes > 0
                 ? ResourceService.Fmt("St_CleanDone", ScanResult.FormatBytes(freedBytes), ScanResult.FormatBytes(skippedBytes))
                 : ResourceService.Fmt("St_CleanDoneSimple", removed, ScanResult.FormatBytes(freedBytes));

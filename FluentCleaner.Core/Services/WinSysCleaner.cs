@@ -33,6 +33,24 @@ public static partial class WinSysCleaner
     public static readonly bool IsElevated =
         new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
 
+    // Store package: Update Cleanup runs 2+ minutes and gives back 0, even as admin. it needs the component
+    // store service (CBS) and that won't talk to a process with package identity. tested Dec 2026, ZIP: 199 MB in 1.4 s
+    private static readonly string[] NotInPackage = ["Update Cleanup"];
+    private static readonly bool InPackage = DetectPackage();
+
+    public static bool Works(string handler) =>
+        !(InPackage && NotInPackage.Contains(handler, StringComparer.OrdinalIgnoreCase));
+
+    // not packaged = APPMODEL_ERROR_NO_PACKAGE (15700). Classic and old Windows: no such API, so not packaged
+    private static bool DetectPackage()
+    {
+        try { uint len = 0; return GetCurrentPackageFullName(ref len, IntPtr.Zero) != 15700; }
+        catch { return false; }
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern int GetCurrentPackageFullName(ref uint length, IntPtr name);
+
     // One line stands for the whole handler, so list, size column and clean treat it like any entry.
     // Nothing to free = no line, the entry drops out like an empty Winapp2 one.
     public static ScanResult Analyze(CleanerEntry entry, CancellationToken token)

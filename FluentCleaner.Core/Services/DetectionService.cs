@@ -22,6 +22,9 @@ public class DetectionService
 
     public bool IsInstalled(CleanerEntry entry)
     {
+        // a Windows cleanup handler that can't work here (Update Cleanup inside the Store package) = not there
+        if (entry.VolumeCache is not null && !WinSysCleaner.Works(entry.VolumeCache)) return false;
+
         if (entry.SpecialDetect is not null)
         {
             // If the code is known, trust its result and stop.

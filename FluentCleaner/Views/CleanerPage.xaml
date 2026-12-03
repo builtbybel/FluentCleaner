@@ -181,7 +181,6 @@
                                                               AutomationProperties.Name="{x:Bind Name}"
                                                               Checked="EntryCheck_Changed"
                                                               Unchecked="EntryCheck_Changed"
-                                                              ToolTipService.ToolTip="{x:Bind Warning}"
                                                               MinWidth="0" MinHeight="0"
                                                               Margin="22,0,0,0"
                                                               Padding="6,0,0,0"
@@ -192,11 +191,24 @@
                                                                 <ColumnDefinition Width="Auto" />
                                                                 <ColumnDefinition Width="*" />
                                                             </Grid.ColumnDefinitions>
-                                                            <FontIcon Glyph="&#xE7BA;" FontSize="11"
-                                                                      Foreground="#E8903C"
-                                                                      VerticalAlignment="Center"
-                                                                      Visibility="{x:Bind HasWarning,
-                                                                          Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            <!-- click the triangle, read the warning, then decide. the tooltip alone
+                                                                 often didn't show (#281), the name tooltip on the text kept winning.
+                                                                 the button eats the click, so the checkbox stays as it was -->
+                                                            <Button Padding="0" MinWidth="0" MinHeight="0"
+                                                                    Background="Transparent" BorderThickness="0"
+                                                                    VerticalAlignment="Center"
+                                                                    ToolTipService.ToolTip="{x:Bind Warning}"
+                                                                    AutomationProperties.Name="{x:Bind Warning}"
+                                                                    Visibility="{x:Bind HasWarning,
+                                                                        Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <FontIcon Glyph="&#xE7BA;" FontSize="11" Foreground="#E8903C" />
+                                                                <Button.Flyout>
+                                                                    <Flyout>
+                                                                        <TextBlock Text="{x:Bind Warning}" MaxWidth="320"
+                                                                                   TextWrapping="Wrap" FontSize="12" />
+                                                                    </Flyout>
+                                                                </Button.Flyout>
+                                                            </Button>
                                                             <TextBlock Grid.Column="1"
                                                                        Text="{x:Bind ShortName}"
                                                                        FontSize="12"
