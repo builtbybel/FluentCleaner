@@ -1,4 +1,4 @@
-{
+﻿{
     "_Meta_LanguageDisplayName":  "Bahasa Indonesia (Indonesian)",
     "_Meta_TranslatorName":  "Afif Fradana",
     "_Meta_TranslatorWebsite":  "https://github.com/afif25fradana",
@@ -36,8 +36,7 @@
     "Options_SubtitleHandoff":  "Kirim pilihan pembersih ke Classic atau otomatisasikan melalui skrip",
     "Options_TitleAbout":  "Tentang",
     "Handoff_Title":  "FluentCleaner Handoff",
-    "Handoff_Description":  "FluentCleaner Handoff memungkinkan Inspector dan alat yang kompatibel mengirimkan pilihan pembersih ke Classic. Nama dicocokkan dengan database lokal Anda dan dianalisis di PC ini.",
-    "Handoff_OpenInspector":  "Buka FluentCleaner Inspector →",
+    "Handoff_Description":  "FluentCleaner Handoff memungkinkan alat yang kompatibel mengirim pilihan pembersih ke Classic. Nama dicocokkan dengan database lokal Anda dan dianalisis di PC ini.",
     "Handoff_AnalyzeFile":  "Analisis file handoff…",
     "Handoff_Temporary":  "Pilihan handoff hanya digunakan untuk analisis ini. Pilihan Pembersih Anda yang tersimpan tidak akan berubah, dan tidak ada yang dibersihkan secara otomatis.",
     "Handoff_DeveloperTitle":  "Untuk alat dan skrip",
@@ -58,7 +57,7 @@
     "BasicSettings_ChkWinapp2":  "Winapp2.ini (bawaan)",
     "BasicSettings_ChkWinapp3":  "Winapp3.ini",
     "BasicSettings_Winapp2Desc":  "Database standar yang direkomendasikan untuk pembersihan sehari-hari.",
-    "BasicSettings_Winapp3Desc":  "Eksperimental — entri lebih agresif, gunakan dengan risiko sendiri.",
+    "BasicSettings_Winapp3Desc":  "Agresif, risiko sendiri — beberapa aturan menghapus file di seluruh drive. Tidak ada yang dicentang otomatis.",
     "BasicSettings_ChkCustomDb":  "Database kustom",
     "BasicSettings_BtnBrowse":  "Telusuri…",
     "BasicSettings_BtnReload":  "Muat ulang",
