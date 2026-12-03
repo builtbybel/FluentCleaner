@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-03",
+    "text": "Windows ships with a cleaner that knows 32 things\nI made one that knows 4,131. including those 32 😄\n\nAnyway, meet FluentCleaner\nFree. Open source. No Pro button\n\nnow in the Microsoft Store. sorry CCleaner",
+    "url": "https://x.com/builtbybel"
+  },
+  {
     "date": "2026-11-30",
     "text": "FluentCleaner 26.12.02 is out. Big one.\n\nNew: Winsys.ini, wired straight into Windows' own Disk Cleanup handlers. Same 4.8 GB, to the KB. Windows.old included.\n\nDisk Cleanup: 1998 called, wants its light mode back 😎",
     "url": "https://x.com/builtbybel"

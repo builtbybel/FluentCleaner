@@ -1,16 +1,16 @@
 {
   "classic": {
-    "version": "1.21.302",
+    "version": "1.22.312",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "26.12.02",
+    "version": "26.12.04",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
   "whatsNew": {
-    "tag": "New in 26.12.02",
-    "title": "Windows' own cleaners, built in",
-    "text": "Windows.old, update leftovers, old drivers. The stuff nobody could delete, not even as admin. FluentCleaner now asks the same handlers Disk Cleanup and Storage Sense use. Same numbers, down to the KB.",
+    "tag": "New in 26.12.04",
+    "title": "All of Disk Cleanup, now in the Store",
+    "text": "Winsys2.ini brings the rest of Disk Cleanup: Recycle Bin, Thumbnails, Temp, shader cache, crash dumps. Optional, drop it next to the exe. Plus warnings you can actually read before you tick something. And yes, FluentCleaner is in the Microsoft Store now.",
     "url": "https://github.com/builtbybel/FluentCleaner/releases/latest"
   }
 }
