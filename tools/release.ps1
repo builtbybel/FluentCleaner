@@ -38,10 +38,12 @@ $root        = Split-Path $PSScriptRoot -Parent
 $modernProj  = Join-Path $root 'FluentCleaner\FluentCleaner.csproj'
 $classicProj = Join-Path $root 'FluentCleaner.Classic\FluentCleaner.Classic.csproj'
 $versions    = Join-Path $root 'docs\versions.json'
+$versionTxt  = Join-Path $root 'version.txt'
 
-foreach ($f in @($modernProj, $classicProj, $versions)) {
+foreach ($f in @($modernProj, $versions)) {
     if (-not (Test-Path $f)) { throw "Not found: $f" }
 }
+$hasClassic = Test-Path $classicProj
 
 # --- reading ---------------------------------------------------------------
 
@@ -71,14 +73,14 @@ function Set-ProjectVersion([string]$path, [string]$version) {
         $text = [regex]::Replace($text, "<$tag>[^<]+</$tag>", "<$tag>$version</$tag>")
     }
     if ($text -ne $before) {
-        # UTF-8 with BOM, which is what both csproj files already are.
-        [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $true))
+        # UTF-8 without BOM
+        [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $false))
         return $true
     }
     return $false
 }
 
-function Test-ModernFormat([string]$v) { return $v -match '^\d{2}\.\d{2}\.\d{2}$' }
+function Test-ModernFormat([string]$v) { return $v -match '^\d{2}\.\d{2}\.\d{2,3}$' }
 function Test-ClassicFormat([string]$v) { return $v -match '^\d+\.\d+\.\d+$' }
 
 # --- apply -----------------------------------------------------------------
@@ -96,44 +98,35 @@ if ($Modern) {
 }
 
 if ($Classic) {
-    if (-not (Test-ClassicFormat $Classic)) {
-        throw "Classic version must look like 1.19.269 (Major.Minor.Build), got '$Classic'."
-    }
-    # Four parts, the shape the Classic project already uses; AppInfo shows the first three.
-    if (Set-ProjectVersion $classicProj "$Classic.0") {
-        Write-Host "FluentCleaner.Classic.csproj  -> $Classic" -ForegroundColor Green
-        $changed = $true
+    if (-not $hasClassic) { Write-Warning "Classic csproj not present; skipping Classic csproj update." }
+    else {
+        if (-not (Test-ClassicFormat $Classic)) {
+            throw "Classic version must look like 1.19.269 (Major.Minor.Build), got '$Classic'."
+        }
+        # Four parts, the shape the Classic project already uses; AppInfo shows the first three.
+        if (Set-ProjectVersion $classicProj "$Classic.0") {
+            Write-Host "FluentCleaner.Classic.csproj  -> $Classic" -ForegroundColor Green
+            $changed = $true
+        }
     }
 }
 
 # Whatever the projects now say is the truth the page has to repeat.
 $modernNow  = Get-ProjectVersion $modernProj
-$classicNow = Get-ClassicDisplayVersion (Get-ProjectVersion $classicProj)
-
-$json     = Get-Content $versions -Raw | ConvertFrom-Json
-$pageMod  = $json.modern.version
-$pageCls  = $json.classic.version
-$drift    = ($pageMod -ne $modernNow) -or ($pageCls -ne $classicNow)
+$json       = Get-Content $versions -Raw | ConvertFrom-Json
+$classicNow = if ($hasClassic) { Get-ClassicDisplayVersion (Get-ProjectVersion $classicProj) } else { $json.classic.version }
+$pageMod    = $json.modern.version
+$pageCls    = $json.classic.version
+$drift      = ($pageMod -ne $modernNow) -or ($pageCls -ne $classicNow)
 
 if ($changed -or $Sync) {
-    # Written by hand rather than with ConvertTo-Json, which aligns the colons into a shape
-    # nobody would type. The page fetches this file; it should stay readable enough to fix
-    # by hand in a pinch.
-    $out = @"
-{
-  "classic": {
-    "version": "$classicNow",
-    "downloadUrl": "$($json.classic.downloadUrl)"
-  },
-  "modern": {
-    "version": "$modernNow",
-    "downloadUrl": "$($json.modern.downloadUrl)"
-  }
-}
-
-"@
+    [IO.File]::WriteAllText($versionTxt, "$modernNow`n", (New-Object Text.UTF8Encoding $false))
+    $json.classic.version = $classicNow
+    $json.modern.version  = $modernNow
+    if ($json.whatsNew) { $json.whatsNew.tag = "New in $modernNow" }
+    $out = ($json | ConvertTo-Json -Depth 5) + "`n"
     [IO.File]::WriteAllText($versions, $out, (New-Object Text.UTF8Encoding $false))
-    Write-Host "docs\versions.json            -> modern $modernNow, classic $classicNow" -ForegroundColor Green
+    Write-Host "docs\versions.json & version.txt -> modern $modernNow, classic $classicNow" -ForegroundColor Green
     Write-Host ""
     Write-Host "Now rebuild, publish the release assets, and push docs\versions.json." -ForegroundColor Yellow
     Write-Host "The update page only tells the truth once that file is live."
