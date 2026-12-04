@@ -39,6 +39,8 @@ public class AppSettings
 
     public string? CustomWinapp2Path { get; set; }
     public string? Theme             { get; set; }
+    public double  CleanerPaneWidth  { get; set; } = 310;
+    public bool    CleanerHeroExpanded { get; set; } = true;
     public HashSet<string> SelectedEntries { get; set; } = [];
 
     // Keeps an intentional empty selection distinct from first-run defaults.

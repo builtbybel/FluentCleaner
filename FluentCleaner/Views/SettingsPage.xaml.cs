@@ -85,18 +85,26 @@ public sealed partial class SettingsPage : Page
 
     private async void Link_Donate(object sender, RoutedEventArgs e)
     {
-        if (DonationAmountBox.SelectedItem is string)
+        try
         {
-            await AppLinks.OpenAsync(AppLinks.Donate);
-            return;
+            if (DonationAmountBox.SelectedItem is string)
+            {
+                await AppLinks.OpenAsync(AppLinks.Donate);
+                return;
+            }
+
+            if (DonationAmountBox.SelectedItem is not int amount ||
+                DonationCurrencyBox.SelectedItem is not string currency)
+                return;
+
+            await AppLinks.OpenAsync(AppLinks.CreatePayPalDonationUrl(amount, currency));
         }
-
-        if (DonationAmountBox.SelectedItem is not int amount ||
-            DonationCurrencyBox.SelectedItem is not string currency)
-            return;
-
-        await AppLinks.OpenAsync(AppLinks.CreatePayPalDonationUrl(amount, currency));
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
     }
 
-    private async void Link_KoFi(object sender, RoutedEventArgs e) => await AppLinks.OpenAsync(AppLinks.KoFi);
+    private async void Link_KoFi(object sender, RoutedEventArgs e)
+    {
+        try { await AppLinks.OpenAsync(AppLinks.KoFi); }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
+    }
 }

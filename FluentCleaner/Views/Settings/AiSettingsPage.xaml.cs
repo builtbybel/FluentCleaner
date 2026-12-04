@@ -92,7 +92,11 @@ public sealed partial class AiSettingsPage : Page
         btnTestKey.IsEnabled        = false;
         lblApiTestResult.Text       = ResourceService.Get("St_ApiKeyTesting");
         lblApiTestResult.Visibility = Visibility.Visible;
-        lblApiTestResult.Text       = await AiExplainer.TestKeyAsync(key, _currentProvider);
-        btnTestKey.IsEnabled        = true;
+        try
+        {
+            lblApiTestResult.Text = await AiExplainer.TestKeyAsync(key, _currentProvider);
+        }
+        catch (Exception ex) { lblApiTestResult.Text = ex.Message; }
+        finally { btnTestKey.IsEnabled = true; }
     }
 }

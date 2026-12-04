@@ -21,6 +21,7 @@ public class CleanerEntry
 
     // Not from Winapp2.ini; used internally by FluentCleaner:
     public bool IsCustom { get; set; }                             // True for entries loaded from the user's Custom/ folder.
+    public string? RunningProcess { get; set; }                    // Optional explicit process name hint for running-process detection.
 
     public string RawText { get; set; } = "";                      // Verbatim ini block for the "Show source" view.
 }

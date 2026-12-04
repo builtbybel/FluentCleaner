@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ed_b" x1="10%" y1="85%" x2="90%" y2="20%">
+      <stop offset="0%" stop-color="#0C59A4"/>
+      <stop offset="100%" stop-color="#114A8B"/>
+    </linearGradient>
+    <radialGradient id="ed_c" cx="35%" cy="75%" r="65%">
+      <stop offset="0%" stop-color="#35C1F1"/>
+      <stop offset="60%" stop-color="#198AB3"/>
+      <stop offset="100%" stop-color="#0D61A9"/>
+    </radialGradient>
+    <linearGradient id="ed_g" x1="20%" y1="10%" x2="85%" y2="75%">
+      <stop offset="0%" stop-color="#66EB6E"/>
+      <stop offset="55%" stop-color="#28D3A1"/>
+      <stop offset="100%" stop-color="#00A1E0"/>
+    </linearGradient>
+  </defs>
+  <path d="M39.5 32.8C36.1 38.4 30.1 42 23.2 42 12.6 42 4 33.4 4 22.8c0-6.2 3-11.8 7.8-15.2-2.2 3.8-2.8 8.6-1 13.2 2.2 5.6 7.8 9.2 14 9 4.2-.1 8.1-1.8 10.9-4.5 1.8 2.2 3 4.8 3.8 7.5z" fill="url(#ed_b)"/>
+  <path d="M23.6 31.8c-5.8 0-10.6-4.4-10.8-10.2-.2-5.4 3.6-10 8.8-11-5.8-1.6-12.2 1.2-15.2 6.8C4.8 20.4 4 23.8 4.4 27.2c1.4 8.6 8.8 14.8 17.8 14.8 7.2 0 13.6-4 16.8-10-4.2 2.4-9.8 2.8-15.4-.2z" fill="url(#ed_c)"/>
+  <path d="M43.6 24.4c.4-10.4-7.8-18.8-18.2-19.2-8.2-.3-15.4 4.4-18.6 11.4 3.4-3.8 8.6-5.8 14-5.2 6.2.7 11 5.6 11.2 11.6.1 3.2-1.4 5.8-4.2 6.6-2.4.7-4.8-.2-6.2-1.8 4.2 3.4 10.4 4.2 15.8 1.8 3.8-1.6 6-3.4 6.2-5.2z" fill="url(#ed_g)"/>
+</svg>

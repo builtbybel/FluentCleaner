@@ -116,28 +116,31 @@ public sealed partial class CookiesSettingsView : Page
         RefreshButton.IsEnabled = false;
         StatusText.Text = ResourceService.Get("Cookies_Scanning");
         var unavailable = 0;
-        try { unavailable = await Task.Run(() => CookieService.DeleteDomains(domains, kept)); }
+        try
+        {
+            unavailable = await Task.Run(() => CookieService.DeleteDomains(domains, kept));
+            await RefreshDomainsAsync();
+            if (unavailable > 0)
+                StatusText.Text = ResourceService.Fmt("Cookies_DeleteUnavailable", unavailable);
+        }
+        catch (Exception ex) { StatusText.Text = ex.Message; }
         finally
         {
             _loading = false;
             RefreshButton.IsEnabled = true;
         }
-
-        await RefreshDomainsAsync();
-        if (unavailable > 0)
-            StatusText.Text = ResourceService.Fmt("Cookies_DeleteUnavailable", unavailable);
     }
 
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
-        picker.FileTypeFilter.Add(".txt");
-
-        var file = await picker.PickSingleFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.DocumentsLibrary };
+            picker.FileTypeFilter.Add(".txt");
+
+            var file = await picker.PickSingleFileAsync();
+            if (file is null) return;
+
             foreach (var line in File.ReadLines(file.Path))
             {
                 var value = line.Trim();
@@ -155,24 +158,28 @@ public sealed partial class CookiesSettingsView : Page
 
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileSavePicker(App.MainWindowId)
-        {
-            SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "cookies"
-        };
-        picker.FileTypeChoices.Add(ResourceService.Get("Cookies_TextFiles"), [".txt"]);
-
-        var file = await picker.PickSaveFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileSavePicker(App.MainWindowId)
+            {
+                SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+                SuggestedFileName = "cookies"
+            };
+            picker.FileTypeChoices.Add(ResourceService.Get("Cookies_TextFiles"), [".txt"]);
+
+            var file = await picker.PickSaveFileAsync();
+            if (file is null) return;
+
             File.WriteAllLines(file.Path, _kept.OrderBy(domain => domain, StringComparer.OrdinalIgnoreCase));
         }
         catch (Exception ex) { StatusText.Text = ex.Message; }
     }
 
-    private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshDomainsAsync();
+    private async void Refresh_Click(object sender, RoutedEventArgs e)
+    {
+        try { await RefreshDomainsAsync(); }
+        catch (Exception ex) { StatusText.Text = ex.Message; }
+    }
     private void Search_TextChanged(object sender, TextChangedEventArgs e) => RefreshLists();
     private void Available_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e) => Keep_Click(sender, e);
     private void Kept_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e) => Remove_Click(sender, e);

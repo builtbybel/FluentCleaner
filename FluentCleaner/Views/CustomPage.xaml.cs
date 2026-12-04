@@ -25,21 +25,25 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
 
     private async void LoadEntries()
     {
-        var loaded = await Task.Run(() => CustomEntryService.ListFiles().Select(path => new CustomEntryVm
+        try
         {
-            Name       = CustomEntryService.NameOf(path),
-            FilePath   = path,
-            EntryCount = CustomEntryService.CountEntries(path),
-            IsEnabled  = CustomEntryService.IsEnabled(path)   // safe: IsEnabledChanged not yet subscribed
-        }).ToList());
+            var loaded = await Task.Run(() => CustomEntryService.ListFiles().Select(path => new CustomEntryVm
+            {
+                Name       = CustomEntryService.NameOf(path),
+                FilePath   = path,
+                EntryCount = CustomEntryService.CountEntries(path),
+                IsEnabled  = CustomEntryService.IsEnabled(path)   // safe: IsEnabledChanged not yet subscribed
+            }).ToList());
 
-        _allEntries.Clear();
-        foreach (var vm in loaded)
-        {
-            vm.IsEnabledChanged += OnEntryToggled;
-            _allEntries.Add(vm);
+            _allEntries.Clear();
+            foreach (var vm in loaded)
+            {
+                vm.IsEnabledChanged += OnEntryToggled;
+                _allEntries.Add(vm);
+            }
+            ApplyFilter();
         }
-        ApplyFilter();
+        catch (Exception ex) { lblStatus.Text = ex.Message; }
     }
 
     // --- ISearchablePage ----------------------------------------------------------
@@ -65,6 +69,22 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
         panelEmpty.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
         panelList.Visibility  = any ? Visibility.Visible   : Visibility.Collapsed;
         lblStatus.Text = any ? ResourceService.Fmt("St_CustomStatus", _entries.Count, _entries.Count(e => e.IsEnabled)) : "";
+    }
+
+    private async void NewCleanerHeader_Click(object sender, RoutedEventArgs e)
+    {
+        try { await ShowEditorAsync(null); }
+        catch (Exception ex) { lblStatus.Text = ex.Message; }
+    }
+
+    private void OpenFolderHeader_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(CustomEntryService.CustomDir);
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+        {
+            FileName        = CustomEntryService.CustomDir,
+            UseShellExecute = true
+        });
     }
 
     // --- IPageActions ----------------------------------------------------------
@@ -106,13 +126,20 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
 
     // --- New / Edit / Test / Delete ------------------------------------------
 
-    private async void BtnNew_Click(object sender, RoutedEventArgs e) =>
-        await ShowEditorAsync(null);
+    private async void BtnNew_Click(object sender, RoutedEventArgs e)
+    {
+        try { await ShowEditorAsync(null); }
+        catch (Exception ex) { lblStatus.Text = ex.Message; }
+    }
 
     private async void Edit_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuFlyoutItem { Tag: CustomEntryVm vm })
-            await ShowEditorAsync(vm);
+        try
+        {
+            if (sender is MenuFlyoutItem { Tag: CustomEntryVm vm })
+                await ShowEditorAsync(vm);
+        }
+        catch (Exception ex) { lblStatus.Text = ex.Message; }
     }
 
     // opens the ini in the Rule Lab so you can dry-run it right after building
@@ -132,23 +159,26 @@ public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
     {
         if (sender is not MenuFlyoutItem { Tag: CustomEntryVm vm }) return;
 
-        var dialog = new ContentDialog
+        try
         {
-            XamlRoot          = XamlRoot,
-            RequestedTheme    = ActualTheme,
-            CornerRadius      = new CornerRadius(8),
-            Title             = ResourceService.Fmt("St_CustomDeleteTitle", vm.Name),
-            Content           = ResourceService.Get("St_CustomDeleteMessage"),
-            PrimaryButtonText = ResourceService.Get("St_CustomDeleteConfirm"),
-            CloseButtonText   = ResourceService.Get("St_CustomDeleteCancel"),
-            DefaultButton     = ContentDialogButton.Close
-        };
+            var dialog = new ContentDialog
+            {
+                XamlRoot          = XamlRoot,
+                RequestedTheme    = ActualTheme,
+                CornerRadius      = new CornerRadius(8),
+                Title             = ResourceService.Fmt("St_CustomDeleteTitle", vm.Name),
+                Content           = ResourceService.Get("St_CustomDeleteMessage"),
+                PrimaryButtonText = ResourceService.Get("St_CustomDeleteConfirm"),
+                CloseButtonText   = ResourceService.Get("St_CustomDeleteCancel"),
+                DefaultButton     = ContentDialogButton.Close
+            };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
 
-        try { File.Delete(vm.FilePath); }
-        catch (Exception ex) { lblStatus.Text = $"{vm.Name}: {ex.Message}"; return; }
-        LoadEntries();
+            File.Delete(vm.FilePath);
+            LoadEntries();
+        }
+        catch (Exception ex) { lblStatus.Text = $"{vm.Name}: {ex.Message}"; }
     }
 
     // The dialog saves on its own, so a failed save keeps it open with the text still in it.

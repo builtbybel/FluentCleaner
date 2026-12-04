@@ -93,30 +93,34 @@ public sealed partial class SchedulerSettingsPage : Page
         SchedulerApplyButton.IsEnabled = false;
         SchedulerResultText.Text = ResourceService.Get("Scheduler_Applying");
 
-        (bool Ok, string Message) result;
-        if (!SchedulerEnabledToggle.IsOn)
+        try
         {
-            result = await Task.Run(TaskSchedulerService.Delete);
-        }
-        else
-        {
-            var frequency = SchedulerFrequencyBox.SelectedIndex switch
+            (bool Ok, string Message) result;
+            if (!SchedulerEnabledToggle.IsOn)
             {
-                1 => SchedulerFrequency.Weekly,
-                2 => SchedulerFrequency.Logon,
-                _ => SchedulerFrequency.Daily,
-            };
-            var scheduledTime = SchedulerTimePicker.Time;
-            var shutdownAfter = SchedulerShutdownCheck.IsChecked == true;
-            result = await Task.Run(() => TaskSchedulerService.CreateOrUpdate(
-                frequency,
-                scheduledTime,
-                shutdownAfter));
-        }
+                result = await Task.Run(TaskSchedulerService.Delete);
+            }
+            else
+            {
+                var frequency = SchedulerFrequencyBox.SelectedIndex switch
+                {
+                    1 => SchedulerFrequency.Weekly,
+                    2 => SchedulerFrequency.Logon,
+                    _ => SchedulerFrequency.Daily,
+                };
+                var scheduledTime = SchedulerTimePicker.Time;
+                var shutdownAfter = SchedulerShutdownCheck.IsChecked == true;
+                result = await Task.Run(() => TaskSchedulerService.CreateOrUpdate(
+                    frequency,
+                    scheduledTime,
+                    shutdownAfter));
+            }
 
-        SchedulerResultText.Text = $"{(result.Ok ? "✓" : "✗")} {result.Message}";
-        SetSchedulerStatus(await Task.Run(TaskSchedulerService.Exists));
-        SchedulerApplyButton.IsEnabled = true;
+            SchedulerResultText.Text = $"{(result.Ok ? "✓" : "✗")} {result.Message}";
+            SetSchedulerStatus(await Task.Run(TaskSchedulerService.Exists));
+        }
+        catch (Exception ex) { SchedulerResultText.Text = $"✗ {ex.Message}"; }
+        finally { SchedulerApplyButton.IsEnabled = true; }
     }
 
     private void SchedulerOpen_Click(object sender, RoutedEventArgs e)

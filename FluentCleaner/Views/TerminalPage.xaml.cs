@@ -17,9 +17,16 @@ public sealed partial class TerminalPage : Page
 
         Loaded += async (_, _) =>
         {
-            if (_initialized) return;
-            _initialized = true;
-            await ViewModel.InitAsync();
+            try
+            {
+                if (_initialized) return;
+                _initialized = true;
+                await ViewModel.InitAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"TerminalPage.Loaded failed: {ex.Message}");
+            }
         };
     }
 
@@ -31,10 +38,17 @@ public sealed partial class TerminalPage : Page
 
     private async void Input_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
     {
-        var text = e.ChosenSuggestion as string ?? e.QueryText;
-        if (string.IsNullOrWhiteSpace(text)) return;
-        sender.Text = "";
-        sender.ItemsSource = null;  // force suggestion popup closed
-        await ViewModel.ExecuteAsync(text);
+        try
+        {
+            var text = e.ChosenSuggestion as string ?? e.QueryText;
+            if (string.IsNullOrWhiteSpace(text)) return;
+            sender.Text = "";
+            sender.ItemsSource = null;  // force suggestion popup closed
+            await ViewModel.ExecuteAsync(text);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"TerminalPage.Input_QuerySubmitted failed: {ex.Message}");
+        }
     }
 }

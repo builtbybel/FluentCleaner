@@ -27,23 +27,23 @@ public sealed partial class AboutSettingsPage : Page
 
     protected override void OnNavigatedTo(NavigationEventArgs e) => ViewModel = (SettingsPageViewModel)e.Parameter;
 
-    private async void Link_GitHub(object sender, RoutedEventArgs e)     => await AppLinks.OpenAsync(AppLinks.GitHub);
-    private async void Link_Issues(object sender, RoutedEventArgs e)     => await AppLinks.OpenAsync(AppLinks.Issues);
-    private async void Link_Faq(object sender, RoutedEventArgs e)        => await AppLinks.OpenAsync(AppLinks.Faq);
-    private async void Link_IconCredit(object sender, RoutedEventArgs e) => await AppLinks.OpenAsync(AppLinks.IconCredit);
+    private async void Link_GitHub(object sender, RoutedEventArgs e)     { try { await AppLinks.OpenAsync(AppLinks.GitHub); } catch { } }
+    private async void Link_Issues(object sender, RoutedEventArgs e)     { try { await AppLinks.OpenAsync(AppLinks.Issues); } catch { } }
+    private async void Link_Faq(object sender, RoutedEventArgs e)        { try { await AppLinks.OpenAsync(AppLinks.Faq); } catch { } }
+    private async void Link_IconCredit(object sender, RoutedEventArgs e) { try { await AppLinks.OpenAsync(AppLinks.IconCredit); } catch { } }
 
     // --- Export / Import settings -----------------------------------------
 
     private async void ExportSettings_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileSavePicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Desktop, SuggestedFileName = "settings" };
-        picker.FileTypeChoices.Add("JSON", [".json"]);
-
-        var file = await picker.PickSaveFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileSavePicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Desktop, SuggestedFileName = "settings" };
+            picker.FileTypeChoices.Add("JSON", [".json"]);
+
+            var file = await picker.PickSaveFileAsync();
+            if (file is null) return;
+
             AppSettings.ExportTo(file.Path);
             ViewModel.StatusText = ResourceService.Fmt("St_ExportSuccess", Path.GetFileName(file.Path));
         }
@@ -53,14 +53,14 @@ public sealed partial class AboutSettingsPage : Page
     // the cookie page picks up the imported keep list itself when it shows next
     private async void ImportSettings_Click(object sender, RoutedEventArgs e)
     {
-        var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Desktop };
-        picker.FileTypeFilter.Add(".json");
-
-        var file = await picker.PickSingleFileAsync();
-        if (file is null) return;
-
         try
         {
+            var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Desktop };
+            picker.FileTypeFilter.Add(".json");
+
+            var file = await picker.PickSingleFileAsync();
+            if (file is null) return;
+
             AppSettings.ImportFrom(file.Path);
             ViewModel.Refresh();
             ViewModel.StatusText = ResourceService.Fmt("St_ImportSuccess", Path.GetFileName(file.Path));

@@ -122,44 +122,50 @@ public sealed partial class FluentSeedDialog : ContentDialog
 
     private async void PasteBox_TextChanged(object sender, TextChangedEventArgs e)
     {
-        var text = PasteBox.Text;
-        _match = null;
-        IsPrimaryButtonEnabled = false;
-
-        if (string.IsNullOrWhiteSpace(text)) { PasteResult.IsOpen = false; return; }
-
-        if (FluentSeed.TryParse(text) is not { } code)
+        try
         {
-            ShowResult(InfoBarSeverity.Error, ResourceService.Get("SC_Invalid"), "");
-            return;
+            var text = PasteBox.Text;
+            _match = null;
+            IsPrimaryButtonEnabled = false;
+
+            if (string.IsNullOrWhiteSpace(text)) { PasteResult.IsOpen = false; return; }
+
+            if (FluentSeed.TryParse(text) is not { } code)
+            {
+                ShowResult(InfoBarSeverity.Error, ResourceService.Get("SC_Invalid"), "");
+                return;
+            }
+
+            var catalogue = await _catalogue;
+            if (PasteBox.Text != text) return;   // typed on while the catalogue loaded
+
+            var match = FluentSeed.Resolve(code, InstalledNames(_cleaner), catalogue);
+            var notes = new List<string>();
+            if (match.NotInstalled > 0) notes.Add(ResourceService.Fmt("SC_NotInstalled", match.NotInstalled));
+            if (match.Unknown > 0) notes.Add(ResourceService.Fmt("SC_Unknown", match.Unknown));
+
+            if (match.Found.Count == 0)
+            {
+                ShowResult(InfoBarSeverity.Warning, ResourceService.Get("SC_None"), string.Join("\n", notes));
+                return;
+            }
+
+            var title = ResourceService.Fmt("SC_Match", Math.Min(match.Found.Count, match.Total), match.Total);
+            if (_cleaner.IsBusy)
+            {
+                ShowResult(InfoBarSeverity.Informational, title, ResourceService.Get("SC_Busy"));
+                return;
+            }
+
+            notes.Add(ResourceService.Get("SC_ApplyNote"));
+            ShowResult(match.Unknown > 0 ? InfoBarSeverity.Warning : InfoBarSeverity.Success, title, string.Join("\n", notes));
+            _match = match;
+            IsPrimaryButtonEnabled = true;
         }
-
-        var catalogue = await _catalogue;
-        if (PasteBox.Text != text) return;   // typed on while the catalogue loaded
-
-        var match = FluentSeed.Resolve(code, InstalledNames(_cleaner), catalogue);
-        var notes = new List<string>();
-        if (match.NotInstalled > 0) notes.Add(ResourceService.Fmt("SC_NotInstalled", match.NotInstalled));
-        if (match.Unknown > 0) notes.Add(ResourceService.Fmt("SC_Unknown", match.Unknown));
-
-        if (match.Found.Count == 0)
+        catch (Exception ex)
         {
-            ShowResult(InfoBarSeverity.Warning, ResourceService.Get("SC_None"), string.Join("\n", notes));
-            return;
+            ShowResult(InfoBarSeverity.Error, ResourceService.Get("SC_Invalid"), ex.Message);
         }
-
-        var title = ResourceService.Fmt("SC_Match", Math.Min(match.Found.Count, match.Total), match.Total);
-        if (_cleaner.IsBusy)
-        {
-            ShowResult(InfoBarSeverity.Informational, title, ResourceService.Get("SC_Busy"));
-            return;
-        }
-
-        notes.Add(ResourceService.Get("SC_ApplyNote"));
-        ShowResult(match.Unknown > 0 ? InfoBarSeverity.Warning : InfoBarSeverity.Success, title, string.Join("\n", notes));
-
-        _match = match;
-        IsPrimaryButtonEnabled = true;
     }
 
     private void ShowResult(InfoBarSeverity severity, string title, string message)

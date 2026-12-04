@@ -1,178 +1,281 @@
-﻿using System.Collections.Specialized;
-using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Shapes;
+using Windows.Foundation;
+using Windows.Storage.Pickers;
+using WinRT.Interop;
 
 namespace FluentCleaner.Views;
 
-/// <summary>Cleaner page: entry tree on the left, results on the right, one footer.</summary>
-public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, IRefreshablePage
+public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions
 {
     public CleanerPageViewModel ViewModel { get; } = new();
 
     private bool _loaded;
-    private bool _sortByName;
-    private bool _sortDescending = true;
+    private bool _isDraggingSplitter;
+    private double _dragStartPointerX;
+    private double _dragStartColumnWidth;
 
     public CleanerPage()
     {
         InitializeComponent();
+        ViewModel.UiDispatcher = DispatcherQueue;
 
-        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
+        var savedWidth = AppSettings.Instance.CleanerPaneWidth;
+        if (savedWidth >= 240 && savedWidth <= 650)
+            LeftPaneColumn.Width = new GridLength(savedWidth);
 
-        UpdateStatusBar();
-
-        // On Loaded, not in the ctor: measured 20 ms faster. The catalogue is preloaded at launch.
         Loaded += async (_, _) =>
         {
-            if (_loaded) return;
-            _loaded = true;
+            try
+            {
+                UpdateDonutChart();
+                if (_loaded) return;
+                _loaded = true;
 
-            AppSettings.Reload();
-            ShowWhatsNewOnce();   // before the load, which saves a first run's selection
-            await ViewModel.LoadWinapp2Async(CleanerPageViewModel.DatabasePaths());
+                AppSettings.Reload();
+                var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
+                if (paths.Count == 0) paths.Add(System.IO.Path.Combine(AppContext.BaseDirectory, "Winapp2.ini"));
+                await ViewModel.LoadWinapp2Async(paths);
+            }
+            catch (Exception ex)
+            {
+                ViewModel.StatusText = $"Load failed: {ex.Message}";
+            }
+        };
+
+        ActualThemeChanged += (_, _) => UpdateDonutChart();
+        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
+        UpdateStatusBar();
+
+        Unloaded += (_, _) =>
+        {
+            ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            ViewModel.Categories.CollectionChanged -= OnCategoriesChanged;
         };
     }
 
-    // Once after an update. A fresh install has no saved selection yet and gets nothing.
-    // Saved right away, so the bar doesn't come back if someone just ignores it.
-    private void ShowWhatsNewOnce()
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        var settings = AppSettings.Instance;
-        var now = AppInfo.VersionString;
-        if (settings.ModernLastVersion == now) return;
-
-        if (settings.ModernLastVersion is not null || settings.HasSavedCleanerSelection)
+        if (e.PropertyName is null or nameof(ViewModel.WindowsBytes) or nameof(ViewModel.BrowsersBytes)
+            or nameof(ViewModel.DevAiBytes) or nameof(ViewModel.AppsBytes) or nameof(ViewModel.ScanProgress)
+            or nameof(ViewModel.IsBusy))
         {
-            UpdateNotice.Message = ResourceService.Fmt("St_UpdatedTo", now);
-            UpdateNotice.IsOpen = true;
+            DispatcherQueue.TryEnqueue(UpdateDonutChart);
         }
 
-        settings.ModernLastVersion = now;
-        settings.Save();
+        // Never overwrite active scan/clean/error StatusText messages on unrelated property changes
+        if (e.PropertyName is nameof(ViewModel.SelectedCountSummary)
+            or nameof(ViewModel.TotalDatabaseRules))
+        {
+            UpdateStatusBar();
+        }
     }
 
-    private async void WhatsNew_Click(object sender, RoutedEventArgs e)
+    private void OnCategoriesChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
+
+    private void UpdateStatusBar()
     {
-        UpdateNotice.IsOpen = false;
-        await AppLinks.OpenAsync(AppLinks.LatestRelease);
+        if (ViewModel.IsBusy || ViewModel.ResultLines.Count > 0) return;
+
+        var entries  = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
+        var total    = entries.Count;
+        var selected = entries.Count(e => e.IsSelected);
+        var catalog  = ViewModel.TotalDatabaseRules;
+        if (total > 0)
+            ViewModel.StatusText =
+                ResourceService.Fmt("St_StatusEntries", total, catalog) + "   " +
+                ResourceService.Fmt("St_StatusSelected", selected);
     }
+
+    private void UpdateDonutChart()
+    {
+        if (DonutCanvas != null)
+        {
+            StorageDonutRenderer.Render(
+                DonutCanvas,
+                ViewModel.WindowsBytes,
+                ViewModel.BrowsersBytes,
+                ViewModel.DevAiBytes,
+                ViewModel.AppsBytes,
+                ViewModel.ScanProgress,
+                ViewModel.IsBusy);
+        }
+    }
+
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
         if (_loaded)
+        {
             _ = ViewModel.RefreshCustomEntriesAsync();
+            ViewModel.RefreshFooterMetadata();
+            ViewModel.RefreshSystemDriveInfo();
+        }
     }
 
-    // --- ISearchablePage -----------------------------------------------------
+    // --- Keyboard Accelerators ------------------------------------------------
+
+    private void AccelAnalyze_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (ViewModel.AnalyzeCommand.CanExecute(null))
+            ViewModel.AnalyzeCommand.Execute(null);
+        args.Handled = true;
+    }
+
+    private void AccelClean_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (ViewModel.CanRunCleaner)
+            RunCleaner_Click(this, new RoutedEventArgs());
+        args.Handled = true;
+    }
+
+    private void AccelEscape_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (ViewModel.IsBusy)
+            ViewModel.CancelCommand.Execute(null);
+        else if (ViewModel.IsShowingDetail)
+            ViewModel.ClearDetailCommand.Execute(null);
+        args.Handled = true;
+    }
+
+    // --- ISearchablePage ----------------------------------------------------------
     public void OnSearch(string text) => ViewModel.SearchText = text;
 
-    // Applying a seed runs Analyze, which only scans visible entries, so the filter goes.
-    private async void ShareSelection_Click(object sender, RoutedEventArgs e)
-    {
-        (Application.Current as App)?.MainWindow?.ClearSearch();
-        await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
-    }
-
-    // --- IPageActions --------------------------------------------------------
+    // --- IPageActions ----------------------------------------------------------
     public void BuildActions(MenuFlyout flyout)
     {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => ViewModel.SelectAllCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => ViewModel.SelectNoneCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectDefaults"), () => ViewModel.SelectDefaultsCommand.Execute(null));
-        flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
-    }
-
-    // CanExecute keeps F5 from starting a second load while one is running.
-    public void Refresh()
-    {
-        if (ViewModel.RefreshCommand.CanExecute(null))
-            ViewModel.RefreshCommand.Execute(null);
-    }
-
-    // --- Status bar ----------------------------------------------------------
-
-    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        // a new scan sorts biggest first again, so the arrow goes back to Size
-        if (e.PropertyName == nameof(ViewModel.IsBusy) && ViewModel.IsBusy)
+        void Add(string label, Action action)
         {
-            _sortByName = false;
-            _sortDescending = true;
-            ShowSortGlyph();
+            var item = new MenuFlyoutItem { Text = label };
+            item.Click += (_, _) => action();
+            flyout.Items.Add(item);
         }
-        UpdateStatusBar();
+
+        Add(ResourceService.Get("St_MenuSelectAll"), () => ViewModel.SelectAllCommand.Execute(null));
+        Add(ResourceService.Get("St_MenuSelectNone"), () => ViewModel.SelectNoneCommand.Execute(null));
+        Add(ResourceService.Get("St_MenuSelectDefaults"), () => ViewModel.SelectDefaultsCommand.Execute(null));
+        flyout.Items.Add(new MenuFlyoutSeparator());
+        Add(ResourceService.Get("St_MenuExpandAll"), () => ViewModel.ExpandAllCommand.Execute(null));
+        Add(ResourceService.Get("St_MenuCollapseAll"), () => ViewModel.CollapseAllCommand.Execute(null));
+        flyout.Items.Add(new MenuFlyoutSeparator());
+        Add(ResourceService.Get("St_MenuSortDesc"), () => ViewModel.SortResultsDescCommand.Execute(null));
+        Add(ResourceService.Get("St_MenuSortAsc"), () => ViewModel.SortResultsAscCommand.Execute(null));
+        flyout.Items.Add(new MenuFlyoutSeparator());
+        Add("Export Audit Report…", () => ExportReport_Click(this, new RoutedEventArgs()));
+        Add(ResourceService.Get("St_MenuRefresh"), () => ViewModel.RefreshCommand.Execute(null));
     }
 
-    private void OnCategoriesChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
+    // --- Audit Report Export --------------------------------------------------
 
-    private void EntryCheck_Changed(object sender, RoutedEventArgs e) => UpdateStatusBar();
-
-    // Counts span the whole tree, so they are computed here rather than bound.
-    // Scan status and results live in the run header above the results.
-    private void UpdateStatusBar()
+    private async void ExportReport_Click(object sender, RoutedEventArgs e)
     {
-        var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
-        StatusCounts.Text =
-            ResourceService.Fmt("St_StatusEntries", entries.Count, ViewModel.CatalogueCount) + "        " +   // gap, no separator, like Explorer's status bar
-            ResourceService.Fmt("St_StatusSelected", entries.Count(entry => entry.IsSelected));
-    }
-
-    // Offered in the run header after a clean that skipped files (OfferElevation).
-    private void RestartElevated_Click(object sender, RoutedEventArgs e)
-    {
-        var exe = AppPaths.ExePath;
-        if (string.IsNullOrEmpty(exe)) return;
+        if (!ViewModel.CanExportReport) return;
 
         try
         {
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            var picker = new FileSavePicker
             {
-                FileName = exe,
-                UseShellExecute = true,
-                Verb = "runas"
-            });
-            Application.Current.Exit();
+                SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+                SuggestedFileName      = $"FluentCleaner_Audit_{DateTime.Now:yyyyMMdd_HHmmss}"
+            };
+            picker.FileTypeChoices.Add("Markdown Report", [".md"]);
+            picker.FileTypeChoices.Add("CSV Audit Log",   [".csv"]);
+
+            var hwnd = WindowNative.GetWindowHandle(((App)Application.Current).MainWindow);
+            InitializeWithWindow.Initialize(picker, hwnd);
+
+            var file = await picker.PickSaveFileAsync();
+            if (file is null) return;
+
+            bool isCsv = file.Path.EndsWith(".csv", StringComparison.OrdinalIgnoreCase);
+            var content = ViewModel.BuildAuditReport(csvFormat: isCsv);
+            await File.WriteAllTextAsync(file.Path, content);
+
+            ViewModel.StatusText = $"Audit report saved to {file.Name}";
+            ViewModel.ShowBanner(InfoBarSeverity.Success, "Audit Report Exported", $"Saved to {file.Path}");
         }
-        catch { }   // UAC declined
+        catch (Exception ex)
+        {
+            ViewModel.ShowBanner(InfoBarSeverity.Error, "Export Failed", ex.Message);
+        }
     }
 
-    // --- Sorting -------------------------------------------------------------
+    // --- Inline Filter Pills ---------------------------------------------------
 
-    private void SortBySize_Click(object sender, RoutedEventArgs e) => Sort(byName: false);
-    private void SortByName_Click(object sender, RoutedEventArgs e) => Sort(byName: true);
+    private bool _isDialogOpen;
 
-    // same column again flips the order, a new column starts with biggest first or A-Z, like Explorer
-    private void Sort(bool byName)
+    private async void ShareSelection_Click(object sender, RoutedEventArgs e)
     {
-        _sortDescending = byName == _sortByName ? !_sortDescending : !byName;
-        _sortByName = byName;
-        ViewModel.SortResultLines(_sortByName, _sortDescending);
-        ShowSortGlyph();
+        if (_isDialogOpen) return;
+        _isDialogOpen = true;
+        try
+        {
+            await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+        finally
+        {
+            _isDialogOpen = false;
+        }
     }
 
-    // arrow only on the column that sorts, down = descending
-    private void ShowSortGlyph()
+    private void RestartElevated_Click(object sender, RoutedEventArgs e)
     {
-        NameSortGlyph.Glyph = SizeSortGlyph.Glyph = _sortDescending ? "" : "";
-        NameSortGlyph.Visibility = _sortByName ? Visibility.Visible : Visibility.Collapsed;
-        SizeSortGlyph.Visibility = _sortByName ? Visibility.Collapsed : Visibility.Visible;
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exe)) return;
+            using var proc = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName        = exe,
+                UseShellExecute = true,
+                Verb            = "runas"
+            });
+            if (proc is null) return;
+
+            try
+            {
+                if (((App)Application.Current).MainWindow is { } win)
+                {
+                    var size = win.AppWindow.Size;
+                    AppSettings.Instance.WindowWidth  = size.Width;
+                    AppSettings.Instance.WindowHeight = size.Height;
+                    AppSettings.Instance.Save();
+                }
+            }
+            catch { }
+
+            Application.Current.Exit();
+            Environment.Exit(0);
+        }
+        catch { }
     }
 
-    // --- List interaction ----------------------------------------------------
+    private void FilterPill_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is ToggleButton { Tag: string mode })
+        {
+            ViewModel.FilterMode = mode;
+            ((ToggleButton)sender).IsChecked = true;
+        }
+    }
+
+    // --- Results & Detail Inspector -------------------------------------------
 
     private void ResultsListView_ItemClick(object sender, ItemClickEventArgs e)
     {
-        // click the open one again = close the panel
         if (e.ClickedItem is ScanResultLine line && line.Result is not null)
-            ViewModel.SelectedResultLine = line == ViewModel.SelectedResultLine ? null : line;
+            ViewModel.SelectedResultLine = line;
     }
 
     private void DetailList_ItemClick(object sender, ItemClickEventArgs e)
@@ -184,15 +287,24 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\"");
     }
 
-    // --- Exclusions ----------------------------------------------------------
+    private void ExcludeFileInline_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string path }) return;
+        ExcludeFilePath(path);
+    }
 
     private void ExcludeFile_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem { Tag: string path } || string.IsNullOrWhiteSpace(path)) return;
-        if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+        if (sender is not MenuFlyoutItem { Tag: string path }) return;
+        ExcludeFilePath(path);
+    }
 
-        var dir = Path.GetDirectoryName(path);
-        var file = Path.GetFileName(path);
+    private void ExcludeFilePath(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
+
+        var dir = System.IO.Path.GetDirectoryName(path);
+        var file = System.IO.Path.GetFileName(path);
         if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(file)) return;
 
         AddGlobalExclusion($"FILE|{dir}|{file}", ResourceService.Fmt("St_ExcludedFile", file));
@@ -203,67 +315,107 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         if (sender is not MenuFlyoutItem { Tag: string path } || string.IsNullOrWhiteSpace(path)) return;
         if (path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
 
-        var dir = Path.GetDirectoryName(path);
+        var dir = System.IO.Path.GetDirectoryName(path);
         if (string.IsNullOrEmpty(dir)) return;
 
         AddGlobalExclusion($"PATH|{dir}", ResourceService.Fmt("St_ExcludedFolder", dir));
     }
 
-    // "HKCU\Software\X → Value" excludes the key, value lines included
-    private void ExcludeRegKey_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not MenuFlyoutItem { Tag: string path } || !path.StartsWith("HK", StringComparison.OrdinalIgnoreCase)) return;
-
-        var arrow = path.IndexOf(" → ", StringComparison.Ordinal);
-        var key = arrow >= 0 ? path[..arrow] : path;
-        AddGlobalExclusion($"REG|{key}", ResourceService.Fmt("St_ExcludedFolder", key));
-    }
-
     private void AddGlobalExclusion(string rule, string status)
     {
-        var settings = AppSettings.Instance;
+        var settings = Services.AppSettings.Instance;
         if (settings.GlobalExclusions.Contains(rule, StringComparer.OrdinalIgnoreCase)) return;
 
         settings.GlobalExclusions.Add(rule);
         settings.GlobalExclusionsEnabled = true;
         settings.Save();
         ViewModel.StatusText = status;
+        ViewModel.RefreshFooterMetadata();
+        ViewModel.ShowBanner(InfoBarSeverity.Informational, "Exclusion Added", status, undoExclusionRule: rule);
     }
 
-    // --- Entry actions -------------------------------------------------------
+    // --- Inspector Toolbar Actions --------------------------------------------
 
-    private async void EntryAnalyze_Click(object sender, RoutedEventArgs e)
+    private async void DetailExplain_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
-            await ViewModel.AnalyzeSingleEntryAsync(vm);
-    }
-
-    private async void EntryClean_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+        try
         {
-            if (!await CheckRunningBrowsersAsync(new[] { vm })) return;
+            if (ViewModel.SelectedEntryVm is { } vm)
+                await ShowAiExplanationAsync(vm);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+    }
+
+    private void DetailRuleLab_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedEntryVm is { } vm)
+            RuleLabPage.Open(vm.Entry.Name, vm.Entry.RawText);
+    }
+
+    private async void DetailClean_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (ViewModel.SelectedEntryVm is not { } vm) return;
+            if (!await CheckRunningBrowsersAsync([vm])) return;
             if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
 
             await ViewModel.CleanSingleEntryAsync(vm);
         }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+    }
+
+    // --- Entry & Category Flyout Handlers -------------------------------------
+
+    private async void EntryAnalyze_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+                await ViewModel.AnalyzeSingleEntryAsync(vm);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+    }
+
+    private async void EntryClean_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+            {
+                if (!await CheckRunningBrowsersAsync([vm])) return;
+                if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
+
+                await ViewModel.CleanSingleEntryAsync(vm);
+            }
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private async void EntryExplain_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuFlyoutItem { Tag: CleanerEntryViewModel vm }) return;
+        try
+        {
+            if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+                await ShowAiExplanationAsync(vm);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
+    }
 
+    private async Task ShowAiExplanationAsync(CleanerEntryViewModel vm)
+    {
         var textBlock = new TextBlock
         {
             Text = ResourceService.Get("DlgExplainThinking"),
             TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 400
+            MaxWidth = 420
         };
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
             RequestedTheme = ActualTheme,
+            CornerRadius = new CornerRadius(8),
             Title = vm.Name,
             CloseButtonText = ResourceService.Get("DlgExplainClose"),
             Content = textBlock
@@ -277,55 +429,67 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private void EntrySource_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not MenuFlyoutItem { Tag: CleanerEntryViewModel vm }) return;
-        RuleLabPage.Open(vm.ShortName, vm.Entry.RawText);
+        RuleLabPage.Open(vm.Entry.Name, vm.Entry.RawText);
     }
-
-    // --- Category actions ----------------------------------------------------
 
     private async void CatAnalyze_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
-            await ViewModel.AnalyzeCategoryAsync(vm);
+        try
+        {
+            if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
+                await ViewModel.AnalyzeCategoryAsync(vm);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private async void CatClean_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
+        try
         {
-            var selected = vm.Entries.Where(entry => entry.IsSelected).ToList();
-            if (!await CheckRunningBrowsersAsync(selected)) return;
-            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForCategory(vm))) return;
+            if (sender is MenuFlyoutItem { Tag: CleanerCategoryViewModel vm })
+            {
+                var selected = vm.Entries.Where(e => e.IsSelected).ToList();
+                if (!await CheckRunningBrowsersAsync(selected)) return;
+                if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForCategory(vm))) return;
 
-            await ViewModel.CleanCategoryAsync(vm);
+                await ViewModel.CleanCategoryAsync(vm);
+            }
         }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
     private async void RunCleaner_Click(object sender, RoutedEventArgs e)
     {
-        if (!ViewModel.RunCleanerCommand.CanExecute(null)) return;
+        try
+        {
+            if (!ViewModel.RunCleanerCommand.CanExecute(null))
+                return;
 
-        if (!await CheckRunningBrowsersAsync()) return;
-        if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForSelectedEntries())) return;
+            if (!await CheckRunningBrowsersAsync()) return;
+            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForSelectedEntries()))
+                return;
 
-        await ((IAsyncRelayCommand)ViewModel.RunCleanerCommand).ExecuteAsync(null);
+            await ((IAsyncRelayCommand)ViewModel.RunCleanerCommand).ExecuteAsync(null);
+        }
+        catch (Exception ex) { ViewModel.StatusText = ex.Message; }
     }
 
-    // --- Safety prompts ------------------------------------------------------
+    // --- Safety Dialogs -------------------------------------------------------
 
     private static readonly (string Process, string DisplayName, int[] LangSecRefs)[] KnownBrowsers =
     [
-        ("chrome",  "Google Chrome",   [3029]),
-        ("firefox", "Mozilla Firefox", [3026]),
-        ("msedge",  "Microsoft Edge",  [3006]),
-        ("opera",   "Opera",           [3027, 3035]),
-        ("brave",   "Brave",           [3034]),
-        ("vivaldi", "Vivaldi",         [3033]),
+        ("chrome",  "Google Chrome",    [3029]),
+        ("firefox", "Mozilla Firefox",  [3026]),
+        ("msedge",  "Microsoft Edge",   [3006]),
+        ("opera",   "Opera",            [3027, 3035]),
+        ("brave",   "Brave",            [3034]),
+        ("vivaldi", "Vivaldi",          [3033]),
     ];
 
     private async Task<bool> CheckRunningBrowsersAsync(IEnumerable<CleanerEntryViewModel>? selectedEntries = null)
     {
-        var selectedCodes = (selectedEntries ?? ViewModel.Categories.SelectMany(c => c.Entries).Where(entry => entry.IsSelected))
-            .Select(entry => entry.Entry.LangSecRef ?? -1)
+        var selectedCodes = (selectedEntries ?? ViewModel.Categories.SelectMany(c => c.Entries).Where(e => e.IsSelected))
+            .Select(e => e.Entry.LangSecRef ?? -1)
             .ToHashSet();
 
         var running = KnownBrowsers
@@ -334,12 +498,14 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
             .Select(b => b.DisplayName)
             .ToList();
 
-        if (running.Count == 0) return true;
+        if (running.Count == 0)
+            return true;
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
             RequestedTheme = ActualTheme,
+            CornerRadius = new CornerRadius(8),
             Title = ResourceService.Get("DlgBrowsersTitle"),
             PrimaryButtonText = ResourceService.Get("DlgBrowsersContinue"),
             CloseButtonText = ResourceService.Get("DlgBrowsersCancel"),
@@ -352,12 +518,14 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private async Task<bool> ConfirmWarningsAsync(IReadOnlyList<string> warnings)
     {
-        if (warnings.Count == 0) return true;
+        if (warnings.Count == 0)
+            return true;
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
             RequestedTheme = ActualTheme,
+            CornerRadius = new CornerRadius(8),
             Title = ResourceService.Get("DlgWarningTitle"),
             PrimaryButtonText = ResourceService.Get("DlgWarningContinue"),
             CloseButtonText = ResourceService.Get("DlgWarningCancel"),
@@ -378,14 +546,142 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
-}
 
-/// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
-public partial class BoolToChevronConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, string language) =>
-        ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
+    // --- Row Hover Accent -----------------------------------------------------
 
-    public object ConvertBack(object value, Type targetType, object parameter, string language) =>
-        throw new NotImplementedException();
+    private void CatHeader_PointerEntered(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 1.0);
+
+    private void CatHeader_PointerExited(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 0.25);
+
+    private void HistorySparklineFlyout_Opening(object sender, object e)
+    {
+        if (HistorySparklineCanvas is null) return;
+        HistorySparklineCanvas.Children.Clear();
+
+        var recent = AppSettings.Instance.CleanHistory.TakeLast(30).ToList();
+        if (recent.Count == 0)
+        {
+            HistorySparklineCaption.Text = "No completed cleans recorded yet.";
+            return;
+        }
+
+        double w = HistorySparklineCanvas.Width;
+        double h = HistorySparklineCanvas.Height;
+        long maxBytes = Math.Max(1, recent.Max(r => r.BytesFreed));
+        long totalBytes = recent.Sum(r => r.BytesFreed);
+
+        var line = new Polyline
+        {
+            Stroke          = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 56, 189, 248)),
+            StrokeThickness = 2,
+            StrokeLineJoin  = PenLineJoin.Round
+        };
+        var area = new Polygon
+        {
+            Fill = new SolidColorBrush(Windows.UI.Color.FromArgb(42, 56, 189, 248))
+        };
+
+        area.Points.Add(new Point(0, h));
+        for (int i = 0; i < recent.Count; i++)
+        {
+            double xPos = recent.Count == 1 ? w / 2.0 : (i * w / (recent.Count - 1));
+            double yPos = h - 6 - ((recent[i].BytesFreed / (double)maxBytes) * (h - 14));
+            var pt = new Point(xPos, yPos);
+            line.Points.Add(pt);
+            area.Points.Add(pt);
+        }
+        area.Points.Add(new Point(recent.Count == 1 ? w / 2.0 : w, h));
+
+        HistorySparklineCanvas.Children.Add(area);
+        HistorySparklineCanvas.Children.Add(line);
+        HistorySparklineCaption.Text = $"{recent.Count} cleans · Peak: {FluentCleaner.Models.ScanResult.FormatBytes(maxBytes)} · Total: {FluentCleaner.Models.ScanResult.FormatBytes(totalBytes)}";
+    }
+
+    private void EntryRow_PointerEntered(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 1.0);
+
+    private void EntryRow_PointerExited(object sender, PointerRoutedEventArgs e) =>
+        SetMenuButtonOpacity(sender, 0.35);
+
+    private static void SetMenuButtonOpacity(object sender, double opacity)
+    {
+        if (sender is Grid g)
+            foreach (var btn in g.Children.OfType<Button>())
+                btn.Opacity = opacity;
+    }
+
+    // --- Interactive Pane Splitter (§8.2) -------------------------------------
+
+    private void PaneSplitter_PointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.SizeWestEast);
+        if (!_isDraggingSplitter && Application.Current.Resources.TryGetValue("AccentFillColorDefaultBrush", out var brush))
+            PaneSplitterLine.Fill = (Brush)brush;
+    }
+
+    private void PaneSplitter_PointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (!_isDraggingSplitter)
+        {
+            ProtectedCursor = null;
+            if (Application.Current.Resources.TryGetValue("DividerStrokeColorDefaultBrush", out var brush))
+                PaneSplitterLine.Fill = (Brush)brush;
+        }
+    }
+
+    private void PaneSplitter_PointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(PaneSplitter).Properties.IsLeftButtonPressed) return;
+
+        _isDraggingSplitter = true;
+        PaneSplitter.CapturePointer(e.Pointer);
+        _dragStartPointerX = e.GetCurrentPoint(this).Position.X;
+        _dragStartColumnWidth = LeftPaneColumn.ActualWidth;
+
+        if (Application.Current.Resources.TryGetValue("AccentFillColorDefaultBrush", out var brush))
+            PaneSplitterLine.Fill = (Brush)brush;
+
+        e.Handled = true;
+    }
+
+    private void PaneSplitter_PointerMoved(object sender, PointerRoutedEventArgs e)
+    {
+        if (!_isDraggingSplitter) return;
+
+        var currentX = e.GetCurrentPoint(this).Position.X;
+        var delta = currentX - _dragStartPointerX;
+        var maxAllowed = Math.Max(260, ActualWidth - 340);
+        var targetWidth = Math.Clamp(_dragStartColumnWidth + delta, 240, Math.Min(650, maxAllowed));
+
+        LeftPaneColumn.Width = new GridLength(targetWidth);
+        e.Handled = true;
+    }
+
+    private void PaneSplitter_PointerReleased(object sender, PointerRoutedEventArgs e) =>
+        EndSplitterDrag(e);
+
+    private void PaneSplitter_PointerCaptureLost(object sender, PointerRoutedEventArgs e) =>
+        EndSplitterDrag(e);
+
+    private void EndSplitterDrag(PointerRoutedEventArgs e)
+    {
+        if (!_isDraggingSplitter) return;
+
+        _isDraggingSplitter = false;
+        try { PaneSplitter.ReleasePointerCapture(e.Pointer); } catch { }
+
+        ProtectedCursor = null;
+        if (Application.Current.Resources.TryGetValue("DividerStrokeColorDefaultBrush", out var brush))
+            PaneSplitterLine.Fill = (Brush)brush;
+
+        var newWidth = LeftPaneColumn.ActualWidth;
+        if (newWidth >= 240)
+        {
+            AppSettings.Instance.CleanerPaneWidth = newWidth;
+            AppSettings.Instance.Save();
+        }
+        e.Handled = true;
+    }
 }
