@@ -9,6 +9,7 @@
 ---
 
 # FluentCleaner
+*a.k.a. the Weasel* 🐾
 ### modern, transparent, no spyware, no scareware, no dark patterns, no upsell garbage, no fake registry magic
 
 
