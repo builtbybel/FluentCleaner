@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><defs>
+<linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ff62c6"/><stop offset=".55" stop-color="#c13cf0"/><stop offset="1" stop-color="#6a2cf5"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7ddf6"/>
+</linearGradient>
+<filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+  <feDropShadow dx="0" dy="1.8" stdDeviation="2" flood-color="#2a0a4a" flood-opacity=".5"/>
+</filter>
+<path id="spark" d="M0 -5 C0.8 -1 1 -0.8 5 0 C1 0.8 0.8 1 0 5 C-0.8 1 -1 0.8 -5 0 C-1 -0.8 -0.8 -1 0 -5 Z" fill="#fff"/></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#tile)"/>
+<rect x="4" y="4" width="92" height="92" rx="22" fill="url(#gloss)"/><g filter="url(#soft)" transform="translate(5 7) scale(.86)">
+  <path d="M66 24 A27 27 0 1 0 72 72" stroke="url(#fur)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M72 72 C78 70 82 66 84 60" stroke="url(#fur)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M83 63.5 C83.6 62 84 61 84.3 59" stroke="#16121c" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="71" cy="22" rx="12.5" ry="8.8" fill="url(#fur)" transform="rotate(-18 71 22)"/>
+  <ellipse cx="81" cy="19.5" rx="6.2" ry="4.4" fill="url(#fur)" transform="rotate(-18 81 19.5)"/>
+  <circle cx="64" cy="14" r="4.6" fill="url(#fur)"/><circle cx="64" cy="14" r="2.4" fill="#ffb3d1"/>
+  <circle cx="73" cy="20" r="2.4" fill="#16121c"/><circle cx="73.8" cy="19.2" r=".8" fill="#fff"/>
+  <circle cx="86.4" cy="18" r="2.2" fill="#ff5c9e"/>
+  <path d="M62 30 Q60 36 61 40" stroke="url(#fur)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+</g>
+<use href="#spark" transform="translate(52 52) scale(1.1)" opacity=".95"/>
+<use href="#spark" transform="translate(42 61) scale(.55)" opacity=".8"/></svg>

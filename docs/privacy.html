@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FluentCleaner Privacy</title>
 <meta name="description" content="Privacy policy for FluentCleaner. No telemetry, no account, no ads." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d6007f%22/><path d=%22M18 14h30v9H29v8h16v9H29v14H18z%22 fill=%22white%22/></svg>" />
+<link rel="icon" href="assets/ermine.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/ermine-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/ermine-180.png" />
 <style>
   /* Same tokens as index.html and seed.html. */
   :root{
@@ -32,6 +34,8 @@
     width:38px; height:38px; border-radius:10px; background:var(--accent);
     display:grid; place-items:center; color:#fff; font-weight:700; font-size:20px;
   }
+  .mark:has(img){background:none}
+  .mark img{width:100%; height:100%; display:block}
   .brand h1{margin:0; font-size:19px; font-weight:650}
   .brand p{margin:1px 0 0; font-size:13px; color:var(--dim)}
   .short{
@@ -50,7 +54,7 @@
 <body>
 <main>
   <div class="brand">
-    <div class="mark">F</div>
+    <div class="mark"><img src="assets/ermine.svg" alt="" /></div>
     <div>
       <h1>Privacy</h1>
       <p>FluentCleaner, Modern and Classic edition</p>

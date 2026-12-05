@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FluentCleaner</title>
 <meta name="description" content="FluentCleaner — update check and downloads." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d6007f%22/><path d=%22M18 14h30v9H29v8h16v9H29v14H18z%22 fill=%22white%22/></svg>" />
+<link rel="icon" href="assets/ermine.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/ermine-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/ermine-180.png" />
 <style>
   :root{
     --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
@@ -47,6 +49,9 @@
     display:grid; place-items:center; color:#fff; font-weight:700; font-size:20px;
     font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
   }
+  /* the ermine brings its own tile, so no pink square behind it */
+  .mark:has(img){background:none}
+  .mark img{width:100%; height:100%; display:block}
   .brand h1{margin:0; font-size:19px; font-weight:650; letter-spacing:-.01em}
   .brand p{margin:1px 0 0; font-size:13px; color:var(--dim)}
 
@@ -109,7 +114,7 @@
   .tweet{display:block; padding:13px 0; text-decoration:none; color:inherit}
   .tweet + .tweet{border-top:1px solid var(--line)}
   .who{display:flex; align-items:center; gap:9px; margin-bottom:6px}
-  .who .mark{width:28px; height:28px; border-radius:50%; font-size:14px}
+  .who .mark{width:28px; height:28px; border-radius:50%; font-size:14px; overflow:hidden}
   .who strong{font-size:13.5px; font-weight:600}
   .who span{font-size:12.5px; color:var(--faint)}
   .tweet p{margin:0; font-size:14px; white-space:pre-line}
@@ -135,7 +140,7 @@
 <main>
 
   <div class="brand">
-    <div class="mark">F</div>
+    <div class="mark"><img src="assets/ermine.svg" alt="" /></div>
     <div>
       <h1>FluentCleaner</h1>
       <p>Clean, tweak and debloat Windows.</p>
@@ -165,14 +170,18 @@
 
   <section class="card" id="editions" hidden>
     <h3>Downloads</h3>
-    <p class="lead">Both editions are free and portable.</p>
+    <p class="lead">Both editions are free. Get the modern one from the Store or as a portable ZIP.</p>
+    <div class="ed">
+      <div><strong>FluentCleaner</strong><span>Microsoft Store · one click, updates itself</span></div>
+      <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Get in Store</a>
+    </div>
     <div class="ed">
       <div><strong>FluentCleaner</strong><span id="mv">WinUI 3 · Windows 10 &amp; 11</span></div>
-      <a id="ml" href="#">Download</a>
+      <a id="ml" href="#">Download ZIP</a>
     </div>
     <div class="ed">
       <div><strong>FluentCleaner Classic</strong><span id="cv">WinForms · .NET&nbsp;4.8</span></div>
-      <a id="cl" href="#">Download</a>
+      <a id="cl" href="#">Download ZIP</a>
     </div>
   </section>
 
@@ -210,7 +219,8 @@
     <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
     <a href="https://github.com/builtbybel/FluentCleaner/releases">Releases</a>·
     <a href="https://x.com/builtbybel">X</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/issues">Report a bug</a>
+    <a href="https://github.com/builtbybel/FluentCleaner/issues">Report a bug</a>·
+    <a href="switch">Still on CCleaner?</a>
   </footer>
 
 </main>
@@ -302,7 +312,7 @@
     .then(function (data) {
       // Always offer both builds; someone arriving without parameters still came to download.
       var m = data.modern || {}, c = data.classic || {};
-      document.getElementById("mv").textContent = "WinUI 3 · v" + (m.version || "—");
+      document.getElementById("mv").textContent = "Portable ZIP · WinUI 3 · v" + (m.version || "—");
       document.getElementById("cv").textContent = "WinForms · v" + (c.version || "—");
       document.getElementById("ml").href = m.downloadUrl || RELEASES;
       document.getElementById("cl").href = c.downloadUrl || RELEASES;
@@ -351,7 +361,7 @@
       list.slice(0, 2).forEach(function (t) {
         var a = document.createElement("a");
         a.className = "tweet"; a.href = t.url || "https://x.com/builtbybel";
-        a.innerHTML = '<div class="who"><div class="mark">F</div><div><strong>builtbybel</strong> ' +
+        a.innerHTML = '<div class="who"><div class="mark"><img src="assets/ermine.svg" alt="" /></div><div><strong>builtbybel</strong> ' +
                       '<span>@builtbybel · </span><span class="d"></span></div></div><p></p>';
         a.querySelector(".d").textContent = t.date ? new Date(t.date).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
         a.querySelector("p").textContent = t.text || "";
