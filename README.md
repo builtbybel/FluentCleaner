@@ -370,3 +370,7 @@ fewer features. honest features.
 
 </details>
 
+---
+
+📰 writing about FluentCleaner? logos, icons, screenshots and a short text are in the [press kit](docs/press).
+

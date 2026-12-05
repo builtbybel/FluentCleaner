@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><defs>
+  <linearGradient id="pinkSoft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7fd6"/><stop offset="1" stop-color="#d8269f"/></linearGradient>
+  <linearGradient id="shineSoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="dropSoft" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0.6" dy="1.4" stdDeviation="1.2" flood-color="#000" flood-opacity=".35"/></filter>
+  <clipPath id="upper"><rect x="0" y="0" width="100" height="46"/></clipPath>
+</defs>
+<g filter="url(#dropSoft)" transform="translate(-1 -1) scale(1.02)">
+  <path d="M64 24 A28 28 0 1 0 72 74" stroke="url(#pinkSoft)" stroke-width="23" fill="none" stroke-linecap="round"/>
+  <path d="M64 24 A28 28 0 1 0 72 74" stroke="url(#shineSoft)" stroke-width="14" fill="none" stroke-linecap="round" clip-path="url(#upper)"/>
+  <path d="M71 74.5 C75 73.5 77.5 72 79 70" stroke="#1b1420" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <ellipse cx="71" cy="22" rx="13.5" ry="9.5" fill="#fff" transform="rotate(-18 71 22)"/>
+  <ellipse cx="81.5" cy="19.3" rx="6.6" ry="4.7" fill="#fff" transform="rotate(-18 81.5 19.3)"/>
+  <circle cx="63.5" cy="13.5" r="5" fill="#fff"/><circle cx="63.5" cy="13.5" r="2.6" fill="#ffb3dd"/>
+  <circle cx="73" cy="20" r="2.6" fill="#1b1420"/>
+  <circle cx="87" cy="17.6" r="2.4" fill="#ff4f9a"/>
+</g></svg>
