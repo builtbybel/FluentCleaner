@@ -11,7 +11,7 @@ namespace FluentCleaner.Views.Settings;
 public sealed partial class AboutSettingsPage : Page
 {
     public SettingsPageViewModel ViewModel { get; private set; } = null!;
-    public string AppVersion => AppInfo.DisplayVersion;
+    public string AppVersion => $"{AppInfo.DisplayVersion} · {AppInfo.CodeName}";
     public Visibility InsiderBadgeVisibility => AppInfo.IsInsider ? Visibility.Visible : Visibility.Collapsed;
 
     public AboutSettingsPage()
@@ -30,7 +30,14 @@ public sealed partial class AboutSettingsPage : Page
     private async void Link_GitHub(object sender, RoutedEventArgs e)     => await AppLinks.OpenAsync(AppLinks.GitHub);
     private async void Link_Issues(object sender, RoutedEventArgs e)     => await AppLinks.OpenAsync(AppLinks.Issues);
     private async void Link_Faq(object sender, RoutedEventArgs e)        => await AppLinks.OpenAsync(AppLinks.Faq);
-    private async void Link_IconCredit(object sender, RoutedEventArgs e) => await AppLinks.OpenAsync(AppLinks.IconCredit);
+
+    // easter egg. five pokes and the ermine tells you where it's from. Handled, or every poke folds the card
+    private int _pokes;
+    private void Ermine_PointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        e.Handled = true;
+        if (++_pokes == 5) lblErmine.Visibility = Visibility.Visible;
+    }
 
     // --- Export / Import settings -----------------------------------------
 

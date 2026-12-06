@@ -216,7 +216,6 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="St_Loading"><value>Cargando Winapp2.ini...</value></data>
   
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusEntries"><value>{0} de {1} entradas</value></data>
   <data name="St_StatusSelected"><value>{0} seleccionados</value></data>
   <data name="St_DetailMore"><value>… y {0:N0} más</value></data>
     
@@ -322,7 +321,6 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Informar de un problema</value></data>
-  <data name="BtnIconCredit.Content"><value>Icono de la aplicación realizado por naderi</value></data>
   <data name="BtnFAQ.Content"><value>Preguntas frecuentes</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

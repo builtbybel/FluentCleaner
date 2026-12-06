@@ -9,7 +9,6 @@ public record ScanResultLine(string AppName, int FileCount, int RegCount, string
     //Its category's icon, so the list shows at a glance where the space comes from
     private string Category => Result is null ? "" : CategoryResolver.TryMapLangSecRef(Result.Entry).Name;
     public string Glyph => CleanerCategoryViewModel.GlyphFor(Category);
-    public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => CleanerCategoryViewModel.BrushFor(Category);
 
     // "3988 files | 2 registry"
     public string CountSummary

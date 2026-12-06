@@ -120,10 +120,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private void UpdateStatusBar()
     {
         var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
-        StatusCounts.Text =
-            ResourceService.Fmt("St_StatusEntries", entries.Count, ViewModel.CatalogueCount) + "        " +   // gap, no separator, like Explorer's status bar
-            ResourceService.Fmt("St_StatusSelected", entries.Count(entry => entry.IsSelected));
-    }
+        // "140 of 179 selected", the 4116 in the whole database never helped anyone
+        StatusCounts.Text = ResourceService.Fmt("St_StatusSelected", entries.Count(entry => entry.IsSelected), entries.Count);    }
 
     // Offered in the run header after a clean that skipped files (OfferElevation).
     private void RestartElevated_Click(object sender, RoutedEventArgs e)

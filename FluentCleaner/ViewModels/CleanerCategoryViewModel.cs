@@ -57,17 +57,17 @@ public partial class CleanerCategoryViewModel : ObservableObject
         ["Utilities"]              = ("", 0x67C98B),   // wrench
         ["Storage (by Windows)"]   = ("", 0x3FA7E0),   // hard drive, like Settings > Storage
         ["Windows"]                =("", 0x3FA7E0),   // monitor
-        ["Firefox"]                = ("", 0xFF8A3D),
+        ["Mozilla Firefox"]        = ("", 0xFF8A3D),
         ["Opera"]                  = ("", 0xE8544C),
         ["Opera GX"]               = ("", 0xE8544C),
         ["Safari"]                 = ("", 0x4FC3F7),
         ["Google Chrome"]          = ("", 0xE8C14C),
         ["Vivaldi"]                = ("", 0xE8544C),
-        ["Arc Browser"]            = ("", 0xE8669B),
+        ["Arc"]            = ("", 0xE8669B),
         ["Brave"]                  = ("", 0xFF7139),   // shield
         ["Avast Secure Browser"]   = ("", 0xFF7A18),
         ["AVG Secure Browser"]     = ("", 0x4FC3F7),
-        ["Norton Private Browser"] = ("", 0xE8C14C),
+        ["Norton Secure Browser"] = ("", 0xE8C14C),
         ["Avira Secure Browser"]   = ("", 0xE8544C),
         ["Microsoft Store"]        = ("", 0x4FC3F7),   // shopping bag
         ["Spotify"]                = ("", 0x4CC25F),   // music
@@ -77,17 +77,16 @@ public partial class CleanerCategoryViewModel : ObservableObject
     };
 
     private const string FolderGlyph = "";
-    private const uint FolderRgb = 0xE8B14C;
+    private const uint FolderRgb = 0x9A96A3;   // neutral grey, the yellow folder looked like "forgot to give this one an icon"
 
     // Static, so a result row after Analyze gets the same icon as its category in the tree.
     public static string GlyphFor(string category) =>
         Icons.TryGetValue(category, out var icon) ? icon.Glyph : FolderGlyph;
 
-    public static Microsoft.UI.Xaml.Media.SolidColorBrush BrushFor(string category) =>
-        Brush(Icons.TryGetValue(category, out var icon) ? icon.Rgb : FolderRgb);
-
     public string Glyph => GlyphFor(Name);
-    public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => BrushFor(Name);
+    // colour only in the tree, helps finding Edge or Firefox at a glance. the results list stays grey (see CleanerPage.xaml),
+    // 50 rainbow icons in a row looked like a candy shop. Settings app does it the same:colour in the nav, plain in the content
+    public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => Brush(Icons.TryGetValue(Name, out var icon) ? icon.Rgb : FolderRgb);
 
     // One brush per colour, shared across rows; a new brush per binding would be wasteful.
     private static readonly Dictionary<uint, Microsoft.UI.Xaml.Media.SolidColorBrush> Brushes = new();

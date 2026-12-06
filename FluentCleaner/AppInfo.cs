@@ -17,6 +17,9 @@ public static class AppInfo
         }
     }
 
+    // release codename, only shown under About. 26.12.06 is the one that got the ermine
+    public const string CodeName = "Weasel";
+
     //full label e.g. "26.03.01" or "26.03.01 (Insider)"
     public static string DisplayVersion =>
         IsInsider ? $"{VersionString} (Insider)" : VersionString;

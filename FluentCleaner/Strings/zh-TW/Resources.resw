@@ -183,7 +183,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>回報問題</value></data>
-  <data name="BtnIconCredit.Content"><value>應用程式圖示由 naderi 提供</value></data>
   <data name="BtnFAQ.Content"><value>常見問題</value></data>
   <data name="LblInsiderBadge.Text"><value>內測版</value></data>
 

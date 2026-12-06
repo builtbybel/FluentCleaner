@@ -204,9 +204,7 @@
   <data name="St_Loading"><value>Lade Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — Statusleiste (wird im Code aus diesen Teilen gebaut) -->
-  <data name="St_StatusEntries"><value>{0} von {1} Einträgen</value></data>
-  <data name="St_StatusSelected"><value>{0} ausgewählt</value></data>
-  <data name="St_DetailMore"><value>… und {0:N0} weitere</value></data>
+  <data name="St_StatusSelected"><value>{0} von {1} ausgewählt</value></data>  <data name="St_DetailMore"><value>… und {0:N0} weitere</value></data>
 
   <data name="St_ParsingDatabases"><value>Datenbanken werden geladen...</value></data>
   <data name="St_AnalysisReady"><value>Analyse bereit — {0} Apps in {1} Einträgen gefunden.</value></data>
@@ -241,7 +239,7 @@
   <data name="LblDownloading.Text"><value>Wird heruntergeladen…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner unterstützen</value></data>
-  <data name="DonationBar.Message"><value>Wähle für PayPal einen Betrag und eine Währung oder unterstütze das Projekt über Ko-fi. ♥</value></data>
+  <data name="DonationBar.Message"><value>Wähle für PayPal einen Betrag und eine Währung oder unterstütze das Projekt über Ko-fi.</value></data>
   <data name="SectionAppearance.Text"><value>Erscheinungsbild</value></data>
   <data name="LblTheme.Text"><value>App-Design</value></data>
   <data name="LblThemeDesc.Text"><value>Wähle, wie FluentCleaner auf deinem Gerät aussieht.</value></data>
@@ -307,7 +305,6 @@ Eine Regel pro Zeile: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\Ap
   <!-- (LblTranslatorCredit ist ganz oben in dieser Datei definiert) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Problem melden</value></data>
-  <data name="BtnIconCredit.Content"><value>App-Icon von naderi</value></data>
   <data name="BtnFAQ.Content"><value>FAQ</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

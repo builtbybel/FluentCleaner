@@ -184,7 +184,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Laporkan masalah</value></data>
-  <data name="BtnIconCredit.Content"><value>Ikon aplikasi oleh naderi</value></data>
   <data name="BtnFAQ.Content"><value>FAQ</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 
@@ -427,7 +426,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="MenuCleanNamed"><value>Bersihkan {0}</value></data>
   <data name="BtnCleanDetail.Content"><value>Hapus</value></data>
   <data name="MenuExcludeRegKey.Text"><value>Kecualikan kunci registri</value></data>
-  <data name="St_StatusEntries"><value>{0} dari {1} entri</value></data>
   <data name="St_StatusSelected"><value>{0} dipilih</value></data>
   <data name="St_DetailMore"><value>… dan {0:N0} lainnya</value></data>
 

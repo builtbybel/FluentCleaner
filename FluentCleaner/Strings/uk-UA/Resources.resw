@@ -210,7 +210,6 @@
   <data name="St_Loading"><value>Завантаження Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusEntries"><value>Правил: {0} із {1}</value></data>
   <data name="St_StatusSelected"><value>Вибрано: {0}</value></data>
   <data name="St_DetailMore"><value>… і ще {0:N0}</value></data>
 
@@ -314,7 +313,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Повідомити про проблему</value></data>
-  <data name="BtnIconCredit.Content"><value>Піктограма програми від naderi</value></data>
   <data name="BtnFAQ.Content"><value>Поширені запитання</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

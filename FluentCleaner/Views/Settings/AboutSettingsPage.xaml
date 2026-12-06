@@ -53,11 +53,14 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
+                            <!-- poke the ermine five times ;) -->
                             <Border Grid.Column="0"
                                     Width="36" Height="36"
                                     CornerRadius="8"
-                                    Margin="0,0,12,0">
-                                <Image Source="ms-appx:///Assets/AppIconAlt.ico" Stretch="UniformToFill" />
+                                    Margin="0,0,12,0"
+                                    Background="Transparent"
+                                    PointerPressed="Ermine_PointerPressed">
+                                <Image Source="ms-appx:///Assets/AppIcon.ico" Stretch="UniformToFill" />
                             </Border>
 
                             <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
@@ -81,6 +84,11 @@
                                            FontSize="11"
                                            Visibility="Collapsed"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock x:Name="lblErmine"
+                                           Text="Ermines stood for purity in heraldry since the 1500s. Now they clean PCs. 🐾"
+                                           FontSize="11" TextWrapping="Wrap"
+                                           Visibility="Collapsed"
+                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                             </StackPanel>
 
                             <TextBlock Grid.Column="2"
@@ -98,11 +106,7 @@
                                          FontSize="13" />
                         <HyperlinkButton x:Uid="BtnReportIssue"
                                          Click="Link_Issues"
-                                         FontSize="13" />
-                        <HyperlinkButton x:Uid="BtnIconCredit"
-                                         Click="Link_IconCredit"
-                                         FontSize="13" />
-                    </StackPanel>
+                                         FontSize="13" />                    </StackPanel>
                 </Expander>
 
                 <!-- faq below About-->

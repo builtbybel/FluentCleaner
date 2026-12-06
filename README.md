@@ -49,10 +49,10 @@ same cleaning engine in both, pick how you want it.
 |  | **FluentCleaner** · WinUI 3 | **FluentCleaner Classic** · WinForms |
 |---|---|---|
 | 🛍️ **Microsoft Store** | <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft" /></a><br>one click, updates itself · x64 + ARM64 | – |
-| 📦 **GitHub · portable ZIP** | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 2 MB |
+| 📦 **GitHub · portable ZIP** | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Download](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 1 MB |
 | 💻 **winget** | `winget install --id Builtbybel.FluentCleaner -e` | – |
 | **needs** | Windows 10 1809+ · Windows App SDK runtime ¹ | nothing, .NET 4.8 is already on Windows |
-| **size** | ~6 MB download · ~17 MB unpacked | ~2 MB download · ~4.5 MB unpacked |
+| **size** | ~6 MB download · ~17 MB unpacked | ~1 MB download · ~3.8 MB unpacked |
 
 ¹ the Store version brings it along by itself. the ZIP needs it [installed once](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 

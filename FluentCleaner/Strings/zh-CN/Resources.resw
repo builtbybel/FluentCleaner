@@ -184,7 +184,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>提交问题反馈</value></data>
-  <data name="BtnIconCredit.Content"><value>应用图标由 naderi 设计</value></data>
   <data name="BtnFAQ.Content"><value>常见问题</value></data>
   <data name="LblInsiderBadge.Text"><value>内测版</value></data>
 

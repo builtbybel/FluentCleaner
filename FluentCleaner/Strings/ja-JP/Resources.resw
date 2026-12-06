@@ -180,7 +180,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>問題を報告</value></data>
-  <data name="BtnIconCredit.Content"><value>アプリアイコン: naderi</value></data>
   <data name="BtnFAQ.Content"><value>よくある質問</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

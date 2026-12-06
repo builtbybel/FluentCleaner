@@ -18,6 +18,10 @@
                  IsOpen="True"
                  IsClosable="True"
                  Severity="Warning">
+            <!-- heart instead of the warning "!", asking for support isn't a warning. vector glyph, the emoji went blurry -->
+            <InfoBar.IconSource>
+                <FontIconSource Glyph="&#xEB52;" Foreground="#E83E8C" />
+            </InfoBar.IconSource>
             <InfoBar.Content>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
                     <ComboBox x:Name="DonationAmountBox"

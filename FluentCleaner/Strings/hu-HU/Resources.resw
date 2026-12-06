@@ -180,7 +180,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Hiba bejelentése</value></data>
-  <data name="BtnIconCredit.Content"><value>Az alkalmazás ikonja: naderi</value></data>
   <data name="BtnFAQ.Content"><value>GYIK</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

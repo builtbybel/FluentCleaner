@@ -15,7 +15,7 @@ public static class CategoryResolver
             [3023] = new("Multimedia", 30),
             [3024] = new("Utilities", 40),
             [3025] = new("Windows", 1),   // first: what everyone has, so it's not buried under the apps
-            [3026] = new("Firefox", 60),
+            [3026] = new("Mozilla Firefox", 60),   // named like the Winapp2 entries, so the tree can cut "Mozilla Firefox " off them
             [3027] = new("Opera", 70),
             [3028] = new("Safari", 80),
             [3029] = new("Google Chrome", 90),
@@ -27,10 +27,10 @@ public static class CategoryResolver
             [3036] = new("Spotify", 160),
             [3037] = new("Avast Secure Browser", 170),
             [3038] = new("AVG Secure Browser", 180),
-            [3039] = new("Arc Browser", 190),
+            [3039] = new("Arc", 190),
             [3040] = new("iTunes", 200),
             [3042] = new("WhatsApp", 210),
-            [3043] = new("Norton Private Browser", 220),
+            [3043] = new("Norton Secure Browser", 220),
             [3044] = new("Avira Secure Browser", 230),
         }; // I removed a few rare codes (e.g. 3032, 3041), e.g. CCleaner Browser nobody needs that crap
 

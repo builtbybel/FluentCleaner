@@ -324,10 +324,13 @@
                     </Grid>
                 </StackPanel>
 
-                <!-- List headers. Same padding as the rows, so headers and values line up. -->
+                <!-- List headers. Same padding as the rows, so headers and values line up.
+                     hidden until the first analyze, no point in columns over nothing (like CCleaner did) -->
                 <Grid Grid.Row="1"
                       Height="28"
-                      Padding="10,0,22,0">
+                      Padding="10,0,22,0"
+                      Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay,
+                          Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="110" />
@@ -396,8 +399,9 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
+                                    <!-- grey on purpose, colour lives in the tree. ThemeResource or dark mode gets black icons -->
                                     <FontIcon Glyph="{x:Bind Glyph}" FontSize="13"
-                                              Foreground="{x:Bind IconBrush}"
+                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
                                                Text="{x:Bind AppName}"
@@ -448,7 +452,7 @@
                         </Grid.RowDefinitions>
 
                         <FontIcon Glyph="{x:Bind ViewModel.SelectedResultLine.Glyph, Mode=OneWay}" FontSize="28"
-                                  Foreground="{x:Bind ViewModel.SelectedResultLine.IconBrush, Mode=OneWay}"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                   VerticalAlignment="Top" Margin="0,4,0,0" />
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="{x:Bind ViewModel.SelectedAppName, Mode=OneWay}"
@@ -528,9 +532,11 @@
                                     <TextBlock Text="{x:Bind Name}"
                                                FontSize="12"
                                                TextTrimming="CharacterEllipsis" />
+                                    <!-- folder wraps to 2 lines, most real paths fit, only monsters get the "…" (#280) -->
                                     <TextBlock Text="{x:Bind Folder}"
                                                FontSize="11"
                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                               TextWrapping="Wrap" MaxLines="2"
                                                TextTrimming="CharacterEllipsis" />
                                     <StackPanel.ContextFlyout>
                                         <MenuFlyout>
@@ -572,9 +578,11 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
+                <!-- grey like the rest of the status bar, pink is for Analyze. turns pink on hover anyway -->
                 <HyperlinkButton FontSize="11"
                                  Padding="0" MinWidth="0" MinHeight="0"
                                  VerticalAlignment="Center"
+                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                  Click="ShareSelection_Click">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE72D;" FontSize="14" />
@@ -586,8 +594,7 @@
                            FontSize="11"
                            VerticalAlignment="Center"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           TextTrimming="CharacterEllipsis" />
-            </Grid>
+                           TextTrimming="CharacterEllipsis" />            </Grid>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Grid>

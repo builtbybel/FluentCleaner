@@ -16,7 +16,7 @@ FluentCleaner removes caches, temp files, logs and leftovers from Windows and th
 | Developer | Belim (builtbybel) |
 | Price | free, no ads, no paid version |
 | Editions | **Modern** (WinUI 3, Windows App SDK, open source) and **Classic** (WinForms, .NET Framework 4.8) |
-| Current versions | Modern 26.12.06, Classic 1.22.316 |
+| Current versions | Modern 26.12.06, Classic 1.23.330 |
 | Requirements | Windows 10 1809 or newer, Windows 11 |
 | Get it | Microsoft Store (Modern, x64 and ARM64), GitHub Releases (ZIP, portable), winget: `winget install --id Builtbybel.FluentCleaner --exact` |
 

@@ -215,7 +215,6 @@
   <data name="St_Loading"><value>Įkeliamas Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusEntries"><value>{0} iš {1} įrašų</value></data>
   <data name="St_StatusSelected"><value>{0} pasirinktas(-a)</value></data>
   <data name="St_DetailMore"><value>… ir {0:N0} daugiau</value></data>
 
@@ -320,7 +319,6 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>„GitHub“</value></data>
   <data name="BtnReportIssue.Content"><value>Pranešti apie problemą</value></data>
-  <data name="BtnIconCredit.Content"><value>Piktogramos autorius „naderi“</value></data>
   <data name="BtnFAQ.Content"><value>DUK</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

@@ -159,7 +159,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Rapporter et problem</value></data>
-  <data name="BtnIconCredit.Content"><value>Appikon laget av naderi</value></data>
   <data name="BtnFAQ.Content"><value>Ofte stilte spørsmål</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

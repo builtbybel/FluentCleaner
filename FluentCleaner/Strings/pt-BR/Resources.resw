@@ -184,7 +184,6 @@
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Informar um problema</value></data>
-  <data name="BtnIconCredit.Content"><value>Ícone do aplicativo por naderi</value></data>
   <data name="BtnFAQ.Content"><value>Perguntas frequentes</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
 

@@ -9,7 +9,6 @@ public static class AppLinks
     public const string Donate        = "https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN";
     public const string KoFi          = "https://ko-fi.com/builtbybel";
     public const string Faq           = "https://github.com/builtbybel/FluentCleaner/blob/main/README.md#faq";
-    public const string IconCredit    = "https://github.com/naderi";
     public const string Site          = "https://builtbybel.github.io/FluentCleaner/";
 
     // The page compares what it is told against versions.json and offers the download.
