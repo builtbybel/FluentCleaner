@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ============================================================
+       TRANSLATOR CREDIT
+       Leave the value empty in the source (en-US) file.
+       Each translator fills this in their own Strings\{lang}\Resources.resw,
+       e.g.: Translation: Jane Doe · jane.example.com
+  ============================================================ -->
+  <data name="LblTranslatorCredit"><value>Bản dịch: NightOwlEyes · github.com/NightOwlEyes</value></data>
+
+  <!-- ============================================================
+       MAIN WINDOW
+  ============================================================ -->
+  <data name="NavCleaner.Content"><value>Dọn dẹp</value></data>
+  <data name="NavTerminal.Content"><value>Terminal</value></data>
+  <data name="NavCustom.Content"><value>Tùy chỉnh</value></data>
+  <data name="SearchBox.PlaceholderText"><value>Tìm kiếm</value></data>
+
+  <!-- Main Window — tab strip and address bar (x:Uid) -->
+  <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Tab mới</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Đóng</value></data>
+  <!-- Main Window — donation TeachingTip -->
+  <data name="DonationBanner.Title"><value>Bạn thích FluentCleaner chứ?</value></data>
+  <data name="DonationBanner.Subtitle"><value>Nếu ứng dụng này giúp bạn tiết kiệm thời gian, hãy cân nhắc ủng hộ quá trình phát triển.</value></data>
+  <data name="Donation_OtherAmount"><value>Số tiền khác…</value></data>
+  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
+  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
+  <data name="BtnDonateLater.Content"><value>Để sau</value></data>
+
+  <!-- ============================================================
+       CLEANER PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="CleanerHint.Text"><value>Winapp2.ini tự động tải khi khởi động.</value></data>
+
+  <!-- ============================================================
+       APPS PAGE — uninstaller, classified by Rules\AppRules.ini
+  ============================================================ -->
+  <data name="NavApps.Content"><value>Ứng dụng</value></data>
+  <data name="AppsHint.Text"><value>Đang kiểm tra các ứng dụng đã cài trên Windows.</value></data>
+  <data name="ColApp.Text"><value>Ứng dụng</value></data>
+  <data name="ColPublisher.Text"><value>Nhà phát hành</value></data>
+  <data name="ColKind.Text"><value>Loại</value></data>
+  <data name="ColSafety.Text"><value>Đánh giá</value></data>
+  <data name="CmbSafety.PlaceholderText"><value>Đánh giá</value></data>
+  <data name="ChkOnlyRemovable.Content"><value>Chỉ hiện mục gỡ được</value></data>
+  <data name="BtnAppsScan.Content"><value>Kiểm tra lại</value></data>
+  <data name="BtnAppsRemove.Content"><value>Gỡ mục đã chọn</value></data>
+  <data name="St_AppPackage"><value>Ứng dụng Store</value></data>
+  <data name="St_AppProgram"><value>Chương trình</value></data>
+  <data name="St_AppProtected"><value>Được bảo vệ</value></data>
+  <data name="St_AppCandidate"><value>An toàn để gỡ</value></data>
+  <data name="St_AppPersonal"><value>Của bạn</value></data>
+  <data name="St_AppRemoved"><value>Đã gỡ</value></data>
+  <data name="St_AppsAllLevels"><value>Tất cả mức đánh giá</value></data>
+  <data name="St_AppsFound"><value>Đã liệt kê {0} ứng dụng.</value></data>
+  <data name="St_AppsRemoved"><value>Đã gỡ {0} ứng dụng.</value></data>
+  <data name="St_AppsStarted"><value>{0} đã mở cửa sổ trình gỡ cài đặt.</value></data>
+  <data name="St_AppsFailedList"><value>Thất bại: {0}</value></data>
+  <data name="St_AppsPartialTitle"><value>Không thể liệt kê ứng dụng Store</value></data>
+  <data name="St_AppsNothingPicked"><value>Chưa chọn mục nào.</value></data>
+  <data name="St_AppsConfirmTitle"><value>Gỡ cài đặt {0} ứng dụng?</value></data>
+  <data name="St_AppsConfirmTitleOne"><value>Gỡ cài đặt {0}?</value></data>
+  <data name="St_AppsAndMore"><value>… và {0} mục khác</value></data>
+  <data name="St_AppsConfirmRemove"><value>Gỡ cài đặt</value></data>
+  <data name="St_AppsConfirmCancel"><value>Hủy</value></data>
+  <data name="Apps_Protected"><value>Windows bảo vệ ứng dụng này.</value></data>
+  <data name="Apps_Failed"><value>Quá trình gỡ cài đặt không thành công.</value></data>
+  <data name="Apps_Timeout"><value>Quá trình gỡ cài đặt mất quá nhiều thời gian và đã bị dừng.</value></data>
+  <data name="Apps_Removing"><value>Đang gỡ {0}…</value></data>
+  <data name="Apps_RemovingProgram"><value>Đang chạy trình gỡ cài đặt của {0}…</value></data>
+  <data name="Progress_Apps"><value>Đang kiểm tra các ứng dụng đã cài trên Windows…</value></data>
+  <data name="Progress_AppChecking"><value>Đang đọc {0} ({1}/{2})…</value></data>
+  <data name="Progress_AppsFound"><value>Đã liệt kê {0} ứng dụng.</value></data>
+
+  <!-- ============================================================
+       TWEAKS PAGE — registry catalogue read from Rules\*.ini
+  ============================================================ -->
+  <data name="NavTweaks.Content"><value>Tinh chỉnh</value></data>
+  <data name="TweaksHint.Text"><value>Đang kiểm tra các thiết lập hiện có trên máy tính này.</value></data>
+  <!-- Category names of the tweak catalogue. The key is Where_ plus the Category the .ini
+       writes; a pack whose category has no key here simply shows its raw name. -->
+  <data name="Where_Ads"><value>Quảng cáo</value></data>
+  <data name="Where_AI"><value>AI</value></data>
+  <data name="Where_Appearance"><value>Giao diện</value></data>
+  <data name="Where_Edge"><value>Edge</value></data>
+  <data name="Where_Explorer"><value>File Explorer</value></data>
+  <data name="Where_Gaming"><value>Trò chơi</value></data>
+  <data name="Where_Privacy"><value>Quyền riêng tư</value></data>
+  <data name="Where_System"><value>Hệ thống</value></data>
+  <data name="Where_Taskbar"><value>Thanh tác vụ</value></data>
+  <data name="Where_Updates"><value>Cập nhật</value></data>
+
+  <!-- Row context menus (tweaks and apps) -->
+  <data name="MenuCopyRegPath.Text"><value>Sao chép đường dẫn Registry</value></data>
+  <data name="MenuOpenRegedit.Text"><value>Mở trong Registry Editor</value></data>
+  <data name="MenuUninstallOne.Text"><value>Gỡ ứng dụng này</value></data>
+  <data name="MenuCopyAppId.Text"><value>Sao chép mã định danh</value></data>
+  <data name="St_TweaksPathCopied"><value>Đã sao chép đường dẫn Registry.</value></data>
+  <data name="St_AppsIdCopied"><value>Đã sao chép mã định danh.</value></data>
+
+  <data name="ColTweak.Text"><value>Thiết lập</value></data>
+  <data name="ColCategory.Text"><value>Danh mục</value></data>
+  <data name="ColState.Text"><value>Trạng thái</value></data>
+  <data name="TweakStateApplied.Text"><value>Đã áp dụng</value></data>
+  <data name="TweakStateOpen.Text"><value>Chưa áp dụng</value></data>
+  <data name="CmbCategory.PlaceholderText"><value>Danh mục</value></data>
+  <data name="ChkOnlyOpen.Content"><value>Chỉ mục chưa áp dụng</value></data>
+  <data name="BtnRestartExplorer.Content"><value>Khởi động lại Explorer</value></data>
+  <data name="St_TweaksAllCategories"><value>Tất cả danh mục</value></data>
+  <data name="St_TweaksNeedAdmin"><value>Một số thiết lập cần quyền quản trị viên.</value></data>
+  <data name="St_TweaksNeedReboot"><value>Cần khởi động lại Windows để áp dụng.</value></data>
+  <data name="St_TweaksNeedExplorer"><value>Cần khởi động lại Explorer để thấy thay đổi.</value></data>
+  <data name="St_TweaksFailedList"><value>Thất bại: {0}</value></data>
+  <data name="BtnTweaksScan.Content"><value>Kiểm tra lại</value></data>
+  <data name="BtnTweaksApply.Content"><value>Áp dụng mục đã chọn</value></data>
+  <data name="St_TweakApply"><value>Áp dụng</value></data>
+  <data name="St_TweakReset"><value>Đặt lại</value></data>
+  <data name="St_TweaksChecked"><value>Đã kiểm tra {0} thiết lập.</value></data>
+  <data name="St_TweaksScanFailed"><value>Không thể kiểm tra danh mục tinh chỉnh</value></data>
+  <data name="St_TweaksApplied"><value>Đã áp dụng {0}, đặt lại {1}.</value></data>
+  <data name="St_TweaksPartly"><value>Đã áp dụng {0}, đặt lại {1}, thất bại {2}.</value></data>
+  <data name="Tweak_Conflict"><value>xung đột với một thiết lập đã chọn khác</value></data>
+  <data name="Progress_Checking"><value>Đang kiểm tra {0} ({1}/{2})…</value></data>
+  <data name="Progress_Checked"><value>Đã kiểm tra {0} thiết lập.</value></data>
+  <data name="Progress_Applying"><value>Đang áp dụng {0}…</value></data>
+  <data name="Progress_Resetting"><value>Đang đặt lại {0}…</value></data>
+  <data name="Progress_Completed"><value>Hoàn tất {0}/{1}.</value></data>
+
+  <!-- Cleaner Page — result and detail column headers -->
+  <data name="ColName.Text"><value>Tên</value></data>
+  <data name="ColSize.Text"><value>Kích thước</value></data>
+  <data name="BtnRestartElevated.Text"><value>Khởi động lại với quyền quản trị</value></data>
+
+  <!-- Cleaner Page — category labels. Only the generic ones CategoryResolver
+       defines are listed; brand names (Firefox, Spotify, …) and section names that
+       come from Winapp2 itself keep whatever the database calls them. -->
+  <data name="Cat_Applications"><value>Ứng dụng</value></data>
+  <data name="Cat_Internet"><value>Internet</value></data>
+  <data name="Cat_Multimedia"><value>Đa phương tiện</value></data>
+  <data name="Cat_Utilities"><value>Tiện ích</value></data>
+  <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Bộ nhớ (của Windows)</value></data>
+  <data name="St_UpdatedTo"><value>FluentCleaner đã được cập nhật lên {0}.</value></data>
+  <data name="BtnWhatsNew.Content"><value>Có gì mới</value></data>
+  <data name="Cat_OtherApplications"><value>Ứng dụng khác</value></data>
+
+  <data name="MenuSelectAll.Text"><value>Chọn tất cả</value></data>
+  <data name="MenuSelectNone.Text"><value>Bỏ chọn tất cả</value></data>
+  <data name="MenuSelectDefaults.Text"><value>Khôi phục trạng thái mặc định</value></data>
+  <data name="MenuAnalyzeNamed"><value>Phân tích {0}</value></data>
+  <data name="MenuCleanNamed"><value>Dọn dẹp {0}</value></data>
+  <data name="MenuExplainEntry.Text"><value>Giải thích bằng AI</value></data>
+  <data name="MenuShowSource.Text"><value>Xem mã nguồn</value></data>
+  <data name="LblAIDesc.Text"><value>Nhấp chuột phải vào bất kỳ mục nào trên trang Dọn dẹp → Giải thích bằng AI. Chọn Groq, OpenAI hoặc Anthropic. Không có gì được gửi đi nếu bạn không yêu cầu. Cần có khóa API của riêng bạn.</value></data>
+  <data name="LblAICustomHint.Text"><value>💡 Sau khi lưu khóa API, trang Trình dọn tùy chỉnh cũng mở khóa AI — chỉ cần mô tả thứ cần dọn và AI sẽ tạo sẵn mục Winapp2 cho bạn.</value></data>
+  <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Xóa các tệp này ngay</value></data>
+  <data name="BtnCleanDetail.Content"><value>Xóa</value></data>
+  <data name="MenuExcludeFile.Text"><value>Loại trừ tệp</value></data>
+  <data name="MenuExcludeFolder.Text"><value>Loại trừ thư mục</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Loại trừ khóa Registry</value></data>
+  <data name="BtnAnalyze.Content"><value>Phân tích</value></data>
+  <data name="BtnCancel.Content"><value>Hủy</value></data>
+  <data name="BtnRunCleaner.Content"><value>Chạy dọn dẹp</value></data>
+
+  <!-- Cleaner Page — IPageActions (built in code) -->
+  <data name="St_MenuSelectAll"><value>Chọn tất cả</value></data>
+  <data name="St_MenuSelectNone"><value>Bỏ chọn tất cả</value></data>
+  <data name="St_MenuSelectDefaults"><value>Khôi phục trạng thái mặc định</value></data>
+  <data name="St_MenuRefresh"><value>Làm mới</value></data>
+
+  <!-- Cleaner Page — detail view labels -->
+
+  <!-- Cleaner Page — result line suffixes (used in code) -->
+  <data name="SuffixFiles"><value>tệp</value></data>
+  <data name="SuffixRegistry"><value>registry</value></data>
+  <data name="SuffixFilesSingular"><value>tệp</value></data>
+  <data name="SuffixRegistryItems"><value>mục registry</value></data>
+  <data name="LabelCleaningComplete"><value>Dọn dẹp hoàn tất.</value></data>
+
+  <!-- Cleaner Page — dialogs -->
+  <data name="DlgBrowsersTitle"><value>Trình duyệt đang chạy</value></data>
+  <data name="DlgBrowsersContinue"><value>Vẫn tiếp tục</value></data>
+  <data name="DlgBrowsersCancel"><value>Hủy</value></data>
+  <data name="DlgBrowsersMessage"><value>Hãy đóng các ứng dụng sau để đạt hiệu quả tốt nhất:\n{0}\n\nTrình duyệt đang mở sẽ khóa tệp bộ nhớ đệm và lịch sử — chúng sẽ bị bỏ qua khi dọn dẹp.</value></data>
+  <data name="DlgWarningTitle"><value>Cảnh báo dọn dẹp</value></data>
+  <data name="DlgWarningContinue"><value>Tiếp tục</value></data>
+  <data name="DlgWarningCancel"><value>Hủy</value></data>
+  <data name="DlgWarningMessage"><value>Các mục Winapp2 đã chọn có chứa các cảnh báo sau:</value></data>
+  <data name="DlgExplainThinking"><value>Đang suy nghĩ…</value></data>
+  <data name="DlgExplainClose"><value>Đóng</value></data>
+  <data name="DlgSourceCopy"><value>Sao chép</value></data>
+  <data name="DlgSourceReport"><value>Báo cáo mục</value></data>
+  <data name="DlgSourceDryRun"><value>Chạy thử</value></data>
+  <data name="DlgSourceHint"><value>Chỉnh sửa quy tắc, sau đó bấm Chạy thử để xem trước kết quả khớp.</value></data>
+  <data name="DlgSourceScanning"><value>Đang quét…</value></data>
+  <data name="DlgSourceNoEntry"><value>Mục không hợp lệ — cần có ít nhất một Detect và một FileKey.</value></data>
+  <data name="DlgSourceFound"><value>{0} tệp · {1}</value></data>
+  <data name="DlgSourceMore"><value>… và {0} mục khác</value></data>
+  <data name="DlgSourceError"><value>Quét thất bại: {0}</value></data>
+  <data name="DlgSourceCancel"><value>Hủy</value></data>
+  <data name="DlgSourceCancelled"><value>Đã hủy.</value></data>
+  <data name="DlgRestartTitle"><value>Cần khởi động lại</value></data>
+  <data name="DlgRestartMessage"><value>FluentCleaner cần khởi động lại để áp dụng các thay đổi.</value></data>
+  <data name="DlgRestartNow"><value>Khởi động lại ngay</value></data>
+  <data name="DlgRestartLater"><value>Để sau</value></data>
+
+  <!-- ============================================================
+       STATUS MESSAGES — CleanerPageViewModel (format strings)
+  ============================================================ -->
+  <data name="St_Loading"><value>Đang tải Winapp2.ini...</value></data>
+
+  <!-- Cleaner Page — status bar (built in code from these parts) -->
+  <data name="St_StatusSelected"><value>Đã chọn {0}/{1}</value></data>
+  <data name="St_DetailMore"><value>… và {0:N0} mục khác</value></data>
+
+  <data name="St_ParsingDatabases"><value>Đang phân tích cơ sở dữ liệu...</value></data>
+  <data name="St_AnalysisReady"><value>Sẵn sàng phân tích — tìm thấy {0} ứng dụng trong {1} mục.</value></data>
+  <data name="St_NothingSelected"><value>Chưa chọn mục nào.</value></data>
+  <data name="St_Scanning"><value>Đang quét...</value></data>
+  <data name="St_ScanComplete"><value>Phân tích hoàn tất: {2} sẽ được xóa, gồm {0} tệp và {1} mục registry. Chưa có dữ liệu nào bị xóa.</value></data>
+  <data name="St_ScanCancelled"><value>Đã hủy quét.</value></data>
+  <data name="St_Cleaning"><value>Đang dọn dẹp...</value></data>
+  <data name="St_CleanDone"><value>Dọn dẹp hoàn tất — đã bỏ qua {1} mục (tệp đang được sử dụng)</value></data>
+  <data name="St_CleanDoneSimple"><value>Dọn dẹp hoàn tất — đã xóa {0} mục</value></data>
+  <data name="St_CleanCancelledBytes"><value>Đã hủy dọn dẹp — đã giải phóng {0}.</value></data>
+  <data name="St_CleanCancelled"><value>Đã hủy dọn dẹp.</value></data>
+  <data name="St_EntryScanned"><value>{0}: {1} tệp, {2} mục registry</value></data>
+  <data name="St_EntryNothingToClean"><value>{0}: không có gì để dọn.</value></data>
+  <data name="St_EntryCleanDone"><value>{0}: đã xóa {1} mục · giải phóng {2}.</value></data>
+  <data name="St_CategoryScanning"><value>Đang quét {0}...</value></data>
+  <data name="St_CategoryScanned"><value>Đã quét {0} — {1} mục.</value></data>
+  <data name="St_CategoryCleaning"><value>Đang dọn dẹp {0}...</value></data>
+  <data name="St_CategoryCleanDone"><value>{0}: đã xóa {1} mục · giải phóng {2}.</value></data>
+  <data name="St_EntryScanningProgress"><value>Đang quét {0}...</value></data>
+  <data name="St_ExcludedFile"><value>Đã loại trừ: {0}</value></data>
+  <data name="St_ExcludedFolder"><value>Đã loại trừ: {0}</value></data>
+
+  <!-- CleaningService progress messages -->
+  <data name="Prog_Deleted"><value>Đã xóa: {0}</value></data>
+  <data name="Prog_Registry"><value>Registry: {0}</value></data>
+
+  <!-- ============================================================
+       SETTINGS PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="SettingsTitle.Text"><value>Cài đặt</value></data>
+
+  <!-- Settings Page — database download progress -->
+  <data name="LblDownloading.Text"><value>Đang tải xuống…</value></data>
+  <!-- Settings Page — donation InfoBar -->
+  <data name="DonationBar.Title"><value>Ủng hộ FluentCleaner</value></data>
+  <data name="DonationBar.Message"><value>Chọn số tiền và đơn vị tiền tệ cho PayPal, hoặc ủng hộ dự án qua Ko-fi.</value></data>
+  <data name="SectionAppearance.Text"><value>Giao diện</value></data>
+  <data name="LblTheme.Text"><value>Chủ đề ứng dụng</value></data>
+  <data name="LblThemeDesc.Text"><value>Chọn giao diện hiển thị của FluentCleaner trên thiết bị của bạn.</value></data>
+  <data name="ThemeSystem.Content"><value>Mặc định hệ thống</value></data>
+  <data name="ThemeLight.Content"><value>Sáng</value></data>
+  <data name="ThemeDark.Content"><value>Tối</value></data>
+  <data name="LblBackdrop.Text"><value>Chất liệu nền cửa sổ</value></data>
+  <data name="LblBackdropDesc.Text"><value>Chất liệu phía sau các tab và thanh công cụ. Mica Alt nhiều màu sắc hơn, Acrylic trong mờ.</value></data>
+  <data name="BackdropMica.Content"><value>Mica</value></data>
+  <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
+  <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="LblLanguage.Text"><value>Ngôn ngữ</value></data>
+  <data name="LblLanguageDesc.Text"><value>Ghi đè ngôn ngữ hiển thị. Cần khởi động lại để áp dụng.</value></data>
+  <data name="St_LangAuto"><value>Mặc định hệ thống</value></data>
+  <data name="SectionDatabase.Text"><value>Cơ sở dữ liệu</value></data>
+  <data name="LblDatabaseDesc.Text"><value>Chọn các danh sách quy tắc được tải để quét và dọn dẹp.</value></data>
+  <data name="LblWinapp2.Text"><value>Winapp2</value></data>
+  <data name="BtnUpdateWinapp2.Content"><value>Cập nhật</value></data>
+  <data name="LblWinapp3.Text"><value>Winapp3</value></data>
+  <data name="LblWinapp3Tag.Text"><value>mạnh tay · tự chịu rủi ro</value></data>
+  <data name="LblWinapp3Desc.Text"><value>  —  một số quy tắc xóa trên toàn bộ ổ đĩa. Không có mục nào được chọn sẵn: chỉ tích những gì bạn cần và kiểm tra kỹ bản xem trước trước khi dọn.</value></data>
+  <data name="BtnDownloadWinapp3.Content"><value>Tải xuống</value></data>
+  <data name="BtnUpdateWinapp3.Content"><value>Cập nhật</value></data>
+  <data name="TxtCustomPath.PlaceholderText"><value>Đường dẫn cơ sở dữ liệu tùy chỉnh (.ini)</value></data>
+  <data name="BtnBrowse.Content"><value>Duyệt…</value></data>
+  <data name="BtnApplyPath.Content"><value>Áp dụng</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Xóa cơ sở dữ liệu tùy chỉnh</value></data>
+  <data name="SectionPostClean.Text"><value>Tác vụ sau khi dọn</value></data>
+  <data name="LblPostCleanDesc.Text"><value>Mỗi dòng một lệnh — chạy tuần tự sau mỗi lần dọn dẹp.</value></data>
+  <data name="SectionExclusions.Text"><value>Loại trừ toàn cục</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Các đường dẫn liệt kê tại đây không bao giờ bị dọn và được ưu tiên hơn mọi quy tắc cơ sở dữ liệu. Cách nhanh nhất: nhấp chuột phải vào một dòng tệp hoặc registry trong chi tiết sau khi Phân tích.
+Mỗi dòng một quy tắc: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
+  <data name="LnkProtectedPaths.Content"><value>Xem các đường dẫn được bảo vệ</value></data>
+  <data name="DlgProtectedTitle"><value>Đường dẫn được bảo vệ</value></data>
+  <data name="DlgProtectedDesc"><value>Các đường dẫn này luôn được bỏ qua, bất kể cơ sở dữ liệu quy định thế nào. Chúng chứa dữ liệu tiện ích mở rộng trình duyệt mà một số ứng dụng (trình quản lý mật khẩu, trình chặn quảng cáo) sẽ bị lỗi nếu thiếu.</value></data>
+  <data name="SectionHistory.Text"><value>Lịch sử</value></data>
+  <data name="LblHistoryDesc.Text"><value>Theo dõi lượng rác tích tụ theo thời gian.</value></data>
+  <data name="LblCleanHistory.Text"><value>Lịch sử dọn dẹp</value></data>
+  <data name="BtnClearHistory.Content"><value>Xóa lịch sử</value></data>
+  <data name="SectionScheduler.Text"><value>Dọn dẹp theo lịch</value></data>
+  <data name="LblSchedulerDesc.Text"><value>Chạy dọn dẹp giống như tham số /AUTO thông qua Windows Task Scheduler. Tác vụ chỉ chạy khi bạn đang đăng nhập và không cần quyền quản trị viên.</value></data>
+  <data name="SchedulerEnabled.Header"><value>Bật dọn dẹp theo lịch</value></data>
+  <data name="SchedulerFrequency.Header"><value>Tần suất</value></data>
+  <data name="SchedulerTime.Header"><value>Thời gian</value></data>
+  <data name="SchedulerShutdown.Content"><value>Tắt máy tính sau khi hoàn tất</value></data>
+  <data name="SchedulerApply.Content"><value>Áp dụng</value></data>
+  <data name="SchedulerOpen.Content"><value>Mở Windows Task Scheduler</value></data>
+  <data name="SectionAI.Text"><value>Giải thích bằng AI</value></data>
+  <data name="LblAIOptIn.Text"><value>tùy chọn</value></data>
+  <data name="LblAIPreview.Text"><value>xem trước</value></data>
+  <data name="BtnAIDiscussion.Content"><value>Có góp ý? Tham gia thảo luận →</value></data>
+  <data name="CboAIProvider.Header"><value>Nhà cung cấp</value></data>
+  <data name="BtnSaveApiKey.Content"><value>Lưu</value></data>
+  <data name="BtnTestApiKey.Content"><value>Kiểm tra</value></data>
+  <data name="BtnGetApiKey.Content"><value>Lấy khóa</value></data>
+  <data name="SectionBackup.Text"><value>Sao lưu</value></data>
+  <data name="LblBackupDesc.Text"><value>Xuất hoặc nhập cài đặt của bạn dưới dạng tệp JSON. Đặt settings.json cạnh tệp exe để bật chế độ di động.</value></data>
+  <data name="BtnExport.Content"><value>Xuất</value></data>
+  <data name="BtnImport.Content"><value>Nhập</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Đang dùng chế độ di động — cài đặt được lưu cạnh tệp exe</value></data>
+  <data name="SectionAbout.Text"><value>Giới thiệu</value></data>
+  <data name="LblCopyright.Text"><value>© 2026 Một ứng dụng của Belim</value></data>
+  <!-- (LblTranslatorCredit is defined at the top of this file) -->
+  <data name="BtnGitHub.Content"><value>GitHub</value></data>
+  <data name="BtnReportIssue.Content"><value>Báo lỗi</value></data>
+  <data name="BtnFAQ.Content"><value>Câu hỏi thường gặp</value></data>
+  <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
+
+  <!-- Settings Page — code strings -->
+  <data name="St_Winapp3NotDownloaded"><value>Chưa tải Winapp3 — hãy bấm Tải xuống.</value></data>
+  <data name="St_HistoryNone"><value>chưa có lần dọn nào được ghi lại</value></data>
+  <data name="St_HistorySummary"><value>{0} lần · tổng {1} đã giải phóng</value></data>
+  <data name="St_HistoryItems"><value>{0} mục</value></data>
+  <data name="St_FileNotFound"><value>Không tìm thấy tệp: {0}</value></data>
+  <data name="St_CustomPathSaved"><value>Đã lưu đường dẫn tùy chỉnh.</value></data>
+  <data name="St_Downloading"><value>Đang tải {0}…</value></data>
+  <data name="St_Downloaded"><value>Đã tải {0} — {1} KB</value></data>
+  <data name="St_DownloadFailed"><value>Tải xuống thất bại: {0}</value></data>
+  <data name="St_FileInfoNotDownloaded"><value>Chưa tải xuống</value></data>
+  <data name="St_FileInfo"><value>{0} mục  •  {1} KB  •  {2}</value></data>
+  <data name="St_ApiKeyMissing"><value>⚠ Hãy nhập khóa API trước.</value></data>
+  <data name="St_ApiKeyTesting"><value>Đang kiểm tra…</value></data>
+  <data name="Scheduler_FreqDaily"><value>Hàng ngày</value></data>
+  <data name="Scheduler_FreqWeekly"><value>Hàng tuần (Thứ Hai)</value></data>
+  <data name="Scheduler_FreqLogon"><value>Khi đăng nhập</value></data>
+  <data name="Scheduler_StatusActive"><value>✓ Tác vụ định kỳ đang hoạt động.</value></data>
+  <data name="Scheduler_StatusInactive"><value>✗ Chưa lên lịch.</value></data>
+  <data name="Scheduler_Applying"><value>Đang áp dụng…</value></data>
+  <data name="Scheduler_ErrorExecutablePath"><value>Không thể xác định đường dẫn tệp thực thi FluentCleaner.</value></data>
+  <data name="Scheduler_ResultCreated"><value>Đã tạo tác vụ định kỳ.</value></data>
+  <data name="Scheduler_ResultNothingToRemove"><value>Không có gì để xóa.</value></data>
+  <data name="Scheduler_ResultRemoved"><value>Đã xóa tác vụ định kỳ.</value></data>
+  <data name="Scheduler_ErrorSchtasks"><value>Windows Task Scheduler gặp lỗi.</value></data>
+  <data name="St_ExportSuccess"><value>Đã xuất cài đặt ra {0}</value></data>
+  <data name="St_ExportFailed"><value>Xuất thất bại: {0}</value></data>
+  <data name="St_ImportSuccess"><value>Đã nhập cài đặt từ {0}</value></data>
+  <data name="St_ImportFailed"><value>Nhập thất bại: {0}</value></data>
+
+  <!-- ============================================================
+       CUSTOM PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="CustomTitle.Text"><value>Trình dọn tùy chỉnh</value></data>
+  <data name="CustomEmptyHint.Text"><value>Chưa có trình dọn tùy chỉnh nào.</value></data>
+  <data name="CustomEmptyHint2.Text"><value>Tạo trình dọn mới — nó sẽ tự động xuất hiện ở đây.</value></data>
+  <data name="MenuEditEntry.Text"><value>Chỉnh sửa</value></data>
+  <data name="MenuDeleteEntry.Text"><value>Xóa</value></data>
+  <data name="MenuTestEntry.Text"><value>Kiểm tra trong Rule Lab</value></data>
+  <data name="BtnNewCleaner.Content"><value>+ Trình dọn mới</value></data>
+
+  <!-- Custom Page — code strings -->
+  <data name="St_CustomStatus"><value>{0} trình dọn · {1} đang bật</value></data>
+  <data name="St_CustomMenuOpenFolder"><value>Mở thư mục Custom</value></data>
+  <data name="St_CustomToggleFailed"><value>Chuyển trạng thái thất bại: {0}</value></data>
+  <data name="St_CustomDeleteTitle"><value>Xóa "{0}"?</value></data>
+  <data name="St_CustomDeleteMessage"><value>Thao tác này sẽ xóa vĩnh viễn trình dọn tùy chỉnh.</value></data>
+  <data name="St_CustomDeleteConfirm"><value>Xóa</value></data>
+  <data name="St_CustomDeleteCancel"><value>Hủy</value></data>
+  <data name="St_CustomEntryNone"><value>chưa phân tích được mục nào</value></data>
+  <data name="St_CustomEntryOne"><value>1 mục · {0}</value></data>
+  <data name="St_CustomEntryMany"><value>{0} mục · {1}</value></data>
+  <data name="St_CustomEntryEnabled"><value>đang bật</value></data>
+  <data name="St_CustomEntryDisabled"><value>đang tắt</value></data>
+
+  <!-- New Cleaner Dialog -->
+  <data name="DlgNewCleanerSave"><value>Lưu</value></data>
+  <data name="DlgNewCleanerCancel"><value>Hủy</value></data>
+  <data name="DlgNewCleanerNameHeader"><value>Tên</value></data>
+  <data name="DlgNewCleanerNamePlaceholder"><value>Trình dọn của tôi</value></data>
+  <data name="DlgNewCleanerAiPlaceholder"><value>Tạo bằng AI - mô tả thứ cần dọn (kết quả có thể khác nhau)</value></data>
+  <data name="DlgNewCleanerGenerate.Content"><value>Tạo</value></data>
+  <data name="DlgNewCleanerGenerateBtn"><value>Tạo</value></data>
+  <data name="DlgNewCleanerContentLabel"><value>Nội dung</value></data>
+  <data name="DlgNewCleanerLoadTemplate.Content"><value>Tải mẫu</value></data>
+  <data name="DlgNewCleanerNameTaken"><value>Đã có một trình dọn tùy chỉnh trùng tên này.</value></data>
+  <data name="DlgNewCleanerNameInvalid"><value>Tên không được chứa \ / : * ? " &lt; &gt; |</value></data>
+  <data name="DlgNewCleanerSaveFailed"><value>Không thể lưu: {0}</value></data>
+  <data name="DlgNewCleanerTitleNew"><value>Trình dọn tùy chỉnh mới</value></data>
+  <data name="DlgNewCleanerTitleEdit"><value>Chỉnh sửa — {0}</value></data>
+  <data name="DlgNewCleanerGenerating"><value>…</value></data>
+
+  <!-- ============================================================
+       AI EXPLAINER
+  ============================================================ -->
+  <data name="AI_ApiError"><value>Lỗi API {0}: {1}</value></data>
+  <data name="AI_NoResponse"><value>Không nhận được phản hồi.</value></data>
+  <data name="AI_NetworkError"><value>Không thể kết nối tới {0}: {1}</value></data>
+  <data name="AI_NoKeyShort"><value>Chưa cấu hình khóa API — hãy vào Cài đặt → Giải thích bằng AI.</value></data>
+
+  <!-- ============================================================
+       TERMINAL / CLI
+  ============================================================ -->
+  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
+  <data name="CLI_Welcome"><value>FluentCleaner Terminal đã sẵn sàng.</value></data>
+  <data name="CLI_Databases"><value>Cơ sở dữ liệu: {0} đang bật — phát hiện {1} mục</value></data>
+  <data name="CLI_HelpHint"><value>Gõ 'help' để xem danh sách lệnh.</value></data>
+  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
+  <data name="CLI_UnknownCommand"><value>  Lệnh không hợp lệ '{0}'. Gõ 'help'.</value></data>
+  <data name="CLI_NoDrives"><value>  Không tìm thấy ổ đĩa nào.</value></data>
+  <data name="CLI_ThemeUsage"><value>  Cách dùng: theme dark | light | system</value></data>
+  <data name="CLI_ThemeSet"><value>  Đã đặt chủ đề thành '{0}'.</value></data>
+  <data name="CLI_NoMatch"><value>  Không có mục nào khớp với '{0}'.</value></data>
+  <data name="CLI_CleanEntry"><value>  {0}: {1} mục · {2}</value></data>
+  <data name="CLI_CleanDone"><value>  Hoàn tất — đã xóa {0} mục · giải phóng {1}.</value></data>
+  <data name="CLI_NothingToClean"><value>  Không có gì để dọn.</value></data>
+  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} tệp · {2} registry · {3}</value></data>
+  <data name="CLI_AnalyzeTotal"><value>  Tổng cộng: tìm thấy {0}.</value></data>
+  <data name="CLI_NothingFound"><value>  Không tìm thấy gì.</value></data>
+  <data name="CLI_ListEntries"><value>  — {0} mục.</value></data>
+  <data name="CLI_ListCategories"><value>  — {0} danh mục.</value></data>
+
+  <!-- Settings navigator / Cookie Manager -->
+  <data name="SettingsNavGeneral.Content"><value>Chung</value></data>
+  <data name="SettingsNavCookies.Content"><value>Cookie</value></data>
+  <data name="SettingsNavExclusions.Content"><value>Loại trừ</value></data>
+  <data name="SettingsNavTasks.Content"><value>Tác vụ</value></data>
+  <data name="SettingsNavHistory.Content"><value>Lịch sử</value></data>
+  <data name="SettingsNavAI.Content"><value>AI</value></data>
+  <data name="SettingsNavScheduler.Content"><value>Lịch biểu</value></data>
+  <data name="SettingsNavAbout.Content"><value>Giới thiệu</value></data>
+  <data name="Cookies_Title"><value>Cookie</value></data>
+  <data name="Cookies_Subtitle"><value>Chọn cookie của các trang web cần giữ lại sau khi dọn trình duyệt</value></data>
+  <data name="Cookies_Available"><value>Cookie tìm thấy</value></data>
+  <data name="Cookies_Kept"><value>Cookie giữ lại</value></data>
+  <data name="Cookies_Search"><value>Tìm kiếm</value></data>
+  <data name="Cookies_Refresh"><value>Làm mới</value></data>
+  <data name="Cookies_Scanning"><value>Đang đọc cookie trình duyệt…</value></data>
+  <data name="Cookies_Status"><value>Tìm thấy {0} trang web trong {1} hồ sơ trình duyệt.</value></data>
+  <data name="Cookies_StatusUnavailable"><value>Tìm thấy {0} trang web trong {1} hồ sơ trình duyệt · {2} không khả dụng. Hãy đóng trình duyệt và làm mới.</value></data>
+  <data name="Cookies_DeleteUnavailable"><value>Không thể sửa đổi {0} hồ sơ trình duyệt. Hãy đóng trình duyệt và thử lại.</value></data>
+  <data name="Cookies_MiKeep"><value>Giữ lại</value></data>
+  <data name="Cookies_MiDelete"><value>Xóa</value></data>
+  <data name="Cookies_MiRemove"><value>Gỡ bỏ</value></data>
+  <data name="Cookies_MiImport"><value>Nhập...</value></data>
+  <data name="Cookies_MiExport"><value>Xuất...</value></data>
+  <data name="Cookies_TextFiles"><value>Tệp văn bản</value></data>
+  <data name="Cleaning_CleanedCookies"><value>Đã dọn {0} cookie: {1}</value></data>
+
+  <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Cài đặt và tùy chọn khác</value></data>
+  <data name="BtnAppMenu.AutomationProperties.Name"><value>Menu ứng dụng</value></data>
+  <data name="AppMenuSettings.Text"><value>Cài đặt</value></data>
+  <data name="AppMenuDonate.Text"><value>Ủng hộ dự án</value></data>
+  <data name="AppMenuUpdates.Text"><value>Kiểm tra cập nhật</value></data>
+  <data name="ShareSelection.Text"><value>Chia sẻ lựa chọn</value></data>
+  <data name="SC_Title"><value>FluentSeed</value></data>
+  <data name="SC_Intro"><value>FluentSeed là danh sách lựa chọn của bạn dưới dạng một dòng văn bản. Bất kỳ ai dán chuỗi này vào đây sẽ có cùng các mục được chọn. Không chứa tệp, đường dẫn hay thông tin nào về máy tính của bạn.</value></data>
+  <data name="SC_OwnHeader"><value>Lựa chọn của bạn</value></data>
+  <data name="SC_OwnSummary"><value>Đã chọn {0}</value></data>
+  <data name="SC_OwnEmpty"><value>Chưa có mục nào được chọn trong trình dọn dẹp.</value></data>
+  <data name="SC_Copy"><value>Sao chép</value></data>
+  <data name="SC_Copied"><value>Đã sao chép</value></data>
+  <data name="SC_CopyLink"><value>Sao chép liên kết</value></data>
+  <data name="SC_PasteHeader"><value>Sử dụng FluentSeed</value></data>
+  <data name="SC_PastePlaceholder"><value>Dán mã FluentSeed bắt đầu bằng FC1-</value></data>
+  <data name="SC_Invalid"><value>Đây không phải là mã FluentSeed hợp lệ.</value></data>
+  <data name="SC_Match"><value>Tìm thấy {0}/{1} mục trên máy tính này</value></data>
+  <data name="SC_None"><value>Không có mục nào trong số này áp dụng cho máy tính này.</value></data>
+  <data name="SC_NotInstalled"><value>{0} mục dành cho ứng dụng bạn chưa cài đặt.</value></data>
+  <data name="SC_Unknown"><value>{0} mục không có trong Winapp2 của bạn. Phiên bản mới hơn có thể có.</value></data>
+  <data name="SC_ApplyNote"><value>Áp dụng sẽ thay thế lựa chọn hiện tại và chạy phân tích. Không có gì bị xóa cho đến khi bạn bấm Chạy dọn dẹp.</value></data>
+  <data name="SC_Busy"><value>Hãy đợi quá trình quét đang chạy hoàn tất rồi mở lại mục này.</value></data>
+  <data name="SC_Apply"><value>Áp dụng và phân tích</value></data>
+  <data name="SC_Restore"><value>Lựa chọn trước đó</value></data>
+  <data name="SC_Close"><value>Đóng</value></data>
+</root>
