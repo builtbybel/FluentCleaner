@@ -167,7 +167,40 @@
   .space .card:nth-child(4){transition-delay:.24s} .space .card:nth-child(5){transition-delay:.32s}
   .space .card:nth-child(6){transition-delay:.40s}
 
+  /* --- the orbit, desktop only. phones (and no js) keep the glass cards above --- */
+  .orbit{display:none}
+  @media (min-width:760px){
+    .js .orbit{display:grid; grid-template-columns:440px minmax(0,1fr); gap:44px; align-items:center; margin-top:10px}
+    .js .space .grid{display:none}
+  }
+  .stage{position:relative; width:440px; aspect-ratio:1}
+  .path{position:absolute; inset:50px; border-radius:50%; border:1px dashed rgba(255,255,255,.16)}
+  .path.far{inset:6px; border-style:solid; border-color:rgba(255,255,255,.05)}
+  /* the sun: same colour soup as the switch orb, just small */
+  .sun{position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
+       overflow:hidden; isolation:isolate; background:#2a0b3d; animation:sunHue 20s ease-in-out infinite;
+       box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 40px rgba(255,255,255,.16), 0 0 80px rgba(255,46,154,.45)}
+  .sun span{position:absolute; border-radius:50%; filter:blur(14px)}
+  @keyframes sunHue{0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(-40deg)}}   /* own one, the big orb's hue also blurs 60px */
+  .sun img{position:absolute; inset:34%; width:32%; opacity:.9; filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+  /* ring turns, every planet turns back the same amount so the labels stay upright */
+  .ring{position:absolute; inset:0; animation:turn 80s linear infinite}
+  .slot{position:absolute; left:50%; top:50%; width:0; height:0}
+  .upright{animation:turn 80s linear infinite reverse}
+  .orbit:hover .ring, .orbit:hover .upright{animation-play-state:paused}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  .planet{transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:7px;
+          background:none; border:0; padding:6px; cursor:pointer; color:rgba(242,240,244,.75); font:600 12.5px/1 inherit; letter-spacing:.02em}
+  .planet i{width:16px; height:16px; border-radius:50%; background:var(--c); box-shadow:0 0 14px var(--c); transition:transform .3s, box-shadow .3s}
+  .planet:hover{color:#fff}
+  .planet.on{color:#fff}
+  .planet.on i{transform:scale(1.5); box-shadow:0 0 0 5px rgba(255,255,255,.12), 0 0 28px var(--c)}
+  .panel{min-height:190px}
+  .panel.show{animation:fadeUp .45s ease}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
   @media (prefers-reduced-motion:reduce){
+    .ring, .upright, .sun, .panel.show{animation:none}
     .orb, .orb span{animation:none}
     .js .space .card{opacity:1; transform:none; transition:none}
   }
@@ -228,6 +261,15 @@
     <div class="orb" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
     <h2>What it does</h2>
     <p class="sub">Everything is plain text you can read before it touches anything.</p>
+    <!-- planets get built from the cards below, so the text lives in one place only -->
+    <div class="orbit">
+      <div class="stage">
+        <div class="path far"></div><div class="path"></div>
+        <div class="sun" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><img src="assets/ermine.svg" alt="" /></div>
+        <div class="ring" id="ring"></div>
+      </div>
+      <div class="card panel" id="panel" aria-live="polite"></div>
+    </div>
     <div class="grid">
       <div class="card"><span class="log">01 · CLEAN</span><h3>4,100+ rules</h3>
         <p>The whole Winapp2 database built in, one click to update. Right-click any entry, Show source, and you see exactly what goes.</p></div>
@@ -410,6 +452,30 @@
   var space = document.querySelector(".space");
   if (!("IntersectionObserver" in window)) space.classList.add("in");
   else new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { space.classList.add("in"); io.disconnect(); } }, { threshold: .15 }).observe(space);
+
+  // the orbit: one planet per card, the panel shows whichever is lit. cycles by itself until you click one
+  var cards = space.querySelectorAll(".grid .card"), ring = $("ring"), panel = $("panel"), planets = [], cur = -1, timer = null;
+  var COLORS = ["#ff2e9a", "#2ec5ff", "#8b5cff", "#ffd84d", "#ff7ac6", "#4ad58a"];
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pick(i) {
+    cur = i;
+    planets.forEach(function (p, k) { p.classList.toggle("on", k === i); p.setAttribute("aria-pressed", k === i); });
+    panel.innerHTML = cards[i].innerHTML;
+    panel.classList.remove("show"); void panel.offsetWidth; panel.classList.add("show");
+  }
+  Array.prototype.forEach.call(cards, function (card, k) {
+    var name = card.querySelector(".log").textContent.split("· ")[1].toLowerCase();
+    var slot = document.createElement("div"), up = document.createElement("div"), btn = document.createElement("button");
+    slot.className = "slot"; up.className = "upright"; btn.className = "planet"; btn.type = "button";
+    // even spread around the dashed path (r = 170), first one at the top
+    slot.style.transform = "rotate(" + (k * 60 - 90) + "deg) translate(170px) rotate(" + (90 - k * 60) + "deg)";
+    btn.style.setProperty("--c", COLORS[k]);
+    btn.innerHTML = "<i></i>"; btn.appendChild(document.createTextNode(name.charAt(0).toUpperCase() + name.slice(1)));
+    btn.addEventListener("click", function () { clearInterval(timer); pick(k); });
+    up.appendChild(btn); slot.appendChild(up); ring.appendChild(slot); planets.push(btn);
+  });
+  pick(0);
+  if (!still) timer = setInterval(function () { if (!document.querySelector(".orbit:hover")) pick((cur + 1) % cards.length); }, 4500);
 
   // live star count next to the github button. rate limited or offline = just no number
   if (!version) fetch("https://api.github.com/repos/builtbybel/FluentCleaner")
