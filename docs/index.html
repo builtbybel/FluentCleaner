@@ -71,15 +71,20 @@
   .ver{font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.16em; color:var(--accent); text-transform:uppercase; min-height:11px}
   .hero h1{margin:14px 0 14px; font:700 clamp(32px,4.6vw,48px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
   .hero .lead{margin:0 0 24px; font-size:16.5px; color:var(--dim); max-width:460px}
-  .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
-  .badge{line-height:0; border-radius:8px; transition:transform .15s}
-  .badge:hover{transform:translateY(-1px)}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
+  .cta .dl{padding:11px 20px}
+  [hidden]{display:none !important}   /* .dl and .chip set display, hidden has to win */
+  .dl.primary.alt{background:#8b5cff; border-color:#8b5cff}   /* zip, same weight as the store, the other half of the gradient */
+  .hint{margin-top:14px; font-size:13px; color:var(--faint)}
+  .hint a{font-weight:600; text-decoration:none}
+  .hint a:hover{text-decoration:underline}
+  .fits{margin-left:auto; padding:2px 9px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+        color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent)}
+  html{scroll-behavior:smooth}
   .btn{display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
        border:1px solid var(--line); color:var(--text); background:var(--card)}
   .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   .btn:hover{filter:brightness(1.08)}
-  .small{margin-top:14px; font-size:12.5px; color:var(--faint)}
-  .small code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12px}
 
   /* the app floats like a real window, a little pink behind it */
   .shot{position:relative}
@@ -114,9 +119,39 @@
   .more:hover{text-decoration:underline}
 
   /* store, zip, classic side by side */
-  .way{display:flex; flex-direction:column}
-  .way p{flex:1; margin-bottom:16px}
-  .way .v{font:500 12px/1 "Cascadia Mono",Consolas,monospace; color:var(--faint); margin:-2px 0 10px}
+  .way{display:flex; flex-direction:column; padding:22px}
+  .way::before{display:none}
+  .way h3{display:flex; align-items:center; gap:10px; font-size:18px; margin-bottom:16px}
+  .way h3 svg{width:17px; height:17px; flex:none}
+  .way p{flex:1; margin:14px 0 12px; font-size:13.5px}
+  /* the lit one. pink glow in the corner where vs code has its blue */
+  .way.pick{background:radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--card);
+            border-color:color-mix(in srgb, var(--accent) 30%, var(--line))}
+  /* big button, small print on it */
+  .dl{display:block; padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card);
+      color:var(--text); text-decoration:none; font-weight:600; font-size:15px; line-height:1.35}
+  .dl small{display:block; font-weight:400; font-size:12px; color:var(--dim)}
+  .dl:hover{border-color:var(--accent)}
+  .dl.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .dl.primary small{color:rgba(255,255,255,.85)}
+  .dl.primary:hover{filter:brightness(1.08)}
+  .other{font-size:12.5px; color:var(--faint)}
+  .other a{font-weight:600; text-decoration:none}
+  .other a:hover{text-decoration:underline}
+  .other code{font-family:"Cascadia Mono",Consolas,monospace; font-size:11.5px; word-break:break-all}
+  /* all downloads, folded */
+  .all{margin-top:12px; padding:0}
+  .all::before{display:none}
+  .all summary{display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; list-style:none}
+  .all summary::-webkit-details-marker{display:none}
+  .all summary span{font-size:13px; color:var(--dim)}
+  /* chevron out of two borders. the ⌄ character sat on the baseline and looked drunk */
+  .all summary::after{content:""; margin-left:auto; flex:none; width:7px; height:7px; margin-top:-4px;
+                      border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:rotate(45deg); transition:transform .2s, margin .2s}
+  .all[open] summary::after{transform:rotate(-135deg); margin-top:4px}
+  .all ul{margin:0; padding:0 20px 16px 38px; font-size:14px; color:var(--dim)}
+  .all li{margin:4px 0}
+  .all code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; color:var(--text)}
 
   /* random personal line */
   .fact{border-left:3px solid var(--accent); padding:16px 18px; background:var(--card); border-radius:0 12px 12px 0}
@@ -199,6 +234,18 @@
   .panel.show{animation:fadeUp .45s ease}
   @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 
+  /* where am i: dots on the right edge, the lit one is the section you're in. not on phones */
+  .dots{position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:5; display:none; flex-direction:column; gap:14px}
+  @media (min-width:960px){ .js .dots{display:flex} }
+  .dots a{position:relative; display:block; width:10px; height:10px; border-radius:50%;
+          border:1.5px solid var(--faint); transition:background .3s, border-color .3s, box-shadow .3s, transform .3s}
+  .dots a:hover{border-color:#ff2e9a; transform:scale(1.2)}
+  .dots a.on{background:#ff2e9a; border-color:#ff2e9a; box-shadow:0 0 12px #ff2e9a}
+  .dots span{position:absolute; right:20px; top:50%; transform:translate(6px,-50%); opacity:0; pointer-events:none; white-space:nowrap;
+             padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; color:var(--text);
+             background:var(--card); border:1px solid var(--line); transition:opacity .2s, transform .2s}
+  .dots a:hover span{opacity:1; transform:translate(0,-50%)}
+
   @media (prefers-reduced-motion:reduce){
     .ring, .upright, .sol, .panel.show{animation:none}
     .orb, .orb span{animation:none}
@@ -223,19 +270,19 @@
     </button>
   </header>
 
-  <div class="hero">
+  <div class="hero" id="top">
     <div>
       <div class="ver" id="ver"></div>
       <h1>Clean, tweak and debloat Windows.</h1>
       <p class="lead">4,100+ cleaning rules, Windows' own Disk Cleanup handlers, tweaks and a debloater
          in one native Windows 11 app. Free, no ads, no Pro version, and it only goes online when you click something.</p>
+      <!-- same buttons as down in "Get it", the rest lives there -->
       <div class="cta">
-        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">
-          <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="180" alt="Get it from Microsoft" />
-        </a>
-        <a class="btn" id="zip" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a>
+        <a class="dl primary" id="hStore" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Microsoft Store<small>installs in one click, updates itself</small></a>
+        <a class="dl primary alt" id="hZip" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Portable ZIP<small>everything in, no install</small></a>
+        <a class="dl primary" id="hClassic" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip" hidden>Download Classic<small>1 MB, runs on Windows 7 and 8 too</small></a>
       </div>
-      <div class="small">or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
+      <div class="hint" id="hint">Old PC? <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic, 1 MB</a> · <a href="#get">all downloads ↓</a></div>
     </div>
     <!-- two real screenshots, the page shows the one matching its own theme -->
     <div class="shot">
@@ -256,7 +303,7 @@
     </div>
   </section>
 
-  <section class="space">
+  <section class="space" id="features">
     <!-- the orb from switch.html, smaller and out of focus. the cards float over it like acrylic -->
     <div class="orb" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
     <h2>What it does</h2>
@@ -289,22 +336,40 @@
   <section id="get">
     <h2>Get it</h2>
     <p class="sub">Same cleaning engine, two editions, all free.</p>
+    <!-- like the vs code download page: one card lit, big button with the small print right on it -->
     <div class="grid">
-      <div class="card way"><span class="log">MICROSOFT STORE</span><h3>One click, updates itself</h3>
-        <p>Installs like any other app. For Windows.old and the system stuff, right-click and run as admin.</p>
-        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft" /></a></div>
-      <div class="card way"><span class="log">GITHUB · ZIP</span><h3>Portable, the full thing</h3>
-        <div class="v" id="mv"></div>
-        <p>Unzip and run, works from a USB stick. Gets everything, Windows Update Cleanup included. Needs the Windows App Runtime.</p>
-        <div><a class="btn primary" id="ml" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a></div></div>
-      <div class="card way"><span class="log">CLASSIC · 1 MB</span><h3>For old or locked-down PCs</h3>
-        <div class="v" id="cv"></div>
-        <p>WinForms, only needs .NET 4.8, which is already on your PC. Same cleaning, no tabs or tweaks.</p>
-        <div><a class="btn" id="cl" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Download Classic</a></div></div>
+      <div class="card way pick" id="cStore">
+        <h3><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>Microsoft Store</h3>
+        <a class="dl primary" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Get it<small>installs in one click, updates itself</small></a>
+        <p>The easy way. A few admin extras need right-click &gt; Run as admin, and Windows Update Cleanup isn't in there (Windows doesn't let Store apps do that one).</p>
+        <div class="other">Same app as the ZIP, just packed for the Store</div>
+      </div>
+      <div class="card way pick" id="cZip">
+        <h3><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Modern · GitHub</h3>
+        <a class="dl primary alt" id="ml" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download<small id="mv">x64 · portable ZIP</small></a>
+        <p>The full thing, Windows Update Cleanup included. Unzip and run, works from a USB stick. Needs the Windows App Runtime.</p>
+        <div class="other"><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes</a> · <a href="https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe">App Runtime</a></div>
+      </div>
+      <div class="card way" id="cClassic">
+        <h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M1.5 5.5h13"/></svg>Classic</h3>
+        <a class="dl" id="cl" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Download<small id="cv">1 MB · .NET 4.8</small></a>
+        <p>For old or locked-down PCs. WinForms, only needs .NET 4.8, which is already on your PC. Same cleaning, no tabs or tweaks.</p>
+        <div class="other"><a href="https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0">Modern vs. Classic</a></div>
+      </div>
     </div>
+    <details class="card all">
+      <summary><b>All downloads</b><span>every release, Winsys2.ini, system requirements, press kit</span></summary>
+      <ul>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>, older versions included</li>
+        <li>winget: <code>winget install --id Builtbybel.FluentCleaner --exact</code></li>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Winsys2.ini</a>, the Windows cleaning rules on their own, attached to every release</li>
+        <li>Modern: Windows 10 1809 or newer, x64. Classic: anything with .NET 4.8</li>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>: logos, icons, screenshots</li>
+      </ul>
+    </details>
   </section>
 
-  <section>
+  <section id="support">
     <div class="grid" style="align-items:start">
       <div class="card">
         <span class="log">ONE PERSON</span>
@@ -418,9 +483,9 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var m = data.modern || {}, c = data.classic || {};
-      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version; }   // no version on the store card, microsoft decides when it lands there
-      if (c.version) $("cv").textContent = "v" + c.version;
-      if (m.downloadUrl) { $("ml").href = m.downloadUrl; $("zip").href = m.downloadUrl; }
+      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version + " · x64 · portable ZIP"; }   // no version on the store card, microsoft decides when it lands there
+      if (c.version) $("cv").textContent = "v" + c.version + " · 1 MB · .NET 4.8";
+      if (m.downloadUrl) $("ml").href = $("hZip").href = m.downloadUrl;
       if (c.downloadUrl) $("cl").href = c.downloadUrl;
 
       var wn = data.whatsNew;
@@ -452,6 +517,43 @@
   var space = document.querySelector(".space");
   if (!("IntersectionObserver" in window)) space.classList.add("in");
   else new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { space.classList.add("in"); io.disconnect(); } }, { threshold: .15 }).observe(space);
+
+  // guess what fits this pc. all local, the browser already knows this, nothing leaves the page
+  // win 10 and 11 both say "NT 10.0", doesn't matter, they get the same thing anyway
+  var ua = navigator.userAgent;
+  function fits(id) { var s = document.createElement("span"); s.className = "fits"; s.textContent = "Fits your PC"; $(id).querySelector("h3").appendChild(s); }
+  if (!/Windows/.test(ua)) {
+    $("hint").innerHTML = 'Not on Windows right now? FluentCleaner is for Windows 10 and 11, <a href="#get">grab it on your PC</a>.';
+  } else if (/Windows NT (5\.|6\.[0-3])/.test(ua)) {   // 7, 8, 8.1. modern won't even start there
+    $("hStore").hidden = $("hZip").hidden = true; $("hClassic").hidden = false; fits("cClassic");
+    $("hint").innerHTML = 'Modern needs Windows 10 1809 or newer, Classic is the one for this PC. <a href="#get">All downloads ↓</a>';
+  } else if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    // arm (surface, snapdragon): there's no arm zip, but the store has an arm64 package. firefox can't tell, gets both
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (v) {
+      if (v.architecture !== "arm") return;
+      $("hZip").hidden = true; fits("cStore");
+      $("hint").innerHTML = 'ARM PC: the Store version runs natively, the ZIP is x64 only. <a href="#get">All downloads ↓</a>';
+    }).catch(function () {});
+  }
+
+  // dots on the right. a section counts as "here" once it crosses the middle of the screen
+  var nav = document.createElement("nav"), dots = {};
+  nav.className = "dots"; nav.setAttribute("aria-label", "Sections");
+  [["top", "Start"], ["whatsNew", "What's new"], ["features", "What it does"], ["get", "Get it"], ["support", "Support"]].forEach(function (s) {
+    var a = document.createElement("a"); a.href = "#" + s[0]; a.innerHTML = "<span></span>"; a.firstChild.textContent = s[1];
+    nav.appendChild(a); dots[s[0]] = a;
+  });
+  document.body.appendChild(nav);
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        for (var k in dots) dots[k].classList.toggle("on", k === e.target.id);
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    for (var id in dots) spy.observe($(id));
+  }
+  dots.top.classList.add("on");
 
   // the orbit: one planet per card, the panel shows whichever is lit. cycles by itself until you click one
   var cards = space.querySelectorAll(".grid .card"), ring = $("ring"), panel = $("panel"), planets = [], cur = -1, timer = null;
