@@ -48,8 +48,10 @@
   .brand img{width:32px; height:32px; display:block}
   .chip{margin-left:auto; display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:20px;
         border:1px solid var(--line); font-size:12.5px; color:var(--dim); text-decoration:none; white-space:nowrap}
-  .chip:hover{border-color:var(--accent)}
-  .chip i{display:block; flex:none; width:7px; height:7px; border-radius:50%; background:var(--faint)}
+  .chip:hover{border-color:var(--accent); color:var(--text)}
+  .chip svg{width:15px; height:15px; flex:none}
+  .chip i{display:none; flex:none; width:7px; height:7px; border-radius:50%; background:var(--faint)}
+  .chip.ok i, .chip.new i{display:block}
   .chip.ok i{background:var(--ok)} .chip.new i{background:var(--accent)}
   .chip.new{color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
   .theme{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; flex:none;
@@ -81,8 +83,11 @@
   .shot{position:relative}
   .shot::before{content:""; position:absolute; inset:-12% -8%; z-index:-1; border-radius:50%; pointer-events:none;
                 background:radial-gradient(closest-side,rgba(255,46,154,.22),rgba(139,92,255,.10),transparent); filter:blur(20px)}
-  .shot img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line);
-            box-shadow:0 24px 60px -18px rgba(20,10,30,.35)}
+  .shot img{width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line);
+            box-shadow:0 24px 60px -18px rgba(20,10,30,.45)}
+  .shot .dark{display:none}
+  [data-dark="1"] .shot .light{display:none}
+  [data-dark="1"] .shot .dark{display:block}
 
   /* --- sections --- */
   h2{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
@@ -119,14 +124,6 @@
 
   .row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
 
-  /* latest on X, plain json, no X widget (that one brings trackers) */
-  .tweet{display:block; padding:12px 0; text-decoration:none; color:inherit}
-  .tweet + .tweet{border-top:1px solid var(--line)}
-  .who{font-size:12.5px; color:var(--faint); margin-bottom:4px}
-  .who strong{color:var(--text); font-weight:600}
-  .tweet p{margin:0; font-size:14px; color:var(--text); white-space:pre-line}
-  .tweet:hover p{color:var(--accent)}
-
   footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
   footer a{color:var(--faint); text-decoration:none; margin:0 7px}
   footer a:hover{color:var(--accent)}
@@ -140,7 +137,8 @@
 
   <header class="top">
     <a class="brand" href="./"><img src="assets/ermine.svg" alt="" />FluentCleaner</a>
-    <a class="chip" id="chip" href="https://github.com/builtbybel/FluentCleaner/releases/latest" hidden><i></i><span id="chipText"></span></a>
+    <!-- github by default. if the app sent you here it turns into the update status -->
+    <a class="chip" id="chip" href="https://github.com/builtbybel/FluentCleaner"><i></i><svg id="ghIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span id="chipText">Star on GitHub</span></a>
     <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -161,7 +159,11 @@
       </div>
       <div class="small">or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
     </div>
-    <div class="shot"><img src="assets/app.png" width="1026" height="580" alt="FluentCleaner after an analysis, 1.84 GB found" /></div>
+    <!-- two real screenshots, the page shows the one matching its own theme -->
+    <div class="shot">
+      <img class="light" src="assets/app-light.jpg" width="1400" height="849" alt="FluentCleaner in light mode, VS Code cache selected" />
+      <img class="dark" src="assets/app-dark.jpg" width="1400" height="849" alt="FluentCleaner in dark mode with acrylic, VS Code cache selected" loading="lazy" />
+    </div>
   </div>
 
   <section id="whatsNew" hidden>
@@ -233,9 +235,11 @@
           <a class="btn" href="https://github.com/builtbybel/FluentCleaner">Source code</a>
         </div>
       </div>
-      <div class="card" id="xCard" hidden>
-        <span class="log">LATEST ON X</span>
-        <div id="tweets"></div>
+      <div class="card">
+        <span class="log">ON X</span>
+        <h3>Follow along</h3>
+        <p>Ugly work-in-progress screenshots, new rules, the occasional rant. Usually before anything ships.</p>
+        <div class="row"><a class="btn" href="https://x.com/builtbybel">@builtbybel</a></div>
       </div>
     </div>
   </section>
@@ -313,7 +317,10 @@
     }
     return false;
   }
-  function chip(state, text) { $("chip").className = "chip " + state; $("chipText").textContent = text; $("chip").hidden = false; }
+  function chip(state, text) {
+    $("chip").className = "chip " + state; $("chipText").textContent = text;
+    $("chip").href = RELEASES + "/latest"; $("ghIcon").style.display = "none";
+  }
 
   // the app opens this page with ?edition=modern&version=26.12.04. update check stays, just quiet
   var edition = (qs("edition") || "").toLowerCase(), version = qs("version");
@@ -351,22 +358,6 @@
       }
     })
     .catch(function () {});   // no version list, page still works
-
-  fetch("tweets.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (list) {
-      var box = $("tweets");
-      list.slice(0, 1).forEach(function (t) {
-        var a = document.createElement("a");
-        a.className = "tweet"; a.href = t.url || "https://x.com/builtbybel";
-        a.innerHTML = '<div class="who"><strong>@builtbybel</strong> · <span class="d"></span></div><p></p>';
-        a.querySelector(".d").textContent = t.date ? new Date(t.date).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
-        a.querySelector("p").textContent = t.text || "";
-        box.appendChild(a);
-      });
-      if (box.children.length) $("xCard").hidden = false;
-    })
-    .catch(function () {});
 })();
 </script>
 </body>
