@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FluentCleaner</title>
-<meta name="description" content="FluentCleaner — update check and downloads." />
+<title>FluentCleaner · clean, tweak and debloat Windows</title>
+<meta name="description" content="FluentCleaner is a free Windows cleaner with 4,100+ cleaning rules, tweaks and a debloater. No ads, no Pro version, nothing phones home." />
 <link rel="icon" href="assets/ermine.svg" type="image/svg+xml" />
 <link rel="icon" href="assets/ermine-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="assets/ermine-180.png" />
@@ -16,361 +16,357 @@
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --bg:#131216; --card:#1b1a1f; --line:#2c2a31;
+      --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
       --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
       --accent:#ff2e9a; --ok:#4ad58a; --okbg:#16301f;
     }
+  }
+  /* clicked the moon/sun? that wins over windows */
+  :root[data-theme="dark"]{
+    --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+    --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+    --accent:#ff2e9a; --ok:#4ad58a; --okbg:#16301f;
   }
   *{box-sizing:border-box}
   body{
     margin:0; background:var(--bg); color:var(--text);
     font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
-    display:flex; justify-content:center; padding:56px 16px 72px;
   }
-  main{width:100%; max-width:940px}
+  a{color:var(--accent)}
+  html,body{overflow-x:clip}   /* the pink glow behind the screenshot pokes out otherwise */
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
 
-  /* --- layout: content left, donate + X on the right. On phones it's one column,
-         with donate right under the update status instead of at the very bottom --- */
-  .layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:0 16px; align-items:start}
-  .side{position:sticky; top:24px}
-  @media (max-width:860px){
-    .layout{display:flex; flex-direction:column}
-    .col{display:contents}
-    #statusCard{order:1} #donate{order:2} #whatsNew{order:3}
-    #editions{order:4} .fact{order:5} #xCard{order:6}
-  }
-  .donate{border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
-  .donate .row a{flex:1; text-align:center}
+  /* --- update banner. only shows when the app sent you here and there's something newer --- */
+  .update{display:none; background:color-mix(in srgb, var(--accent) 9%, var(--bg)); color:var(--text);
+          border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); font-size:13px; text-align:center; padding:7px 16px}
+  .update.on{display:block}
+  .update a{font-weight:600; margin-left:8px; text-decoration:none}
 
-  /* --- header --- */
-  .brand{display:flex; align-items:center; gap:12px; margin-bottom:34px}
-  .mark{
-    width:38px; height:38px; border-radius:10px; background:var(--accent);
-    display:grid; place-items:center; color:#fff; font-weight:700; font-size:20px;
-    font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
-  }
-  /* the ermine brings its own tile, so no pink square behind it */
-  .mark:has(img){background:none}
-  .mark img{width:100%; height:100%; display:block}
-  .brand h1{margin:0; font-size:19px; font-weight:650; letter-spacing:-.01em}
-  .brand p{margin:1px 0 0; font-size:13px; color:var(--dim)}
+  /* --- top bar --- */
+  .top{display:flex; align-items:center; gap:12px; padding:20px 0}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:650; font-size:16px}
+  .brand img{width:32px; height:32px; display:block}
+  .chip{margin-left:auto; display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:20px;
+        border:1px solid var(--line); font-size:12.5px; color:var(--dim); text-decoration:none; white-space:nowrap}
+  .chip:hover{border-color:var(--accent)}
+  .chip i{display:block; flex:none; width:7px; height:7px; border-radius:50%; background:var(--faint)}
+  .chip.ok i{background:var(--ok)} .chip.new i{background:var(--accent)}
+  .chip.new{color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+  .theme{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; flex:none;
+         color:var(--text); cursor:pointer; display:grid; place-items:center; padding:0; transition:transform .3s}
+  .theme:hover{border-color:var(--accent); color:var(--accent)}
+  .theme:active{transform:rotate(40deg)}
+  .theme svg{width:16px; height:16px}
+  .theme .sun{display:none}
+  [data-dark="1"] .theme .sun{display:block}
+  [data-dark="1"] .theme .moon{display:none}
 
-  /* --- cards --- */
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:12px;
-    padding:20px; margin-bottom:14px;
-  }
-  .status{display:flex; align-items:flex-start; gap:13px}
-  .dot{width:9px; height:9px; border-radius:50%; margin-top:8px; flex:none; background:var(--faint)}
-  .dot.ok{background:var(--ok)} .dot.new{background:var(--accent)}
-  .status h2{margin:0; font-size:16px; font-weight:620; letter-spacing:-.01em}
-  .status p{margin:3px 0 0; font-size:13.5px; color:var(--dim)}
-  .pill{
-    display:inline-block; margin-top:9px; padding:2px 9px; border-radius:20px;
-    background:var(--okbg); color:var(--ok); font-size:12px; font-weight:600;
-  }
+  /* --- hero: words left, the app right --- */
+  .hero{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:44px; align-items:center; padding:40px 0 56px}
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; gap:32px; padding-top:16px} }
+  .ver{font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.16em; color:var(--accent); text-transform:uppercase; min-height:11px}
+  .hero h1{margin:14px 0 14px; font:700 clamp(32px,4.6vw,48px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
+  .hero .lead{margin:0 0 24px; font-size:16.5px; color:var(--dim); max-width:460px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .badge{line-height:0; border-radius:8px; transition:transform .15s}
+  .badge:hover{transform:translateY(-1px)}
+  .btn{display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
+       border:1px solid var(--line); color:var(--text); background:var(--card)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .small{margin-top:14px; font-size:12.5px; color:var(--faint)}
+  .small code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12px}
 
-  a.btn{
-    display:inline-block; margin-top:15px; padding:9px 17px; border-radius:8px;
-    background:var(--accent); color:#fff; text-decoration:none;
-    font-size:13.5px; font-weight:600;
-  }
-  a.btn:hover{filter:brightness(1.1)}
-  a.btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line)}
+  /* the app floats like a real window, a little pink behind it */
+  .shot{position:relative}
+  .shot::before{content:""; position:absolute; inset:-12% -8%; z-index:-1; border-radius:50%; pointer-events:none;
+                background:radial-gradient(closest-side,rgba(255,46,154,.22),rgba(139,92,255,.10),transparent); filter:blur(20px)}
+  .shot img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line);
+            box-shadow:0 24px 60px -18px rgba(20,10,30,.35)}
 
-  /* --- editions --- */
-  .ed{display:flex; justify-content:space-between; align-items:center; padding:11px 0}
-  .ed + .ed{border-top:1px solid var(--line)}
-  .ed strong{font-weight:600; font-size:14px}
-  .ed span{display:block; font-size:12.5px; color:var(--faint)}
-  .ed a{color:var(--accent); text-decoration:none; font-size:13.5px; font-weight:600}
-  .ed a:hover{text-decoration:underline}
+  /* --- sections --- */
+  h2{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
+  .sub{margin:0 0 20px; color:var(--dim)}
+  section{padding:28px 0}
 
-  /* --- fact --- */
-  .fact{border-left:3px solid var(--accent); padding:16px 18px}
-  .fact b{display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
-          color:var(--accent); margin-bottom:5px}
-  .fact p{margin:0; font-size:14px}
-  .fact a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:hidden}
+  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
+  .log{display:block; font:600 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.08em; color:var(--accent); margin-bottom:10px}
+  .card h3{margin:0 0 6px; font-size:15px}
+  .card p{margin:0; font-size:14px; color:var(--dim)}
+  .card p a{color:inherit; text-underline-offset:2px}
 
-  /* --- what's new --- */
-  .new-card{position:relative; overflow:hidden}
-  .new-card::before{
-    content:""; position:absolute; inset:0 0 auto 0; height:3px;
-    background:linear-gradient(90deg,#ff2e9a,#7b2ff7);
-  }
-  .tag{
-    display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:9px;
-    background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff;
-    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
-  }
-  .new-card h3{font-size:17px; letter-spacing:-.01em}
-  .new-card p{margin:0; font-size:14px; color:var(--dim)}
-  .more{display:inline-block; margin-top:12px; color:var(--accent); text-decoration:none;
-        font-size:13.5px; font-weight:600}
+  /* what's new, filled from versions.json */
+  .new{display:flex; gap:18px; align-items:flex-start}
+  .new img{width:56px; height:56px; flex:none}
+  .new .tag{display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:8px;
+            background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+  .new h3{font-size:17px}
+  .more{display:inline-block; margin-top:10px; font-size:13.5px; font-weight:600; text-decoration:none}
   .more:hover{text-decoration:underline}
 
-  /* --- latest on X --- */
-  .tweet{display:block; padding:13px 0; text-decoration:none; color:inherit}
+  /* store, zip, classic side by side */
+  .way{display:flex; flex-direction:column}
+  .way p{flex:1; margin-bottom:16px}
+  .way .v{font:500 12px/1 "Cascadia Mono",Consolas,monospace; color:var(--faint); margin:-2px 0 10px}
+
+  /* random personal line */
+  .fact{border-left:3px solid var(--accent); padding:16px 18px; background:var(--card); border-radius:0 12px 12px 0}
+  .fact b{display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:5px}
+  .fact p{margin:0; font-size:14.5px}
+  .fact a{color:inherit; text-underline-offset:2px}
+
+  .row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
+
+  /* latest on X, plain json, no X widget (that one brings trackers) */
+  .tweet{display:block; padding:12px 0; text-decoration:none; color:inherit}
   .tweet + .tweet{border-top:1px solid var(--line)}
-  .who{display:flex; align-items:center; gap:9px; margin-bottom:6px}
-  .who .mark{width:28px; height:28px; border-radius:50%; font-size:14px; overflow:hidden}
-  .who strong{font-size:13.5px; font-weight:600}
-  .who span{font-size:12.5px; color:var(--faint)}
-  .tweet p{margin:0; font-size:14px; white-space:pre-line}
+  .who{font-size:12.5px; color:var(--faint); margin-bottom:4px}
+  .who strong{color:var(--text); font-weight:600}
+  .tweet p{margin:0; font-size:14px; color:var(--text); white-space:pre-line}
   .tweet:hover p{color:var(--accent)}
 
-  /* --- support --- */
-  h3{margin:0 0 4px; font-size:15px; font-weight:620}
-  .card > p.lead{margin:0 0 15px; font-size:13.5px; color:var(--dim)}
-  .row{display:flex; gap:9px; flex-wrap:wrap}
-  .row a{
-    padding:8px 15px; border-radius:8px; border:1px solid var(--line);
-    text-decoration:none; color:var(--text); font-size:13.5px; font-weight:600;
-  }
-  .row a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-  .row a:hover{border-color:var(--accent)}
-
-  footer{margin-top:26px; font-size:12.5px; color:var(--faint); text-align:center}
+  footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
   footer a{color:var(--faint); text-decoration:none; margin:0 7px}
   footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<main>
 
-  <div class="brand">
-    <div class="mark"><img src="assets/ermine.svg" alt="" /></div>
+<div class="update" id="update"></div>
+
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/ermine.svg" alt="" />FluentCleaner</a>
+    <a class="chip" id="chip" href="https://github.com/builtbybel/FluentCleaner/releases/latest" hidden><i></i><span id="chipText"></span></a>
+    <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="hero">
     <div>
-      <h1>FluentCleaner</h1>
-      <p>Clean, tweak and debloat Windows.</p>
+      <div class="ver" id="ver"></div>
+      <h1>Clean, tweak and debloat Windows.</h1>
+      <p class="lead">4,100+ cleaning rules, Windows' own Disk Cleanup handlers, tweaks and a debloater
+         in one native Windows 11 app. Free, no ads, no Pro version, and it only goes online when you click something.</p>
+      <div class="cta">
+        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">
+          <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="180" alt="Get it from Microsoft" />
+        </a>
+        <a class="btn" id="zip" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a>
+      </div>
+      <div class="small">or <code>winget install --id Builtbybel.FluentCleaner --exact</code></div>
     </div>
+    <div class="shot"><img src="assets/app.png" width="1026" height="580" alt="FluentCleaner after an analysis, 1.84 GB found" /></div>
   </div>
 
-  <div class="layout">
-  <div class="col">
-
-  <section class="card" id="statusCard">
-    <div class="status">
-      <div class="dot" id="dot"></div>
-      <div style="flex:1">
-        <h2 id="title">Checking…</h2>
-        <p id="sub">Reading the latest release information.</p>
-        <div id="action"></div>
+  <section id="whatsNew" hidden>
+    <div class="card new">
+      <img src="assets/ermine.svg" alt="" />
+      <div>
+        <span class="tag" id="wnTag"></span>
+        <h3 id="wnTitle"></h3>
+        <p id="wnText"></p>
+        <a class="more" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
       </div>
     </div>
   </section>
 
-  <section class="card new-card" id="whatsNew" hidden>
-    <span class="tag" id="wnTag"></span>
-    <h3 id="wnTitle"></h3>
-    <p id="wnText"></p>
-    <a class="more" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
-  </section>
-
-  <section class="card" id="editions" hidden>
-    <h3>Downloads</h3>
-    <p class="lead">Both editions are free. Get the modern one from the Store or as a portable ZIP.</p>
-    <div class="ed">
-      <div><strong>FluentCleaner</strong><span>Microsoft Store · one click, updates itself</span></div>
-      <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Get in Store</a>
-    </div>
-    <div class="ed">
-      <div><strong>FluentCleaner</strong><span id="mv">WinUI 3 · Windows 10 &amp; 11</span></div>
-      <a id="ml" href="#">Download ZIP</a>
-    </div>
-    <div class="ed">
-      <div><strong>FluentCleaner Classic</strong><span id="cv">WinForms · .NET&nbsp;4.8</span></div>
-      <a id="cl" href="#">Download ZIP</a>
+  <section>
+    <h2>What it does</h2>
+    <p class="sub">Everything is plain text you can read before it touches anything.</p>
+    <div class="grid">
+      <div class="card"><span class="log">01 · CLEAN</span><h3>4,100+ rules</h3>
+        <p>The whole Winapp2 database built in, one click to update. Right-click any entry, Show source, and you see exactly what goes.</p></div>
+      <div class="card"><span class="log">02 · WINDOWS</span><h3>Windows' own handlers</h3>
+        <p>Windows.old, update leftovers, thumbnails. Asks the same handlers as Settings &gt; Storage, same numbers to the KB.</p></div>
+      <div class="card"><span class="log">03 · TWEAK</span><h3>Tweaks you can read</h3>
+        <p>Privacy, Explorer, taskbar. Each one says what it changes before it runs, and most go back to the Windows default with one click.</p></div>
+      <div class="card"><span class="log">04 · DEBLOAT</span><h3>Debloater</h3>
+        <p>Get rid of the apps that came with Windows and you never opened. You pick, nothing goes on its own.</p></div>
+      <div class="card"><span class="log">05 · YOURS</span><h3>Rule Lab</h3>
+        <p>Write your own cleaning rules, or bring your winapp2.ini from CCleaner. Same format, it just works.</p></div>
+      <div class="card"><span class="log">06 · PRIVATE</span><h3>Nothing phones home</h3>
+        <p>No account, no analytics, no "anonymous usage data". <a href="privacy.html">What exactly goes online</a>.</p></div>
     </div>
   </section>
 
-  <section class="card fact">
-    <b id="factLabel">Did you know</b>
-    <p id="factText"></p>
-  </section>
-
-  </div>
-  <aside class="col side">
-
-  <section class="card donate" id="donate">
-    <h3>No ads, no telemetry, no price tag</h3>
-    <p class="lead">
-      Nearly twenty years of Windows tools, written by one person in the evenings. It started
-      with CloneApp and Cleanmgr+, and it still runs on coffee and stubbornness. If any of it
-      ever saved you an afternoon, you can pay me back in caffeine.
-    </p>
-    <div class="row">
-      <a class="primary" href="https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN">Donate via PayPal</a>
-      <a href="https://ko-fi.com/builtbybel">Buy me a coffee</a>
+  <section id="get">
+    <h2>Get it</h2>
+    <p class="sub">Same cleaning engine, two editions, all free.</p>
+    <div class="grid">
+      <div class="card way"><span class="log">MICROSOFT STORE</span><h3>One click, updates itself</h3>
+        <p>Installs like any other app. For Windows.old and the system stuff, right-click and run as admin.</p>
+        <a class="badge" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Get it from Microsoft" /></a></div>
+      <div class="card way"><span class="log">GITHUB · ZIP</span><h3>Portable, the full thing</h3>
+        <div class="v" id="mv"></div>
+        <p>Unzip and run, works from a USB stick. Gets everything, Windows Update Cleanup included. Needs the Windows App Runtime.</p>
+        <div><a class="btn primary" id="ml" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download ZIP</a></div></div>
+      <div class="card way"><span class="log">CLASSIC · 1 MB</span><h3>For old or locked-down PCs</h3>
+        <div class="v" id="cv"></div>
+        <p>WinForms, only needs .NET 4.8, which is already on your PC. Same cleaning, no tabs or tweaks.</p>
+        <div><a class="btn" id="cl" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Download Classic</a></div></div>
     </div>
   </section>
 
-  <!-- Plain JSON, not the X widget: that one loads X's trackers, and this page promises it doesn't phone home. -->
-  <section class="card" id="xCard" hidden>
-    <h3>Latest on X</h3>
-    <div id="tweets"></div>
+  <section>
+    <div class="grid" style="align-items:start">
+      <div class="card">
+        <span class="log">ONE PERSON</span>
+        <h3>No ads, no telemetry, no price tag</h3>
+        <p>Nearly twenty years of Windows tools, written by one person in the evenings. If FluentCleaner saved you a few GB, you can pay me back in caffeine.</p>
+        <div class="row">
+          <a class="btn primary" href="https://ko-fi.com/builtbybel">Buy me a coffee</a>
+          <a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN">PayPal</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="log">SUPPORT</span>
+        <h3>Something broke?</h3>
+        <p>Open an issue on GitHub, I read every one of them. Ideas and questions go there too.</p>
+        <div class="row">
+          <a class="btn" href="https://github.com/builtbybel/FluentCleaner/issues">Report a bug</a>
+          <a class="btn" href="https://github.com/builtbybel/FluentCleaner">Source code</a>
+        </div>
+      </div>
+      <div class="card" id="xCard" hidden>
+        <span class="log">LATEST ON X</span>
+        <div id="tweets"></div>
+      </div>
+    </div>
   </section>
 
-  </aside>
-  </div>
+  <div class="fact"><b>Did you know</b><p id="factText"></p></div>
 
   <footer>
     <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
     <a href="https://github.com/builtbybel/FluentCleaner/releases">Releases</a>·
-    <a href="https://x.com/builtbybel">X</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/issues">Report a bug</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner/issues">Support</a>·
+    <a href="privacy.html">Privacy</a>·
     <a href="switch">Still on CCleaner?</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>
+    <a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>·
+    <a href="https://x.com/builtbybel">X</a>
   </footer>
 
-</main>
+</div>
 
 <script>
+// theme: follows windows until you click moon/sun, then remembers it (only this browser). same as switch
+(function () {
+  var root = document.documentElement, sys = window.matchMedia("(prefers-color-scheme: dark)"), saved = null;
+  try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
+  function apply(theme) {
+    if (theme) root.setAttribute("data-theme", theme); else root.removeAttribute("data-theme");
+    root.setAttribute("data-dark", (theme ? theme === "dark" : sys.matches) ? "1" : "0");
+  }
+  apply(saved);
+  sys.addEventListener("change", function () { if (!saved) apply(null); });
+  document.getElementById("theme").addEventListener("click", function () {
+    saved = root.getAttribute("data-dark") === "1" ? "light" : "dark";
+    try { localStorage.setItem("fc-theme", saved); } catch (e) {}
+    apply(saved);
+  });
+})();
+
 (function () {
   var RELEASES = "https://github.com/builtbybel/FluentCleaner/releases";
+  var $ = function (id) { return document.getElementById(id); };
 
-  // One of these is picked at random per visit. Keep them short and personal:
-  // this is the only place on the page that sounds like a person rather than a product.
+  // one per visit. the only bit of the page that sounds like a person, keep it that way
   var FACTS = [
     'FluentCleaner Classic is written in WinForms, and I am not even slightly sorry. ' +
     'Dragging a button onto a form and being done still beats every XAML file I have ever written.',
-
     'The tweaking and debloating engines are plugins, not features. Delete their folders and ' +
-    'the app still compiles — I tested that before I dared to claim it.',
-
-    'Every registry tweak lives in a plain text file. You can read all 98 of them in Notepad ' +
+    'the app still compiles. I tested that before I dared to claim it.',
+    'Every registry tweak lives in a plain text file. You can read all of them in Notepad ' +
     'before you let the app touch anything.',
-
     'I actually love sport. The tools get written after the gym, which may explain why some ' +
     'commit messages make no sense at all.',
-
-    'Nothing here phones home. No analytics, no account, no "anonymous usage data". ' +
-    'The only thing this page knows about you is which version you clicked from.',
-
+    'Nothing here phones home. The only thing this page knows about you is which version you clicked from.',
     'I post the ugly work-in-progress screenshots on X before anything ships: ' +
     '<a href="https://x.com/builtbybel">@builtbybel</a>.',
-
-    'This started around 2007 with CloneApp and Cleanmgr+. Most of what came after never left ' +
-    'my own hard drive, and honestly, that was usually the right call.',
-
+    'The icon is an ermine. Leonardo painted one around 1490, and it stood for purity for centuries. ' +
+    'Pretty good job description for a cleaner.',
     'Translations are plain files too. Drop a language file next to the rules and the app ' +
-    'picks it up — no code, no build, no pull request required.',
-
-    'There is no company behind this. No roadmap meeting, no backlog grooming, just one person ' +
-    'deciding that the scrollbar is two pixels off and it is 1 a.m.',
-
+    'picks it up. No code, no build.',
+    'There is no company behind this. No roadmap meeting, just one person deciding that the ' +
+    'scrollbar is two pixels off and it is 1 a.m.',
     'If you want to say thanks without spending anything: star the repo, or tell one person ' +
-    'who still cleans their PC by hand. <a href="https://ko-fi.com/builtbybel">Coffee</a> works too.'
+    'who still cleans their PC by hand.'
   ];
-
-  var f = FACTS[Math.floor(Math.random() * FACTS.length)];
-  document.getElementById("factText").innerHTML = f;
+  $("factText").innerHTML = FACTS[Math.floor(Math.random() * FACTS.length)];
 
   function qs(name) {
     var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
     return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
   }
-
-  // "26.11.03" / "1.18.250" -> comparable number list. Missing parts count as 0.
-  function parts(v) {
-    return String(v).split(".").map(function (p) {
-      var n = parseInt(p, 10); return isNaN(n) ? 0 : n;
-    });
-  }
+  // "26.11.03" / "1.18.250" -> numbers, missing parts count as 0
   function newer(remote, local) {
-    var a = parts(remote), b = parts(local), n = Math.max(a.length, b.length);
-    for (var i = 0; i < n; i++) {
-      var x = a[i] || 0, y = b[i] || 0;
+    var a = String(remote).split("."), b = String(local).split(".");
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var x = parseInt(a[i], 10) || 0, y = parseInt(b[i], 10) || 0;
       if (x !== y) return x > y;
     }
     return false;
   }
+  function chip(state, text) { $("chip").className = "chip " + state; $("chipText").textContent = text; $("chip").hidden = false; }
 
-  function show(state, title, sub, pill, href, label) {
-    document.getElementById("dot").className = "dot " + state;
-    document.getElementById("title").textContent = title;
-    document.getElementById("sub").textContent = sub;
-    var box = document.getElementById("action");
-    box.innerHTML = "";
-    if (pill) {
-      var p = document.createElement("div");
-      p.className = "pill"; p.textContent = pill;
-      box.appendChild(p);
-    }
-    if (href) {
-      var a = document.createElement("a");
-      a.className = "btn"; a.href = href; a.textContent = label;
-      box.appendChild(a);
-    }
-  }
-
-  var edition = (qs("edition") || "").toLowerCase();
-  var version = qs("version");
+  // the app opens this page with ?edition=modern&version=26.12.04. update check stays, just quiet
+  var edition = (qs("edition") || "").toLowerCase(), version = qs("version");
 
   fetch("versions.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      // Always offer both builds; someone arriving without parameters still came to download.
       var m = data.modern || {}, c = data.classic || {};
-      document.getElementById("mv").textContent = "Portable ZIP · WinUI 3 · v" + (m.version || "—");
-      document.getElementById("cv").textContent = "WinForms · v" + (c.version || "—");
-      document.getElementById("ml").href = m.downloadUrl || RELEASES;
-      document.getElementById("cl").href = c.downloadUrl || RELEASES;
-      document.getElementById("editions").hidden = false;
+      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version; }   // no version on the store card, microsoft decides when it lands there
+      if (c.version) $("cv").textContent = "v" + c.version;
+      if (m.downloadUrl) { $("ml").href = m.downloadUrl; $("zip").href = m.downloadUrl; }
+      if (c.downloadUrl) $("cl").href = c.downloadUrl;
 
-      // What's new: one highlight per release, maintained in versions.json
       var wn = data.whatsNew;
       if (wn && wn.title) {
-        document.getElementById("wnTag").textContent = wn.tag || "New";
-        document.getElementById("wnTitle").textContent = wn.title;
-        document.getElementById("wnText").textContent = wn.text || "";
-        if (wn.url) document.getElementById("wnLink").href = wn.url;
-        document.getElementById("whatsNew").hidden = false;
+        $("wnTag").textContent = wn.tag || "New";
+        $("wnTitle").textContent = wn.title;
+        $("wnText").textContent = wn.text || "";
+        if (wn.url) $("wnLink").href = wn.url;
+        $("whatsNew").hidden = false;
       }
 
       var info = data[edition];
-      if (!info || !version) {
-        show("", "Latest versions", "Pick the edition you are running.", "", "", "");
-        return;
-      }
-
+      if (!info || !version) return;   // not from the app, nothing to check. version's in the hero anyway
       var name = edition === "classic" ? "FluentCleaner Classic" : "FluentCleaner";
       if (newer(info.version, version)) {
-        show("new",
-          "Version " + info.version + " is out",
-          name + " — you are running " + version + ".",
-          "", info.downloadUrl || RELEASES, "Download");
+        chip("new", "Update available");
+        $("update").innerHTML = "";
+        $("update").appendChild(document.createTextNode(name + " " + info.version + " is out, you're on " + version + "."));
+        var a = document.createElement("a"); a.href = info.downloadUrl || RELEASES; a.textContent = "Download →";
+        $("update").appendChild(a);
+        $("update").classList.add("on");
       } else {
-        show("ok",
-          "You are up to date",
-          name + " " + version + " is the current release.",
-          "Nothing to do", "", "");
+        chip("ok", "Up to date");
       }
     })
-    .catch(function () {
-      show("", "Could not check right now",
-        "The version list did not load. The releases page always has the latest build.",
-        "", RELEASES, "Open releases");
-    });
+    .catch(function () {});   // no version list, page still works
 
-  // Latest on X: the newest two from tweets.json, swapped by hand after posting
   fetch("tweets.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (list) {
-      var box = document.getElementById("tweets");
-      list.slice(0, 2).forEach(function (t) {
+      var box = $("tweets");
+      list.slice(0, 1).forEach(function (t) {
         var a = document.createElement("a");
         a.className = "tweet"; a.href = t.url || "https://x.com/builtbybel";
-        a.innerHTML = '<div class="who"><div class="mark"><img src="assets/ermine.svg" alt="" /></div><div><strong>builtbybel</strong> ' +
-                      '<span>@builtbybel · </span><span class="d"></span></div></div><p></p>';
+        a.innerHTML = '<div class="who"><strong>@builtbybel</strong> · <span class="d"></span></div><p></p>';
         a.querySelector(".d").textContent = t.date ? new Date(t.date).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
         a.querySelector("p").textContent = t.text || "";
         box.appendChild(a);
       });
-      if (box.children.length) document.getElementById("xCard").hidden = false;
+      if (box.children.length) $("xCard").hidden = false;
     })
-    .catch(function () {});   // no tweets, no card
+    .catch(function () {});
 })();
 </script>
 </body>
