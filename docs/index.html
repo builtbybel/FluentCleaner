@@ -129,7 +129,50 @@
   footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
   footer a{color:var(--faint); text-decoration:none; margin:0 7px}
   footer a:hover{color:var(--accent)}
+  /* --- what it does: a strip of night sky, always dark, like the first screen of switch --- */
+  .space{
+    --text:#f2f0f4; --dim:#b3adbd; --accent:#ff5cb0;
+    position:relative; isolation:isolate; overflow:hidden; color:var(--text);
+    margin:28px calc(50% - 50vw); padding:80px max(22px, calc(50vw - 504px)) 88px;   /* 22 not 16: 50vw counts the scrollbar */
+    background:
+      radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent), radial-gradient(1px 1px at 78% 14%,#fff9,transparent),
+      radial-gradient(1px 1px at 33% 80%,#fff7,transparent), radial-gradient(1.5px 1.5px at 88% 70%,#fff8,transparent),
+      radial-gradient(1px 1px at 56% 8%,#fff6,transparent), radial-gradient(1px 1px at 6% 62%,#fff6,transparent),
+      radial-gradient(1px 1px at 94% 40%,#fff7,transparent), radial-gradient(1px 1px at 46% 92%,#fff5,transparent),
+      radial-gradient(ellipse at 50% 55%,#1c1030 0%,#0c0913 60%,#060509 100%);
+  }
+  .space h2, .space .sub{text-align:center}
+  .orb{position:absolute; z-index:-1; left:50%; top:58%; width:min(640px,90vw); aspect-ratio:1; transform:translate(-50%,-50%);
+       filter:blur(60px) saturate(1.2); opacity:.6; animation:hue 20s ease-in-out infinite}
+  .orb span{position:absolute; border-radius:50%}
+  .b1{width:70%; height:70%; left:15%; top:15%; background:#ff2e9a; animation:spinA 13s linear infinite}
+  .b2{width:58%; height:58%; left:21%; top:21%; background:#8b5cff; animation:spinA 17s linear infinite reverse}
+  .b3{width:48%; height:48%; left:26%; top:26%; background:#2ec5ff; opacity:.8; animation:spinB 21s linear infinite}
+  .b4{width:36%; height:36%; left:32%; top:32%; background:#ffd84d; opacity:.7; animation:spinB 11s linear infinite reverse}
+  @keyframes spinA{from{transform:rotate(0deg) translate(22%) rotate(0deg)} to{transform:rotate(360deg) translate(22%) rotate(-360deg)}}
+  @keyframes spinB{from{transform:rotate(0deg) translate(-26%,10%)} to{transform:rotate(360deg) translate(-26%,10%)}}
+  @keyframes hue{0%,100%{filter:blur(60px) saturate(1.2) hue-rotate(0deg)} 50%{filter:blur(60px) saturate(1.2) hue-rotate(-40deg)}}
+
+  /* glass cards, the orb glows through */
+  .space .card{background:rgba(14,10,24,.5); border-color:rgba(255,255,255,.13);   /* dark glass, light glass gets unreadable on the bright spot */
+               backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5);
+               box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 20px 40px -24px rgba(0,0,0,.6)}
+  .space .card p{color:var(--dim)}
+  .space .card:hover{border-color:rgba(255,92,176,.5)}
+
+  /* slide in one after the other when you get there */
+  .js .space .card{opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s, border-color .2s}
+  .js .space.in .card{opacity:1; transform:none}
+  .space .card:nth-child(2){transition-delay:.08s} .space .card:nth-child(3){transition-delay:.16s}
+  .space .card:nth-child(4){transition-delay:.24s} .space .card:nth-child(5){transition-delay:.32s}
+  .space .card:nth-child(6){transition-delay:.40s}
+
+  @media (prefers-reduced-motion:reduce){
+    .orb, .orb span{animation:none}
+    .js .space .card{opacity:1; transform:none; transition:none}
+  }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -180,7 +223,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="space">
+    <!-- the orb from switch.html, smaller and out of focus. the cards float over it like acrylic -->
+    <div class="orb" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
     <h2>What it does</h2>
     <p class="sub">Everything is plain text you can read before it touches anything.</p>
     <div class="grid">
@@ -360,6 +405,11 @@
       }
     })
     .catch(function () {});   // no version list, page still works
+
+  // cards come in when the space strip scrolls into view. no observer = just show them
+  var space = document.querySelector(".space");
+  if (!("IntersectionObserver" in window)) space.classList.add("in");
+  else new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { space.classList.add("in"); io.disconnect(); } }, { threshold: .15 }).observe(space);
 
   // live star count next to the github button. rate limited or offline = just no number
   if (!version) fetch("https://api.github.com/repos/builtbybel/FluentCleaner")
