@@ -177,12 +177,12 @@
   .path{position:absolute; inset:50px; border-radius:50%; border:1px dashed rgba(255,255,255,.16)}
   .path.far{inset:6px; border-style:solid; border-color:rgba(255,255,255,.05)}
   /* the sun: same colour soup as the switch orb, just small */
-  .sun{position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
+  .sol{position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
        overflow:hidden; isolation:isolate; background:#2a0b3d; animation:sunHue 20s ease-in-out infinite;
        box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 40px rgba(255,255,255,.16), 0 0 80px rgba(255,46,154,.45)}
-  .sun span{position:absolute; border-radius:50%; filter:blur(14px)}
+  .sol span{position:absolute; border-radius:50%; filter:blur(14px)}
   @keyframes sunHue{0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(-40deg)}}   /* own one, the big orb's hue also blurs 60px */
-  .sun img{position:absolute; inset:34%; width:32%; opacity:.9; filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+  .sol img{position:absolute; inset:34%; width:32%; opacity:.9; filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
   /* ring turns, every planet turns back the same amount so the labels stay upright */
   .ring{position:absolute; inset:0; animation:turn 80s linear infinite}
   .slot{position:absolute; left:50%; top:50%; width:0; height:0}
@@ -200,7 +200,7 @@
   @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 
   @media (prefers-reduced-motion:reduce){
-    .ring, .upright, .sun, .panel.show{animation:none}
+    .ring, .upright, .sol, .panel.show{animation:none}
     .orb, .orb span{animation:none}
     .js .space .card{opacity:1; transform:none; transition:none}
   }
@@ -265,7 +265,7 @@
     <div class="orbit">
       <div class="stage">
         <div class="path far"></div><div class="path"></div>
-        <div class="sun" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><img src="assets/ermine.svg" alt="" /></div>
+        <div class="sol" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><img src="assets/ermine.svg" alt="" /></div>
         <div class="ring" id="ring"></div>
       </div>
       <div class="card panel" id="panel" aria-live="polite"></div>
