@@ -54,14 +54,14 @@ public class CustomEntryService
         return file.Substring(0, file.LastIndexOf(On, Ci));
     }
 
-    // Counts [Section] headers as a quick proxy for the entry count.
+    // counts the [Section] lines, close enough for "how many entries"
     public static int CountEntries(string path)
     {
         try { return File.ReadLines(path).Count(l => l.StartsWith("[") && l.EndsWith("]")); }
         catch { return 0; }
     }
 
-    // Switches a cleaner on or off by renaming it and returns the new path.
+    // on/off is just a rename to .ini or .ini.disabled, gives back the new path
     public static string SetEnabled(string path, bool enabled)
     {
         var target = PathFor(NameOf(path), enabled);

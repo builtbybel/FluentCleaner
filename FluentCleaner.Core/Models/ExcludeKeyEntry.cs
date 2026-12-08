@@ -1,27 +1,24 @@
 namespace FluentCleaner.Models;
 
-//What kind of resource the ExcludeKey protects.
+//what an ExcludeKey protects
 public enum ExcludeType
 {
-    File,  // Specific file or filename pattern inside a directory.
-    Path,  // Entire directory subtree.
-    Reg    // Registry key or value (not processed during file scanning).
+    File,  // a file or pattern in one folder
+    Path,  // the whole folder, subfolders included
+    Reg    // registry, the file scan ignores these
 }
 
-/* Parsed representation of one ExcludeKeyN= line from Winapp2.ini.
-   Format:  ExcludeKey1=<TYPE>|<path>[|<filename pattern>]
-   Example: ExcludeKey1=FILE|%AppData%\Mozilla\Firefox\Profiles\|places.sqlite */
+/* one ExcludeKeyN= line
+   ExcludeKey1=<TYPE>|<path>[|<filename pattern>]
+   e.g. ExcludeKey1=FILE|%AppData%\Mozilla\Firefox\Profiles\|places.sqlite */
 public class ExcludeKeyEntry
 {
-    // Whether this exclusion covers a file, a directory tree, or a registry entry.
     public ExcludeType Type { get; set; }
 
-    // Base path of the exclusion. May contain %EnvVar% tokens.
+    // %EnvVars% allowed
     public string Path { get; set; } = "";
 
-    /* Optional filename or pattern within Path (e.g. "places.sqlite" or "*.db").
-       When set, only that specific file is excluded and not the whole directory.
-       When null, the entire directory is excluded (PATH-style behaviour). */
+    // "places.sqlite" or "*.db": only that file stays. null = the whole folder stays
     public string? Pattern { get; set; }
 
     public static ExcludeKeyEntry Parse(string value)

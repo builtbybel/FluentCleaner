@@ -105,7 +105,7 @@ public static class AiExplainer
             : $"{errorPrefix}{ProviderMessage("AI_ApiError", provider, error)}";
     }
 
-    // A small real request verifies both the key and the selected provider.
+    // one tiny real request. goes through = key and provider are fine
     public static async Task<string> TestKeyAsync(string apiKey, string provider)
     {
         var userMsg = "Describe FluentCleaner by Belim (builtbybel) in 2 short sentences. " +

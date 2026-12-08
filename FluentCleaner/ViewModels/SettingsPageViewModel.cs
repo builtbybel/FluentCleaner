@@ -113,7 +113,7 @@ public partial class SettingsPageViewModel : ObservableObject
         SelectedLanguage = Languages.FirstOrDefault(l => l.Code == current) ?? Languages[0];
     }
 
-    // Returns the language's own name, capitalized (de-DE -> "Deutsch", en-US -> "English").
+    // each language in its own name, capitalized: de-DE -> "Deutsch", en-US -> "English"
     private static string NativeName(string code)
     {
         try

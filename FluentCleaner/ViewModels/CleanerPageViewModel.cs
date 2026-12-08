@@ -523,11 +523,10 @@ public partial class CleanerPageViewModel : ObservableObject
             ? ResultLines.OrderBy(l => l.AppName, StringComparer.CurrentCultureIgnoreCase).ToList()
             : ResultLines.OrderBy(l => l.Result?.TotalBytes ?? 0).ToList();
         if (descending) sorted.Reverse();
-        for (int i = 0; i < sorted.Count; i++)
-        {
-            int from = ResultLines.IndexOf(sorted[i]);
-            if (from != i) ResultLines.Move(from, i);
-        }
+        // refill instead of Move(): moving the biggest line to the top made the ListView scroll along and hide it
+        ResultLines.Clear();
+        foreach (var line in sorted) ResultLines.Add(line);
+        OnPropertyChanged(nameof(SelectedResultLine));   // Clear() drops the highlight, put it back
     }
 
     //Search just rebuilds the whole list. Brute force, I know. A few thousand entries, nobody notices
@@ -750,7 +749,7 @@ public partial class CleanerPageViewModel : ObservableObject
     }
 
     //select all/none/defaults. start from what's saved, only touch what's visible.
-    //otherwise a search wipes the picks it hides (#268 found that one)
+    //otherwise a search wipes the picks it hides
     private void SaveSelection()
     {
         if (_suppressSave) return;

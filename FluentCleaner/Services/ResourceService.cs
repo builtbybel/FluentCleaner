@@ -2,7 +2,7 @@ using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace FluentCleaner.Services;
 
-//Localized string lookup for code-side strings (status messages, dialogs).
+//strings the code needs itself, status bar and dialogs. XAML does its own thing with x:Uid
 //XAML uses x:Uid directly
 //New language: drop a Strings\{lang}\Resources.resw folder and rebuild
 public static class ResourceService
@@ -43,7 +43,7 @@ public static class ResourceService
         Missing.Clear(); //a key absent in one language may well be present in the next
     }
 
-    // Returns the key itself as fallback when a string is missing
+    // missing string = the key shows up instead, easy to spot
     public static string Get(string key)
     {
         if (Missing.ContainsKey(key)) return key;
@@ -58,7 +58,7 @@ public static class ResourceService
         catch { Missing[key] = 0; return key; }
     }
 
-    //Format-string lookup; used for interpolated status messages.
+    //same, with {0} {1} filled in
     // e.g. ResourceService.Fmt("St_ScanComplete", files, reg, size)
     public static string Fmt(string key, params object[] args)
     {

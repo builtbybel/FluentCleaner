@@ -42,7 +42,7 @@ public static class CategoryResolver
         // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
         // Winsys.ini entries (VolumeCache=) are the exception: their category goes right after Windows.
         if (!string.IsNullOrWhiteSpace(entry.Section))
-            return new CategoryInfo(entry.Section, entry.VolumeCache is not null ? 2 : 1000);
+            return new CategoryInfo(entry.Section!, entry.VolumeCache is not null ? 2 : 1000);   // checked above, netstandard2.0 just can't tell
 
         return new CategoryInfo("Other Applications", 2000);
     }

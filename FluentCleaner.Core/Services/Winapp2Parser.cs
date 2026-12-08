@@ -89,7 +89,7 @@ public class Winapp2Parser
             content = await reader.ReadToEndAsync();
         var entries = Parse(content);
 
-        // Winapp3 has no Default= lines, missing Default = ticked, so everything got ticked (#217).
+        // Winapp3 has no Default= lines, missing Default = ticked, so everything got ticked.
         // done here, not in the file, Winapp3.ini gets replaced on every update
         if (Path.GetFileName(filePath).Equals("Winapp3.ini", StringComparison.OrdinalIgnoreCase))
             foreach (var entry in entries)

@@ -88,7 +88,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     // 50 rainbow icons in a row looked like a candy shop. Settings app does it the same:colour in the nav, plain in the content
     public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => Brush(Icons.TryGetValue(Name, out var icon) ? icon.Rgb : FolderRgb);
 
-    // One brush per colour, shared across rows; a new brush per binding would be wasteful.
+    // one brush per colour, not one per row
     private static readonly Dictionary<uint, Microsoft.UI.Xaml.Media.SolidColorBrush> Brushes = new();
 
     private static Microsoft.UI.Xaml.Media.SolidColorBrush Brush(uint rgb)

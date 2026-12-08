@@ -41,7 +41,7 @@ public class AppSettings
     public string? Theme             { get; set; }
     public HashSet<string> SelectedEntries { get; set; } = [];
 
-    // Keeps an intentional empty selection distinct from first-run defaults.
+    // so "nothing ticked on purpose" isn't mistaken for a first start
     public bool CleanerSelectionInitialized { get; set; }
 
     [JsonIgnore]
@@ -129,14 +129,6 @@ public class AppSettings
         }
         if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
             yield return CustomWinapp2Path;
-    }
-
-    // returns the custom path if set and valid, otherwise falls back to the bundled Winapp2.ini
-    public string ResolveWinapp2Path()
-    {
-        if (!string.IsNullOrWhiteSpace(CustomWinapp2Path) && File.Exists(CustomWinapp2Path))
-            return CustomWinapp2Path;
-        return AppPaths.Resolve("Winapp2.ini");
     }
 
     public void Save()

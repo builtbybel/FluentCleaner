@@ -74,7 +74,7 @@ public class CleaningService
         return result;
     }
 
-    /* Resolves the FileKey path to real directories and yields every matching file.
+    /* FileKey path to real folders, then every file in there that matches.
        Patterns get split here upfront so the tree walk only happens once down below. */
     private IEnumerable<string> FindFiles(FileKeyEntry fileKey, List<ExclusionRule> excluded, IProgress<string>? progress, CancellationToken token = default)
     {
@@ -183,8 +183,8 @@ public class CleaningService
             token.ThrowIfCancellationRequested(); //stop between files so we never delete half an entry
             try
             {
-                // A keep-list replaces Winapp2's whole-file delete for known browser stores.
-                // CookieService owns the SQL work and blocks unsafe fallback deletion.
+                // browser cookie stores with a keep-list don't get deleted as a whole file like winapp2 would
+                // CookieService does the SQL and makes sure we don't fall back to deleting the file
                 var cookieClean = CookieService.TryCleanProtectedStore(
                     file, AppSettings.Instance.CookieDomainsToKeep);
                 if (cookieClean.Handled)
@@ -279,7 +279,7 @@ public class CleaningService
         return true;
     }
 
-    // Removes a key's contents while leaving excluded branches and their parents in place.
+    // empties a key but leaves excluded branches alone, and the keys above them too
     private static void DeleteRegistryTreeExcept(RegistryKey key, string keyPath, List<string> exclusions)
     {
         foreach (var valueName in key.GetValueNames())
@@ -412,8 +412,8 @@ public class CleaningService
         return subKey.Length == 0 ? hive : hive + "\\" + subKey.Trim('\\');
     }
 
-    // Probe whether a file is deletable right now by requesting DELETE access via CreateFileW.
-    // If another process holds it open without FILE_SHARE_DELETE, this fails and we skip it.
+    // asks windows for DELETE access (CreateFileW). somebody has it open without FILE_SHARE_DELETE
+    // = locked, we skip it
     // Yes, theres a TOCTOU gap between Analyze and Clean;file state can change in between
     // Worst case: we report a slightly off size or try to delete something that moved. Both are caught silently.
     //The goal here is simply to avoid counting files that are already undeletable right now
