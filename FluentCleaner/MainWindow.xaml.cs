@@ -205,8 +205,9 @@ public sealed partial class MainWindow : Window
     private void SyncSearchState() => AppMenuSearch.IsEnabled = ActivePage is ISearchablePage;
 
     // Queued so the menu has closed before the search box opens.
+    // top right, Edge does it there too. under the menu button it covered the first rows
     private void Search_Click(object sender, RoutedEventArgs e) =>
-        DispatcherQueue.TryEnqueue(() => FlyoutBase.ShowAttachedFlyout(AppMenuButton));
+        DispatcherQueue.TryEnqueue(() => SearchFlyout.ShowAt(Tabs));
 
     private void SearchFlyout_Opened(object sender, object e) =>
         SearchBox.Focus(FocusState.Programmatic);

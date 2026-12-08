@@ -15,6 +15,16 @@
 
 <img width="1600" height="900" alt="FluentCleaner, Classic and Modern, with the new ermine icon" src="FluentCleaner/Assets/Banner.png" />
 
+<table>
+<tr>
+<td align="center" width="20%"><h3>4,126</h3>cleaning rules built in<br><sub>Windows Disk Cleanup: 32</sub></td>
+<td align="center" width="20%"><h3>1:1</h3>same size as Settings › Storage, to the KB<br><sub>asks Storage Sense's own handlers</sub></td>
+<td align="center" width="20%"><h3>0.3 s</h3>from click to all rules loaded<br><sub>window after 0.13 s</sub></td>
+<td align="center" width="20%"><h3>1 MB</h3>Classic edition for old PCs<br><sub>only needs .NET 4.8</sub></td>
+<td align="center" width="20%"><h3>0</h3>ads, telemetry or Pro button<br><sub>CCleaner Free: upgrade prompts</sub></td>
+</tr>
+</table>
+
 
 _i built my own take on a cleaner, inspired by the old CCleaner from back in the 2006 days, just adapted to how things should work today. modern (built with WinUI 3), minimal and focused on actually cleaning what matters (without all the usual nonsense)_
  

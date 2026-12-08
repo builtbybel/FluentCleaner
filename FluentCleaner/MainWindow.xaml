@@ -74,7 +74,8 @@
                         </Grid>
                         <!-- Search box, opened by Ctrl+F or the menu item. -->
                         <primitives:FlyoutBase.AttachedFlyout>
-                            <Flyout Placement="BottomEdgeAlignedLeft"
+                            <Flyout x:Name="SearchFlyout"
+                                    Placement="BottomEdgeAlignedRight"
                                     Opened="SearchFlyout_Opened">
                                 <AutoSuggestBox x:Name="SearchBox"
                                                 x:Uid="SearchBox"
