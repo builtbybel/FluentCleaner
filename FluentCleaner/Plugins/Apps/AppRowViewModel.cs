@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using FluentCleaner.Plugins.Apps;
 using FluentCleaner.Services;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Media;
 
 namespace FluentCleaner.Plugins.Apps;
 
@@ -61,6 +63,23 @@ public sealed partial class AppRowViewModel : ObservableObject
     [ObservableProperty] public partial bool IsSelected { get; set; }
 
     partial void OnIsSelectedChanged(bool value) => App.Selected = value;
+
+    [ObservableProperty] public partial ImageSource? Icon { get; set; }
+
+    public bool HasNoIcon => Icon == null;
+
+    partial void OnIconChanged(ImageSource? value) => OnPropertyChanged(nameof(HasNoIcon));
+
+    public string FallbackGlyph => App.IsProgram ? "\uECAA" : "\uE74C";
+
+    private bool _iconRequested;
+
+    internal void EnsureIconLoaded(DispatcherQueue dispatcher)
+    {
+        if (_iconRequested) return;
+        _iconRequested = true;
+        AppIconService.RequestIcon(App, dispatcher, img => Icon = img);
+    }
 
     //after a removal run
     internal void Refresh()

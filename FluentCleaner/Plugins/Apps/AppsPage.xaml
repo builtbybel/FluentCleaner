@@ -100,6 +100,7 @@
                   ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}"
                   SelectionMode="None"
                   IsItemClickEnabled="True"
+                  ContainerContentChanging="List_ContainerContentChanging"
                   Padding="0,2,0,0">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
@@ -114,7 +115,7 @@
                 <DataTemplate x:DataType="vm:AppRowViewModel">
                     <!-- RightTapped instead of ContextFlyout (one menu, not one per row).
                          Transparent or the gaps don't get clicks -->
-                    <Grid Height="30" Padding="10,0,22,0"
+                    <Grid Height="32" Padding="10,0,22,0"
                           Background="Transparent"
                           Opacity="{x:Bind RowOpacity, Mode=OneWay}"
                           RightTapped="Row_RightTapped">
@@ -135,11 +136,34 @@
                                   Padding="0"
                                   VerticalAlignment="Center" />
 
-                        <TextBlock Grid.Column="1"
-                                   Text="{x:Bind Name}"
-                                   FontSize="12"
-                                   VerticalAlignment="Center"
-                                   TextTrimming="CharacterEllipsis" />
+                        <Grid Grid.Column="1" ColumnSpacing="8" Padding="0,0,10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <FontIcon Grid.Column="0"
+                                      Glyph="{x:Bind FallbackGlyph}"
+                                      FontSize="15"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                      Visibility="{x:Bind HasNoIcon, Mode=OneWay,
+                                          Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                            <Image Grid.Column="0"
+                                   Source="{x:Bind Icon, Mode=OneWay}"
+                                   Width="18" Height="18"
+                                   Stretch="Uniform"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="1"
+                                       Text="{x:Bind Name}"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Grid>
 
                         <TextBlock Grid.Column="2"
                                    Text="{x:Bind Publisher}"

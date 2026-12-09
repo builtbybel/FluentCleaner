@@ -9,6 +9,8 @@ internal sealed class InstalledApp
     public string Name { get; set; } = "";           // display name
     public string Family { get; set; } = "";         // package family name = id
     public string Publisher { get; set; } = "";      // signer
+    public string IconPath { get; set; } = "";       // DisplayIcon, ProductIcon, or shell:AppsFolder AUMID
+    public string InstallLocation { get; set; } = ""; // install directory fallback for icon lookup
     public string Uninstall { get; set; } = "";      // uninstall string, empty for store apps
     public string QuietUninstall { get; set; } = ""; // silent version, if there is one
     public bool IsFramework { get; set; }            // other apps need it

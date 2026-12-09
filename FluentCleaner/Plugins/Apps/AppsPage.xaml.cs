@@ -30,6 +30,12 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
     private void Rules_Click(object sender, RoutedEventArgs e) =>
         PluginPaths.Reveal("Apps", "AppRules.ini");
 
+    private void List_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        if (!args.InRecycleQueue && args.Item is AppRowViewModel row)
+            row.EnsureIconLoaded(DispatcherQueue);
+    }
+
     // --- removing ------------------------------------------------------------
 
     // can't be undone, so confirm first;list the names, a wrong tick is easier to spot than in a number

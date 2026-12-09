@@ -53,9 +53,55 @@ internal static class ProgramService
         //skip runtimes, updates and sub-parts
         if ((entry.GetValue("SystemComponent") as int? ?? 0) != 0) return null;
         if (entry.GetValue("ParentKeyName") != null || entry.GetValue("ReleaseType") != null) return null;
+        var displayIcon = entry.GetValue("DisplayIcon") as string ?? "";
+        var installLocation = entry.GetValue("InstallLocation") as string ?? "";
+        if (!AppIconService.HasExistingFile(displayIcon) && FindMsiProductIcon(id, command) is { } msiIcon)
+            displayIcon = msiIcon;
+
         return new InstalledApp { Name = name, Family = Mark + id, Uninstall = command,
             QuietUninstall = entry.GetValue("QuietUninstallString") as string ?? "",
-            Publisher = entry.GetValue("Publisher") as string ?? "" };
+            Publisher = entry.GetValue("Publisher") as string ?? "",
+            IconPath = displayIcon,
+            InstallLocation = installLocation };
+    }
+
+    //MSI packages often omit DisplayIcon in Uninstall and store ProductIcon under Installer\Products
+    private static string? FindMsiProductIcon(string id, string uninstall)
+    {
+        var compressed = CompressGuid(id) ?? (Product(uninstall) is { } code ? CompressGuid(code) : null);
+        if (compressed == null) return null;
+
+        var hkcrPath = @"Installer\Products\" + compressed;
+        using (var key = Registry.ClassesRoot.OpenSubKey(hkcrPath))
+        {
+            if (key?.GetValue("ProductIcon") is string path && AppIconService.HasExistingFile(path))
+                return path;
+        }
+
+        var hkcuPath = @"SOFTWARE\Microsoft\Installer\Products\" + compressed;
+        using (var key = Registry.CurrentUser.OpenSubKey(hkcuPath))
+        {
+            if (key?.GetValue("ProductIcon") is string path && AppIconService.HasExistingFile(path))
+                return path;
+        }
+
+        return null;
+    }
+
+    private static string? CompressGuid(string raw)
+    {
+        if (!Guid.TryParse(raw, out var guid)) return null;
+        var hex = guid.ToString("N").ToUpperInvariant();
+        ReadOnlySpan<int> spans = [8, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2];
+        var chars = new char[32];
+        int pos = 0;
+        foreach (var len in spans)
+        {
+            for (int i = 0; i < len; i++)
+                chars[pos + i] = hex[pos + len - 1 - i];
+            pos += len;
+        }
+        return new string(chars);
     }
 
     // --- removing ------------------------------------------------------------
