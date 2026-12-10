@@ -44,8 +44,8 @@
             </InfoBar.ActionButton>
         </InfoBar>
 
-        <!-- CONTENT -->
-        <Grid Grid.Row="1">
+        <!-- CONTENT. a bit of room right and below so the sheet floats -->
+        <Grid Grid.Row="1" Margin="0,6,8,8">
             <Grid.ColumnDefinitions>
                 <!-- grows with the window: slim when small, room for long names + size when big -->
                 <ColumnDefinition Width="0.3*" MinWidth="250" MaxWidth="360" />
@@ -53,11 +53,12 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Content sheet behind the details; its left border is the divider. -->
+            <!-- Content sheet behind the details. see-through card on the mica (ShellContentBrush), no hard divider -->
             <Border Grid.Column="1" Grid.ColumnSpan="2"
                     Background="{ThemeResource ShellContentBrush}"
-                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                    BorderThickness="1,0,0,0" />
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8" />
 
             <!-- TREE PANE -->
             <Grid Grid.Column="0">
@@ -253,8 +254,6 @@
                 <StackPanel Grid.Row="0"
                             Padding="10,10,22,10"
                             Spacing="8"
-                            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                            BorderThickness="0,0,0,1"
                             Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay,
                                 Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid ColumnSpacing="12">
@@ -365,8 +364,6 @@
                     </Button>
                 </Grid>
 
-                <Border Grid.Row="1" VerticalAlignment="Bottom" Height="1"
-                        Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
                 <!-- Results: one line per scanned entry. click = details on the right -->
                 <ListView Grid.Row="2"
@@ -426,9 +423,9 @@
                 <!-- DETAIL PANEL: on top of the list by default, right of it in wide windows (see Wide state) -->
                 <Grid x:Name="DetailPanel"
                       Grid.Row="1" Grid.RowSpan="2"
-                      Background="{ThemeResource ShellContentBrush}"
-                      BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                      BorderThickness="1,0,0,0"
+                      Background="{ThemeResource ShellDetailBrush}"
+                      Margin="0,1,1,1"
+                      CornerRadius="0,7,7,0"
                       Visibility="{x:Bind ViewModel.IsShowingDetail, Mode=OneWay,
                           Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid.RowDefinitions>
@@ -437,9 +434,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- top: icon, name, big size, "2428 files", delete, close -->
-                    <Grid Padding="14,12,8,12" ColumnSpacing="12"
-                          BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                          BorderThickness="0,0,0,1">
+                    <Grid Padding="14,12,8,12" ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
@@ -564,9 +559,7 @@
         <!-- FOOTER: counts left, actions right. -->
         <Grid Grid.Row="2"
               Padding="10,6,8,6"
-              ColumnSpacing="12"
-              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0">
+              ColumnSpacing="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

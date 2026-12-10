@@ -9,32 +9,45 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Two surfaces, Regedit-style. Panel: under every tab and the selected tab itself,
-                 WinUI's layer-on-Mica-Alt values so the backdrop only tints through a little.
-                 Content: the opaque sheet lists sit on, Notepad's editor tone. High contrast gets
-                 the solid base for both; WinUI's own layer brush is plain red there. -->
+            <!-- panel: under the tabs, mica barely tints through
+                 content: the card with the lists, 70%, mica just shimmers
+                 detail: 95%, in narrow windows it sits on the list and rows mustn't shine through
+                 high contrast: all solid, WinUI's own layer brush is plain red there -->
+
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="ShellPanelBrush" Color="#B3FFFFFF" />
-                    <SolidColorBrush x:Key="ShellContentBrush" Color="#F9F9F9" />
+                    <SolidColorBrush x:Key="ShellContentBrush" Color="#B3F9F9F9" />
+                    <SolidColorBrush x:Key="ShellDetailBrush" Color="#F2FCFCFC" />
                     <!-- Terminal: solid, never see-through. Light keeps the solid base grey. -->
                     <SolidColorBrush x:Key="TerminalBrush" Color="#F3F3F3" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="ShellPanelBrush" Color="#0FFFFFFF" />
-                    <SolidColorBrush x:Key="ShellContentBrush" Color="#282828" />
+                    <SolidColorBrush x:Key="ShellContentBrush" Color="#B3282828" />
+                    <SolidColorBrush x:Key="ShellDetailBrush" Color="#F22C2C2C" />
                     <!-- Windows Terminal's own black (Campbell scheme). -->
                     <SolidColorBrush x:Key="TerminalBrush" Color="#0C0C0C" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
                     <StaticResource x:Key="ShellPanelBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="ShellContentBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+                    <StaticResource x:Key="ShellDetailBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="TerminalBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
             <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+
+            <!-- lists just show up, no rows sliding in one by one. that's most of the "heavy" feel -->
+            <Style TargetType="ListView">
+                <Setter Property="ItemContainerTransitions">
+                    <Setter.Value>
+                        <TransitionCollection />
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

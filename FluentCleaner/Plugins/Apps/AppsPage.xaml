@@ -23,9 +23,11 @@
 
         <!-- content background from headers to last row;filters and footer stay on the panel like in the cleaner -->
         <Border Grid.Row="3" Grid.RowSpan="2"
+                Margin="6,0,8,8"
                 Background="{ThemeResource ShellContentBrush}"
-                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                BorderThickness="0,1,0,0" />
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8" />
 
         <ProgressBar Grid.Row="0"
                      Height="2"
@@ -80,8 +82,6 @@
                        HorizontalAlignment="Right" />
         </Grid>
 
-        <Border Grid.Row="3" VerticalAlignment="Bottom" Height="1"
-                Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
         <StackPanel Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
                     Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
@@ -100,6 +100,7 @@
                   ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}"
                   SelectionMode="None"
                   IsItemClickEnabled="True"
+                  Margin="6,0,9,9"
                   Padding="0,2,0,0">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
@@ -114,7 +115,7 @@
                 <DataTemplate x:DataType="vm:AppRowViewModel">
                     <!-- RightTapped instead of ContextFlyout (one menu, not one per row).
                          Transparent or the gaps don't get clicks -->
-                    <Grid Height="30" Padding="10,0,22,0"
+                    <Grid Height="30" Padding="4,0,13,0"
                           Background="Transparent"
                           Opacity="{x:Bind RowOpacity, Mode=OneWay}"
                           RightTapped="Row_RightTapped">
@@ -168,9 +169,7 @@
         <!-- footer, same as CleanerPage: status left, buttons right -->
         <Grid Grid.Row="5"
               Padding="10,6,8,6"
-              ColumnSpacing="12"
-              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0">
+              ColumnSpacing="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />

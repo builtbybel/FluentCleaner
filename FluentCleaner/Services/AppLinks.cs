@@ -3,7 +3,6 @@ namespace FluentCleaner.Services;
 // All my external URLs in one place
 public static class AppLinks
 {
-    public const string GitHub        = "https://github.com/builtbybel/FluentCleaner";
     public const string LatestRelease = "https://github.com/builtbybel/FluentCleaner/releases/latest";
     public const string Issues        = "https://github.com/builtbybel/FluentCleaner/issues";
     public const string Donate        = "https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN";

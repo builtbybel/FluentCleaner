@@ -212,8 +212,6 @@ public sealed partial class TweaksPageViewModel : ObservableObject
 
     // --- list ----------------------------------------------------------------
 
-    public int SelectedCount => _all.Count(row => row.IsSelected);
-
     // ~100 rows, just rebuild the list;all three filters have to match
     private void Rebuild()
     {

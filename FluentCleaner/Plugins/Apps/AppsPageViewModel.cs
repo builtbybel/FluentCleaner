@@ -55,9 +55,6 @@ public sealed partial class AppsPageViewModel : ObservableObject
     [ObservableProperty] public partial string InfoMessage { get; set; } = "";
     [ObservableProperty] public partial InfoBarSeverity InfoSeverity { get; set; } = InfoBarSeverity.Informational;
 
-    //ticked rows, shown on the remove button
-    public int SelectedCount => _all.Count(row => row.IsSelected);
-
     // --- scanning ------------------------------------------------------------
 
     //uninstall keys first, then store apps
@@ -169,7 +166,6 @@ public sealed partial class AppsPageViewModel : ObservableObject
             Indeterminate = false;
             Progress = 0;
             IsBusy = false;
-            OnPropertyChanged(nameof(SelectedCount));
         }
     }
 
@@ -190,6 +186,5 @@ public sealed partial class AppsPageViewModel : ObservableObject
         Rows.Clear();
         foreach (var row in visible) Rows.Add(row);
         OnPropertyChanged(nameof(IsEmpty));
-        OnPropertyChanged(nameof(SelectedCount));
     }
 }

@@ -124,6 +124,7 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
 
     private void SetAll(bool selected)
     {
-        foreach (var row in ViewModel.Rows) row.IsSelected = selected;
+        foreach (var row in ViewModel.Rows) row.IsSelected = selected && row.IsOpen;   // applied ones stay out, a tick there resets them
+        if (selected) ViewModel.OnlyOpen = true;   // show what got ticked, not a wall of greyed rows
     }
 }

@@ -31,6 +31,10 @@
                 <!-- selected tab same color as PageHost -->
                 <TabView.Resources>
                     <ResourceDictionary>
+                        <!-- no frame, no separators, lighter like Arke and RustyFiles -->
+                        <Thickness x:Key="TabViewSelectedItemBorderThickness">0</Thickness>
+                        <SolidColorBrush x:Key="TabViewItemSeparator" Color="Transparent" />
+                        <SolidColorBrush x:Key="TabViewBorderBrush" Color="Transparent" />
                         <ResourceDictionary.ThemeDictionaries>
                             <ResourceDictionary x:Key="Light">
                                 <StaticResource x:Key="TabViewItemHeaderBackgroundSelected"
@@ -110,10 +114,10 @@
                                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <!-- "GitHub" in every language, star in accent color -->
-                                <MenuFlyoutItem Text="GitHub" Click="GitHub_Click">
+                                <!-- "Website" in every language, globe in accent color -->
+                                <MenuFlyoutItem Text="Website" Click="Website_Click">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE734;"
+                                        <FontIcon Glyph="&#xE774;"
                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>

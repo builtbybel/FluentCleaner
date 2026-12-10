@@ -303,7 +303,7 @@ Eine Regel pro Zeile: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\Ap
   <data name="SectionAbout.Text"><value>Über</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit ist ganz oben in dieser Datei definiert) -->
-  <data name="BtnGitHub.Content"><value>GitHub</value></data>
+  <data name="BtnGitHub.Content"><value>Website</value></data>
   <data name="BtnReportIssue.Content"><value>Problem melden</value></data>
   <data name="BtnFAQ.Content"><value>FAQ</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>

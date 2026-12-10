@@ -60,11 +60,18 @@
                 <ListViewItem x:Uid="SettingsNavAbout" Tag="About" />
             </ListView>
 
-            <Grid Grid.Column="1">
+            <Grid Grid.Column="1" Margin="0,6,8,8">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
+
+                <!-- same card as cleaner, tweaks and apps. nav stays outside like the cleaner's tree -->
+                <Border Grid.RowSpan="2"
+                        Background="{ThemeResource ShellContentBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8" />
 
                 <TextBlock x:Uid="SettingsTitle"
                            Style="{StaticResource TitleTextBlockStyle}"

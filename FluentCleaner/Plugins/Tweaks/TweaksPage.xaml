@@ -25,9 +25,11 @@
 
         <!-- content background from headers to description;filters and footer stay on the panel like in the cleaner -->
         <Border Grid.Row="3" Grid.RowSpan="3"
+                Margin="6,0,8,8"
                 Background="{ThemeResource ShellContentBrush}"
-                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                BorderThickness="0,1,0,0" />
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8" />
 
         <ProgressBar Grid.Row="0"
                      Height="2"
@@ -87,8 +89,6 @@
                        HorizontalAlignment="Right" />
         </Grid>
 
-        <Border Grid.Row="3" VerticalAlignment="Bottom" Height="1"
-                Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
         <!-- empty: not scanned yet or nothing matches the filter -->
         <StackPanel Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
@@ -107,6 +107,7 @@
                   ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}"
                   SelectedItem="{x:Bind ViewModel.SelectedRow, Mode=TwoWay}"
                   SelectionMode="Single"
+                  Margin="6,0,9,9"
                   Padding="0,2,0,0">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
@@ -121,7 +122,7 @@
                 <DataTemplate x:DataType="vm:TweakRowViewModel">
                     <!-- RightTapped instead of ContextFlyout (one menu, not one per row).
                          Transparent or the gaps don't get clicks -->
-                    <Grid Height="30" Padding="10,0,22,0"
+                    <Grid Height="30" Padding="4,0,13,0"
                           Background="Transparent"
                           RightTapped="Row_RightTapped">
                         <Grid.ColumnDefinitions>
@@ -133,8 +134,10 @@
 
                         <!-- checkbox without text, else a click on the name ticks it.
                              box = tick, rest of the row = select -->
+                        <!-- greyed out once applied: a tick there meant "reset", people took it for "apply again". reset is in the right-click menu -->
                         <CheckBox Grid.Column="0"
                                   IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                  IsEnabled="{x:Bind IsOpen, Mode=OneWay}"
                                   AutomationProperties.Name="{x:Bind Title}"
                                   MinWidth="0"
                                   Padding="0"
@@ -195,8 +198,6 @@
         <!-- detail strip: description + registry values of the selected rule -->
         <Grid Grid.Row="5"
               Padding="10,8,22,8"
-              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0"
               Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay,
                   Converter={StaticResource BoolToVisibilityConverter}}">
             <StackPanel Spacing="3">
@@ -215,9 +216,7 @@
         <!-- footer, same as CleanerPage: status left, buttons right -->
         <Grid Grid.Row="6"
               Padding="10,6,8,6"
-              ColumnSpacing="12"
-              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-              BorderThickness="0,1,0,0">
+              ColumnSpacing="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />

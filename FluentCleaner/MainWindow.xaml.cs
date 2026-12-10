@@ -161,8 +161,8 @@ public sealed partial class MainWindow : Window
     private async void Donate_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.Donate);
 
-    private async void GitHub_Click(object sender, RoutedEventArgs e) =>
-        await AppLinks.OpenAsync(AppLinks.GitHub);
+    private async void Website_Click(object sender, RoutedEventArgs e) =>
+        await AppLinks.OpenAsync(AppLinks.Site);
 
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.CreateUpdateUrl("modern", AppInfo.VersionString));
