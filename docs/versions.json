@@ -1,16 +1,15 @@
 {
   "classic": {
-    "version": "1.23.330",
+    "version": "1.23.331",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "26.12.06",
+    "version": "26.12.08",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
-  "whatsNew": {
-    "tag": "New in 26.12.06",
-    "title": "Meet the ermine",
-    "text": "FluentCleaner has a new face: the white weasel, curled into a C. On purpose. Plus wrapped paths in the detail panel, a calmer results list, and FCleaner.exe finally goes away when you close the window.",
-    "url": "https://github.com/builtbybel/FluentCleaner/releases/latest"
-  }
+"whatsNew": {
+  "tag": "New in 26.12.08",
+  "title": "WinUI Unleashed",
+  "text": "More Mica, fewer animations. The lines are gone, the lists sit on a card the Mica shimmers through, and the results are just there. Plus 21 rules for developer junk, NuGet alone had 10 GB on my PC."
+}
 }
