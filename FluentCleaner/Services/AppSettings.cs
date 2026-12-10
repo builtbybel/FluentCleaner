@@ -89,8 +89,6 @@ public class AppSettings
     public string ModernSchedulerTime { get; set; } = "03:00";
     public bool ModernSchedulerShutdownAfter { get; set; }
 
-    // true once the user dismisses the startup donation tip
-
     // UI language override; "" = follow Windows, "en-US" / "de-DE" = forced
     public string Language { get; set; } = "";
 
@@ -163,6 +161,9 @@ public class AppSettings
         var json = File.ReadAllText(path);
         var s = JsonSerializer.Deserialize(json, SettingsJson.Default.AppSettings) ?? new();
         s.CustomWinapp2Path = NormalizePath(s.CustomWinapp2Path);
+        // safeguard: someone else's file could bring commands that run after every clean.
+        // they come along so you can read them, but you switch them on yourself
+        s.PostCleanEnabled = false;
         Instance = s;
         Instance.Save();
     }

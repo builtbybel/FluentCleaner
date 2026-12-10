@@ -57,9 +57,6 @@ public partial class App : Application
     //Entry point;load settings, build the window, wire everything up.
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-
-        AppSettings.Reload();
-
         //force language for code-side strings (CLI, status messages, dialogs)
         // XAML x:Uid strings always follow the Windows display language
         ResourceService.SetLanguage(AppSettings.Instance.Language);

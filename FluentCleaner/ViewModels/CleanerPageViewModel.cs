@@ -380,7 +380,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         try
         {
-            var result = await EnsureEntryScanAsync(entryVm, new Progress<string>(msg => StatusText = msg));
+            var result = await EnsureEntryScanAsync(entryVm, new Progress<string>(msg => StatusText = msg), cts.Token);
 
             if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
             {
@@ -634,13 +634,13 @@ public partial class CleanerPageViewModel : ObservableObject
 
     // "Clean" without prior "Analyze"; scans on the fly before deleting.
     // Already have a result? Use it directly.
-    private async Task<ScanResult> EnsureEntryScanAsync(CleanerEntryViewModel entryVm, IProgress<string> progress)
+    private async Task<ScanResult> EnsureEntryScanAsync(CleanerEntryViewModel entryVm, IProgress<string> progress, CancellationToken token)
     {
         var existing = _lastScan.FirstOrDefault(r => r.Entry == entryVm.Entry);
         if (existing is not null) return existing;
 
         StatusText = ResourceService.Fmt("St_EntryScanningProgress", entryVm.Name);
-        return await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false);
+        return await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false, token);
     }
 
     // the delete loop, shared by all three

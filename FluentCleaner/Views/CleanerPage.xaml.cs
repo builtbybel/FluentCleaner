@@ -34,7 +34,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
             if (_loaded) return;
             _loaded = true;
 
-            AppSettings.Reload();
             ShowWhatsNewOnce();   // before the load, which saves a first run's selection
             await ViewModel.LoadWinapp2Async(CleanerPageViewModel.DatabasePaths());
         };
