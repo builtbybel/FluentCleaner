@@ -4,12 +4,12 @@
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "26.12.11",
+    "version": "26.12.08",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
   "whatsNew": {
-    "tag": "New in 26.12.11",
-    "title": "Now in Arabic",
-    "text": "FluentCleaner speaks Arabic now, and Brazilian Portuguese got a proper refresh. Thanks to the translators, this is the part I can't do myself."
+    "tag": "New in 26.12.08",
+    "title": "WinUI Unleashed",
+    "text": "More Mica, fewer animations. The lines are gone, the lists sit on a card the Mica shimmers through, and the results are just there. Plus 21 rules for developer junk, NuGet alone had 10 GB on my PC."
   }
 }
