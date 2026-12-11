@@ -253,7 +253,7 @@
   <data name="LblDownloading.Text"><value>Parsisiunčiama…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Paremkite „FluentCleaner“</value></data>
-  <data name="DonationBar.Message"><value>Pasirinkite sumą ir valiutą „PayPal“ sistemai arba paremkite projektą per „Ko-fi“. ♥</value></data>
+  <data name="DonationBar.Message"><value>Pasirinkite sumą ir valiutą „PayPal“ sistemai arba paremkite projektą per „Ko-fi“.</value></data>
   <data name="SectionAppearance.Text"><value>Išvaizda</value></data>
   <data name="LblTheme.Text"><value>Programos tema</value></data>
   <data name="LblThemeDesc.Text"><value>Pasirinkite, kaip „FluentCleaner“ atrodys jūsų įrenginyje.</value></data>
@@ -317,7 +317,7 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SectionAbout.Text"><value>Apie</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
-  <data name="BtnGitHub.Content"><value>„GitHub“</value></data>
+  <data name="BtnGitHub.Content"><value>Svetainė</value></data>
   <data name="BtnReportIssue.Content"><value>Pranešti apie problemą</value></data>
   <data name="BtnFAQ.Content"><value>DUK</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
@@ -428,7 +428,7 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SettingsNavGeneral.Content"><value>Bendros</value></data>
   <data name="SettingsNavCookies.Content"><value>Slapukai</value></data>
   <data name="SettingsNavExclusions.Content"><value>Išimtys</value></data>
-  <data name="SettingsNavTasks.Content"><value>Veiksmai po valymo</value></data>
+  <data name="SettingsNavTasks.Content"><value>Užduotys</value></data>
   <data name="SettingsNavHistory.Content"><value>Istorija</value></data>
   <data name="SettingsNavAI.Content"><value>DI</value></data>
   <data name="SettingsNavScheduler.Content"><value>Tvarkaraštis</value></data>

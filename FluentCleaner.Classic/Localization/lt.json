@@ -166,7 +166,7 @@
     "About_SupporterSuffix": "„Classic“ Rėmėjo leidimas",
     "About_Description": "Atskiras „WinForms“ „FluentCleaner“ klonas, stiliaus požiūriu primenantis klasikinį „CCleaner“ – tas pats valymo variklis ir „Winapp2.ini“ duomenų bazė kaip ir originalioje programoje, jokios priklausomybės nuo „WinUI/Fluent“.",
     "About_TranslatedBy": "Išvertė: {0}",
-    "About_LnkGitHub": "„GitHub“",
+    "About_LnkGitHub": "Svetainė",
     "About_LnkIssues": "Pranešti apie problemą",
     "About_LnkHelp": "Pagalba",
     "About_SettingsBackupDesc": "Eksportuokite ar importuokite savo parametrus kaip JSON failą. Norėdami naudoti nešiojamąjį režimą, įrašykite „settings.json“ failą šalia „exe“ failo.",
