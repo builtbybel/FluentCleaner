@@ -1,67 +1,251 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
 
-  <!-- ============================================================
-       TRANSLATOR CREDIT
-       Leave the value empty in the source (en-US) file.
-       Each translator fills this in their own Strings\{lang}\Resources.resw,
-       e.g.: Translation: Jane Doe · jane.example.com
-  ============================================================ -->
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version"><value>2.0</value>
+  </resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
   <data name="LblTranslatorCredit"><value>Maison da Silva · maisondasilva.com.br</value></data>
-
-  <!-- ============================================================
-       MAIN WINDOW
-  ============================================================ -->
   <data name="NavCleaner.Content"><value>Limpeza</value></data>
   <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Personalizado</value></data>
   <data name="SearchBox.PlaceholderText"><value>Pesquisar</value></data>
-  <!-- Main Window — donation TeachingTip -->
+  <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Nova aba</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Fechar</value></data>
   <data name="DonationBanner.Title"><value>Gostando do FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Se este aplicativo está lhe ajudando, apoie o seu desenvolvimento.</value></data>
   <data name="Donation_OtherAmount"><value>Outro valor…</value></data>
   <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
   <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Depois</value></data>
-
-  <!-- ============================================================
-       CLEANER PAGE — static XAML strings (x:Uid)
-  ============================================================ -->
   <data name="CleanerHint.Text"><value>O Winapp2.ini é carregado automaticamente na inicialização.</value></data>
+  <data name="NavApps.Content"><value>Aplicativos</value></data>
+  <data name="AppsHint.Text"><value>Perguntando ao Windows o que está instalado.</value></data>
+  <data name="ColApp.Text"><value>Aplicativo</value></data>
+  <data name="ColPublisher.Text"><value>Editor</value></data>
+  <data name="ColKind.Text"><value>Tipo</value></data>
+  <data name="ColSafety.Text"><value>Avaliação</value></data>
+  <data name="CmbSafety.PlaceholderText"><value>Avaliando</value></data>
+  <data name="ChkOnlyRemovable.Content"><value>Somente o que pode ser removido</value></data>
+  <data name="BtnAppsScan.Content"><value>Verificar de novo</value></data>
+  <data name="BtnAppsRemove.Content"><value>Desinstalar selecionados</value></data>
+  <data name="St_AppPackage"><value>Aplicativo da Loja</value></data>
+  <data name="St_AppProgram"><value>Programa</value></data>
+  <data name="St_AppProtected"><value>Protegido</value></data>
+  <data name="St_AppCandidate"><value>Seguro para remover</value></data>
+  <data name="St_AppPersonal"><value>Seu</value></data>
+  <data name="St_AppRemoved"><value>Removido</value></data>
+  <data name="St_AppsAllLevels"><value>Todas as avaliações</value></data>
+  <data name="St_AppsFound"><value>{0} aplicativos listados.</value></data>
+  <data name="St_AppsRemoved"><value>{0} desinstalado.</value></data>
+  <data name="St_AppsStarted"><value>{0} deixou a janela do desinstalador aberta.</value></data>
+  <data name="St_AppsFailedList"><value>Falhou: {0}</value></data>
+  <data name="St_AppsPartialTitle"><value>Erro ao listar aplicativos da Loja</value></data>
+  <data name="St_AppsNothingPicked"><value>Nada selecionado.</value></data>
+  <data name="St_AppsConfirmTitle"><value>Desinstalar {0} aplicativos?</value></data>
+  <data name="St_AppsConfirmTitleOne"><value>Desinstalar {0}?</value></data>
+  <data name="St_AppsAndMore"><value>... e mais {0}</value></data>
+  <data name="St_AppsConfirmRemove"><value>Desinstalar</value></data>
+  <data name="St_AppsConfirmCancel"><value>Cancelar</value></data>
+  <data name="Apps_Protected"><value>O Windows protege este aplicativo.</value></data>
+  <data name="Apps_Failed"><value>A desinstalação não foi concluída.</value></data>
+  <data name="Apps_Timeout"><value>A desinstalação demorou muito e foi interrompida.</value></data>
+  <data name="Apps_Removing"><value>Removendo {0}…</value></data>
+  <data name="Apps_RemovingProgram"><value>Executando o desinstalador de {0}...</value></data>
+  <data name="Progress_Apps"><value>Perguntando ao Windows o que está instalado...</value></data>
+  <data name="Progress_AppChecking"><value>Lendo {0} ({1}/{2})…</value></data>
+  <data name="Progress_AppsFound"><value>{0} aplicativos listados.</value></data>
+  <data name="NavTweaks.Content"><value>Ajustes</value></data>
+  <data name="TweaksHint.Text"><value>Verificando quais configurações este PC já possui.</value></data>
+  <data name="Where_Ads"><value>Anúncios</value></data>
+  <data name="Where_AI"><value>IA</value></data>
+  <data name="Where_Appearance"><value>Aparência</value></data>
+  <data name="Where_Edge"><value>Edge</value></data>
+  <data name="Where_Explorer"><value>Explorador de Arquivos</value></data>
+  <data name="Where_Gaming"><value>Jogos</value></data>
+  <data name="Where_Privacy"><value>Privacidade</value></data>
+  <data name="Where_System"><value>Sistema</value></data>
+  <data name="Where_Taskbar"><value>Barra de Tarefas</value></data>
+  <data name="Where_Updates"><value>Atualizações</value></data>
+  <data name="MenuCopyRegPath.Text"><value>Copiar caminho do registro</value></data>
+  <data name="MenuOpenRegedit.Text"><value>Abrir no Editor do Registro</value></data>
+  <data name="MenuUninstallOne.Text"><value>Desinstalar este aplicativo</value></data>
+  <data name="MenuCopyAppId.Text"><value>Copiar identificador</value></data>
+  <data name="St_TweaksPathCopied"><value>Caminho do registro copiado.</value></data>
+  <data name="St_AppsIdCopied"><value>Identificador copiado.</value></data>
+  <data name="ColTweak.Text"><value>Configuração</value></data>
+  <data name="ColCategory.Text"><value>Categoria</value></data>
+  <data name="ColState.Text"><value>Status</value></data>
+  <data name="TweakStateApplied.Text"><value>Aplicado</value></data>
+  <data name="TweakStateOpen.Text"><value>Abrir</value></data>
+  <data name="CmbCategory.PlaceholderText"><value>Categoria</value></data>
+  <data name="ChkOnlyOpen.Content"><value>Somente abrir</value></data>
+  <data name="BtnRestartExplorer.Content"><value>Reiniciar o Explorer</value></data>
+  <data name="St_TweaksAllCategories"><value>Todos as categorias</value></data>
+  <data name="St_TweaksNeedAdmin"><value>Algumas configurações precisam de direitos de administrador.</value></data>
+  <data name="St_TweaksNeedReboot"><value>É necessário reiniciar o Windows.</value></data>
+  <data name="St_TweaksNeedExplorer"><value>O Explorer precisa ser reiniciado antes que isso fique visível.</value></data>
+  <data name="St_TweaksFailedList"><value>Falhou: {0}</value></data>
+  <data name="BtnTweaksScan.Content"><value>Verificar de novo</value></data>
+  <data name="BtnTweaksApply.Content"><value>Aplicar selecionados</value></data>
+  <data name="St_TweakApply"><value>Aplicar</value></data>
+  <data name="St_TweakReset"><value>Redefinir</value></data>
+  <data name="St_TweaksChecked"><value>{0} configurações verificadas.</value></data>
+  <data name="St_TweaksScanFailed"><value>Não foi possível verificar o catálogo</value></data>
+  <data name="St_TweaksApplied"><value>{0} aplicados, {1} redefinidos.</value></data>
+  <data name="St_TweaksPartly"><value>{0} aplicados, {1} redefinidos, {2} com falha.</value></data>
+  <data name="Tweak_Conflict"><value>entra em conflito com outra configuração selecionada</value></data>
+  <data name="Progress_Checking"><value>Verificando {0} ({1}/{2})…</value></data>
+  <data name="Progress_Checked"><value>{0} configurações verificadas.</value></data>
+  <data name="Progress_Applying"><value>Aplicando {0}…</value></data>
+  <data name="Progress_Resetting"><value>Redefinindo {0}…</value></data>
+  <data name="Progress_Completed"><value>{0} de {1} concluídos.</value></data>
+  <data name="ColName.Text"><value>Nome</value></data>
+  <data name="ColSize.Text"><value>Tamanho</value></data>
+  <data name="BtnRestartElevated.Text"><value>Reiniciar como administrador</value></data>
+  <data name="Cat_Applications"><value>Aplicativos</value></data>
+  <data name="Cat_Internet"><value>Internet</value></data>
+  <data name="Cat_Multimedia"><value>Multimídia</value></data>
+  <data name="Cat_Utilities"><value>Utilitários</value></data>
+  <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Armazenamento (do Windows)</value></data>
+  <data name="St_UpdatedTo"><value>FluentCleaner atualizado para {0}.</value></data>
+  <data name="BtnWhatsNew.Content"><value>Novidades</value></data>
+  <data name="Cat_OtherApplications"><value>Outros aplicativos</value></data>
   <data name="MenuSelectAll.Text"><value>Selecionar tudo</value></data>
   <data name="MenuSelectNone.Text"><value>Selecionar nenhum</value></data>
   <data name="MenuSelectDefaults.Text"><value>Selecionar padrão</value></data>
+  <data name="MenuAnalyzeNamed"><value>Analisar {0}</value></data>
+  <data name="MenuCleanNamed"><value>Limpar {0}</value></data>
   <data name="MenuExplainEntry.Text"><value>Explicar com IA</value></data>
   <data name="MenuShowSource.Text"><value>Ver código-fonte</value></data>
   <data name="LblAIDesc.Text"><value>Clique direito em qualquer entrada na página Limpeza → Explicar com IA. Fornecido por Groq (llama-3.3-70b) — grátis, sem pagamento. Nada é enviado sem sua autorização. Requer sua própria chave de API.</value></data>
   <data name="LblAICustomHint.Text"><value>💡 Após salvar sua chave, a página Limpadores Personalizados também desbloqueia a IA — descreva o que limpar e ela gera uma entrada Winapp2 ou script PowerShell pronto para uso.</value></data>
   <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Excluir esses arquivos agora</value></data>
+  <data name="BtnCleanDetail.Content"><value>Excluir</value></data>
   <data name="MenuExcludeFile.Text"><value>Excluir arquivo</value></data>
   <data name="MenuExcludeFolder.Text"><value>Excluir pasta</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Excluir chave do registro</value></data>
   <data name="BtnAnalyze.Content"><value>Analisar</value></data>
   <data name="BtnCancel.Content"><value>Cancelar</value></data>
-  <data name="BtnRunCleaner.Content"><value>Executar Limpeza</value></data>
-
-  <!-- Cleaner Page — IPageActions (built in code) -->
+  <data name="BtnRunCleaner.Content"><value>Executar limpeza</value></data>
   <data name="St_MenuSelectAll"><value>Selecionar tudo</value></data>
   <data name="St_MenuSelectNone"><value>Selecionar nenhum</value></data>
   <data name="St_MenuSelectDefaults"><value>Selecionar padrão</value></data>
   <data name="St_MenuRefresh"><value>Atualizar</value></data>
-
-  <!-- Cleaner Page — detail view labels -->
-
-  <!-- Cleaner Page — result line suffixes (used in code) -->
   <data name="SuffixFiles"><value>arquivos</value></data>
   <data name="SuffixRegistry"><value>registro</value></data>
   <data name="SuffixFilesSingular"><value>arquivo(s)</value></data>
   <data name="SuffixRegistryItems"><value>item(ns) do registro</value></data>
   <data name="LabelCleaningComplete"><value>Limpeza concluída.</value></data>
-
-  <!-- Cleaner Page — dialogs -->
   <data name="DlgBrowsersTitle"><value>Navegadores em execução</value></data>
   <data name="DlgBrowsersContinue"><value>Continuar mesmo assim</value></data>
   <data name="DlgBrowsersCancel"><value>Cancelar</value></data>
@@ -87,11 +271,9 @@
   <data name="DlgRestartMessage"><value>O FluentCleaner precisa reiniciar para aplicar as alterações.</value></data>
   <data name="DlgRestartNow"><value>Reiniciar agora</value></data>
   <data name="DlgRestartLater"><value>Depois</value></data>
-
-  <!-- ============================================================
-       STATUS MESSAGES — CleanerPageViewModel (format strings)
-  ============================================================ -->
   <data name="St_Loading"><value>Carregando Winapp2.ini...</value></data>
+  <data name="St_StatusSelected"><value>{0} de {1} selecionados</value></data>
+  <data name="St_DetailMore"><value>… e mais {0:N0}</value></data>
   <data name="St_ParsingDatabases"><value>Analisando bancos de dados...</value></data>
   <data name="St_AnalysisReady"><value>Análise pronta — {0} aplicativos encontrados em {1} entradas.</value></data>
   <data name="St_NothingSelected"><value>Nada selecionado.</value></data>
@@ -113,16 +295,10 @@
   <data name="St_EntryScanningProgress"><value>Verificando {0}...</value></data>
   <data name="St_ExcludedFile"><value>Excluído: {0}</value></data>
   <data name="St_ExcludedFolder"><value>Excluída: {0}</value></data>
-
-  <!-- CleaningService progress messages -->
   <data name="Prog_Deleted"><value>Excluído: {0}</value></data>
   <data name="Prog_Registry"><value>Registro: {0}</value></data>
-
-  <!-- ============================================================
-       SETTINGS PAGE — static XAML strings (x:Uid)
-  ============================================================ -->
   <data name="SettingsTitle.Text"><value>Configurações</value></data>
-  <!-- Settings Page — donation InfoBar -->
+  <data name="LblDownloading.Text"><value>Baixando</value></data>
   <data name="DonationBar.Title"><value>O FluentCleaner está se tornando código aberto.</value></data>
   <data name="DonationBar.Message"><value>Trabalho muito nisso - se isso ajuda você e tem vontade de agradecer, uma doação ajudaria bastante. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Aparência</value></data>
@@ -131,6 +307,11 @@
   <data name="ThemeSystem.Content"><value>Padrão do sistema</value></data>
   <data name="ThemeLight.Content"><value>Claro</value></data>
   <data name="ThemeDark.Content"><value>Escuro</value></data>
+  <data name="LblBackdrop.Text"><value>Tema da janela</value></data>
+  <data name="LblBackdropDesc.Text"><value>O material por trás das abas e barras de ferramentas. Mica Alt é mais colorida, Acrílica é translúcida.</value></data>
+  <data name="BackdropMica.Content"><value>Mica</value></data>
+  <data name="BackdropMicaAlt.Content"><value>Mica alternativo</value></data>
+  <data name="BackdropAcrylic.Content"><value>Acrílico</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
   <data name="LblLanguageDesc.Text"><value>Substitui o idioma de exibição. É necessário reiniciar para aplicar.</value></data>
   <data name="St_LangAuto"><value>Padrão do sistema</value></data>
@@ -178,16 +359,13 @@
   <data name="LblBackupDesc.Text"><value>Exporte ou importe suas configurações como um arquivo JSON. Solte o arquivo settings.json próximo ao exe para o modo portátil.</value></data>
   <data name="BtnExport.Content"><value>Exportar</value></data>
   <data name="BtnImport.Content"><value>Importar</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Modo portátil ativo — configurações armazenadas ao lado do exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Modo portátil ativo — configurações armazenadas ao lado do executável</value></data>
   <data name="SectionAbout.Text"><value>Sobre</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Um aplicativo criado por Belim</value></data>
-  <!-- (LblTranslatorCredit is defined at the top of this file) -->
   <data name="BtnGitHub.Content"><value>GitHub</value></data>
   <data name="BtnReportIssue.Content"><value>Informar um problema</value></data>
   <data name="BtnFAQ.Content"><value>Perguntas frequentes</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
-
-  <!-- Settings Page — code strings -->
   <data name="St_Winapp3NotDownloaded"><value>Winapp3 não baixado ainda — clique em Baixar.</value></data>
   <data name="St_HistoryNone"><value>nenhuma execução registrada ainda</value></data>
   <data name="St_HistorySummary"><value>{0} execuções · {1} de espaço liberado</value></data>
@@ -216,10 +394,6 @@
   <data name="St_ExportFailed"><value>Falha ao exportar: {0}</value></data>
   <data name="St_ImportSuccess"><value>Configurações importadas de {0}</value></data>
   <data name="St_ImportFailed"><value>Falha ao importar: {0}</value></data>
-
-  <!-- ============================================================
-       CUSTOM PAGE — static XAML strings (x:Uid)
-  ============================================================ -->
   <data name="CustomTitle.Text"><value>Limpadores personalizados</value></data>
   <data name="CustomEmptyHint.Text"><value>Nenhum limpador personalizado ainda.</value></data>
   <data name="CustomEmptyHint2.Text"><value>Crie um novo limpador — ele aparecerá aqui automaticamente.</value></data>
@@ -227,12 +401,10 @@
   <data name="MenuDeleteEntry.Text"><value>Excluir</value></data>
   <data name="MenuTestEntry.Text"><value>Testar no Laboratório de Regras</value></data>
   <data name="BtnNewCleaner.Content"><value>+ Novo limpador</value></data>
-
-  <!-- Custom Page — code strings -->
   <data name="St_CustomStatus"><value>{0} limpador · {1} ativado</value></data>
   <data name="St_CustomMenuOpenFolder"><value>Abrir pasta personalizada</value></data>
   <data name="St_CustomToggleFailed"><value>Falha ao alternar: {0}</value></data>
-  <data name="St_CustomDeleteTitle"><value>Excluir "{0}"?</value></data>
+  <data name="St_CustomDeleteTitle"><value>Excluir &quot;{0}&quot;?</value></data>
   <data name="St_CustomDeleteMessage"><value>Isto remove o limpador personalizado permanentemente.</value></data>
   <data name="St_CustomDeleteConfirm"><value>Excluir</value></data>
   <data name="St_CustomDeleteCancel"><value>Cancelar</value></data>
@@ -241,8 +413,6 @@
   <data name="St_CustomEntryMany"><value>{0} entradas · {1}</value></data>
   <data name="St_CustomEntryEnabled"><value>ativado</value></data>
   <data name="St_CustomEntryDisabled"><value>desativado</value></data>
-
-  <!-- New Cleaner Dialog -->
   <data name="DlgNewCleanerSave"><value>Salvar</value></data>
   <data name="DlgNewCleanerCancel"><value>Cancelar</value></data>
   <data name="DlgNewCleanerNameHeader"><value>Nome</value></data>
@@ -252,31 +422,26 @@
   <data name="DlgNewCleanerGenerateBtn"><value>Gerar</value></data>
   <data name="DlgNewCleanerContentLabel"><value>Conteúdo</value></data>
   <data name="DlgNewCleanerLoadTemplate.Content"><value>Carregar modelo</value></data>
+  <data name="DlgNewCleanerNameTaken"><value>Já existe um limpador personalizado com esse nome.</value></data>
+  <data name="DlgNewCleanerNameInvalid"><value>O nome não pode conter \ / : * ? &quot; &lt; &gt; |</value></data>
+  <data name="DlgNewCleanerSaveFailed"><value>Erro ao salvar: {0}</value></data>
   <data name="DlgNewCleanerTitleNew"><value>Novo limpador personalizado</value></data>
   <data name="DlgNewCleanerTitleEdit"><value>Editar — {0}</value></data>
   <data name="DlgNewCleanerGenerating"><value>…</value></data>
-
-  <!-- ============================================================
-       AI EXPLAINER
-  ============================================================ -->
   <data name="AI_ApiError"><value>Erro da API Groq: {0}</value></data>
   <data name="AI_NoResponse"><value>Nenhuma resposta recebida.</value></data>
   <data name="AI_NetworkError"><value>Não foi possível acessar a API Groq: {0}</value></data>
   <data name="AI_NoKeyShort"><value>Nenhuma chave API configurada — vá para Configurações → Explicações da IA.</value></data>
-
-  <!-- ============================================================
-       TERMINAL / CLI
-  ============================================================ -->
   <data name="TerminalPlaceholder.PlaceholderText"><value>limpar Firefox  ·  analisar Chrome  ·  ajuda</value></data>
   <data name="CLI_Welcome"><value>Terminal FluentCleaner online.</value></data>
   <data name="CLI_Databases"><value>Bancos de dados: {0} ativo — {1} entradas detectadas</value></data>
-  <data name="CLI_HelpHint"><value>Digite 'help' para comandos.</value></data>
+  <data name="CLI_HelpHint"><value>Digite &apos;help&apos; para comandos.</value></data>
   <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Comando desconhecido '{0}'. Digite 'help'.</value></data>
+  <data name="CLI_UnknownCommand"><value>  Comando desconhecido &apos;{0}&apos;. Digite &apos;help&apos;.</value></data>
   <data name="CLI_NoDrives"><value>  Nenhuma unidade encontrada.</value></data>
   <data name="CLI_ThemeUsage"><value>  Uso: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema definido para '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Nenhuma entrada correspondente '{0}'.</value></data>
+  <data name="CLI_ThemeSet"><value>  Tema definido para &apos;{0}&apos;.</value></data>
+  <data name="CLI_NoMatch"><value>  Nenhuma entrada correspondente &apos;{0}&apos;.</value></data>
   <data name="CLI_CleanEntry"><value>  {0}: {1} itens · {2}</value></data>
   <data name="CLI_CleanDone"><value>  Concluído — {0} itens removidos · {1} de espaço liberado.</value></data>
   <data name="CLI_NothingToClean"><value>  Nada para limpar.</value></data>
@@ -285,8 +450,6 @@
   <data name="CLI_NothingFound"><value>  Nada encontrado.</value></data>
   <data name="CLI_ListEntries"><value>  — {0} entradas.</value></data>
   <data name="CLI_ListCategories"><value>  — {0} categorias.</value></data>
-
-  <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Geral</value></data>
   <data name="SettingsNavCookies.Content"><value>Cookies</value></data>
   <data name="SettingsNavExclusions.Content"><value>Exclusões</value></data>
@@ -312,10 +475,30 @@
   <data name="Cookies_MiExport"><value>Exportar...</value></data>
   <data name="Cookies_TextFiles"><value>Arquivos de texto</value></data>
   <data name="Cleaning_CleanedCookies"><value>{0} cookies limpos: {1}</value></data>
-
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Configurações e mais</value></data>
-  <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
+  <data name="BtnAppMenu.AutomationProperties.Name"><value>Menu do aplicativo</value></data>
   <data name="AppMenuSettings.Text"><value>Configurações</value></data>
   <data name="AppMenuDonate.Text"><value>Apoie o projeto</value></data>
   <data name="AppMenuUpdates.Text"><value>Verificar atualizações</value></data>
+  <data name="ShareSelection.Text"><value>Compartilhar seleção</value></data>
+  <data name="SC_Title"><value>FluentSeed</value></data>
+  <data name="SC_Intro"><value>Um FluentSeed é sua seleção como uma linha de texto. Quem cola aqui obtém as mesmas entradas selecionadas. Sem arquivos, sem caminhos, nada sobre o seu PC.</value></data>
+  <data name="SC_OwnHeader"><value>Sua seleção</value></data>
+  <data name="SC_OwnSummary"><value>{0} selecionados</value></data>
+  <data name="SC_OwnEmpty"><value>Nada está selecionado no limpador ainda.</value></data>
+  <data name="SC_Copy"><value>Copiar</value></data>
+  <data name="SC_Copied"><value>Copiado</value></data>
+  <data name="SC_CopyLink"><value>Copiar como link</value></data>
+  <data name="SC_PasteHeader"><value>Usar um FluentSeed</value></data>
+  <data name="SC_PastePlaceholder"><value>Cole um FluentSeed começando com FC1-</value></data>
+  <data name="SC_Invalid"><value>Este não é um FluentSeed.</value></data>
+  <data name="SC_Match"><value>{0} de {1} entradas encontradas neste PC</value></data>
+  <data name="SC_None"><value>Nenhuma dessas entradas aplica-se a este PC.</value></data>
+  <data name="SC_NotInstalled"><value>{0} são para aplicativos que você não possui.</value></data>
+  <data name="SC_Unknown"><value>{0} são desconhecidos para o seu Winapp2. Uma versão mais recente pode tê-los.</value></data>
+  <data name="SC_ApplyNote"><value>O aplicativo substitui sua seleção e executa uma análise. Nada é excluído até você clicar em Executar limpador.</value></data>
+  <data name="SC_Busy"><value>Aguarde a conclusão da verificação em execução e abra novamente.</value></data>
+  <data name="SC_Apply"><value>Aplicar e analisar</value></data>
+  <data name="SC_Restore"><value>Seleção anterior</value></data>
+  <data name="SC_Close"><value>Fechar</value></data>
 </root>
