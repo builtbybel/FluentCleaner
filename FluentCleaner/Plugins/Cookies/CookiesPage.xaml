@@ -1,5 +1,5 @@
 <Page
-    x:Class="FluentCleaner.Views.Settings.CookiesSettingsView"
+    x:Class="FluentCleaner.Plugins.Cookies.CookiesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     NavigationCacheMode="Enabled"
@@ -13,8 +13,14 @@
         </Style>
     </Page.Resources>
 
-    <!-- own page, no outer ScrollViewer, so both lists fill the height and scroll on their own -->
-    <Grid RowSpacing="16" Margin="32,0,32,24">
+    <!-- same see-through card as the other tabs -->
+    <Grid Margin="8,6,8,8">
+    <Border Background="{ThemeResource ShellContentBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1" CornerRadius="8" />
+
+    <!-- no outer ScrollViewer, so both lists fill the height and scroll on their own -->
+    <Grid RowSpacing="16" Margin="24,20,24,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -122,5 +128,6 @@
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </Grid>
+    </Grid>
     </Grid>
 </Page>

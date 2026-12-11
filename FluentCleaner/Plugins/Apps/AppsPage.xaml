@@ -35,8 +35,7 @@
                      VerticalAlignment="Top"
                      IsIndeterminate="{x:Bind ViewModel.Indeterminate, Mode=OneWay}"
                      Value="{x:Bind ViewModel.Progress, Mode=OneWay}"
-                     Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
-                         Converter={StaticResource BoolToVisibilityConverter}}" />
+                     Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
 
         <InfoBar Grid.Row="1"
                  Margin="10,6,22,0"
@@ -84,8 +83,7 @@
 
 
         <StackPanel Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
-                    Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
-                        Converter={StaticResource BoolToVisibilityConverter}}">
+                    Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
             <FontIcon Glyph="&#xECAA;" FontSize="32"
                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
             <TextBlock x:Uid="AppsHint"

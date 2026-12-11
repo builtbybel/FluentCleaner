@@ -3,14 +3,17 @@ using Microsoft.UI.Xaml.Data;
 
 namespace FluentCleaner.Converters;
 
-/// <summary>Converts a bool to Visible or Collapsed.</summary>
-public partial class BoolToVisibilityConverter : IValueConverter
+// bool -> Visibility needs no converter, x:Bind does that on its own.
+// a string can't, so this one stays
+
+/// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
+public partial class BoolToChevronConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language) =>
-        value is true ? Visibility.Visible : Visibility.Collapsed;
+        ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
-        (Visibility)value == Visibility.Visible;
+        throw new NotImplementedException();
 }
 
 /// <summary>Shows UI only when a string has content.</summary>

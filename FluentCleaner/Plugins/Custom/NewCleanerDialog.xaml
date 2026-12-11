@@ -1,5 +1,5 @@
 <ContentDialog
-    x:Class="FluentCleaner.Views.NewCleanerDialog"
+    x:Class="FluentCleaner.Plugins.Custom.NewCleanerDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     DefaultButton="Primary"

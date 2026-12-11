@@ -2,7 +2,7 @@ using FluentCleaner.Models;
 using FluentCleaner.Services;
 using System.Collections.ObjectModel;
 
-namespace FluentCleaner.ViewModels;
+namespace FluentCleaner.Plugins.Terminal;
 
 //Self-contained CLI module for winapp2 clean/analyze/scan/list/categories commands.
 // CliViewModel owns one instance and forwards all cleaner-related commands here

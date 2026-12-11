@@ -1,7 +1,6 @@
-using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 
-namespace FluentCleaner.Views;
+namespace FluentCleaner.Plugins.Terminal;
 
 public sealed partial class TerminalPage : Page
 {

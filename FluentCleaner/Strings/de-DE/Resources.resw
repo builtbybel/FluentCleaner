@@ -251,6 +251,16 @@
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acryl</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Plugins</value></data>
+  <data name="LblRestoreTabs.Text"><value>Tabs beim Start wiederherstellen</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Öffnet die Tabs vom letzten Mal in derselben Reihenfolge statt nur den Cleaner.</value></data>
+  <data name="SectionPlugins.Text"><value>Plugins</value></data>
+  <data name="PluginDescTweaks"><value>Windows-Einstellungen umschalten und wieder zurück</value></data>
+  <data name="PluginDescApps"><value>Wirf raus, was Windows mitgebracht hat</value></data>
+  <data name="PluginDescCookies"><value>Bleib eingeloggt, wo es zählt, der Rest fliegt</value></data>
+  <data name="PluginDescTerminal"><value>Der Cleaner, getippt statt geklickt</value></data>
+  <data name="PluginDescCustom"><value>Eigene Regeln für alles, was Winapp2 nicht kennt</value></data>
+  <data name="LblPluginsDesc.Text"><value>Bestimme, was das +-Menü anbietet. Ein ausgeschaltetes Plugin wird gar nicht erst geladen. Schon offene Tabs bleiben, bis du sie schließt.</value></data>
   <data name="LblLanguage.Text"><value>Sprache</value></data>
   <data name="LblLanguageDesc.Text"><value>Anzeigesprache überschreiben. Neustart erforderlich.</value></data>
   <data name="St_LangAuto"><value>Systemstandard</value></data>

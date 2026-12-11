@@ -56,6 +56,7 @@ public partial class SettingsPageViewModel : ObservableObject
     [ObservableProperty] public partial bool   IsBusy { get; set; }             // single ring for all downloads
     [ObservableProperty] public partial int    ThemeIndex    { get; set; }
     [ObservableProperty] public partial int    BackdropIndex { get; set; }
+    [ObservableProperty] public partial bool   RestoreTabs   { get; set; }
     [ObservableProperty] public partial bool   RestartRequired { get; set; }
 
     // Language dropdown — populated at runtime from the deployed Strings\{lang}\ folders.
@@ -86,6 +87,14 @@ public partial class SettingsPageViewModel : ObservableObject
         AppSettings.Instance.Backdrop = backdrop;
         AppSettings.Instance.Save();
         (Microsoft.UI.Xaml.Application.Current as App)?.ApplyBackdrop(backdrop);
+    }
+
+    // takes effect on the next start, TabSession saves the tabs on close
+    partial void OnRestoreTabsChanged(bool value)
+    {
+        if (_refreshing) return;
+        AppSettings.Instance.RestoreTabs = value;
+        AppSettings.Instance.Save();
     }
 
     // --- Language -------------------------------------------------------------
@@ -261,6 +270,7 @@ public partial class SettingsPageViewModel : ObservableObject
         IsPortable          = AppSettings.IsPortable;
         ThemeIndex          = s.Theme    switch { "Light" => 1, "Dark"  => 2,    _ => 0 };
         BackdropIndex       = s.Backdrop?.ToLowerInvariant() switch { "micaalt" => 1, "acrylic" => 2, _ => 0 };
+        RestoreTabs         = s.RestoreTabs;
         BuildLanguageList();
 
         _refreshing = false;

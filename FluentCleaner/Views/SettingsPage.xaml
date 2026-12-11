@@ -51,12 +51,12 @@
                       Padding="0"
                       SelectionChanged="SettingsNav_SelectionChanged">
                 <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
-                <ListViewItem x:Uid="SettingsNavCookies" Tag="Cookies" />
                 <ListViewItem x:Uid="SettingsNavExclusions" Tag="Exclusions" />
                 <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />
                 <ListViewItem x:Uid="SettingsNavHistory" Tag="History" />
                 <ListViewItem x:Uid="SettingsNavAI" Tag="AI" />
                 <ListViewItem x:Uid="SettingsNavScheduler" Tag="Scheduler" />
+                <ListViewItem x:Uid="SettingsNavPlugins" Tag="Plugins" />
                 <ListViewItem x:Uid="SettingsNavAbout" Tag="About" />
             </ListView>
 

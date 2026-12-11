@@ -33,8 +33,7 @@
                         <TextBlock x:Uid="LblPortableActive"
                                    FontSize="11"
                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                   Visibility="{x:Bind ViewModel.IsPortable, Mode=OneWay,
-                                       Converter={StaticResource BoolToVisibilityConverter}}" />
+                                   Visibility="{x:Bind ViewModel.IsPortable, Mode=OneWay}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

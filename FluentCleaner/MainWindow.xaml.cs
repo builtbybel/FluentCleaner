@@ -1,55 +1,34 @@
 using FluentCleaner.Services;
-using FluentCleaner.Plugins.Apps;
-using FluentCleaner.Plugins.Tweaks;
 using FluentCleaner.Views;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
+using PageKind = FluentCleaner.Services.PluginCatalog.PageKind;
 
 namespace FluentCleaner;
 
 public sealed partial class MainWindow : Window
 {
-    // One place for glyph and label, shared by the tab and the "+" menu.
-    private sealed record PageKind(Type PageType, string Glyph, string LabelKey, string Fallback, string? Image = null);
-
-    private const string AppIcon = "ms-appx:///Assets/AppIcon.ico";
-
-    private static readonly PageKind[] NewTabKinds =
-    [
-        new(typeof(CleanerPage),  "", "NavCleaner/Content",  "Cleaner", AppIcon),
-        new(typeof(TweaksPage),   "", "NavTweaks/Content",   "Tweaks"),
-        new(typeof(AppsPage),     "", "NavApps/Content",     "Apps"),
-        new(typeof(TerminalPage), "", "NavTerminal/Content", "Terminal"),
-        new(typeof(CustomPage),   "", "NavCustom/Content",   "Custom"),
-    ];
-
-    private static readonly PageKind SettingsKind =
-        new(typeof(SettingsPage), "", "SettingsTitle/Text", "Settings");
-
     public MainWindow()
     {
         InitializeComponent();
-        ExtendsContentIntoTitleBar = true;
+        ExtendsContentIntoTitleBar = true;                                        //tabs sit in the title bar
+        SetTitleBar(TitleDragRegion);                                             //the empty strip drags the window
 
-        SetTitleBar(TitleDragRegion);
+        InsiderLabel.Text = AppInfo.InsiderSubtitle;                              //"Insider" next to the caption buttons
+        AppMenuSearch.Text = ResourceService.Get("SearchBox/PlaceholderText");    //search entry in the app menu
 
-        InsiderLabel.Text = AppInfo.InsiderSubtitle;
-        AppMenuSearch.Text = ResourceService.Get("SearchBox/PlaceholderText");        // Queued so the window shows without waiting ~50 ms for the page.
-        DispatcherQueue.TryEnqueue(() => AddTab(NewTabKinds[0]));
-
-        //No ~800 ms slide-in for new tabs;they appear with their page, like Terminal
-        Tabs.Loaded += (_, _) =>
+        DispatcherQueue.TryEnqueue(() =>                                          //queued: window shows ~50 ms sooner
         {
-            if (FindDescendant<ListView>(Tabs) is { } strip)
-                strip.ItemContainerTransitions = [];
-        };
+            int i = 0;                                                            //cleaner + last time's tabs:
+            foreach (var kind in TabSession.ToRestore()) AddTab(kind, lazy: i++ > 0);  //cleaner now, the rest on first click
+        });
+        Closed += (_, _) => TabSession.Save(Tabs.TabItems.OfType<TabViewItem>()  //remember open tabs for next start
+                                .Select(t => PageTypeOf(t.Tag as Frame)).OfType<Type>());
 
-        SizeChanged += (_, _) => UpdateCaptionInset();
+        SizeChanged += (_, _) => UpdateCaptionInset();                            //keep room for min/max/close
         UpdateCaptionInset();
     }
 
@@ -61,56 +40,47 @@ public sealed partial class MainWindow : Window
 
     //opens a page as new tab and returns it (Rule Lab uses it)
     public T OpenTab<T>(string header) where T : Page =>
-        (T)AddTab(new PageKind(typeof(T), "", "", header)).Content;   //test beaker, like "Test in Rule Lab"
+        (T)AddTab(new PageKind(typeof(T), "", "", header)).Content;   //beaker icon, the header is the rule name
 
-    private Frame AddTab(PageKind kind)
+    // lazy: only name and icon now, the page itself gets built the first time the tab shows (ShowPage)
+    private Frame AddTab(PageKind kind, bool lazy = false)
     {
-        var frame = new Frame();
+        var frame = new Frame { Tag = kind };
+        if (!lazy) ShowPage(frame);
 
-        //No page transition: it read as lag
-        frame.Navigate(kind.PageType, null, new SuppressNavigationTransitionInfo());
-
-        //MinWidth = Explorer tab width, MaxWidth + trimming for long Rule Lab names
-        var label = Label(kind);
+        //MinWidth = Explorer tab width, MaxWidth+ trimming for long Rule Lab names
+        var label = PluginCatalog.Label(kind);
         var tab = new TabViewItem
         {
             Header = new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis },
             IconSource = Icon(kind),
             Tag = frame,
-            IsClosable = kind.PageType != typeof(CleanerPage),   // nobody closes the cleaner, the X was just noise
+            // the first cleaner stays, its X was just noise. a second one from "+" can go again
+            IsClosable = kind.PageType != typeof(CleanerPage) || Tabs.TabItems.Count > 0,
             MinWidth = 180,
             MaxWidth = 240
         };
         ToolTipService.SetToolTip(tab, label);
         Tabs.TabItems.Add(tab);
 
-        Tabs.SelectedIndex = Tabs.TabItems.Count - 1;
+        if (!lazy) Tabs.SelectedIndex = Tabs.TabItems.Count - 1;   // selecting would build the page right away
         return frame;
     }
 
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
+    // builds the page if the tab hasn't been shown yet. no page transition: it read as lag
+    private static void ShowPage(Frame? frame)
     {
-        int count = VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < count; i++)
-        {
-            var child = VisualTreeHelper.GetChild(root, i);
-            if (child is T match) return match;
-            if (FindDescendant<T>(child) is { } nested) return nested;
-        }
-        return null;
+        if (frame is { Content: null, Tag: PageKind kind })
+            frame.Navigate(kind.PageType, null, new SuppressNavigationTransitionInfo());
     }
+
+    // also knows tabs whose page isn't built yet
+    private static Type? PageTypeOf(Frame? frame) => frame?.SourcePageType ?? (frame?.Tag as PageKind)?.PageType;
 
     // Coloured image where set, like Explorer's tabs; otherwise the mono glyph
     private static IconSource Icon(PageKind kind) => kind.Image is { } uri
         ? new ImageIconSource { ImageSource = new BitmapImage(new Uri(uri)) }
         : new FontIconSource { Glyph = kind.Glyph };
-
-    private static string Label(PageKind kind)
-    {
-        if (kind.LabelKey.Length == 0) return kind.Fallback;   //OpenTab passes its header as is
-        var text = ResourceService.Get(kind.LabelKey);
-        return text == kind.LabelKey ? kind.Fallback : text;
-    }
 
     private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -120,6 +90,7 @@ public sealed partial class MainWindow : Window
             && old.Content is ISearchablePage searchable)
             searchable.OnSearch("");
 
+        ShowPage(ActiveFrame);   //a restored tab builds its page now
         PageHost.Child = ActiveFrame;
 
         SyncSearchState();
@@ -136,11 +107,11 @@ public sealed partial class MainWindow : Window
     {
         NewTabFlyout.Items.Clear();
 
-        foreach (var kind in NewTabKinds)
+        foreach (var kind in PluginCatalog.Visible)   //switched-off plugins stay out (Settings > Plugins)
         {
             var item = new MenuFlyoutItem
             {
-                Text = Label(kind),
+                Text = PluginCatalog.Label(kind),
                 Icon = Icon(kind).CreateIconElement()
             };
             item.Click += (_, _) => AddTab(kind);
@@ -148,15 +119,17 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    // Settings opens only once; a second click selects the open tab
+    // Settings opens only once;a second click selects the open tab
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         var open = Tabs.TabItems.OfType<TabViewItem>().FirstOrDefault(
-            t => t.Tag is Frame f && f.SourcePageType == typeof(SettingsPage));
+            t => PageTypeOf(t.Tag as Frame) == typeof(SettingsPage));
 
         if (open is not null) Tabs.SelectedItem = open;
-        else AddTab(SettingsKind);
+        else AddTab(PluginCatalog.Settings);
     }
+
+    // --- App menu (∨) -----------------------------------------------------------
 
     private async void Donate_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.Donate);
@@ -166,8 +139,6 @@ public sealed partial class MainWindow : Window
 
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.CreateUpdateUrl("modern", AppInfo.VersionString));
-
-    // --- App menu (∨) -----------------------------------------------------------
 
     private int _pageActionCount;   //items currently inserted above the separator
 

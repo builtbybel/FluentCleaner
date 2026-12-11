@@ -4,17 +4,18 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.Windows.Storage.Pickers;
 
-namespace FluentCleaner.Views.Settings;
+namespace FluentCleaner.Plugins.Cookies;
 
-// Modern front end for the Cookie Manager, Settings > Cookies. Browser SQL stays inside CookieService.
-public sealed partial class CookiesSettingsView : Page
+// Cookie Manager tab (+ menu). only the editor: the keep list itself is honoured by CookieService
+// in the core, so cleaning keeps protecting those sites even with this plugin switched off
+public sealed partial class CookiesPage : Page
 {
     private readonly HashSet<string> _detected = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _kept = new(StringComparer.OrdinalIgnoreCase);
     private bool _loading;
     private bool _loadedOnce;
 
-    public CookiesSettingsView()
+    public CookiesPage()
     {
         InitializeComponent();
         ApplyLocalization();

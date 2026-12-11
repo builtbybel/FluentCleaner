@@ -2,12 +2,12 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:FluentCleaner.ViewModels"
-    xmlns:local="using:FluentCleaner.Views"
+    xmlns:conv="using:FluentCleaner.Converters"
     NavigationCacheMode="Required"
     Background="Transparent">
 
     <Page.Resources>
-        <local:BoolToChevronConverter x:Key="Chevron" />
+        <conv:BoolToChevronConverter x:Key="Chevron" />
     </Page.Resources>
 
     <Grid>
@@ -63,8 +63,7 @@
             <!-- TREE PANE -->
             <Grid Grid.Column="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
-                            Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
-                                Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
                     <FontIcon Glyph="&#xE8A5;" FontSize="32"
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                     <TextBlock x:Uid="CleanerHint"
@@ -76,8 +75,7 @@
                 <!-- Right padding keeps the [...] buttons clear of the scrollbar. -->
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               Padding="10,8,14,4"
-                              Visibility="{x:Bind ViewModel.IsNotEmpty, Mode=OneWay,
-                                  Converter={StaticResource BoolToVisibilityConverter}}">
+                              Visibility="{x:Bind ViewModel.IsNotEmpty, Mode=OneWay}">
                     <ItemsControl ItemsSource="{x:Bind ViewModel.Categories, Mode=OneWay}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:CleanerCategoryViewModel">
@@ -142,8 +140,7 @@
                                     </Button>
 
                                     <ItemsControl ItemsSource="{x:Bind Entries, Mode=OneWay}"
-                                                  Visibility="{x:Bind IsExpanded, Mode=OneWay,
-                                                      Converter={StaticResource BoolToVisibilityConverter}}">
+                                                  Visibility="{x:Bind IsExpanded, Mode=OneWay}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="vm:CleanerEntryViewModel">
                                                 <Grid Height="28"
@@ -174,8 +171,7 @@
                                                                RadiusX="1.5" RadiusY="1.5"
                                                                Fill="{ThemeResource AccentFillColorDefaultBrush}"
                                                                VerticalAlignment="Center"
-                                                               Visibility="{x:Bind IsSelected, Mode=OneWay,
-                                                                   Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                               Visibility="{x:Bind IsSelected, Mode=OneWay}" />
 
                                                     <CheckBox Grid.Column="1"
                                                               IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
@@ -200,8 +196,7 @@
                                                                     VerticalAlignment="Center"
                                                                     ToolTipService.ToolTip="{x:Bind Warning}"
                                                                     AutomationProperties.Name="{x:Bind Warning}"
-                                                                    Visibility="{x:Bind HasWarning,
-                                                                        Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    Visibility="{x:Bind HasWarning}">
                                                                 <FontIcon Glyph="&#xE7BA;" FontSize="11" Foreground="#E8903C" />
                                                                 <Button.Flyout>
                                                                     <Flyout>
@@ -254,8 +249,7 @@
                 <StackPanel Grid.Row="0"
                             Padding="10,10,22,10"
                             Spacing="8"
-                            Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay,
-                                Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay}">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -267,8 +261,7 @@
                         <FontIcon Glyph="&#xE930;" FontSize="20"
                                   Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                   VerticalAlignment="Center"
-                                  Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay,
-                                      Converter={StaticResource BoolToVisibilityConverter}}" />
+                                  Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay}" />
                         <!-- always 2 lines high, else the header jumps with every path -->
                         <TextBlock Grid.Column="1"
                                    Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
@@ -290,8 +283,7 @@
                                          Padding="0" MinWidth="0" MinHeight="0"
                                          VerticalAlignment="Center"
                                          Click="RestartElevated_Click"
-                                         Visibility="{x:Bind ViewModel.OfferElevation, Mode=OneWay,
-                                             Converter={StaticResource BoolToVisibilityConverter}}">
+                                         Visibility="{x:Bind ViewModel.OfferElevation, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xEA18;" FontSize="14" />
                                 <TextBlock x:Uid="BtnRestartElevated" />
@@ -312,8 +304,7 @@
                         <ProgressBar Maximum="100" Value="100"
                                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                      VerticalAlignment="Center"
-                                     Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay,
-                                         Converter={StaticResource BoolToVisibilityConverter}}" />
+                                     Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay}" />
                         <TextBlock Grid.Column="1"
                                    Text="{x:Bind ViewModel.ProgressLabel, Mode=OneWay}"
                                    FontFamily="Cascadia Mono,Consolas"
@@ -328,8 +319,7 @@
                 <Grid Grid.Row="1"
                       Height="28"
                       Padding="10,0,22,0"
-                      Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay,
-                          Converter={StaticResource BoolToVisibilityConverter}}">
+                      Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="110" />
@@ -426,8 +416,7 @@
                       Background="{ThemeResource ShellDetailBrush}"
                       Margin="0,1,1,1"
                       CornerRadius="0,7,7,0"
-                      Visibility="{x:Bind ViewModel.IsShowingDetail, Mode=OneWay,
-                          Converter={StaticResource BoolToVisibilityConverter}}">
+                      Visibility="{x:Bind ViewModel.IsShowingDetail, Mode=OneWay}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
@@ -477,8 +466,7 @@
                         <!-- Winapp2 warning under the whole header, read it before Delete;same orange as the tree -->
                         <Grid Grid.Row="1" Grid.ColumnSpan="4"
                               ColumnSpacing="8" Margin="0,10,6,0"
-                              Visibility="{x:Bind ViewModel.HasSelectedWarning, Mode=OneWay,
-                                  Converter={StaticResource BoolToVisibilityConverter}}">
+                              Visibility="{x:Bind ViewModel.HasSelectedWarning, Mode=OneWay}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -516,14 +504,12 @@
                                            FontSize="11"
                                            FontWeight="SemiBold"
                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                           Visibility="{x:Bind IsHeader,
-                                               Converter={StaticResource BoolToVisibilityConverter}}" />
+                                           Visibility="{x:Bind IsHeader}" />
 
                                 <!-- file name on top, folder small below;long folders get cut, the name stays -->
                                 <StackPanel Background="Transparent"
                                             ToolTipService.ToolTip="{x:Bind Text}"
-                                            Visibility="{x:Bind IsNotHeader,
-                                                Converter={StaticResource BoolToVisibilityConverter}}">
+                                            Visibility="{x:Bind IsNotHeader}">
                                     <TextBlock Text="{x:Bind Name}"
                                                FontSize="12"
                                                TextTrimming="CharacterEllipsis" />
@@ -538,13 +524,13 @@
                                             <!-- files get file/folder, registry lines get the key -->
                                             <MenuFlyoutItem x:Uid="MenuExcludeFile"
                                                             Click="ExcludeFile_Click" Tag="{x:Bind Text}"
-                                                            Visibility="{x:Bind IsFile, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            Visibility="{x:Bind IsFile}" />
                                             <MenuFlyoutItem x:Uid="MenuExcludeFolder"
                                                             Click="ExcludeFolder_Click" Tag="{x:Bind Text}"
-                                                            Visibility="{x:Bind IsFile, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            Visibility="{x:Bind IsFile}" />
                                             <MenuFlyoutItem x:Uid="MenuExcludeRegKey"
                                                             Click="ExcludeRegKey_Click" Tag="{x:Bind Text}"
-                                                            Visibility="{x:Bind IsRegistry, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            Visibility="{x:Bind IsRegistry}" />
                                         </MenuFlyout>
                                     </StackPanel.ContextFlyout>
                                 </StackPanel>
@@ -595,14 +581,12 @@
                     <Button x:Uid="BtnAnalyze"
                             Command="{x:Bind ViewModel.AnalyzeCommand}"
                             Style="{StaticResource AccentButtonStyle}"
-                            Visibility="{x:Bind ViewModel.IsNotBusy, Mode=OneWay,
-                                Converter={StaticResource BoolToVisibilityConverter}}"
+                            Visibility="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
                             MinWidth="96" Height="30" Padding="12,0" />
 
                     <Button x:Uid="BtnCancel"
                             Command="{x:Bind ViewModel.CancelCommand}"
-                            Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
-                                Converter={StaticResource BoolToVisibilityConverter}}"
+                            Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
                             MinWidth="96" Height="30" Padding="12,0" />
                 </Grid>
 

@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace FluentCleaner.Services;
 
-//Browser discovery and selective cleanup for the Cookie Manager under Settings > Cookies
+//Browser discovery and selective cleanup for the Cookie Manager (Cookies plugin tab)
 //kept separate on purpose; the normal Winapp2 cleaner only calls the small hand-off method
 internal static class CookieService
 {

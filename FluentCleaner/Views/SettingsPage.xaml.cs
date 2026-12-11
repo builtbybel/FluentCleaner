@@ -15,12 +15,12 @@ public sealed partial class SettingsPage : Page
     private static readonly Dictionary<string, Type> Sections = new()
     {
         ["General"]    = typeof(GeneralSettingsPage),
-        ["Cookies"]    = typeof(CookiesSettingsView),
         ["Exclusions"] = typeof(ExclusionsSettingsPage),
         ["Tasks"]      = typeof(TasksSettingsPage),
         ["History"]    = typeof(HistorySettingsPage),
         ["AI"]         = typeof(AiSettingsPage),
         ["Scheduler"]  = typeof(SchedulerSettingsPage),
+        ["Plugins"]    = typeof(PluginsSettingsPage),
         ["About"]      = typeof(AboutSettingsPage),
     };
 

@@ -37,7 +37,6 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
-            <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
 
             <!-- lists just show up, no rows sliding in one by one. that's most of the "heavy" feel -->

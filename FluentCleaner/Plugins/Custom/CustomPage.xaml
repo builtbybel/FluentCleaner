@@ -1,8 +1,8 @@
 <Page
-    x:Class="FluentCleaner.Views.CustomPage"
+    x:Class="FluentCleaner.Plugins.Custom.CustomPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:FluentCleaner.Views"
+    xmlns:local="using:FluentCleaner.Plugins.Custom"
     Background="Transparent">
 
     <Grid>

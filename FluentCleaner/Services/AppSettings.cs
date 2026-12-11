@@ -89,6 +89,13 @@ public class AppSettings
     public string ModernSchedulerTime { get; set; } = "03:00";
     public bool ModernSchedulerShutdownAfter { get; set; }
 
+    // Settings > General: reopen last time's tabs instead of just the cleaner. OpenTabs = their keys, in order
+    public bool RestoreTabs { get; set; }
+    public List<string> OpenTabs { get; set; } = [];
+
+    // Plugins switched off in Settings > Plugins ("Tweaks", "Apps", ...), left out of the "+" menu
+    public HashSet<string> HiddenPlugins { get; set; } = [];
+
     // UI language override; "" = follow Windows, "en-US" / "de-DE" = forced
     public string Language { get; set; } = "";
 

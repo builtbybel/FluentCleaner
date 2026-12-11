@@ -5,7 +5,6 @@ using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Navigation;
 
 namespace FluentCleaner.Views;
@@ -375,14 +374,4 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
-}
-
-/// <summary>Tree chevron: collapsed points right, expanded points down.</summary>
-public partial class BoolToChevronConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, string language) =>
-        ((char)(value is true ? 0xE70D : 0xE76C)).ToString();
-
-    public object ConvertBack(object value, Type targetType, object parameter, string language) =>
-        throw new NotImplementedException();
 }

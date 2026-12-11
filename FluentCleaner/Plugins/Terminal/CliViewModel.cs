@@ -4,7 +4,7 @@ using FluentCleaner.Services;
 using Microsoft.UI.Xaml;
 using System.Collections.ObjectModel;
 
-namespace FluentCleaner.ViewModels;
+namespace FluentCleaner.Plugins.Terminal;
 
 //Terminal backend; pure command dispatcher
 // The domain logic lives in CliCleanerModule.

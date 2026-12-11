@@ -15,8 +15,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>26.12.11</AssemblyVersion>
-    <FileVersion>26.12.11</FileVersion>
+    <AssemblyVersion>26.12.12</AssemblyVersion>
+    <FileVersion>26.12.12</FileVersion>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 

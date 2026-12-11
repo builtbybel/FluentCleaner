@@ -264,6 +264,16 @@
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Plugins</value></data>
+  <data name="LblRestoreTabs.Text"><value>Restore tabs on start</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Opens last time's tabs in the same order instead of just the cleaner.</value></data>
+  <data name="SectionPlugins.Text"><value>Plugins</value></data>
+  <data name="PluginDescTweaks"><value>Windows settings you can flip and flip back</value></data>
+  <data name="PluginDescApps"><value>Kick out the apps that came with Windows</value></data>
+  <data name="PluginDescCookies"><value>Stay signed in where it matters, clean the rest</value></data>
+  <data name="PluginDescTerminal"><value>The cleaner, typed instead of clicked</value></data>
+  <data name="PluginDescCustom"><value>Your own rules for the stuff Winapp2 doesn't know</value></data>
+  <data name="LblPluginsDesc.Text"><value>Choose what the + menu offers. A plugin you switch off isn't loaded at all. Tabs that are already open stay until you close them.</value></data>
   <data name="LblLanguage.Text"><value>Language</value></data>
   <data name="LblLanguageDesc.Text"><value>Override the display language. Restart required to apply.</value></data>
   <data name="St_LangAuto"><value>System default</value></data>

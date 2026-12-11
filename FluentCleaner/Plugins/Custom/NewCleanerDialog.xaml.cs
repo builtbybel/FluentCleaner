@@ -2,7 +2,7 @@ using FluentCleaner.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace FluentCleaner.Views;
+namespace FluentCleaner.Plugins.Custom;
 
 public sealed partial class NewCleanerDialog : ContentDialog
 {

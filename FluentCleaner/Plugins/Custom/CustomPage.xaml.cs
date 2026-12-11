@@ -1,10 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using FluentCleaner.Services;
+using FluentCleaner.Views;   // ISearchablePage, IPageActions, RuleLabPage
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
 
-namespace FluentCleaner.Views;
+namespace FluentCleaner.Plugins.Custom;
 
 // Lists the user's own Winapp2 entries. CustomEntryService does all the file work;
 // the enabled ones show up in the cleaner on its next visit.

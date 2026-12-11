@@ -36,8 +36,7 @@
                      Maximum="100"
                      VerticalAlignment="Top"
                      Value="{x:Bind ViewModel.Progress, Mode=OneWay}"
-                     Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
-                         Converter={StaticResource BoolToVisibilityConverter}}" />
+                     Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
 
         <!-- result of the last run: admin missing, restart needed, failed rules -->
         <InfoBar Grid.Row="1"
@@ -49,8 +48,7 @@
             <InfoBar.ActionButton>
                 <Button x:Uid="BtnRestartExplorer"
                         Command="{x:Bind ViewModel.RestartExplorerCommand}"
-                        Visibility="{x:Bind ViewModel.NeedsExplorerRestart, Mode=OneWay,
-                            Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Visibility="{x:Bind ViewModel.NeedsExplorerRestart, Mode=OneWay}" />
             </InfoBar.ActionButton>
         </InfoBar>
 
@@ -92,8 +90,7 @@
 
         <!-- empty: not scanned yet or nothing matches the filter -->
         <StackPanel Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
-                    Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay,
-                        Converter={StaticResource BoolToVisibilityConverter}}">
+                    Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
             <FontIcon Glyph="&#xE9F5;" FontSize="32"
                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
             <TextBlock x:Uid="TweaksHint"
@@ -151,8 +148,7 @@
                             <FontIcon Glyph="&#xE72E;" FontSize="11"
                                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                       VerticalAlignment="Center"
-                                      Visibility="{x:Bind NeedsAdmin,
-                                          Converter={StaticResource BoolToVisibilityConverter}}" />
+                                      Visibility="{x:Bind NeedsAdmin}" />
                             <TextBlock Text="{x:Bind Title}"
                                        FontSize="12"
                                        VerticalAlignment="Center"
@@ -175,20 +171,17 @@
                             <FontIcon Glyph="&#xE73E;" FontSize="10"
                                       VerticalAlignment="Center"
                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                      Visibility="{x:Bind IsApplied, Mode=OneWay,
-                                          Converter={StaticResource BoolToVisibilityConverter}}" />
+                                      Visibility="{x:Bind IsApplied, Mode=OneWay}" />
                             <TextBlock x:Uid="TweakStateApplied"
                                        FontSize="11"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                       Visibility="{x:Bind IsApplied, Mode=OneWay,
-                                           Converter={StaticResource BoolToVisibilityConverter}}" />
+                                       Visibility="{x:Bind IsApplied, Mode=OneWay}" />
                             <TextBlock x:Uid="TweakStateOpen"
                                        FontSize="11"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                       Visibility="{x:Bind IsOpen, Mode=OneWay,
-                                           Converter={StaticResource BoolToVisibilityConverter}}" />
+                                       Visibility="{x:Bind IsOpen, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>
                 </DataTemplate>
@@ -198,8 +191,7 @@
         <!-- detail strip: description + registry values of the selected rule -->
         <Grid Grid.Row="5"
               Padding="10,8,22,8"
-              Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay,
-                  Converter={StaticResource BoolToVisibilityConverter}}">
+              Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
             <StackPanel Spacing="3">
                 <TextBlock Text="{x:Bind ViewModel.SelectedRow.Description, Mode=OneWay}"
                            FontSize="12"
