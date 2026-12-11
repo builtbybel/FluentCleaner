@@ -15,8 +15,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>26.12.06</AssemblyVersion>
-    <FileVersion>26.12.06</FileVersion>
+    <AssemblyVersion>26.12.11</AssemblyVersion>
+    <FileVersion>26.12.11</FileVersion>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -43,6 +43,8 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(StoreBuild)' == 'true'">
     <Content Include="Assets\Store\*.png" />
+    <!-- default PRI items are off (see above), so the logos need their own line or the Store can't find StoreLogo.png -->
+    <PRIResource Include="Assets\Store\*.png" />
   </ItemGroup>
   <ItemGroup Condition="'$(StoreBuild)' != 'true'">
     <None Remove="Package.appxmanifest" />

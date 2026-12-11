@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="32" viewBox="0 0 236 32" role="img" aria-label="FluentCleaner Insider build">
+  <title>FluentCleaner Insider build</title>
+  <defs>
+    <linearGradient id="ins" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff2e9a"/>
+      <stop offset="0.55" stop-color="#8b5cff"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pill"><rect width="236" height="32" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#pill)">
+    <rect width="236" height="32" fill="#1b1326"/>
+    <rect x="112" width="124" height="32" fill="url(#ins)"/>
+    <rect width="236" height="32" fill="url(#shine)"/>
+  </g>
+  <!-- flask -->
+  <g transform="translate(14 7)" fill="none" stroke="#ff5cb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 1h6M7.5 1v5L2.5 15.5a1.6 1.6 0 0 0 1.4 2.5h10.2a1.6 1.6 0 0 0 1.4-2.5L10.5 6V1"/>
+    <path d="M4.6 12h8.8" stroke="#8b5cff"/>
+  </g>
+  <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle">
+    <text x="68" y="20.5" fill="#f4eefb" font-weight="600">FluentCleaner</text>
+    <text x="174" y="21" fill="#fff" font-weight="800" letter-spacing="2">INSIDER ✦</text>
+  </g>
+</svg>

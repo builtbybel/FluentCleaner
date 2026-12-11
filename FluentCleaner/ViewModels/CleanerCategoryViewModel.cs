@@ -77,7 +77,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
     };
 
     private const string FolderGlyph = "";
-    private const uint FolderRgb = 0x9A96A3;   // neutral grey, the yellow folder looked like "forgot to give this one an icon"
+    private const uint FolderRgb = 0xE6B54A;   // muted Windows folder yellow. grey looked switched off next to the colored ones
 
     // Static, so a result row after Analyze gets the same icon as its category in the tree.
     public static string GlyphFor(string category) =>
