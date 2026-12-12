@@ -114,6 +114,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="LblTranslatorCredit"><value>Maison da Silva · maisondasilva.com.br</value></data>
+  <!-- translation updated by igorruckert -->
   <data name="NavCleaner.Content"><value>Limpeza</value></data>
   <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Personalizado</value></data>
@@ -312,6 +313,18 @@
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica alternativo</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrílico</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Plugins</value></data>
+  <data name="LblRestoreTabs.Text"><value>Restaurar abas ao iniciar</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Abre as abas da última vez na mesma ordem, em vez de apenas o limpador.</value></data>
+  <data name="LblHideWarnings.Text"><value>Ocultar mensagens de aviso</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Limpa sem perguntar sobre navegadores abertos ou entradas que removem logins e dados salvos. Somente se você souber o que está marcado.</value></data>
+  <data name="SectionPlugins.Text"><value>Plugins</value></data>
+  <data name="PluginDescTweaks"><value>Configurações do Windows que você possam ser alteradas e revertidas</value></data>
+  <data name="PluginDescApps"><value>Remoção de aplicativos que acompanham o Windows</value></data>
+  <data name="PluginDescCookies"><value>Fica conectado onde for importante e limpa o resto</value></data>
+  <data name="PluginDescTerminal"><value>O limpador, digitado em vez de clicado</value></data>
+  <data name="PluginDescCustom"><value>Suas próprias regras para coisas que o Winapp2 não conhece</value></data>
+  <data name="LblPluginsDesc.Text"><value>Escolha o que o menu + oferece. Um plugin que você desativou não é carregado. As abas que já estão abertas permanecem até você fechá-las.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
   <data name="LblLanguageDesc.Text"><value>Substitui o idioma de exibição. É necessário reiniciar para aplicar.</value></data>
   <data name="St_LangAuto"><value>Padrão do sistema</value></data>
