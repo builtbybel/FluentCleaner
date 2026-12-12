@@ -2,15 +2,15 @@ using System.Globalization;
 
 namespace FluentCleaner.Services;
 
-//Browser discovery and selective cleanup for the Cookie Manager (Cookies plugin tab)
+//Browser discovery and selective cleanup for the Cookie Manager
 //kept separate on purpose; the normal Winapp2 cleaner only calls the small hand-off method
-internal static class CookieService
+public static class CookieService
 {
     private enum StoreKind { Chromium, Firefox }
 
     private sealed record CookieStore(string Browser, string DatabasePath, StoreKind Kind);
 
-    internal sealed class DomainScanResult
+    public sealed class DomainScanResult
     {
         public IReadOnlyList<string> Domains { get; init; } = [];
         public int StoresFound { get; init; }
@@ -43,7 +43,7 @@ internal static class CookieService
                     if (domain.Length > 0) domains.Add(domain);
                 }
             }
-            catch { unavailable++; }
+            catch { unavailable++; }   // browsers lock their store while running
         }
 
         return new DomainScanResult
@@ -97,7 +97,7 @@ internal static class CookieService
         return unavailable;
     }
 
-    public static CleanAttempt TryCleanProtectedStore(string path, IEnumerable<string> domainsToKeep)
+    internal static CleanAttempt TryCleanProtectedStore(string path, IEnumerable<string> domainsToKeep)
     {
         //CleaningService calls this for every file; ordinary results leave immediately
         var fileName = Path.GetFileName(path);

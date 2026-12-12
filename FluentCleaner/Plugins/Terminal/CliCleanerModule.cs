@@ -10,7 +10,7 @@ public class CliCleanerModule
 {
     private readonly Winapp2Parser    _parser    = new();
     private readonly DetectionService _detection = new();
-    private readonly CleaningService  _cleaner   = new();
+    private readonly CleaningService  _cleaner   = new(new CleanerHost());
 
     private List<CleanerEntry> _entries = [];   // loaded on InitAsync, used for all commands
 

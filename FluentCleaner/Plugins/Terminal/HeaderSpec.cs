@@ -1,10 +1,10 @@
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
-namespace FluentCleaner.Services;
+namespace FluentCleaner.Plugins.Terminal;
 
-//Reads Windows version, CPU name, and RAM amount for display in TerminalPage
-public static class HeaderSpec
+//Reads Windows version, CPU name, and RAM amount for the terminal's greeting line
+internal static class HeaderSpec
 {
     public static string WindowsVersion { get; } = ReadWindowsVersion();
     public static string CpuName        { get; } = ReadCpuName();

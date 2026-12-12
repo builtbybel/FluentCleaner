@@ -10,7 +10,7 @@ namespace FluentCleaner.ViewModels;
 public partial class CleanerPageViewModel : ObservableObject
 {
     // --- Services & fields --------------------------------------------------
-    private readonly CleaningService   _cleaner       = new();
+    private readonly CleaningService   _cleaner       = new(new CleanerHost());
     private readonly CustomEntryService _customService = new();
 
     private readonly List<ScanResult> _lastScan = [];       // hand-off between "Analyze" and "Clean"
@@ -18,6 +18,7 @@ public partial class CleanerPageViewModel : ObservableObject
     private List<string> _lastPaths = [];                   // stored so Refresh can reload without the paths being passed again
     private bool _suppressSave;                             // prevents N disk writes when SelectAll/SelectNone fires per-entry callbacks
     private CancellationTokenSource? _cts;                  // lives only during an active scan or clean; null = nothing running
+    private bool _scanCancelled;                            // last Analyze got cancelled, Run Cleaner won't clean that half scan
 
     // --- Observable state ---------------------------------------------------
     [ObservableProperty] public partial ObservableCollection<CleanerCategoryViewModel> Categories { get; set; } = [];    // left panel: category tree
@@ -227,6 +228,7 @@ public partial class CleanerPageViewModel : ObservableObject
         if (selected.Count == 0) { StatusText = ResourceService.Get("St_NothingSelected"); return; }
 
         BeginResultsRun(ResourceService.Get("St_Scanning"));
+        _scanCancelled = false;
 
         using var cts = new CancellationTokenSource();
         _cts = cts;
@@ -254,6 +256,7 @@ public partial class CleanerPageViewModel : ObservableObject
         {
             StatusText = ResourceService.Get("St_ScanCancelled");
             TotalSize  = "";
+            _scanCancelled = true;
         }
         finally
         {
@@ -269,11 +272,14 @@ public partial class CleanerPageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanClean))]
     private async Task RunCleanerAsync()
     {
-        //no scan yet? fine, we just do one first
+        //no scan yet? fine, we just do one first. cancelled halfway = the user wants out, not a partial clean
         if (_lastScan.Count == 0)
+        {
             await AnalyzeAsync();
+            if (_scanCancelled) return;
+        }
 
-        // scan cancelled or found nothing: don't start deleting
+        // found nothing: don't start deleting
         if (_lastScan.Count == 0) return;
 
         IsBusy             = true;
@@ -771,7 +777,7 @@ public partial class CleanerPageViewModel : ObservableObject
         StoreSelection(selected);
     }
 
-    // The saved selection; seeded from the database defaults until the user saves one for the first time.
+    // The saved selection;seeded from the database defaults until the user saves one for the first time.
     private HashSet<string> SavedSelection() => AppSettings.Instance.HasSavedCleanerSelection
         ? AppSettings.Instance.SelectedEntries.ToHashSet(StringComparer.OrdinalIgnoreCase)
         : _loadedEntries.Where(e => e.Default).Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);

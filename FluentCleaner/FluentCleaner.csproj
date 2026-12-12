@@ -15,8 +15,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>26.12.12</AssemblyVersion>
-    <FileVersion>26.12.12</FileVersion>
+    <AssemblyVersion>26.12.20</AssemblyVersion>
+    <FileVersion>26.12.20</FileVersion>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -57,12 +57,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <!-- bumping this raises the runtime ZIP users need (2.x runtimes run older 2.x apps, not newer ones).
+         update the runtime link in the release notes and README with it -->
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <!-- The SDK metapackage brings Windows AI and ONNX Runtime along: about 40 MB of
          onnxruntime.dll and DirectML.dll in every release that nothing here ever calls. -->
-    <PackageReference Include="Microsoft.WindowsAppSDK.AI" Version="2.0.185" ExcludeAssets="all" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.0.300" ExcludeAssets="all" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.0.300" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.AI" Version="2.7.2" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.7.2" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.6.93" ExcludeAssets="all" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.1839" PrivateAssets="all" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
@@ -81,23 +83,28 @@
   </Target>
 
   <!-- Shared parsing/cleaning logic lives once in FluentCleaner.Core and is compiled
-       in from there as linked source, not a ProjectReference. A reference would clash
-       on the Services/Models namespaces this app keeps its own copies of (AppSettings,
-       AiExplainer, CleaningService differ by the localized/bound UI bits). -->
+       in from there as source, not a ProjectReference. A reference would hand us the
+       netstandard2.0 build, and WinSysCleaner's #if NET COM code (needed for NativeAOT)
+       only exists when Core is compiled as net10 right here. Visible="false" keeps them
+       out of this project's tree, open them under FluentCleaner.Core. The engine gets
+       our settings and strings through Services\CleanerHost.cs. -->
   <ItemGroup>
-    <Compile Include="..\FluentCleaner.Core\AppChannel.cs" Link="AppChannel.cs" />
-    <Compile Include="..\FluentCleaner.Core\Models\CleanerEntry.cs" Link="Models\CleanerEntry.cs" />
-    <Compile Include="..\FluentCleaner.Core\Models\ExcludeKeyEntry.cs" Link="Models\ExcludeKeyEntry.cs" />
-    <Compile Include="..\FluentCleaner.Core\Models\FileKeyEntry.cs" Link="Models\FileKeyEntry.cs" />
-    <Compile Include="..\FluentCleaner.Core\Models\RegKeyEntry.cs" Link="Models\RegKeyEntry.cs" />
-    <Compile Include="..\FluentCleaner.Core\Models\ScanResult.cs" Link="Models\ScanResult.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\CategoryResolver.cs" Link="Services\CategoryResolver.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\CustomEntryService.cs" Link="Services\CustomEntryService.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\DetectionService.cs" Link="Services\DetectionService.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\PathExpander.cs" Link="Services\PathExpander.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\RegistryHelpers.cs" Link="Services\RegistryHelpers.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\Winapp2Parser.cs" Link="Services\Winapp2Parser.cs" />
-    <Compile Include="..\FluentCleaner.Core\Services\WinSysCleaner.cs" Link="Services\WinSysCleaner.cs" />
+    <Compile Include="..\FluentCleaner.Core\AppChannel.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Models\CleanerEntry.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Models\ExcludeKeyEntry.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Models\FileKeyEntry.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Models\RegKeyEntry.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Models\ScanResult.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\CategoryResolver.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\CleaningService.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\CookieService.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\CustomEntryService.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\DetectionService.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\PathExpander.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\RegistryHelpers.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\Winapp2Parser.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\WinSqlite.cs" Visible="false" />
+    <Compile Include="..\FluentCleaner.Core\Services\WinSysCleaner.cs" Visible="false" />
   </ItemGroup>
 
   <!-- Localization: every Strings/{lang}/Resources.resw is compiled into the .pri for       -->

@@ -31,13 +31,13 @@
                 <!-- selected tab same color as PageHost -->
                 <TabView.Resources>
                     <ResourceDictionary>
-                        <!-- new tabs appear at once, no ~800 ms slide-in. only this setter, the rest stays WinUI's -->
+                        <!-- tabs just pop in, the slide felt slow -->
                         <Style TargetType="primitives:TabViewListView">
                             <Setter Property="ItemContainerTransitions">
                                 <Setter.Value><TransitionCollection /></Setter.Value>
                             </Setter>
                         </Style>
-                        <!-- no frame, no separators, lighter like Arke and RustyFiles -->
+                        <!-- flat tabs, no borders or lines in between -->
                         <Thickness x:Key="TabViewSelectedItemBorderThickness">0</Thickness>
                         <SolidColorBrush x:Key="TabViewItemSeparator" Color="Transparent" />
                         <SolidColorBrush x:Key="TabViewBorderBrush" Color="Transparent" />

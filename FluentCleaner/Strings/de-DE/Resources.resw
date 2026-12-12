@@ -254,6 +254,8 @@
   <data name="SettingsNavPlugins.Content"><value>Plugins</value></data>
   <data name="LblRestoreTabs.Text"><value>Tabs beim Start wiederherstellen</value></data>
   <data name="LblRestoreTabsDesc.Text"><value>Öffnet die Tabs vom letzten Mal in derselben Reihenfolge statt nur den Cleaner.</value></data>
+  <data name="LblHideWarnings.Text"><value>Warnmeldungen ausblenden</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Reinigt ohne Rückfrage zu offenen Browsern oder Einträgen, die Logins und gespeicherte Daten löschen. Nur wenn du weißt, was angehakt ist.</value></data>
   <data name="SectionPlugins.Text"><value>Plugins</value></data>
   <data name="PluginDescTweaks"><value>Windows-Einstellungen umschalten und wieder zurück</value></data>
   <data name="PluginDescApps"><value>Wirf raus, was Windows mitgebracht hat</value></data>

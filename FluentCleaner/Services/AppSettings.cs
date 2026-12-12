@@ -93,6 +93,9 @@ public class AppSettings
     public bool RestoreTabs { get; set; }
     public List<string> OpenTabs { get; set; } = [];
 
+    // Settings > General: no Warning= or open-browser prompts before a clean. off by default, it's your logins
+    public bool HideWarnings { get; set; }
+
     // Plugins switched off in Settings > Plugins ("Tweaks", "Apps", ...), left out of the "+" menu
     public HashSet<string> HiddenPlugins { get; set; } = [];
 

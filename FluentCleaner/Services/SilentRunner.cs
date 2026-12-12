@@ -19,7 +19,7 @@ public static class SilentRunner
 
         var parser    = new Winapp2Parser();
         var detection = new DetectionService();
-        var cleaner   = new CleaningService();
+        var cleaner   = new CleaningService(new CleanerHost());
 
         var allEntries = new List<CleanerEntry>();
         foreach (var p in paths)

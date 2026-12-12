@@ -267,6 +267,8 @@
   <data name="SettingsNavPlugins.Content"><value>Plugins</value></data>
   <data name="LblRestoreTabs.Text"><value>Restore tabs on start</value></data>
   <data name="LblRestoreTabsDesc.Text"><value>Opens last time's tabs in the same order instead of just the cleaner.</value></data>
+  <data name="LblHideWarnings.Text"><value>Hide warning messages</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Cleans without asking about open browsers or entries that remove logins and saved data. Only if you know what's ticked.</value></data>
   <data name="SectionPlugins.Text"><value>Plugins</value></data>
   <data name="PluginDescTweaks"><value>Windows settings you can flip and flip back</value></data>
   <data name="PluginDescApps"><value>Kick out the apps that came with Windows</value></data>

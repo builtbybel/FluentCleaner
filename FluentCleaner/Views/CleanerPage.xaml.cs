@@ -320,6 +320,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private async Task<bool> CheckRunningBrowsersAsync(IEnumerable<CleanerEntryViewModel>? selectedEntries = null)
     {
+        if (AppSettings.Instance.HideWarnings) return true;   // user said don't ask, Settings > General
         var selectedCodes = (selectedEntries ?? ViewModel.Categories.SelectMany(c => c.Entries).Where(entry => entry.IsSelected))
             .Select(entry => entry.Entry.LangSecRef ?? -1)
             .ToHashSet();
@@ -348,7 +349,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private async Task<bool> ConfirmWarningsAsync(IReadOnlyList<string> warnings)
     {
-        if (warnings.Count == 0) return true;
+        if (warnings.Count == 0 || AppSettings.Instance.HideWarnings) return true;
 
         var dialog = new ContentDialog
         {

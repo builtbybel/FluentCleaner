@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace FluentCleaner.Services;
 
-// Tiny wrapper around SQLite already shipped with Windows 10/11.
-// This file exists only for the Cookie Manager (Cookies plugin tab).
+// Tiny wrapper around the SQLite that already ships with Windows 10/11,
+// so neither edition needs a native NuGet runtime. only the Cookie Manager uses it
 internal sealed class WinSqlite : IDisposable
 {
     private const int SqliteOk = 0;

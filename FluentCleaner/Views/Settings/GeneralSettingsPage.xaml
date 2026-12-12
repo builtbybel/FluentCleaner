@@ -112,6 +112,29 @@
                                       VerticalAlignment="Center" />
                     </Grid>
                 </Border>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="18,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="HideWarningsLabel" x:Uid="LblHideWarnings" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="LblHideWarningsDesc"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      IsOn="{x:Bind ViewModel.HideWarnings, Mode=TwoWay}"
+                                      AutomationProperties.LabeledBy="{x:Bind HideWarningsLabel}"
+                                      OnContent="" OffContent=""
+                                      MinWidth="0" Margin="0,0,-8,0"
+                                      VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
             </StackPanel>
 
             <!-- Database -->

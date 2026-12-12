@@ -65,7 +65,7 @@ public sealed partial class RuleLabPage : Page
             }
 
             //scan every section, not just the first;a custom file often bundles many
-            var svc        = new CleaningService();
+            var svc        = new CleaningService(new CleanerHost());
             var lines      = new List<string>();
             long totalBytes = 0;
             int  totalFiles = 0;

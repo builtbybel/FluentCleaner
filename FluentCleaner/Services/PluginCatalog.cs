@@ -25,7 +25,7 @@ public static class PluginCatalog
         new(typeof(CleanerPage),  "", "NavCleaner/Content",  "Cleaner", AppIcon, Optional: false),
         new(typeof(TweaksPage),   "", "NavTweaks/Content",   "Tweaks"),
         new(typeof(AppsPage),     "", "NavApps/Content",     "Apps"),
-        new(typeof(CookiesPage),  "", "SettingsNavCookies/Content", "Cookies"),
+        new(typeof(CookiesPage),  "", "SettingsNavCookies/Content", "Cookies"),
         new(typeof(TerminalPage), "", "NavTerminal/Content", "Terminal"),
         new(typeof(CustomPage),   "", "NavCustom/Content",   "Custom"),
     ];

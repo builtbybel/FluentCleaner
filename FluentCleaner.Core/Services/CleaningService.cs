@@ -1,16 +1,26 @@
 using FluentCleaner.Models;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
-using System.IO.Enumeration;
 using System.Runtime.InteropServices;
 
 namespace FluentCleaner.Services;
 
-/* Two-phase clean cycle:
+// what the engine needs from the app around it. Modern and Classic keep their own settings file
+// and string table, so each one passes in a small CleanerHost. read on every run, Settings changes count right away
+public interface ICleanerHost
+{
+    IEnumerable<string> GlobalExclusions { get; }      // ExcludeKey lines from Settings, empty while switched off
+    IEnumerable<string> CookieDomainsToKeep { get; }   // Cookie Manager keep list
+    string DeletedFile(string path);                   // progress lines, already translated
+    string DeletedRegistry(string item);
+    string CleanedCookies(int count, string path);
+}
+
+/* Two-phase clean cycle, the same one for Modern and Classic:
    Analyze ; walks FileKeys/RegKeys, builds a deletion list without touching anything
              Locked files (held open without FILE_SHARE_DELETE) are silently skipped, i tried here matching the CCleaner behavior
    Clean   ; takes the completed ScanResult and does the actual deleting. */
-public class CleaningService
+public class CleaningService(ICleanerHost host)
 {
     private readonly PathExpander _expander = new();
 
@@ -34,10 +44,7 @@ public class CleaningService
         var fileExclusions = BuildFileExclusions(entry);
         var registryExclusions = BuildRegistryExclusions(entry);
 
-        // Wrap the caller's progress so every path report is prefixed with the entry name.
-        // e.g. "Firefox Cache >>C:\Users\...\Cache\Cache_Data"
-        // PrefixedProgress delegates to the original Progress<T> which already captured the
-        // UI sync context, so the callback still safely lands on the UI thread.
+        // every path report gets the entry name in front, e.g. "Firefox Cache  ›  C:\Users\...\Cache2"
         IProgress<string>? entryProgress = progress is null ? null
             : new PrefixedProgress(entry.Name, progress);
 
@@ -58,6 +65,7 @@ public class CleaningService
                     if (size < 0) continue;
 
                     result.FilesToDelete.Add(file);
+                    result.FileSizes[file] = size;   // Classic shows it per file in the detail list
                     result.TotalBytes += size;
                 }
             }
@@ -81,7 +89,10 @@ public class CleaningService
         bool recurse = fileKey.Flag is FileKeyFlag.Recurse or FileKeyFlag.RemoveSelf;
 
         var patterns = fileKey.Pattern
-            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            .Split(';')
+            .Select(p => p.Trim())
+            .Where(p => p.Length > 0)
+            .ToArray();
 
         foreach (var dir in _expander.ResolvePaths(fileKey.Path))
         {
@@ -121,9 +132,7 @@ public class CleaningService
         if (!recurse) yield break;
 
         IEnumerable<string> dirs;
-        //!FIX!Skip reparse points (junctions & symlinks);Windows ships with traps like
-        //C:\Users\All Users >> C:\ProgramData >>> All Users >>...forever ;)
-        //Real content is always reachable via the canonical path;no need to follow aliases
+        //Real content is always reachable via the canonical path;no need to follow junctions & symlinks
         try
         {
             dirs = Directory.EnumerateDirectories(root)
@@ -167,9 +176,8 @@ public class CleaningService
 
     // --- Clean ----------------------------------------------------
 
-    /* Deletes everything the Analyze phase queued up.
-       Files that are in use or already gone get skipped silently;no point in spamming errors. 
-     Also returns the count of successfully deleted items and the total bytes freed.*/
+    // deletes what the scan found. gone or locked in the meantime = skipped.
+    // gives back how many items and bytes really went
     private (int count, long bytes) Clean(ScanResult result, IProgress<string>? progress, CancellationToken token = default)
     {
         if (result.Entry.VolumeCache is not null) return WinSysCleaner.Clean(result, progress, token);
@@ -183,10 +191,9 @@ public class CleaningService
             token.ThrowIfCancellationRequested(); //stop between files so we never delete half an entry
             try
             {
-                // browser cookie stores with a keep-list don't get deleted as a whole file like winapp2 would
-                // CookieService does the SQL and makes sure we don't fall back to deleting the file
-                var cookieClean = CookieService.TryCleanProtectedStore(
-                    file, AppSettings.Instance.CookieDomainsToKeep);
+                // browser cookie stores with a keep list get cleaned row by row, not deleted whole like winapp2 would.
+                // Handled = CookieService owns the file, even when its SQL failed. never fall through to File.Delete then
+                var cookieClean = CookieService.TryCleanProtectedStore(file, host.CookieDomainsToKeep);
                 if (cookieClean.Handled)
                 {
                     if (cookieClean.Succeeded)
@@ -194,7 +201,7 @@ public class CleaningService
                         count += cookieClean.CookiesRemoved;
                         bytes += cookieClean.BytesFreed;
                         if (cookieClean.CookiesRemoved > 0)
-                            progress?.Report(ResourceService.Fmt("Cleaning_CleanedCookies", cookieClean.CookiesRemoved, file));
+                            progress?.Report(host.CleanedCookies(cookieClean.CookiesRemoved, file));
                     }
                     continue;
                 }
@@ -206,7 +213,7 @@ public class CleaningService
                 File.Delete(file);
                 count++;
                 bytes += size;
-                progress?.Report(ResourceService.Fmt("Prog_Deleted", file));
+                progress?.Report(host.DeletedFile(file));
             }
             catch { } //in use or already gone; skip silently
         }
@@ -218,7 +225,7 @@ public class CleaningService
                 if (DeleteRegistryItem(regItem, registryExclusions))
                 {
                     count++;
-                    progress?.Report(ResourceService.Fmt("Prog_Registry", regItem));
+                    progress?.Report(host.DeletedRegistry(regItem.ToString()));
                 }
             }
             catch { }
@@ -230,7 +237,7 @@ public class CleaningService
                 TryPruneEmptyDirs(resolved);
 
         // Recycle Bin only: desktop icon stayed full after cleaning until you opened it, so tell Explorer
-        if (result.FilesToDelete.Any(f => f.Contains(@"\$Recycle.Bin\", StringComparison.OrdinalIgnoreCase)))
+        if (result.FilesToDelete.Any(f => f.IndexOf(@"\$Recycle.Bin\", StringComparison.OrdinalIgnoreCase) >= 0))
             SHUpdateRecycleBinIcon();
 
         return (count, bytes);
@@ -319,7 +326,6 @@ public class CleaningService
                     Directory.Delete(sub);
             }
 
-            //Delete the root folder itself if it's now empty
             if (Directory.GetFileSystemEntries(path).Length == 0)
                 Directory.Delete(path);
         }
@@ -328,56 +334,28 @@ public class CleaningService
 
     // --- Helpers --------------------------------------------------
 
-    /* Turns the entry's ExcludeKey lines into rules we can actually match against during the scan.
-       REG exclusions are skipped here;they don't apply to file paths anyway.
-       Global exclusions from Settings are layered on top,they override everything. */
+    // per-entry ExcludeKeys from the INI plus the global ones from Settings, which override everything.
+    // the file side skips REG lines, the registry side takes only those
+    private IEnumerable<ExcludeKeyEntry> AllExclusions(CleanerEntry entry) =>
+        entry.ExcludeKeys.Concat(host.GlobalExclusions.Select(ExcludeKeyEntry.Parse));
+
     private List<ExclusionRule> BuildFileExclusions(CleanerEntry entry)
     {
         var rules = new List<ExclusionRule>();
-
-        // per-entry ExcludeKeys from the INI
-        foreach (var ex in entry.ExcludeKeys)
-            AddFileRule(ex, rules);
-
-        // app-level exclusions;so this are the paths the user never wants touched, regardless of INI
-        var settings = AppSettings.Instance;
-        if (settings.GlobalExclusionsEnabled)
-            foreach (var line in settings.GlobalExclusions)
-                AddFileRule(ExcludeKeyEntry.Parse(line), rules);
-
+        foreach (var ex in AllExclusions(entry).Where(ex => ex.Type != ExcludeType.Reg))
+            foreach (var p in _expander.ResolvePaths(ex.Path))
+                rules.Add(new ExclusionRule(p.TrimEnd('\\') + "\\", ex.Pattern));
         return rules;
     }
 
-    private void AddFileRule(ExcludeKeyEntry ex, List<ExclusionRule> rules)
-    {
-        if (ex.Type is ExcludeType.Reg) return;
-        foreach (var p in _expander.ResolvePaths(ex.Path))
-            rules.Add(new ExclusionRule(p.TrimEnd('\\') + "\\", ex.Pattern));
-    }
+    private List<string> BuildRegistryExclusions(CleanerEntry entry) => AllExclusions(entry)
+        .Where(ex => ex.Type == ExcludeType.Reg)
+        .Select(ex => NormalizeRegistryPath(ex.Path))
+        .Where(path => path.Length > 0)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
 
-    // Registry exclusions stay separate because they protect key branches, not file paths.
-    private static List<string> BuildRegistryExclusions(CleanerEntry entry)
-    {
-        var paths = entry.ExcludeKeys
-            .Where(ex => ex.Type == ExcludeType.Reg)
-            .Select(ex => NormalizeRegistryPath(ex.Path))
-            .Where(path => path.Length > 0)
-            .ToList();
-
-        var settings = AppSettings.Instance;
-        if (settings.GlobalExclusionsEnabled)
-        {
-            paths.AddRange(settings.GlobalExclusions
-                .Select(ExcludeKeyEntry.Parse)
-                .Where(ex => ex.Type == ExcludeType.Reg)
-                .Select(ex => NormalizeRegistryPath(ex.Path))
-                .Where(path => path.Length > 0));
-        }
-
-        return paths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-    }
-
-    // Matches the excluded key itself and every key below it.
+    // the excluded key itself or anything under it
     private static bool IsRegistryPathExcluded(string path, List<string> exclusions)
     {
         var normalized = NormalizeRegistryPath(path);
@@ -453,9 +431,8 @@ public class CleaningService
     // Same list, read-only;lets the Settings page show users exactly what's protected
     public static IReadOnlyList<string> ProtectedPaths => ProtectedSegments;
 
-    // True when the path sits under one of the protected segments
     private static bool IsProtected(string path) =>
-        ProtectedSegments.Any(s => path.Contains(s, StringComparison.OrdinalIgnoreCase));
+        ProtectedSegments.Any(s => path.IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0);
 
     // Splits "HKCU\Software\Foo" into ("HKCU", "Software\Foo").
     private static (string hive, string subKey) SplitHiveSubKey(string path)
@@ -468,10 +445,12 @@ public class CleaningService
 
     /* One rule parsed from an ExcludeKeyN= line.
        DirPrefix always ends with '\' so "Cache\" doesn't accidentally swallow "CacheExtra\".
-     Pattern is the optional filename filter (e.g. "*.db", "readme.pdf").
+       Pattern is the optional filename filter (e.g. "*.db", "readme.pdf").
        No pattern means the entire directory subtree is excluded. */
     private readonly record struct ExclusionRule(string DirPrefix, string? Pattern)
     {
+        private static readonly char[] Wildcards = ['*', '?'];
+
         public bool Matches(string filePath)
         {
             if (!filePath.StartsWith(DirPrefix, StringComparison.OrdinalIgnoreCase))
@@ -483,16 +462,31 @@ public class CleaningService
             // Wildcard pattern > glob-match against just the filename, covering the whole subtree.
             // e.g. PATH|_Instances\|*.db  : every .db file anywhere under _Instances\
             //      PATH|_Instances\|*     : every file anywhere under _Instances\
-            if (Pattern.Contains('*') || Pattern.Contains('?'))
-            {
-                var fileName = Path.GetFileName(filePath);
-                return FileSystemName.MatchesSimpleExpression(Pattern, fileName, ignoreCase: true);
-            }
+            if (Pattern.IndexOfAny(Wildcards) >= 0)
+                return WildcardMatch(Pattern, Path.GetFileName(filePath));
 
             // Literal pattern > the file must be a direct child of DirPrefix, not deeper.
             // e.g. FILE|docs\|readme.pdf > protects docs\readme.pdf but NOT docs\sub\readme.pdf
             var relativePath = filePath[DirPrefix.Length..];
             return relativePath.Equals(Pattern, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /* * and ? against a file name, ignoring case. netstandard has no FileSystemName,
+           and a regex per file was slow. on a mismatch we jump back to the last *
+           and let it swallow one more char */
+        private static bool WildcardMatch(string pattern, string name)
+        {
+            int p = 0, n = 0, star = -1, mark = 0;
+            while (n < name.Length)
+            {
+                if (p < pattern.Length && pattern[p] == '*') { star = p++; mark = n; }
+                else if (p < pattern.Length && (pattern[p] == '?' ||
+                         char.ToUpperInvariant(pattern[p]) == char.ToUpperInvariant(name[n]))) { p++; n++; }
+                else if (star >= 0) { p = star + 1; n = ++mark; }
+                else return false;
+            }
+            while (p < pattern.Length && pattern[p] == '*') p++;
+            return p == pattern.Length;
         }
     }
 

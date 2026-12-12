@@ -4,7 +4,7 @@
 
 FluentCleaner Classic is the small WinForms edition of FluentCleaner for Windows. It uses .NET Framework 4.8, starts without a bundled runtime, and keeps its interface deliberately direct: choose what to inspect, analyze it, review the result, then decide whether to clean.
 
-The visual starting point is the CCleaner 2.x era. That familiarity is intentional, but the technology underneath is not frozen in 2006. Classic uses the shared `FluentCleaner.Core` parser and models, current Winapp2 databases, runtime JSON localization, modern DPI handling, and a two-phase scan/clean engine written in C#.
+The visual starting point is the CCleaner 2.x era. That familiarity is intentional, but the technology underneath is not frozen in 2006. Classic runs the shared `FluentCleaner.Core` engine, the exact same parser, detection and two-phase scan/clean code as the Modern edition, together with current Winapp2 databases, runtime JSON localization and modern DPI handling.
 
 FluentCleaner is not affiliated with Piriform, CCleaner, or Gen Digital and contains no CCleaner program code.
 
@@ -23,8 +23,9 @@ Classic looks older than it is. In several practical areas it already goes beyon
 - a built-in Custom Cleaner editor and read-only Rule Lab
 - global file, folder, and registry exclusions
 - preservation of excluded registry branches even when a parent key is cleaned
-- warning prompts taken directly from database rules
+- warning prompts taken directly from database rules, which experienced users can switch off
 - detection of running browsers before their data is cleaned
+- every file of every entry in one detailed result list
 - built-in scheduled cleaning without manually configuring Task Scheduler
 - optional explanations through Groq, OpenAI, Anthropic, or another OpenAI-compatible provider
 - runtime JSON language packs that can be added without recompiling the app
@@ -39,8 +40,10 @@ This is not nostalgia wrapped around an old cleaner. It is a current rule-driven
 3. Start `FluentCleaner.Classic.exe`.
 4. Review the checked entries under **Windows** and **Applications**.
 5. Click **Analyze**. Analysis is read-only; nothing is deleted.
-6. Review the summary and open individual entries when you want to see exact file or registry paths.
+6. Review the summary. Double-click an entry for its exact file and registry paths, or use **View detailed results** to see every file of every entry in one list.
 7. Click **Run Cleaner** only when the result is what you expect.
+
+**Run Cleaner** also works without a previous analysis: it scans the checked entries first and then cleans them in one go. Analyzing first is still the better habit when you want to see what goes.
 
 For a first run, leave Winapp3 disabled and avoid selecting everything at once. A larger result is not automatically a better result.
 
@@ -60,7 +63,9 @@ The left side contains detected cleaning entries grouped by category. An entry a
 The right side moves through two states:
 
 - **Summary:** totals per cleaner entry, including file count, registry count, and estimated size.
-- **Details:** the concrete file paths and registry items found for an entry.
+- **Details:** the concrete file paths and registry items. Double-click an entry to open its details, or click **View detailed results** to list every file of every entry with an extra **Entry** column. The dropdown at the top switches between **All entries** and a single entry without going back to the summary. **Delete** in this view cleans what is currently shown.
+
+**View detailed results** appears once an analysis has finished. The divider between the entry tree and the results remembers its position, also after a restart.
 
 Right-click an entry or category for focused actions:
 
@@ -76,7 +81,7 @@ In the detail view, a file, folder, or registry key can be added directly to glo
 
 **Analyze** expands variables and wildcards, walks matching directories, applies exclusions, checks registry targets, removes duplicate file matches, and builds a deletion plan. It does not modify the system.
 
-**Run Cleaner** consumes that plan. Files that became locked, disappeared, or lost access between analysis and cleaning are skipped. Registry exclusions are checked again immediately before deletion.
+**Run Cleaner** consumes that plan. Without a plan, it builds one first and then cleans it; cancelling that scan cleans nothing. Files that became locked, disappeared, or lost access between analysis and cleaning are skipped. Registry exclusions are checked again immediately before deletion.
 
 This separation is why the analysis result is described as approximate: files can change while applications and Windows continue running.
 
@@ -85,6 +90,8 @@ This separation is why the analysis result is described as approximate: files ca
 Before cleaning, Classic can warn when a selected browser is still running. Open browsers may lock files or immediately recreate data, producing incomplete or confusing results.
 
 Entries containing a Winapp2 `Warning=` field also receive a confirmation prompt. Read it. Warnings are commonly attached to rules that reset preferences, remove history, sign users out, or affect data that is more personal than ordinary cache files.
+
+Both prompts appear before any scan starts, so you never wait for a result only to say no. Experienced users can turn them off under **Options > Advanced > Hide warning messages**. It is off by default; with it on, Classic cleans without asking, so only use it when you know what is checked.
 
 ## How FluentCleaner calculates its results
 
@@ -189,6 +196,7 @@ FluentCleaner also contains a small read-only protected-path list for data that 
 | **History** | Up to 50 recorded clean runs with items removed and bytes freed |
 | **AI** | Provider, API key, endpoint testing, and optional explanations |
 | **Scheduler** | Daily, Monday-weekly, or logon cleaning through Windows Task Scheduler |
+| **Advanced** | Hide warning messages and the command-line reference |
 | **About** | Version, project links, translator credit, and settings import/export |
 
 Settings pages save when you leave the page or leave Options.
@@ -213,14 +221,24 @@ AI output is explanatory text, not a cleaning instruction. The actual scan and c
 
 The Scheduler creates a normal Windows task named `FluentCleaner AutoClean`. It launches the same executable with `/AUTO`, runs only while the user is logged on, and does not require stored Windows credentials.
 
+The same headless runner is available from cmd, PowerShell and your own scripts:
+
 ```text
-FluentCleaner.Classic.exe /AUTO
-FluentCleaner.Classic.exe /AUTO /SHUTDOWN
+FluentCleaner.Classic.exe --analyze
+FluentCleaner.Classic.exe --analyze --category "Google Chrome"
+FluentCleaner.Classic.exe --clean
+FluentCleaner.Classic.exe --clean --category "Google Chrome"
+FluentCleaner.Classic.exe --clean --shutdown
 ```
 
-`/AUTO` loads enabled databases and Custom cleaners, detects applicable entries, cleans the saved selection, runs post-clean tasks, writes a log, and exits without showing the interface. `/SHUTDOWN` powers off the PC after that sequence.
+- `--analyze` scans the saved selection and writes the result to the log. Nothing is deleted.
+- `--clean` loads enabled databases and Custom cleaners, detects applicable entries, cleans the saved selection, runs post-clean tasks, writes a log, and exits without showing the interface.
+- `--category "Name"` narrows either mode to one category, using the name shown in the Cleaner tree.
+- `--shutdown` powers off the PC after a clean. It only works together with `--clean`.
 
-Review the selected cleaners interactively before enabling a schedule. When no saved selection exists, `/AUTO` falls back to the database defaults.
+`/AUTO` and `/SHUTDOWN` remain supported as aliases for `--clean` and `--shutdown`, so existing tasks and scripts keep working. Choose exactly one mode per call; combining `--analyze` and `--clean` is rejected. The same reference is shown under **Options > Advanced**.
+
+Review the selected cleaners interactively before enabling a schedule. When no saved selection exists, both `--analyze` and `--clean` fall back to the database defaults.
 
 The log is appended here:
 
@@ -356,3 +374,9 @@ Classic resolves every visible string through a fallback chain: selected JSON la
 ### The window remembers the screen, not only its coordinates
 
 Classic stores normal window bounds even when it closes maximized. At the next start it restores the normal bounds first and applies maximized state last. A saved position is accepted only when it still intersects a connected display, preventing a window from being stranded on a monitor that no longer exists.
+
+The divider in the Cleaner view is remembered as well, and the entry tree keeps its width when the window grows. Maximizing gives the extra room to the results, where it is actually useful.
+
+### One engine for both editions
+
+Modern and Classic used to carry their own copy of the cleaning service. Both now compile the same code from `FluentCleaner.Core`: analysis, cleaning, the Cookie Manager's selective database cleanup and the SQLite access behind it. Each edition only hands the engine its own settings and translated progress text. A fix to the engine therefore reaches both editions at once.
