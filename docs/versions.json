@@ -1,15 +1,15 @@
 {
   "classic": {
-    "version": "1.23.331",
+    "version": "1.25.400",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "26.12.08",
+    "version": "26.12.20",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
   "whatsNew": {
-    "tag": "New in 26.12.08",
-    "title": "WinUI Unleashed",
-    "text": "More Mica, fewer animations. The lines are gone, the lists sit on a card the Mica shimmers through, and the results are just there. Plus 21 rules for developer junk, NuGet alone had 10 GB on my PC."
+    "tag": "New in 26.12.20",
+    "title": "One Engine",
+    "text": "Modern and Classic now share one cleaning engine. Plugins you can switch off for real, a warnings switch for people who know what they ticked, and a fresh WinUI underneath. ZIP users: grab the Windows App Runtime 2.7 first."
   }
 }
