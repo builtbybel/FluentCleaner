@@ -1,4 +1,4 @@
-﻿{
+{
     "_Meta_LanguageDisplayName": "Chinese (Simplified)",
     "_Meta_TranslatorName": "大眼仔~旭",
     "_Meta_TranslatorWebsite": "https://www.dayanzai.me/",
@@ -16,6 +16,7 @@
     "Options_NavHistory": "历史记录",
     "Options_NavAi": "AI",
     "Options_NavScheduler": "计划任务",
+    "Options_NavAdvanced":  "高级",
     "Options_NavHandoff": "交接 API",
     "Options_NavAbout": "关于",
     "Options_TitleBasic": "设置",
@@ -32,9 +33,13 @@
     "Options_SubtitleAi": "使用AI解释条目内容，需要填入对应服务商的API密钥（可选，预览功能）",
     "Options_TitleScheduler": "计划任务",
     "Options_SubtitleScheduler": "通过 Windows 任务计划程序自动执行清理",
+    "Options_TitleAdvanced":  "高级",
+    "Options_SubtitleAdvanced":  "对于知道自己在做什么的人：关闭警告，从命令行编写脚本",
     "Options_TitleHandoff": "FluentCleaner 交接 API",
     "Options_SubtitleHandoff": "读取来自检查器及兼容工具的扫描选择项并分析",
     "Options_TitleAbout": "关于",
+    "Advanced_ChkHideWarnings": "隐藏警告消息",
+    "Advanced_HideWarningsDesc": "无需询问打开的浏览器或删除登录的条目即可进行清理。",
     "Handoff_Title": "FluentCleaner 交接",
     "Handoff_Description": "FluentCleaner 交接功能允许检查器与兼容工具将待清理条目传递至经典版。条目名称将与本地数据库匹配并在本机完成分析。",
     "Handoff_AnalyzeFile": "分析交接文件…",
