@@ -33,8 +33,10 @@
     font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
   }
   a{color:var(--accent)}
-  html,body{overflow-x:clip}   /* the pink glow behind the screenshot pokes out otherwise */
-  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  [hidden]{display:none !important}   /* .dl and .chip set display, hidden has to win */
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px}
 
   /* --- update banner. only shows when the app sent you here and there's something newer --- */
   .update{display:none; background:color-mix(in srgb, var(--accent) 9%, var(--bg)); color:var(--text);
@@ -65,42 +67,81 @@
   [data-dark="1"] .theme .sun{display:block}
   [data-dark="1"] .theme .moon{display:none}
 
-  /* --- hero: words left, the app right --- */
-  .hero{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:44px; align-items:center; padding:40px 0 56px}
-  @media (max-width:860px){ .hero{grid-template-columns:1fr; gap:32px; padding-top:16px} }
+  /* --- hero: just the words, the two cards below do the showing --- */
+  .hero{text-align:center; padding:48px 0 36px}
   .ver{font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.16em; color:var(--accent); text-transform:uppercase; min-height:11px}
-  .hero h1{margin:14px 0 14px; font:700 clamp(32px,4.6vw,48px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
-  .hero .lead{margin:0 0 24px; font-size:16.5px; color:var(--dim); max-width:460px}
-  .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
-  .cta .dl{padding:11px 20px}
-  [hidden]{display:none !important}   /* .dl and .chip set display, hidden has to win */
-  .dl.primary.alt{background:#8b5cff; border-color:#8b5cff}   /* zip, same weight as the store, the other half of the gradient */
+  .hero h1{margin:14px auto 12px; font:700 clamp(32px,5vw,52px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
+  .hero .lead{margin:0 auto; font-size:17px; color:var(--dim); max-width:560px}
   .hint{margin-top:14px; font-size:13px; color:var(--faint)}
   .hint a{font-weight:600; text-decoration:none}
   .hint a:hover{text-decoration:underline}
+
+  /* --- the two editions --- */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  @media (max-width:760px){ .duo{grid-template-columns:1fr} }
+  .ed{position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      transition:border-color .25s, box-shadow .25s, transform .25s}
+  .ed:hover, .ed:focus-within{border-color:color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow:0 24px 50px -28px rgba(20,10,30,.5); transform:translateY(-2px)}
+  /* picture area, same size for both. classic gets a little desktop behind it, modern already has one */
+  .pic{position:relative; aspect-ratio:31/20; overflow:hidden}
+  .pic img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
+  .pic .dark{display:none}
+  [data-dark="1"] .pic .light{display:none}
+  [data-dark="1"] .pic .dark{display:block}
+  /* classic sits on an aero-ish win7 desktop: deep blue, a glow from below, soft streaks of light across */
+  .pic.desk{background:radial-gradient(120% 80% at 30% 110%, #3db8ff, transparent 55%), radial-gradient(60% 50% at 88% 10%, rgba(120,200,255,.45), transparent 70%),
+                       linear-gradient(160deg, #08275c, #0e4aa0 50%, #082452)}
+  .pic.desk::before{content:""; position:absolute; inset:-20%; transform:rotate(-16deg); filter:blur(5px);
+                    background:radial-gradient(75% 6% at 40% 72%, rgba(255,255,255,.8), transparent 70%), radial-gradient(65% 5% at 58% 79%, rgba(140,230,255,.85), transparent 70%),
+                               radial-gradient(60% 4% at 32% 65%, rgba(170,255,150,.55), transparent 70%), radial-gradient(50% 4% at 64% 86%, rgba(255,200,120,.5), transparent 70%),
+                               radial-gradient(55% 4% at 70% 32%, rgba(200,235,255,.45), transparent 70%)}
+  .pic.desk img{inset:11% 12% auto; width:76%; height:auto; border-radius:6px; box-shadow:0 18px 40px -10px rgba(0,0,0,.55)}
+  .ed:hover .pic img{transform:scale(1.025)}
+
+  .about{padding:18px 22px 20px}
+  .ed h3{display:flex; align-items:center; gap:10px; margin:0; font-size:20px; letter-spacing:-.01em}
+  .ed .tag{margin:2px 0 0; color:var(--dim); font-size:14.5px}
   .fits{margin-left:auto; padding:2px 9px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
         color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent)}
-  html{scroll-behavior:smooth}
+
+  /* what's different + downloads. phones and touch: always there under the text */
+  .more{padding:0 22px 22px}
+  .more ul{margin:0 0 16px; padding:0; list-style:none; font-size:14px}
+  .more li{position:relative; padding-left:20px; margin:5px 0}
+  .more li::before{content:""; position:absolute; left:2px; top:.6em; width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg,#ff2e9a,#8b5cff)}
+  .btns{display:flex; gap:8px; flex-wrap:wrap}
+  .other{margin-top:10px; font-size:12.5px; color:var(--faint)}
+  .other a{font-weight:600; text-decoration:none}
+  .other a:hover{text-decoration:underline}
+
+  /* mouse: the details slide up over the screenshot like an acrylic flyout */
+  @media (hover:hover) and (pointer:fine){
+    .more{position:absolute; left:10px; right:10px; bottom:calc(var(--about, 84px) + 10px); padding:18px 20px; border-radius:12px;
+          background:color-mix(in srgb, var(--card) 80%, transparent); border:1px solid color-mix(in srgb, var(--line) 70%, transparent);
+          backdrop-filter:blur(22px) saturate(1.4); -webkit-backdrop-filter:blur(22px) saturate(1.4);
+          box-shadow:0 16px 40px -16px rgba(0,0,0,.45);
+          opacity:0; transform:translateY(14px); pointer-events:none; transition:opacity .25s, transform .3s}
+    .ed:hover .more, .ed:focus-within .more{opacity:1; transform:none; pointer-events:auto}
+    .ed .tag::after{content:" · hover for details"; color:var(--faint); transition:opacity .2s}
+    .ed:hover .tag::after, .ed:focus-within .tag::after{opacity:0}
+  }
+
+  /* buttons. big one with small print on it */
+  .dl{display:block; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card);
+      color:var(--text); text-decoration:none; font-weight:600; font-size:14.5px; line-height:1.35}
+  .dl small{display:block; font-weight:400; font-size:12px; color:var(--dim)}
+  .dl:hover{border-color:var(--accent)}
+  .dl.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .dl.primary small{color:rgba(255,255,255,.85)}
+  .dl.primary:hover{filter:brightness(1.08)}
   .btn{display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px;
        border:1px solid var(--line); color:var(--text); background:var(--card)}
   .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
   .btn:hover{filter:brightness(1.08)}
 
-  /* the app floats like a real window, a little pink behind it */
-  .shot{position:relative}
-  .shot::before{content:""; position:absolute; inset:-12% -8%; z-index:-1; border-radius:50%; pointer-events:none;
-                background:radial-gradient(closest-side,rgba(255,46,154,.22),rgba(139,92,255,.10),transparent); filter:blur(20px)}
-  .shot img{width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line);
-            box-shadow:0 24px 60px -18px rgba(20,10,30,.45)}
-  .shot .dark{display:none}
-  [data-dark="1"] .shot .light{display:none}
-  [data-dark="1"] .shot .dark{display:block}
-
   /* --- sections --- */
   h2{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
-  .sub{margin:0 0 20px; color:var(--dim)}
   section{padding:28px 0}
-
   .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
   .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:hidden}
   .card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
@@ -108,50 +149,29 @@
   .card h3{margin:0 0 6px; font-size:15px}
   .card p{margin:0; font-size:14px; color:var(--dim)}
   .card p a{color:inherit; text-underline-offset:2px}
+  .row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
 
   /* what's new, filled from versions.json */
   .new{display:flex; gap:18px; align-items:flex-start}
   .new img{width:56px; height:56px; flex:none}
-  .new .tag{display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:8px;
-            background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+  .new .pill{display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:8px;
+             background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
   .new h3{font-size:17px}
-  .more{display:inline-block; margin-top:10px; font-size:13.5px; font-weight:600; text-decoration:none}
-  .more:hover{text-decoration:underline}
+  .notes{display:inline-block; margin-top:10px; font-size:13.5px; font-weight:600; text-decoration:none}
+  .notes:hover{text-decoration:underline}
 
-  /* store, zip, classic side by side */
-  .way{display:flex; flex-direction:column; padding:22px}
-  .way::before{display:none}
-  .way h3{display:flex; align-items:center; gap:10px; font-size:18px; margin-bottom:16px}
-  .way h3 svg{width:17px; height:17px; flex:none}
-  .way p{flex:1; margin:14px 0 12px; font-size:13.5px}
-  /* the lit one. pink glow in the corner where vs code has its blue */
-  .way.pick{background:radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--card);
-            border-color:color-mix(in srgb, var(--accent) 30%, var(--line))}
-  /* big button, small print on it */
-  .dl{display:block; padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card);
-      color:var(--text); text-decoration:none; font-weight:600; font-size:15px; line-height:1.35}
-  .dl small{display:block; font-weight:400; font-size:12px; color:var(--dim)}
-  .dl:hover{border-color:var(--accent)}
-  .dl.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-  .dl.primary small{color:rgba(255,255,255,.85)}
-  .dl.primary:hover{filter:brightness(1.08)}
-  .other{font-size:12.5px; color:var(--faint)}
-  .other a{font-weight:600; text-decoration:none}
-  .other a:hover{text-decoration:underline}
-  .other code{font-family:"Cascadia Mono",Consolas,monospace; font-size:11.5px; word-break:break-all}
   /* all downloads, folded */
-  .all{margin-top:12px; padding:0}
+  .all{margin-top:20px; padding:0}
   .all::before{display:none}
   .all summary{display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; list-style:none}
   .all summary::-webkit-details-marker{display:none}
   .all summary span{font-size:13px; color:var(--dim)}
-  /* chevron out of two borders. the ⌄ character sat on the baseline and looked drunk */
   .all summary::after{content:""; margin-left:auto; flex:none; width:7px; height:7px; margin-top:-4px;
                       border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:rotate(45deg); transition:transform .2s, margin .2s}
   .all[open] summary::after{transform:rotate(-135deg); margin-top:4px}
   .all ul{margin:0; padding:0 20px 16px 38px; font-size:14px; color:var(--dim)}
   .all li{margin:4px 0}
-  .all code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; color:var(--text)}
+  .all code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; color:var(--text); word-break:break-all}
 
   /* random personal line */
   .fact{border-left:3px solid var(--accent); padding:16px 18px; background:var(--card); border-radius:0 12px 12px 0}
@@ -159,84 +179,13 @@
   .fact p{margin:0; font-size:14.5px}
   .fact a{color:inherit; text-underline-offset:2px}
 
-  .row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
-
   footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
   footer a{color:var(--faint); text-decoration:none; margin:0 7px}
   footer a:hover{color:var(--accent)}
-  /* --- what it does: a strip of night sky, always dark, like the first screen of switch --- */
-  .space{
-    --text:#f2f0f4; --dim:#b3adbd; --accent:#ff5cb0;
-    position:relative; isolation:isolate; overflow:hidden; color:var(--text);
-    margin:28px calc(50% - 50vw); padding:80px max(22px, calc(50vw - 504px)) 88px;   /* 22 not 16: 50vw counts the scrollbar */
-    background:
-      radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent), radial-gradient(1px 1px at 78% 14%,#fff9,transparent),
-      radial-gradient(1px 1px at 33% 80%,#fff7,transparent), radial-gradient(1.5px 1.5px at 88% 70%,#fff8,transparent),
-      radial-gradient(1px 1px at 56% 8%,#fff6,transparent), radial-gradient(1px 1px at 6% 62%,#fff6,transparent),
-      radial-gradient(1px 1px at 94% 40%,#fff7,transparent), radial-gradient(1px 1px at 46% 92%,#fff5,transparent),
-      radial-gradient(ellipse at 50% 55%,#1c1030 0%,#0c0913 60%,#060509 100%);
-  }
-  .space h2, .space .sub{text-align:center}
-  .orb{position:absolute; z-index:-1; left:50%; top:58%; width:min(640px,90vw); aspect-ratio:1; transform:translate(-50%,-50%);
-       filter:blur(60px) saturate(1.2); opacity:.6; animation:hue 20s ease-in-out infinite}
-  .orb span{position:absolute; border-radius:50%}
-  .b1{width:70%; height:70%; left:15%; top:15%; background:#ff2e9a; animation:spinA 13s linear infinite}
-  .b2{width:58%; height:58%; left:21%; top:21%; background:#8b5cff; animation:spinA 17s linear infinite reverse}
-  .b3{width:48%; height:48%; left:26%; top:26%; background:#2ec5ff; opacity:.8; animation:spinB 21s linear infinite}
-  .b4{width:36%; height:36%; left:32%; top:32%; background:#ffd84d; opacity:.7; animation:spinB 11s linear infinite reverse}
-  @keyframes spinA{from{transform:rotate(0deg) translate(22%) rotate(0deg)} to{transform:rotate(360deg) translate(22%) rotate(-360deg)}}
-  @keyframes spinB{from{transform:rotate(0deg) translate(-26%,10%)} to{transform:rotate(360deg) translate(-26%,10%)}}
-  @keyframes hue{0%,100%{filter:blur(60px) saturate(1.2) hue-rotate(0deg)} 50%{filter:blur(60px) saturate(1.2) hue-rotate(-40deg)}}
-
-  /* glass cards, the orb glows through */
-  .space .card{background:rgba(14,10,24,.5); border-color:rgba(255,255,255,.13);   /* dark glass, light glass gets unreadable on the bright spot */
-               backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5);
-               box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 20px 40px -24px rgba(0,0,0,.6)}
-  .space .card p{color:var(--dim)}
-  .space .card:hover{border-color:rgba(255,92,176,.5)}
-
-  /* slide in one after the other when you get there */
-  .js .space .card{opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s, border-color .2s}
-  .js .space.in .card{opacity:1; transform:none}
-  .space .card:nth-child(2){transition-delay:.08s} .space .card:nth-child(3){transition-delay:.16s}
-  .space .card:nth-child(4){transition-delay:.24s} .space .card:nth-child(5){transition-delay:.32s}
-  .space .card:nth-child(6){transition-delay:.40s}
-
-  /* --- the orbit, desktop only. phones (and no js) keep the glass cards above --- */
-  .orbit{display:none}
-  @media (min-width:760px){
-    .js .orbit{display:grid; grid-template-columns:440px minmax(0,1fr); gap:44px; align-items:center; margin-top:10px}
-    .js .space .grid{display:none}
-  }
-  .stage{position:relative; width:440px; aspect-ratio:1}
-  .path{position:absolute; inset:50px; border-radius:50%; border:1px dashed rgba(255,255,255,.16)}
-  .path.far{inset:6px; border-style:solid; border-color:rgba(255,255,255,.05)}
-  /* the sun: same colour soup as the switch orb, just small */
-  .sol{position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
-       overflow:hidden; isolation:isolate; background:#2a0b3d; animation:sunHue 20s ease-in-out infinite;
-       box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 40px rgba(255,255,255,.16), 0 0 80px rgba(255,46,154,.45)}
-  .sol span{position:absolute; border-radius:50%; filter:blur(14px)}
-  @keyframes sunHue{0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(-40deg)}}   /* own one, the big orb's hue also blurs 60px */
-  .sol img{position:absolute; inset:34%; width:32%; opacity:.9; filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
-  /* ring turns, every planet turns back the same amount so the labels stay upright */
-  .ring{position:absolute; inset:0; animation:turn 80s linear infinite}
-  .slot{position:absolute; left:50%; top:50%; width:0; height:0}
-  .upright{animation:turn 80s linear infinite reverse}
-  .orbit:hover .ring, .orbit:hover .upright{animation-play-state:paused}
-  @keyframes turn{to{transform:rotate(360deg)}}
-  .planet{transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:7px;
-          background:none; border:0; padding:6px; cursor:pointer; color:rgba(242,240,244,.75); font:600 12.5px/1 inherit; letter-spacing:.02em}
-  .planet i{width:16px; height:16px; border-radius:50%; background:var(--c); box-shadow:0 0 14px var(--c); transition:transform .3s, box-shadow .3s}
-  .planet:hover{color:#fff}
-  .planet.on{color:#fff}
-  .planet.on i{transform:scale(1.5); box-shadow:0 0 0 5px rgba(255,255,255,.12), 0 0 28px var(--c)}
-  .panel{min-height:190px}
-  .panel.show{animation:fadeUp .45s ease}
-  @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 
   /* where am i: dots on the right edge, the lit one is the section you're in. not on phones */
   .dots{position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:5; display:none; flex-direction:column; gap:14px}
-  @media (min-width:960px){ .js .dots{display:flex} }
+  @media (min-width:1180px){ .js .dots{display:flex} }
   .dots a{position:relative; display:block; width:10px; height:10px; border-radius:50%;
           border:1.5px solid var(--faint); transition:background .3s, border-color .3s, box-shadow .3s, transform .3s}
   .dots a:hover{border-color:#ff2e9a; transform:scale(1.2)}
@@ -247,9 +196,9 @@
   .dots a:hover span{opacity:1; transform:translate(0,-50%)}
 
   @media (prefers-reduced-motion:reduce){
-    .ring, .upright, .sol, .panel.show{animation:none}
-    .orb, .orb span{animation:none}
-    .js .space .card{opacity:1; transform:none; transition:none}
+    .ed, .ed .pic img, .more{transition:none}
+    .ed:hover, .ed:focus-within{transform:none}
+    .ed:hover .pic img{transform:none}
   }
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -271,102 +220,84 @@
   </header>
 
   <div class="hero" id="top">
-    <div>
-      <div class="ver" id="ver"></div>
-      <h1>Clean, tweak and debloat Windows.</h1>
-      <p class="lead">4,100+ cleaning rules, Windows' own Disk Cleanup handlers, tweaks and a debloater
-         in one native Windows 11 app. Free, no ads, no Pro version, and it only goes online when you click something.</p>
-      <!-- same buttons as down in "Get it", the rest lives there -->
-      <div class="cta">
-        <a class="dl primary" id="hStore" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Microsoft Store<small>installs in one click, updates itself</small></a>
-        <a class="dl primary alt" id="hZip" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Portable ZIP<small>everything in, no install</small></a>
-        <a class="dl primary" id="hClassic" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip" hidden>Download Classic<small>1 MB, runs on Windows 7 and 8 too</small></a>
-      </div>
-      <div class="hint" id="hint">Old PC? <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Classic, 1 MB</a> · <a href="#get">all downloads ↓</a></div>
-    </div>
-    <!-- two real screenshots, the page shows the one matching its own theme -->
-    <div class="shot">
-      <img class="light" src="assets/app-light.jpg" width="1240" height="800" alt="FluentCleaner in light mode, analysis done, details of one entry open" />
-      <img class="dark" src="assets/app-dark.jpg" width="1240" height="800" alt="FluentCleaner in dark mode with acrylic, analysis done" loading="lazy" />
-    </div>
+    <div class="ver" id="ver"></div>
+    <h1>Clean, tweak and debloat Windows.</h1>
+    <p class="lead">4,100+ cleaning rules, tweaks and a debloater. Free, no ads, no Pro version, and nothing phones home.</p>
+    <div class="hint" id="hint">Two editions, same cleaning engine. Pick yours ↓</div>
   </div>
+
+  <!-- one card per edition. the differences and the downloads sit on the card itself -->
+  <section id="get" style="padding-top:0">
+    <div class="duo">
+      <article class="ed" id="cModern">
+        <div class="pic">
+          <img class="light" src="assets/app-light.jpg" width="1240" height="800" alt="FluentCleaner Modern in light mode, analysis done" />
+          <img class="dark" src="assets/app-dark.jpg" width="1240" height="800" alt="FluentCleaner Modern in dark mode with acrylic, analysis done" loading="lazy" />
+        </div>
+        <div class="about">
+          <h3>FluentCleaner</h3>
+          <p class="tag">The full Windows 11 app</p>
+        </div>
+        <div class="more">
+          <ul>
+            <li>Tabs and plugins: tweaks, debloater, cookies, Rule Lab</li>
+            <li>WinUI 3 with acrylic, light and dark, 20 languages</li>
+            <li>Native code, starts in about 0.15 s</li>
+            <li>Windows 10 1809 or newer, x64 and ARM (Store)</li>
+          </ul>
+          <div class="btns">
+            <a class="dl primary" id="hStore" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Microsoft Store<small>updates itself</small></a>
+            <a class="dl" id="hZip" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Portable ZIP<small id="mv">x64, no install</small></a>
+          </div>
+          <div class="other">ZIP needs the <a href="https://aka.ms/windowsappsdk/2.7/2.7.2/windowsappruntimeinstall-x64.exe">App Runtime 2.7</a> · <a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes</a></div>
+        </div>
+      </article>
+
+      <article class="ed" id="cClassic">
+        <div class="pic desk">
+          <img src="assets/classic.png" width="1106" height="713" alt="FluentCleaner Classic, analysis done with the list of entries" loading="lazy" />
+        </div>
+        <div class="about">
+          <h3>FluentCleaner Classic</h3>
+          <p class="tag">Small, quick, runs everywhere</p>
+        </div>
+        <div class="more">
+          <ul>
+            <li>1 MB, one exe, nothing to install</li>
+            <li>Only needs .NET 4.8, which Windows already has</li>
+            <li>Windows 7, 8, 10 and 11, about half the RAM</li>
+            <li>Same engine and rules, just cleaning, no tabs</li>
+          </ul>
+          <div class="btns">
+            <a class="dl primary" id="cl" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Download Classic<small id="cv">1 MB · .NET 4.8</small></a>
+          </div>
+          <div class="other">Free too, no strings · <a href="https://github.com/builtbybel/FluentCleaner/releases">Releases</a></div>
+        </div>
+      </article>
+    </div>
+
+    <details class="card all">
+      <summary><b>All downloads</b><span>every release, winget, Winsys2.ini, requirements, press kit</span></summary>
+      <ul>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>, older versions included</li>
+        <li>winget: <code>winget install --id Builtbybel.FluentCleaner --exact</code></li>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Winsys2.ini</a>, the Windows cleaning rules on their own, attached to every release</li>
+        <li>The Store version can't run Windows Update Cleanup, Windows doesn't let Store apps do that one. The ZIP can</li>
+        <li><a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>: logos, icons, screenshots</li>
+      </ul>
+    </details>
+  </section>
 
   <section id="whatsNew" hidden>
     <div class="card new">
       <img src="assets/ermine.svg" alt="" />
       <div>
-        <span class="tag" id="wnTag"></span>
+        <span class="pill" id="wnTag"></span>
         <h3 id="wnTitle"></h3>
         <p id="wnText"></p>
-        <a class="more" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
+        <a class="notes" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
       </div>
     </div>
-  </section>
-
-  <section class="space" id="features">
-    <!-- the orb from switch.html, smaller and out of focus. the cards float over it like acrylic -->
-    <div class="orb" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
-    <h2>What it does</h2>
-    <p class="sub">Everything is plain text you can read before it touches anything.</p>
-    <!-- planets get built from the cards below, so the text lives in one place only -->
-    <div class="orbit">
-      <div class="stage">
-        <div class="path far"></div><div class="path"></div>
-        <div class="sol" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><img src="assets/ermine.svg" alt="" /></div>
-        <div class="ring" id="ring"></div>
-      </div>
-      <div class="card panel" id="panel" aria-live="polite"></div>
-    </div>
-    <div class="grid">
-      <div class="card"><span class="log">01 · CLEAN</span><h3>4,100+ rules</h3>
-        <p>The whole Winapp2 database built in, one click to update. Right-click any entry, Show source, and you see exactly what goes.</p></div>
-      <div class="card"><span class="log">02 · WINDOWS</span><h3>Windows' own handlers</h3>
-        <p>Windows.old, update leftovers, thumbnails. Asks the same handlers as Settings &gt; Storage, same numbers to the KB.</p></div>
-      <div class="card"><span class="log">03 · TWEAK</span><h3>Tweaks you can read</h3>
-        <p>Privacy, Explorer, taskbar. Each one says what it changes before it runs, and most go back to the Windows default with one click.</p></div>
-      <div class="card"><span class="log">04 · DEBLOAT</span><h3>Debloater</h3>
-        <p>Get rid of the apps that came with Windows and you never opened. You pick, nothing goes on its own.</p></div>
-      <div class="card"><span class="log">05 · YOURS</span><h3>Rule Lab</h3>
-        <p>Write your own cleaning rules, or bring your winapp2.ini from CCleaner. Same format, it just works.</p></div>
-      <div class="card"><span class="log">06 · PRIVATE</span><h3>Nothing phones home</h3>
-        <p>No account, no analytics, no "anonymous usage data". <a href="privacy.html">What exactly goes online</a>.</p></div>
-    </div>
-  </section>
-
-  <section id="get">
-    <h2>Get it</h2>
-    <p class="sub">Same cleaning engine, two editions, all free.</p>
-    <!-- like the vs code download page: one card lit, big button with the small print right on it -->
-    <div class="grid">
-      <div class="card way pick" id="cStore">
-        <h3><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>Microsoft Store</h3>
-        <a class="dl primary" href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct">Get it<small>installs in one click, updates itself</small></a>
-        <p>The easy way. A few admin extras need right-click &gt; Run as admin, and Windows Update Cleanup isn't in there (Windows doesn't let Store apps do that one).</p>
-        <div class="other">Same app as the ZIP, just packed for the Store</div>
-      </div>
-      <div class="card way pick" id="cZip">
-        <h3><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Modern · GitHub</h3>
-        <a class="dl primary alt" id="ml" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip">Download<small id="mv">x64 · portable ZIP</small></a>
-        <p>The full thing, Windows Update Cleanup included. Unzip and run, works from a USB stick. Needs the Windows App Runtime.</p>
-        <div class="other"><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes</a> · <a href="https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe">App Runtime</a></div>
-      </div>
-      <div class="card way" id="cClassic">
-        <h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M1.5 5.5h13"/></svg>Classic</h3>
-        <a class="dl" id="cl" href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip">Download<small id="cv">1 MB · .NET 4.8</small></a>
-        <p>For old or locked-down PCs. WinForms, only needs .NET 4.8, which is already on your PC. Same cleaning, no tabs or tweaks.</p>
-        <div class="other"><a href="https://github.com/builtbybel/FluentCleaner/releases/tag/classic-1.0.0">Modern vs. Classic</a></div>
-      </div>
-    </div>
-    <details class="card all">
-      <summary><b>All downloads</b><span>every release, Winsys2.ini, system requirements, press kit</span></summary>
-      <ul>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>, older versions included</li>
-        <li>winget: <code>winget install --id Builtbybel.FluentCleaner --exact</code></li>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Winsys2.ini</a>, the Windows cleaning rules on their own, attached to every release</li>
-        <li>Modern: Windows 10 1809 or newer, x64. Classic: anything with .NET 4.8</li>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>: logos, icons, screenshots</li>
-      </ul>
-    </details>
   </section>
 
   <section id="support">
@@ -483,9 +414,9 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var m = data.modern || {}, c = data.classic || {};
-      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version + " · x64 · portable ZIP"; }   // no version on the store card, microsoft decides when it lands there
+      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version + " · x64, no install"; }   // no version on the store button, microsoft decides when it lands there
       if (c.version) $("cv").textContent = "v" + c.version + " · 1 MB · .NET 4.8";
-      if (m.downloadUrl) $("ml").href = $("hZip").href = m.downloadUrl;
+      if (m.downloadUrl) $("hZip").href = m.downloadUrl;
       if (c.downloadUrl) $("cl").href = c.downloadUrl;
 
       var wn = data.whatsNew;
@@ -513,33 +444,35 @@
     })
     .catch(function () {});   // no version list, page still works
 
-  // cards come in when the space strip scrolls into view. no observer = just show them
-  var space = document.querySelector(".space");
-  if (!("IntersectionObserver" in window)) space.classList.add("in");
-  else new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { space.classList.add("in"); io.disconnect(); } }, { threshold: .15 }).observe(space);
+  // the flyout sits right above the name, however tall that ends up
+  Array.prototype.forEach.call(document.querySelectorAll(".ed"), function (ed) {
+    var about = ed.querySelector(".about");
+    function fit() { ed.style.setProperty("--about", about.offsetHeight + "px"); }
+    fit(); window.addEventListener("resize", fit);
+  });
 
   // guess what fits this pc. all local, the browser already knows this, nothing leaves the page
   // win 10 and 11 both say "NT 10.0", doesn't matter, they get the same thing anyway
   var ua = navigator.userAgent;
   function fits(id) { var s = document.createElement("span"); s.className = "fits"; s.textContent = "Fits your PC"; $(id).querySelector("h3").appendChild(s); }
   if (!/Windows/.test(ua)) {
-    $("hint").innerHTML = 'Not on Windows right now? FluentCleaner is for Windows 10 and 11, <a href="#get">grab it on your PC</a>.';
+    $("hint").textContent = "Not on Windows right now? FluentCleaner is for Windows, grab it on your PC.";
   } else if (/Windows NT (5\.|6\.[0-3])/.test(ua)) {   // 7, 8, 8.1. modern won't even start there
-    $("hStore").hidden = $("hZip").hidden = true; $("hClassic").hidden = false; fits("cClassic");
-    $("hint").innerHTML = 'Modern needs Windows 10 1809 or newer, Classic is the one for this PC. <a href="#get">All downloads ↓</a>';
+    fits("cClassic");
+    $("hint").textContent = "Modern needs Windows 10 1809 or newer, Classic is the one for this PC ↓";
   } else if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
     // arm (surface, snapdragon): there's no arm zip, but the store has an arm64 package. firefox can't tell, gets both
     navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (v) {
       if (v.architecture !== "arm") return;
-      $("hZip").hidden = true; fits("cStore");
-      $("hint").innerHTML = 'ARM PC: the Store version runs natively, the ZIP is x64 only. <a href="#get">All downloads ↓</a>';
+      $("hZip").hidden = true; fits("cModern");
+      $("hint").textContent = "ARM PC: the Store version runs natively, the ZIP is x64 only ↓";
     }).catch(function () {});
   }
 
   // dots on the right. a section counts as "here" once it crosses the middle of the screen
   var nav = document.createElement("nav"), dots = {};
   nav.className = "dots"; nav.setAttribute("aria-label", "Sections");
-  [["top", "Start"], ["whatsNew", "What's new"], ["features", "What it does"], ["get", "Get it"], ["support", "Support"]].forEach(function (s) {
+  [["top", "Start"], ["get", "Get it"], ["whatsNew", "What's new"], ["support", "Support"]].forEach(function (s) {
     var a = document.createElement("a"); a.href = "#" + s[0]; a.innerHTML = "<span></span>"; a.firstChild.textContent = s[1];
     nav.appendChild(a); dots[s[0]] = a;
   });
@@ -554,30 +487,6 @@
     for (var id in dots) spy.observe($(id));
   }
   dots.top.classList.add("on");
-
-  // the orbit: one planet per card, the panel shows whichever is lit. cycles by itself until you click one
-  var cards = space.querySelectorAll(".grid .card"), ring = $("ring"), panel = $("panel"), planets = [], cur = -1, timer = null;
-  var COLORS = ["#ff2e9a", "#2ec5ff", "#8b5cff", "#ffd84d", "#ff7ac6", "#4ad58a"];
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function pick(i) {
-    cur = i;
-    planets.forEach(function (p, k) { p.classList.toggle("on", k === i); p.setAttribute("aria-pressed", k === i); });
-    panel.innerHTML = cards[i].innerHTML;
-    panel.classList.remove("show"); void panel.offsetWidth; panel.classList.add("show");
-  }
-  Array.prototype.forEach.call(cards, function (card, k) {
-    var name = card.querySelector(".log").textContent.split("· ")[1].toLowerCase();
-    var slot = document.createElement("div"), up = document.createElement("div"), btn = document.createElement("button");
-    slot.className = "slot"; up.className = "upright"; btn.className = "planet"; btn.type = "button";
-    // even spread around the dashed path (r = 170), first one at the top
-    slot.style.transform = "rotate(" + (k * 60 - 90) + "deg) translate(170px) rotate(" + (90 - k * 60) + "deg)";
-    btn.style.setProperty("--c", COLORS[k]);
-    btn.innerHTML = "<i></i>"; btn.appendChild(document.createTextNode(name.charAt(0).toUpperCase() + name.slice(1)));
-    btn.addEventListener("click", function () { clearInterval(timer); pick(k); });
-    up.appendChild(btn); slot.appendChild(up); ring.appendChild(slot); planets.push(btn);
-  });
-  pick(0);
-  if (!still) timer = setInterval(function () { if (!document.querySelector(".orbit:hover")) pick((cur + 1) % cards.length); }, 4500);
 
   // live star count next to the github button. rate limited or offline = just no number
   if (!version) fetch("https://api.github.com/repos/builtbybel/FluentCleaner")
