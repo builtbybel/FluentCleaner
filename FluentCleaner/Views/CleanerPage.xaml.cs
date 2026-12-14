@@ -17,6 +17,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private bool _loaded;
     private bool _sortByName;
     private bool _sortDescending = true;
+    private bool _confirmingClean;
 
     public CleanerPage()
     {
@@ -237,11 +238,30 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private async void EntryClean_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
+            await CleanEntryWithPromptsAsync(vm);
+    }
+
+    private async void CleanDetail_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedResultLine?.Result?.Entry is { } entry)
+            await CleanEntryWithPromptsAsync(new CleanerEntryViewModel(entry));
+    }
+
+    private async Task CleanEntryWithPromptsAsync(CleanerEntryViewModel vm)
+    {
+        if (ViewModel.IsBusy || _confirmingClean) return;
+
+        _confirmingClean = true;
+        try
         {
             if (!await CheckRunningBrowsersAsync(new[] { vm })) return;
             if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
 
             await ViewModel.CleanSingleEntryAsync(vm);
+        }
+        finally
+        {
+            _confirmingClean = false;
         }
     }
 
