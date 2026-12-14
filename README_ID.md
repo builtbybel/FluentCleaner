@@ -9,10 +9,21 @@
 ---
 
 # FluentCleaner
+*alias the Weasel (Cerpelai)* 🐾
 ### modern, transparan, tanpa spyware, tanpa scareware, tanpa dark pattern, tanpa sampah upsell, tanpa trik sulap registry palsu
 
 
-<img width="1536" height="1024" alt="FluentCleaner" src="FluentCleaner/Assets/Banner.png" />
+<img width="1600" height="900" alt="FluentCleaner, Classic dan Modern, dengan ikon cerpelai baru" src="FluentCleaner/Assets/Banner.png" />
+
+<table>
+<tr>
+<td align="center" width="20%"><h3>4.126</h3>aturan pembersihan bawaan<br><sub>Windows Disk Cleanup: 32</sub></td>
+<td align="center" width="20%"><h3>1:1</h3>ukuran sama dengan Pengaturan › Penyimpanan, hingga satuan KB<br><sub>menggunakan handler milik Storage Sense sendiri</sub></td>
+<td align="center" width="20%"><h3>0,3 dtk</h3>dari klik hingga semua aturan dimuat<br><sub>jendela tampil dalam 0,13 dtk</sub></td>
+<td align="center" width="20%"><h3>1 MB</h3>edisi Classic untuk PC lama<br><sub>hanya perlu .NET 4.8</sub></td>
+<td align="center" width="20%"><h3>0</h3>iklan, telemetri, atau tombol Pro<br><sub>CCleaner Free: ajakan upgrade</sub></td>
+</tr>
+</table>
 
 
 _i built my own take on a cleaner, inspired by the old CCleaner from back in the 2006 days, just adapted to how things should work today. modern (built with WinUI 3), minimal and focused on actually cleaning what matters (without all the usual nonsense)_
@@ -48,10 +59,10 @@ mesin pembersihnya sama di kedua versi, tinggal pilih sesuai kebutuhan Anda.
 |  | **FluentCleaner** · WinUI 3 | **FluentCleaner Classic** · WinForms |
 |---|---|---|
 | 🛍️ **Microsoft Store** | <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="160" alt="Dapatkan dari Microsoft" /></a><br>sekali klik, update otomatis · x64 + ARM64 | – |
-| 📦 **GitHub · ZIP portabel** | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 2 MB |
+| 📦 **GitHub · ZIP portabel** | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip) · x64 | [⬇ Unduh](https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip) · 1 MB |
 | 💻 **winget** | `winget install --id Builtbybel.FluentCleaner -e` | – |
 | **kebutuhan** | Windows 10 1809+ · runtime Windows App SDK ¹ | tidak ada, .NET 4.8 sudah terpasang di Windows |
-| **ukuran** | ~6 MB unduhan · ~17 MB diekstrak | ~2 MB unduhan · ~4,5 MB diekstrak |
+| **ukuran** | ~6 MB unduhan · ~17 MB diekstrak | ~1 MB unduhan · ~3,8 MB diekstrak |
 
 ¹ versi Store sudah membawanya sendiri. versi ZIP perlu [diinstal sekali](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 
@@ -369,3 +380,7 @@ lebih sedikit fitur. fitur yang jujur.
 </details>
 
 </details>
+
+---
+
+📰 sedang menulis tentang FluentCleaner? logo, ikon, tangkapan layar, dan teks singkat tersedia di [press kit](docs/press).
