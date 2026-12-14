@@ -54,7 +54,7 @@
   <data name="St_AppProgram"><value>Programa</value></data>
   <data name="St_AppProtected"><value>Protegido</value></data>
   <data name="St_AppCandidate"><value>Se puede eliminar</value></data>
-  <data name="St_AppPersonal"><value>Conservar</value></data>
+  <data name="St_AppPersonal"><value>Personal</value></data>
   <data name="St_AppRemoved"><value>Eliminado</value></data>
   <data name="St_AppsAllLevels"><value>Todas las valoraciones</value></data>
   <data name="St_AppsFound"><value>{0} aplicaciones encontradas.</value></data>
@@ -217,8 +217,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   
   <!-- Cleaner Page — status bar (built in code from these parts) -->
   <data name="St_StatusSelected"><value>{0} seleccionados</value></data>
-  <data name="St_DetailMore"><value>… y {0:N0} más</value></data>
-    
+     
   <data name="St_ParsingDatabases"><value>Analizando bases de datos...</value></data>
   <data name="St_AnalysisReady"><value>Análisis listo: {0} aplicaciones encontradas en {1} entradas.</value></data>
   <data name="St_NothingSelected"><value>No hay nada seleccionado.</value></data>
@@ -266,6 +265,18 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrílico</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Complementos</value></data>
+  <data name="LblRestoreTabs.Text"><value>Restablecer pestañas al iniciar</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Abre las pestañas de la última sesión en el mismo orden que tenían al cierre, en lugar de abrir solo la pestaña "Limpiador".</value></data>
+  <data name="LblHideWarnings.Text"><value>Ocultar mensajes de advertencia</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Realiza la limpieza sin preguntar por los navegadores abiertos ni por las entradas que eliminan datos de inicio de sesión y datos guardados. Utilizar solo si se conoce qué opciones están marcadas.</value></data>
+  <data name="SectionPlugins.Text"><value>Complementos</value></data>
+  <data name="PluginDescTweaks"><value>Ajustes de configuración de Windows que se pueden activar/desactivar tantas veces como sea necesario</value></data>
+  <data name="PluginDescApps"><value>Desinstala aplicaciones incluso las que vienen por defecto con Windows</value></data>
+  <data name="PluginDescCookies"><value>Permite mantener la sesión iniciada donde realmente importa y limpiar el resto</value></data>
+  <data name="PluginDescTerminal"><value>Realiza la misma función que el Limpiador, escribiendo comandos en lugar de marcar con el ratón</value></data>
+  <data name="PluginDescCustom"><value>Establece reglas propias de limpieza para lo que Winapp2 desconoce</value></data>
+  <data name="LblPluginsDesc.Text"><value>Permite seleccionar los complementos que muestra el menú "+". Los complementos desactivados no se cargarán en próximos inicios. Las pestañas de complementos ya abiertas permanecen abiertas hasta que se cierren.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
   <data name="LblLanguageDesc.Text"><value>Idioma general de visualización. Es necesario reiniciar para aplicar.</value></data>
   <data name="St_LangAuto"><value>Sistema</value></data>
@@ -319,7 +330,7 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SectionAbout.Text"><value>Acerca de</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Aplicación creada por Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
-  <data name="BtnGitHub.Content"><value>GitHub</value></data>
+  <data name="BtnGitHub.Content"><value>Página web</value></data>
   <data name="BtnReportIssue.Content"><value>Informar de un problema</value></data>
   <data name="BtnFAQ.Content"><value>Preguntas frecuentes</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
