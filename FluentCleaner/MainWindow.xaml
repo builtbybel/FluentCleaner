@@ -132,6 +132,10 @@
                                         <FontIcon Glyph="&#xE895;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
+                                <MenuFlyoutSeparator />
+                                <!-- version at the bottom, grey and not clickable. handy for bug reports -->
+                                <MenuFlyoutItem x:Name="AppMenuVersion" IsHitTestVisible="False" IsTabStop="False"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </MenuFlyout>
                         </Button.Flyout>
                     </Button>

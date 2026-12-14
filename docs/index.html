@@ -84,7 +84,7 @@
   .ed:hover, .ed:focus-within{border-color:color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow:0 24px 50px -28px rgba(20,10,30,.5); transform:translateY(-2px)}
   /* picture area, same size for both. classic gets a little desktop behind it, modern already has one */
   .pic{position:relative; aspect-ratio:31/20; overflow:hidden}
-  .pic img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
+  .pic img, .pic video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
   .pic .dark{display:none}
   [data-dark="1"] .pic .light{display:none}
   [data-dark="1"] .pic .dark{display:block}
@@ -96,7 +96,7 @@
                                radial-gradient(60% 4% at 32% 65%, rgba(170,255,150,.55), transparent 70%), radial-gradient(50% 4% at 64% 86%, rgba(255,200,120,.5), transparent 70%),
                                radial-gradient(55% 4% at 70% 32%, rgba(200,235,255,.45), transparent 70%)}
   .pic.desk img{inset:11% 12% auto; width:76%; height:auto; border-radius:6px; box-shadow:0 18px 40px -10px rgba(0,0,0,.55)}
-  .ed:hover .pic img{transform:scale(1.025)}
+  .ed:hover .pic img, .ed:hover .pic video{transform:scale(1.025)}
 
   .about{padding:18px 22px 20px}
   .ed h3{display:flex; align-items:center; gap:10px; margin:0; font-size:20px; letter-spacing:-.01em}
@@ -196,9 +196,9 @@
   .dots a:hover span{opacity:1; transform:translate(0,-50%)}
 
   @media (prefers-reduced-motion:reduce){
-    .ed, .ed .pic img, .more{transition:none}
+    .ed, .ed .pic img, .ed .pic video, .more{transition:none}
     .ed:hover, .ed:focus-within{transform:none}
-    .ed:hover .pic img{transform:none}
+    .ed:hover .pic img, .ed:hover .pic video{transform:none}
   }
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -231,8 +231,9 @@
     <div class="duo">
       <article class="ed" id="cModern">
         <div class="pic">
-          <img class="light" src="assets/app-light.jpg" width="1240" height="800" alt="FluentCleaner Modern in light mode, analysis done" />
-          <img class="dark" src="assets/app-dark.jpg" width="1240" height="800" alt="FluentCleaner Modern in dark mode with acrylic, analysis done" loading="lazy" />
+          <!-- 7 s loop of a real analysis, starts once the card is on screen. the poster is what you see until then -->
+          <video class="light" src="assets/loop-light.mp4" poster="assets/loop-light.jpg" width="1240" height="800" muted loop playsinline preload="none" aria-label="FluentCleaner Modern in light mode running an analysis"></video>
+          <video class="dark" src="assets/loop-dark.mp4" poster="assets/loop-dark.jpg" width="1240" height="800" muted loop playsinline preload="none" aria-label="FluentCleaner Modern in dark mode with acrylic running an analysis"></video>
         </div>
         <div class="about">
           <h3>FluentCleaner</h3>
@@ -450,6 +451,19 @@
     function fit() { ed.style.setProperty("--about", about.offsetHeight + "px"); }
     fit(); window.addEventListener("resize", fit);
   });
+
+  // modern card loop: only the one matching the theme plays, only while it's on screen, never with reduced motion
+  var loops = document.querySelectorAll("#cModern video"), seen = false;
+  function sync() {
+    Array.prototype.forEach.call(loops, function (v) {
+      if (seen && v.offsetParent) v.play().catch(function () {}); else v.pause();
+    });
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: .3 }).observe($("cModern"));
+    $("theme").addEventListener("click", sync);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
+  }
 
   // guess what fits this pc. all local, the browser already knows this, nothing leaves the page
   // win 10 and 11 both say "NT 10.0", doesn't matter, they get the same thing anyway

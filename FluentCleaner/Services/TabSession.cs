@@ -15,18 +15,15 @@ public static class TabSession
         settings.Save();
     }
 
-    public static IEnumerable<PageKind> ToRestore()
+    //last time's order as it was, the cleaner included. gone or switched-off plugins drop out,
+    //and if there's no cleaner in it, it goes first (it's the tab without an X ;))
+    public static List<PageKind> ToRestore()
     {
-        //the cleaner always comes first, it's the tab without an X
-        yield return PluginCatalog.Cleaner;
-        if (!AppSettings.Instance.RestoreTabs) yield break;
-
-        bool cleanerDone = false;
-        foreach (var key in AppSettings.Instance.OpenTabs)
-        {
-            if (PluginCatalog.Find(key) is not { } kind || !PluginCatalog.IsOn(kind)) continue;   //gone or switched off
-            if (kind == PluginCatalog.Cleaner && !cleanerDone) { cleanerDone = true; continue; }  //that one's open already
-            yield return kind;
-        }
+        var settings = AppSettings.Instance;
+        var kinds = settings.RestoreTabs
+            ? settings.OpenTabs.Select(PluginCatalog.Find).OfType<PageKind>().Where(PluginCatalog.IsOn).ToList()
+            : [];
+        if (!kinds.Contains(PluginCatalog.Cleaner)) kinds.Insert(0, PluginCatalog.Cleaner);
+        return kinds;
     }
 }

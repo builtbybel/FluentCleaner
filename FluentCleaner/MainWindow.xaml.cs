@@ -19,11 +19,13 @@ public sealed partial class MainWindow : Window
 
         InsiderLabel.Text = AppInfo.InsiderSubtitle;                              //"Insider" next to the caption buttons
         AppMenuSearch.Text = ResourceService.Get("SearchBox/PlaceholderText");    //search entry in the app menu
+        AppMenuVersion.Text = $"FluentCleaner {AppInfo.VersionString} · {(AppInfo.IsInsider ? "Insider" : "Stable")}";   //bottom of the app menu
 
         DispatcherQueue.TryEnqueue(() =>                                          //queued: window shows ~50 ms sooner
         {
-            int i = 0;                                                            //cleaner + last time's tabs:
-            foreach (var kind in TabSession.ToRestore()) AddTab(kind, lazy: i++ > 0);  //cleaner now, the rest on first click
+            var kinds = TabSession.ToRestore();                                   //last time's tabs, in their order
+            var cleaner = kinds.IndexOf(PluginCatalog.Cleaner);
+            for (int i = 0; i < kinds.Count; i++) AddTab(kinds[i], lazy: i != cleaner);   //cleaner now, the rest on first click
         });
         Closed += (_, _) => TabSession.Save(Tabs.TabItems.OfType<TabViewItem>()  //remember open tabs for next start
                                 .Select(t => PageTypeOf(t.Tag as Frame)).OfType<Type>());
@@ -55,8 +57,8 @@ public sealed partial class MainWindow : Window
             Header = new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis },
             IconSource = Icon(kind),
             Tag = frame,
-            // the first cleaner stays, its X was just noise. a second one from "+" can go again
-            IsClosable = kind.PageType != typeof(CleanerPage) || Tabs.TabItems.Count > 0,
+            // the first cleaner stays wherever it sits, its X was just noise. a second one from "+" can go again
+            IsClosable = kind.PageType != typeof(CleanerPage) || Tabs.TabItems.OfType<TabViewItem>().Any(t => !t.IsClosable),
             MinWidth = 180,
             MaxWidth = 240
         };
