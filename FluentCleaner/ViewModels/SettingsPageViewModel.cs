@@ -183,7 +183,7 @@ public partial class SettingsPageViewModel : ObservableObject
     partial void OnPostCleanCommandsChanged(string value)
     {
         if (_refreshing) return;
-        AppSettings.Instance.PostCleanCommands = value;
+        AppSettings.Instance.PostCleanCommands = value?.Replace("\r\n", "\n").Replace("\r", "\n") ?? "";
         AppSettings.Instance.Save();
     }
 
@@ -207,7 +207,7 @@ public partial class SettingsPageViewModel : ObservableObject
     {
         if (_refreshing) return;
         AppSettings.Instance.GlobalExclusions = value
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(l => l.Contains('|') ? l : $"PATH|{l}")    // bare paths become PATH exclusions
             .ToList();
         AppSettings.Instance.Save();
@@ -271,7 +271,7 @@ public partial class SettingsPageViewModel : ObservableObject
         CustomPath          = s.CustomWinapp2Path ?? "";
         IsCustomSource      = !string.IsNullOrWhiteSpace(s.CustomWinapp2Path);
         PostCleanEnabled         = s.PostCleanEnabled;
-        PostCleanCommands        = s.PostCleanCommands;
+        PostCleanCommands        = s.PostCleanCommands?.Replace("\r\n", "\n").Replace("\r", "\n") ?? "";
         GlobalExclusionsEnabled  = s.GlobalExclusionsEnabled;
         GlobalExclusionsText     = string.Join("\n", s.GlobalExclusions);
         CleanHistoryEnabled      = s.CleanHistoryEnabled;

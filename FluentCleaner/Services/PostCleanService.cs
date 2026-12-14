@@ -25,8 +25,8 @@ public static class PostCleanService
     {
         if (!AppSettings.Instance.PostCleanEnabled) return;
 
-        var lines = AppSettings.Instance.PostCleanCommands
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var lines = (AppSettings.Instance.PostCleanCommands ?? "")
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         foreach (var line in lines)
         {
