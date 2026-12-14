@@ -123,7 +123,7 @@
   <data name="SettingsTitle.Text"><value>Pengaturan</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Dukung FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Pilih nominal dan mata uang untuk PayPal, atau dukung proyek ini melalui Ko-fi. ♥</value></data>
+  <data name="DonationBar.Message"><value>Pilih nominal dan mata uang untuk PayPal, atau dukung proyek ini melalui Ko-fi.</value></data>
   <data name="SectionAppearance.Text"><value>Tampilan</value></data>
   <data name="LblTheme.Text"><value>Tema aplikasi</value></data>
   <data name="LblThemeDesc.Text"><value>Pilih tema tampilan FluentCleaner di perangkat Anda.</value></data>
@@ -182,7 +182,7 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="SectionAbout.Text"><value>Tentang</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
-  <data name="BtnGitHub.Content"><value>GitHub</value></data>
+  <data name="BtnGitHub.Content"><value>Website</value></data>
   <data name="BtnReportIssue.Content"><value>Laporkan masalah</value></data>
   <data name="BtnFAQ.Content"><value>FAQ</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
@@ -288,9 +288,10 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Umum</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Plugin</value></data>
   <data name="SettingsNavCookies.Content"><value>Cookie</value></data>
   <data name="SettingsNavExclusions.Content"><value>Pengecualian</value></data>
-  <data name="SettingsNavTasks.Content"><value>Tugas setelah pembersihan</value></data>
+  <data name="SettingsNavTasks.Content"><value>Tugas</value></data>
   <data name="SettingsNavHistory.Content"><value>Riwayat</value></data>
   <data name="SettingsNavAI.Content"><value>AI</value></data>
   <data name="SettingsNavScheduler.Content"><value>Penjadwal</value></data>
@@ -426,7 +427,7 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="MenuCleanNamed"><value>Bersihkan {0}</value></data>
   <data name="BtnCleanDetail.Content"><value>Hapus</value></data>
   <data name="MenuExcludeRegKey.Text"><value>Kecualikan kunci registri</value></data>
-  <data name="St_StatusSelected"><value>{0} dipilih</value></data>
+  <data name="St_StatusSelected"><value>{0} dari {1} dipilih</value></data>
   <data name="St_DetailMore"><value>… dan {0:N0} lainnya</value></data>
 
   <!-- Settings & Custom Cleaner Additions -->
@@ -436,6 +437,17 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="LblRestoreTabs.Text"><value>Pulihkan tab saat mulai</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Membuka tab dari sesi terakhir dengan urutan yang sama, bukan hanya Pembersih.</value></data>
+  <data name="LblHideWarnings.Text"><value>Sembunyikan pesan peringatan</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Membersihkan tanpa konfirmasi browser terbuka atau entri yang menghapus login dan data tersimpan. Hanya jika Anda yakin dengan yang dicentang.</value></data>
+  <data name="SectionPlugins.Text"><value>Plugin</value></data>
+  <data name="PluginDescTweaks"><value>Ubah pengaturan Windows dan kembalikan lagi</value></data>
+  <data name="PluginDescApps"><value>Singkirkan aplikasi bawaan Windows</value></data>
+  <data name="PluginDescCookies"><value>Tetap login di situs yang penting, bersihkan sisanya</value></data>
+  <data name="PluginDescTerminal"><value>Pembersih yang diketik, bukan diklik</value></data>
+  <data name="PluginDescCustom"><value>Aturan sendiri untuk item yang belum tercakup Winapp2</value></data>
+  <data name="LblPluginsDesc.Text"><value>Pilih fitur yang tampil di menu +. Plugin yang dinonaktifkan tidak dimuat sama sekali. Tab yang sudah terbuka tetap ada sampai ditutup.</value></data>
   <data name="DlgNewCleanerNameTaken"><value>Sudah ada pembersih kustom dengan nama tersebut.</value></data>
   <data name="DlgNewCleanerNameInvalid"><value>Nama tidak boleh mengandung \ / : * ? " &lt; &gt; |</value></data>
   <data name="DlgNewCleanerSaveFailed"><value>Tidak dapat menyimpan: {0}</value></data>
