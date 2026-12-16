@@ -3,31 +3,18 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:FluentCleaner.ViewModels"
     xmlns:conv="using:FluentCleaner.Converters"
+    xmlns:local="using:FluentCleaner.Views"
     NavigationCacheMode="Required"
     Background="Transparent">
 
     <Page.Resources>
         <conv:BoolToChevronConverter x:Key="Chevron" />
+        <Style x:Key="ResultNameStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
     </Page.Resources>
 
     <Grid>
-        <!-- wide window: details as own column top to bottom, narrow: on top of the list -->
-        <VisualStateManager.VisualStateGroups>
-            <VisualStateGroup>
-                <VisualState x:Name="Wide">
-                    <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="900" />
-                    </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter Target="DetailPanel.(Grid.Column)" Value="1" />
-                        <Setter Target="DetailPanel.(Grid.Row)" Value="0" />
-                        <Setter Target="DetailPanel.(Grid.RowSpan)" Value="3" />
-                        <Setter Target="DetailPanel.Width" Value="340" />
-                    </VisualState.Setters>
-                </VisualState>
-            </VisualStateGroup>
-        </VisualStateManager.VisualStateGroups>
-
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />   <!-- what's new, once after an update -->
             <RowDefinition Height="*" />      <!-- tree | details -->
@@ -233,15 +220,16 @@
             </Grid>
 
             <!-- DETAILS PANE -->
-            <Grid Grid.Column="2">
+            <Grid x:Name="AnalysisPane" Grid.Column="2" SizeChanged="AnalysisPane_SizeChanged">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />   <!-- run header -->
                     <RowDefinition Height="Auto" />   <!-- column headers -->
                     <RowDefinition Height="*" />      <!-- rows -->
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />     <!-- results -->
-                    <ColumnDefinition Width="Auto" />  <!-- detail panel of the clicked entry -->
+                    <ColumnDefinition x:Name="ResultsColumn" Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition x:Name="DetailsColumn" Width="0" />
                 </Grid.ColumnDefinitions>
 
                 <!-- Run header, like CCleaner's: what is happening or what was found, the size,
@@ -316,13 +304,13 @@
 
                 <!-- List headers. Same padding as the rows, so headers and values line up.
                      hidden until the first analyze, no point in columns over nothing (like CCleaner did) -->
-                <Grid Grid.Row="1"
+                <Grid x:Name="ResultsHeader" Grid.Row="1"
                       Height="28"
                       Padding="10,0,22,0"
                       Visibility="{x:Bind ViewModel.HasRun, Mode=OneWay}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition x:Name="ResultSizeColumn" Width="110" />
                     </Grid.ColumnDefinitions>
 
                     <!-- Name and Size sort -->
@@ -387,12 +375,12 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <!-- grey on purpose, colour lives in the tree. ThemeResource or dark mode gets black icons -->
-                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="13"
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="13" Width="14"
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
                                                Text="{x:Bind AppName}"
-                                               FontSize="12"
+                                               Style="{StaticResource ResultNameStyle}"
                                                VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"
                                                ToolTipService.ToolTip="{x:Bind AppName}" />
@@ -410,7 +398,26 @@
                     </ListView.ItemTemplate>
                 </ListView>
 
-                <!-- DETAIL PANEL: on top of the list by default, right of it in wide windows (see Wide state) -->
+                <local:ResultsSplitter x:Name="ResultsDivider" x:Uid="ResultsDivider"
+                                       Grid.Column="1" Grid.RowSpan="3"
+                                       Width="8" Margin="0,1"
+                                       Visibility="Collapsed" IsTabStop="True"
+                                       UseSystemFocusVisuals="True"
+                                       ManipulationMode="TranslateX"
+                                       ManipulationStarting="ResultsDivider_ManipulationStarting"
+                                       ManipulationDelta="ResultsDivider_ManipulationDelta"
+                                       KeyDown="ResultsDivider_KeyDown">
+                    <local:ResultsSplitter.Template>
+                        <ControlTemplate TargetType="local:ResultsSplitter">
+                            <Grid Background="Transparent">
+                                <Border Width="1" HorizontalAlignment="Center"
+                                        Background="{ThemeResource ControlStrongStrokeColorDefaultBrush}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </local:ResultsSplitter.Template>
+                </local:ResultsSplitter>
+
+                <!-- Details overlay the results when the content pane is too narrow to split. -->
                 <Grid x:Name="DetailPanel"
                       Grid.Row="1" Grid.RowSpan="2"
                       Background="{ThemeResource ShellDetailBrush}"

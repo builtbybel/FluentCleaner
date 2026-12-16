@@ -31,6 +31,7 @@
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
   <data name="CleanerHint.Text"><value>Winapp2.ini загружается автоматически при запуске.</value></data>
+  <data name="ResultsDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Изменить ширину списка результатов и путей к файлам</value></data>
   <data name="MenuSelectAll.Text"><value>Выбрать все</value></data>
   <data name="MenuSelectNone.Text"><value>Снять все</value></data>
   <data name="MenuSelectDefaults.Text"><value>Выбрать по умолчанию</value></data>

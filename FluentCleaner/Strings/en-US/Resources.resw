@@ -133,6 +133,7 @@
 
   <!-- Cleaner Page — result and detail column headers -->
   <data name="ColName.Text"><value>Name</value></data>
+  <data name="ResultsDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Resize results and file paths</value></data>
   <data name="ColSize.Text"><value>Size</value></data>
   <data name="BtnRestartElevated.Text"><value>Restart as administrator</value></data>
 

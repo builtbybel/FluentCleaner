@@ -1,5 +1,6 @@
 ﻿using FluentCleaner.Services;
 using Microsoft.UI;
+using Microsoft.UI.System;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -92,19 +93,33 @@ public partial class App : Application
             AppSettings.Instance.Save();
         };
     }
-    // idea from John Gage Faulkner's WinUI3SampleStarterApp
-    // https://github.com/johngagefaulkner/WinUI3SampleStarterApp
-    // remove idle background only;so it lets TitleBar blend with Mica
-    // don't touch hover/pressed, PreferredTheme handles it
-    // overriding all states breaks hover (learned that the hard way)
     private void SetupTitleBar()
     {
-        if (AppWindowTitleBar.IsCustomizationSupported())
+        if (!AppWindowTitleBar.IsCustomizationSupported() ||
+            MainWindow?.Content is not FrameworkElement root)
+            return;
+
+        var window = MainWindow.AppWindow;
+        var bar = window.TitleBar;
+        var themeSettings = ThemeSettings.CreateForWindowId(window.Id);
+
+        void UpdateCaptionColors()
         {
-            var bar = MainWindow!.AppWindow.TitleBar;
-            bar.ButtonBackgroundColor         = Colors.Transparent;
-            bar.ButtonInactiveBackgroundColor = Colors.Transparent;
+            bool dark = root.ActualTheme == ElementTheme.Dark;
+            bool highContrast = themeSettings.HighContrast;
+            bar.PreferredTheme = highContrast ? TitleBarTheme.UseDefaultAppMode
+                : dark ? TitleBarTheme.Dark : TitleBarTheme.Light;
+
+            // Idle glyphs must contrast with the XAML backdrop. Windows handles hover and press.
+            bar.ButtonBackgroundColor = highContrast ? null : Colors.Transparent;
+            bar.ButtonInactiveBackgroundColor = highContrast ? null : Colors.Transparent;
+            bar.ButtonForegroundColor = highContrast ? null : (dark ? Colors.White : Colors.Black);
+            bar.ButtonInactiveForegroundColor = highContrast ? null : (dark ? Colors.LightGray : Colors.DimGray);
         }
+
+        root.ActualThemeChanged += (_, _) => UpdateCaptionColors();
+        themeSettings.Changed += (_, _) => UpdateCaptionColors();
+        UpdateCaptionColors();
     }
 
     //Picks up the saved size from settings, falls back to 1200x720 on first run
@@ -136,15 +151,6 @@ public partial class App : Application
 
         if (MainWindow?.Content is FrameworkElement root)
             root.RequestedTheme = elementTheme;
-
-        if (MainWindow is not { } win) return;
-
-        win.AppWindow.TitleBar.PreferredTheme = elementTheme switch
-        {
-            ElementTheme.Light => TitleBarTheme.Light,
-            ElementTheme.Dark  => TitleBarTheme.Dark,
-            _                  => TitleBarTheme.UseDefaultAppMode
-        };
     }
 
     // Settings > Appearance > Backdrop. Mica is default, Mica Alt is more colorful

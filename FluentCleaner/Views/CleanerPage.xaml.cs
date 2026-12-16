@@ -5,18 +5,28 @@ using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
+using Windows.Foundation;
+using Windows.System;
 
 namespace FluentCleaner.Views;
 
 /// <summary>Cleaner page: entry tree on the left, results on the right, one footer.</summary>
 public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, IRefreshablePage
 {
+    private const double MinSplitWidth = 640;
+    private const double MinResultsWidth = 220;
+    private const double MinDetailsWidth = 340;
+
     public CleanerPageViewModel ViewModel { get; } = new();
 
     private bool _loaded;
     private bool _sortByName;
     private bool _sortDescending = true;
+    private double? _fittedResultsWidth;
+    private double? _manualResultsWidth;
+    private double _dragStartWidth;
 
     public CleanerPage()
     {
@@ -24,6 +34,14 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
+        ViewModel.ResultLines.CollectionChanged += (_, _) =>
+        {
+            bool refit = _fittedResultsWidth.HasValue && _manualResultsWidth is null
+                && ResultsDivider.Visibility == Visibility.Visible;
+            _fittedResultsWidth = null;
+            if (refit)
+                DispatcherQueue.TryEnqueue(UpdateResultsLayout);
+        };
 
         UpdateStatusBar();
 
@@ -99,6 +117,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(ViewModel.IsShowingDetail))
+            UpdateResultsLayout();
+
         // a new scan sorts biggest first again, so the arrow goes back to Size
         if (e.PropertyName == nameof(ViewModel.IsBusy) && ViewModel.IsBusy)
         {
@@ -163,6 +184,82 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     }
 
     // --- List interaction ----------------------------------------------------
+
+    private void AnalysisPane_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.NewSize.Width != e.PreviousSize.Width)
+            UpdateResultsLayout();
+    }
+
+    private void UpdateResultsLayout()
+    {
+        bool split = ViewModel.IsShowingDetail && AnalysisPane.ActualWidth >= MinSplitWidth;
+        ResultsDivider.Visibility = split ? Visibility.Visible : Visibility.Collapsed;
+        DetailsColumn.Width = split ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        Grid.SetColumn(DetailPanel, split ? 2 : 0);
+        Grid.SetRow(DetailPanel, split ? 0 : 1);
+        Grid.SetRowSpan(DetailPanel, split ? 3 : 2);
+
+        if (split)
+        {
+            double width = _manualResultsWidth ?? (_fittedResultsWidth ??= MeasureResultsWidth());
+            ResultsColumn.Width = new GridLength(ClampResultsWidth(width));
+        }
+        else
+        {
+            ResultsColumn.Width = new GridLength(1, GridUnitType.Star);
+        }
+    }
+
+    private double MeasureResultsWidth()
+    {
+        // Measure the names themselves so rows outside the virtualized viewport count too.
+        var label = new TextBlock { Style = (Style)Resources["ResultNameStyle"] };
+        var unconstrained = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        double longest = 0;
+        foreach (var line in ViewModel.ResultLines)
+        {
+            label.Text = line.AppName;
+            label.Measure(unconstrained);
+            longest = Math.Max(longest, label.DesiredSize.Width);
+        }
+
+        const double iconAndSpacing = 14 + 8 + 8;
+        var padding = ResultsHeader.Padding;
+        return Math.Ceiling(longest + iconAndSpacing + padding.Left + padding.Right + ResultSizeColumn.Width.Value);
+    }
+
+    private double ClampResultsWidth(double width) => Math.Clamp(width, MinResultsWidth,
+        AnalysisPane.ActualWidth - ResultsDivider.Width - MinDetailsWidth);
+
+    private void ResizeResults(double width)
+    {
+        if (ResultsDivider.Visibility != Visibility.Visible) return;
+        double clamped = ClampResultsWidth(width);
+        _manualResultsWidth = clamped;
+        ResultsColumn.Width = new GridLength(clamped);
+    }
+
+    private void ResultsDivider_ManipulationStarting(object sender, ManipulationStartingRoutedEventArgs e)
+    {
+        _dragStartWidth = ResultsColumn.Width.Value;
+        e.Container = AnalysisPane;
+        ResultsDivider.Focus(FocusState.Pointer);
+    }
+
+    private void ResultsDivider_ManipulationDelta(object sender, ManipulationDeltaRoutedEventArgs e)
+    {
+        double change = e.Cumulative.Translation.X;
+        ResizeResults(_dragStartWidth + change);
+    }
+
+    private void ResultsDivider_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != VirtualKey.Left && e.Key != VirtualKey.Right) return;
+        double change = e.Key == VirtualKey.Left ? -16 : 16;
+        ResizeResults(ResultsColumn.Width.Value + (FlowDirection == FlowDirection.RightToLeft ? -change : change));
+        e.Handled = true;
+    }
 
     private void ResultsListView_ItemClick(object sender, ItemClickEventArgs e)
     {
