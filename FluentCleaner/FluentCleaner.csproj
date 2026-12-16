@@ -49,6 +49,8 @@
   <ItemGroup Condition="'$(StoreBuild)' != 'true'">
     <None Remove="Package.appxmanifest" />
     <AppxManifest Remove="Package.appxmanifest" />
+    <!-- Ship the original example beside the portable app, disabled until the user enables it. -->
+    <Content Include="Custom\Deep Clean.ini.disabled" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>
