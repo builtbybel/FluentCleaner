@@ -83,8 +83,7 @@
                                            FontSize="11"
                                            Visibility="Collapsed"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <TextBlock x:Name="lblErmine"
-                                           Text="Ermines stood for purity in heraldry since the 1500s. Now they clean PCs. 🐾"
+                                <TextBlock x:Name="lblErmine" x:Uid="LblErmine"
                                            FontSize="11" TextWrapping="Wrap"
                                            Visibility="Collapsed"
                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />

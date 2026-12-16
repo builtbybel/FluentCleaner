@@ -117,7 +117,7 @@
   <!-- these copies exist only so the language dropdown can discover available languages at    -->
   <!-- runtime by scanning Strings\{lang}\ (ResourceService.GetAvailableLanguages).            -->
   <ItemGroup>
-    <Content Include="Strings\**\*.resw">
+    <Content Include="Strings\**\*.resw;Strings\CleanerRules\*.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

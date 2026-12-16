@@ -120,8 +120,7 @@
                                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <!-- "Website" in every language, globe in accent color -->
-                                <MenuFlyoutItem Text="Website" Click="Website_Click">
+                                <MenuFlyoutItem x:Uid="AppMenuWebsite" Click="Website_Click">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE774;"
                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />

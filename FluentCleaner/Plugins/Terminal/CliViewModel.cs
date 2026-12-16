@@ -142,28 +142,7 @@ public partial class CliViewModel : ObservableObject
 
     private void RunHelp()
     {
-        foreach (var line in """
-              Core
-                analyze <entry>            scan a single entry
-                analyze selected           scan your Cleaner page selection
-                analyze all                scan every installed entry
-                analyze category <name>    scan a whole category
-                scan                       alias for analyze
-                clean <entry>              scan and clean a single entry
-                clean selected             clean your Cleaner page selection
-                clean all                  clean every installed entry
-                clean category <name>      clean a whole category
-                list [filter]              list entries
-                categories                 list categories
-
-              Appearance
-                theme dark|light|system    change app theme
-
-              Other
-                drives                     show disk usage for all drives
-                version                    show app version
-                clear                      clear output
-            """.Split('\n'))
+        foreach (var line in ResourceService.Get("CLI_Help").Split('\n'))
             Output.Add(line.TrimEnd());
     }
 }

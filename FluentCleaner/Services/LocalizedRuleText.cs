@@ -1,27 +1,27 @@
-namespace FluentCleaner.Plugins.Tweaks;
+namespace FluentCleaner.Services;
 
 /// <summary>
-/// Translated rule texts from <c>Lang\&lt;language&gt;.ini</c>, WinRules.ini itself stays english.
-/// Section = rule name, keys Name and Detail;missing ones stay english.
+/// Loads translated labels and descriptions from a language-specific INI file.
+/// Callers provide the original text as a fallback for missing translations.
 /// </summary>
-internal static class RuleText
+internal sealed class LocalizedRuleText(Func<string, string> fileForLanguage)
 {
     // rule name -> part -> text, for one language
-    private static Dictionary<string, Dictionary<string, string>>? _byRule;
-    private static string _loadedFor = "";
-    private static readonly object Gate = new();
+    private Dictionary<string, Dictionary<string, string>>? _byRule;
+    private string _loadedFor = "";
+    private readonly object _gate = new();
 
     /// <summary>Clears the cache, so new language files get picked up.</summary>
-    public static void Forget()
+    public void Forget()
     {
-        lock (Gate) { _byRule = null; _loadedFor = ""; }
+        lock (_gate) { _byRule = null; _loadedFor = ""; }
     }
 
     /// <summary>
     /// Translated <paramref name="part"/> ("Name" or "Detail") of <paramref name="rule"/>,
     /// or <paramref name="fallback"/>.
     /// </summary>
-    public static string Get(string part, string rule, string fallback)
+    public string Get(string part, string rule, string fallback)
     {
         var map = Map();
         return map.TryGetValue(rule, out var parts)
@@ -34,10 +34,10 @@ internal static class RuleText
     // --- loading -------------------------------------------------------------
 
     // scanner (background) and list (UI thread) both call this, so lock it
-    private static Dictionary<string, Dictionary<string, string>> Map()
+    private Dictionary<string, Dictionary<string, string>> Map()
     {
         var language = Language();
-        lock (Gate)
+        lock (_gate)
         {
             if (_byRule is { } cached && _loadedFor == language) return cached;
             _loadedFor = language;
@@ -59,7 +59,7 @@ internal static class RuleText
     }
 
     // de-DE.ini, then de.ini (exact names, de-DE.example.ini doesn't count)
-    private static Dictionary<string, Dictionary<string, string>> Read(string language)
+    private Dictionary<string, Dictionary<string, string>> Read(string language)
     {
         var empty = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         if (language.Length == 0) return empty;
@@ -70,7 +70,7 @@ internal static class RuleText
 
         foreach (var candidate in candidates)
         {
-            var file = PluginPaths.FilePath("Tweaks", Path.Combine("Lang", candidate + ".ini"));
+            var file = fileForLanguage(candidate);
             if (File.Exists(file)) return Parse(file);
         }
         return empty;

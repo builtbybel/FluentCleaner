@@ -4,8 +4,9 @@ using FluentCleaner.Services;
 namespace FluentCleaner.ViewModels;
 
 //The rows on the right side of the Cleaner page: one per scanned entry, and the paths of the open one
-public record ScanResultLine(string AppName, int FileCount, int RegCount, string Size, ScanResult? Result = null)
+public record ScanResultLine(string RuleName, int FileCount, int RegCount, string Size, ScanResult? Result = null)
 {
+    public string AppName => Result is null ? RuleName : CleanerRuleLabels.Name(Result.Entry);
     //Its category's icon, so the list shows at a glance where the space comes from
     private string Category => Result is null ? "" : CategoryResolver.TryMapLangSecRef(Result.Entry).Name;
     public string Glyph => CleanerCategoryViewModel.GlyphFor(Category);
@@ -16,8 +17,8 @@ public record ScanResultLine(string AppName, int FileCount, int RegCount, string
         get
         {
             var parts = new List<string>();
-            if (FileCount > 0) parts.Add($"{FileCount} {ResourceService.Get("SuffixFiles")}");
-            if (RegCount  > 0) parts.Add($"{RegCount} {ResourceService.Get("SuffixRegistry")}");
+            if (FileCount > 0) parts.Add(ResourceService.Fmt("ResultCount", FileCount, ResourceService.Get("SuffixFiles")));
+            if (RegCount  > 0) parts.Add(ResourceService.Fmt("ResultCount", RegCount, ResourceService.Get("SuffixRegistry")));
             return string.Join(" · ", parts);
         }
     }

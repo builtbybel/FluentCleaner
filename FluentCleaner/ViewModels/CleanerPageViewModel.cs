@@ -41,8 +41,9 @@ public partial class CleanerPageViewModel : ObservableObject
     public bool   IsEmpty       => Categories.Count == 0;                          // left panel is empty (nothing loaded yet)
     public bool   IsNotEmpty    => Categories.Count > 0;                           // left panel has content
     public bool   IsShowingDetail  => SelectedResultLine is not null;              // detail panel right of the results is open
-    public string SelectedAppName  => SelectedResultLine?.AppName ?? "";           // name of the open entry shown in the detail header
-    public string SelectedWarning  => SelectedResultLine?.Result?.Entry.Warning ?? ""; // Winapp2 warning of the open entry, next to Delete
+    public string SelectedAppName  => SelectedResultLine?.AppName ?? "";
+    public string SelectedWarning  => SelectedResultLine?.Result?.Entry is { } entry
+        ? CleanerRuleLabels.Warning(entry) ?? "" : "";
     public bool   HasSelectedWarning => SelectedWarning.Length > 0;
     public bool   CanRunCleaner    => !IsBusy && Categories.Count > 0;            // bound to IsEnabled on Run Cleaner: Click handler can't disable the button itself
     public bool   IsNotBusy        => !IsBusy;                                     // flips the Analyze/Cancel button: true =show Analyze, false =show Cancel
@@ -96,7 +97,7 @@ public partial class CleanerPageViewModel : ObservableObject
     [RelayCommand] private async Task CleanSelected()
     {
         var entry = Categories.SelectMany(c => c.Entries)
-                              .FirstOrDefault(e => e.Name == SelectedResultLine?.AppName);
+                              .FirstOrDefault(e => e.Name == SelectedResultLine?.RuleName);
         if (entry is not null) await CleanSingleEntryAsync(entry);
     }
 
@@ -354,7 +355,7 @@ public partial class CleanerPageViewModel : ObservableObject
             var result = await AnalyzeEntryInternalAsync(entryVm.Entry,
                 new Progress<string>(msg => StatusText = msg), keepDetailSelection: true, cts.Token);
 
-            StatusText   = ResourceService.Fmt("St_EntryScanned", entryVm.Name, result.FilesToDelete.Count, result.RegistryToDelete.Count);
+            StatusText   = ResourceService.Fmt("St_EntryScanned", entryVm.DisplayName, result.FilesToDelete.Count, result.RegistryToDelete.Count);
             ScanProgress = 100;
             UpdateTotalsFromLastScan();
         }
@@ -390,7 +391,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
             if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
             {
-                StatusText   = ResourceService.Fmt("St_EntryNothingToClean", entryVm.Name);
+                StatusText   = ResourceService.Fmt("St_EntryNothingToClean", entryVm.DisplayName);
                 ScanProgress = 100;
                 return;
             }
@@ -400,7 +401,7 @@ public partial class CleanerPageViewModel : ObservableObject
             entryVm.SizeText = "";
 
             UpdateTotalsFromLastScan();
-            StatusText   = ResourceService.Fmt("St_EntryCleanDone", entryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
+            StatusText   = ResourceService.Fmt("St_EntryCleanDone", entryVm.DisplayName, removed, ScanResult.FormatBytes(freedBytes));
             ScanProgress = 100;
             IsCleanDone  = true;   // green like Run Cleaner
         }
@@ -424,7 +425,7 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         if (IsBusy) return;
 
-        BeginResultsRun(ResourceService.Fmt("St_CategoryScanning", categoryVm.Name));
+        BeginResultsRun(ResourceService.Fmt("St_CategoryScanning", categoryVm.DisplayName));
 
         using var cts = new CancellationTokenSource();
         _cts = cts;
@@ -443,7 +444,7 @@ public partial class CleanerPageViewModel : ObservableObject
             }
 
             UpdateTotalsFromLastScan();
-            StatusText = ResourceService.Fmt("St_CategoryScanned", categoryVm.Name, selected.Count);
+            StatusText = ResourceService.Fmt("St_CategoryScanned", categoryVm.DisplayName, selected.Count);
         }
         catch (OperationCanceledException)
         {
@@ -465,7 +466,7 @@ public partial class CleanerPageViewModel : ObservableObject
         IsCleanDone        = false;
         ScanProgress       = 0;
         SelectedResultLine = null;
-        StatusText         = ResourceService.Fmt("St_CategoryCleaning", categoryVm.Name);
+        StatusText         = ResourceService.Fmt("St_CategoryCleaning", categoryVm.DisplayName);
         var progress       = new Progress<string>(msg => StatusText = msg);
 
         // same frame as the other runs: Cancel works, and IsBusy can't get stuck if something throws
@@ -482,7 +483,7 @@ public partial class CleanerPageViewModel : ObservableObject
             var (removed, freedBytes) = await CleanResultsAsync(results, progress, cts.Token);
 
             UpdateTotalsFromLastScan();
-            StatusText   = ResourceService.Fmt("St_CategoryCleanDone", categoryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
+            StatusText   = ResourceService.Fmt("St_CategoryCleanDone", categoryVm.DisplayName, removed, ScanResult.FormatBytes(freedBytes));
             ScanProgress = 100;
             IsCleanDone  = true;   // green like Run Cleaner
         }
@@ -516,7 +517,7 @@ public partial class CleanerPageViewModel : ObservableObject
     private static IReadOnlyList<string> BuildWarnings(IEnumerable<CleanerEntryViewModel> entries) =>
         entries
             .Where(e => !string.IsNullOrWhiteSpace(e.Warning))
-            .Select(e => $"{e.Name}{Environment.NewLine}{e.Warning}")
+            .Select(e => $"{e.DisplayName}{Environment.NewLine}{e.Warning}")
             .Distinct(StringComparer.Ordinal)
             .ToList();
 
@@ -538,9 +539,11 @@ public partial class CleanerPageViewModel : ObservableObject
     //Search just rebuilds the whole list. Brute force, I know. A few thousand entries, nobody notices
     private void RebuildVisibleCategories()
     {
-        var visible = string.IsNullOrWhiteSpace(SearchText)
+        var query = SearchText?.Trim();
+        var visible = string.IsNullOrEmpty(query)
             ? _loadedEntries
-            : _loadedEntries.Where(e => e.Name.Contains(SearchText.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+            : _loadedEntries.Where(e => e.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+                || CleanerRuleLabels.Name(e).Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
 
         RebuildCategories(visible);
     }
@@ -645,7 +648,7 @@ public partial class CleanerPageViewModel : ObservableObject
         var existing = _lastScan.FirstOrDefault(r => r.Entry == entryVm.Entry);
         if (existing is not null) return existing;
 
-        StatusText = ResourceService.Fmt("St_EntryScanningProgress", entryVm.Name);
+        StatusText = ResourceService.Fmt("St_EntryScanningProgress", entryVm.DisplayName);
         return await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false, token);
     }
 

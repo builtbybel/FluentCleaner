@@ -148,6 +148,8 @@
   <data name="St_UpdatedTo"><value>FluentCleaner was updated to {0}.</value></data>
   <data name="BtnWhatsNew.Content"><value>What's new</value></data>
   <data name="Cat_OtherApplications"><value>Other Applications</value></data>
+  <data name="Cat_DeveloperTools"><value>Developer Tools</value></data>
+  <data name="Cat_Games"><value>Games</value></data>
 
   <data name="MenuSelectAll.Text"><value>Select all</value></data>
   <data name="MenuSelectNone.Text"><value>Select none</value></data>
@@ -178,6 +180,7 @@
   <!-- Cleaner Page — result line suffixes (used in code) -->
   <data name="SuffixFiles"><value>files</value></data>
   <data name="SuffixRegistry"><value>registry</value></data>
+  <data name="ResultCount"><value>{0} {1}</value></data>
   <data name="SuffixFilesSingular"><value>file(s)</value></data>
   <data name="SuffixRegistryItems"><value>registry item(s)</value></data>
   <data name="LabelCleaningComplete"><value>Cleaning complete.</value></data>
@@ -420,6 +423,7 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="CLI_Welcome"><value>FluentCleaner Terminal online.</value></data>
   <data name="CLI_Databases"><value>Databases: {0} active — {1} detected entries</value></data>
   <data name="CLI_HelpHint"><value>Type 'help' for commands.</value></data>
+  <data name="CLI_Help" xml:space="preserve"><value>  Core\n    analyze &lt;entry&gt;            scan a single entry\n    analyze selected           scan your Cleaner page selection\n    analyze all                scan every installed entry\n    analyze category &lt;name&gt;    scan a whole category\n    scan                       alias for analyze\n    clean &lt;entry&gt;              scan and clean a single entry\n    clean selected             clean your Cleaner page selection\n    clean all                  clean every installed entry\n    clean category &lt;name&gt;      clean a whole category\n    list [filter]              list entries\n    categories                 list categories\n\n  Appearance\n    theme dark|light|system    change app theme\n\n  Other\n    drives                     show disk usage for all drives\n    version                    show app version\n    clear                      clear output</value></data>
   <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
   <data name="CLI_UnknownCommand"><value>  Unknown command '{0}'. Type 'help'.</value></data>
   <data name="CLI_NoDrives"><value>  No drives found.</value></data>
@@ -467,6 +471,10 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="AppMenuSettings.Text"><value>Settings</value></data>
   <data name="AppMenuDonate.Text"><value>Support the project</value></data>
   <data name="AppMenuUpdates.Text"><value>Check for updates</value></data>
+  <data name="AppMenuWebsite.Text"><value>Website</value></data>
+  <data name="ChannelStable"><value>Stable</value></data>
+  <data name="ChannelInsider"><value>Insider</value></data>
+  <data name="LblErmine.Text"><value>Ermines stood for purity in heraldry since the 1500s. Now they clean PCs. 🐾</value></data>
   <data name="ShareSelection.Text"><value>Share selection</value></data>
   <data name="SC_Title"><value>FluentSeed</value></data>
   <data name="SC_Intro"><value>A FluentSeed is your selection as one line of text. Whoever pastes it here gets the same entries selected. No files, no paths, nothing about your PC.</value></data>

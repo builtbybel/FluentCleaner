@@ -19,7 +19,8 @@ public sealed partial class MainWindow : Window
 
         InsiderLabel.Text = AppInfo.InsiderSubtitle;                              //"Insider" next to the caption buttons
         AppMenuSearch.Text = ResourceService.Get("SearchBox/PlaceholderText");    //search entry in the app menu
-        AppMenuVersion.Text = $"FluentCleaner {AppInfo.VersionString} · {(AppInfo.IsInsider ? "Insider" : "Stable")}";   //bottom of the app menu
+        var channel = ResourceService.Get(AppInfo.IsInsider ? "ChannelInsider" : "ChannelStable");
+        AppMenuVersion.Text = $"FluentCleaner {AppInfo.VersionString} · {channel}";
 
         DispatcherQueue.TryEnqueue(() =>                                          //queued: window shows ~50 ms sooner
         {
