@@ -292,6 +292,7 @@
                                          Grid.Column="0"
                                          Text="{x:Bind ViewModel.CustomPath, Mode=TwoWay,
                                                 UpdateSourceTrigger=PropertyChanged}"
+                                         VerticalContentAlignment="Center"
                                          FontSize="12"
                                          MinWidth="360" />
                                 <Button x:Uid="BtnBrowse"

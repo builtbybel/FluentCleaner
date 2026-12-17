@@ -58,7 +58,6 @@ public partial class SettingsPageViewModel : ObservableObject
     [ObservableProperty] public partial int    BackdropIndex { get; set; }
     [ObservableProperty] public partial bool   RestoreTabs   { get; set; }
     [ObservableProperty] public partial bool   HideWarnings  { get; set; }
-    [ObservableProperty] public partial bool   RestartRequired { get; set; }
 
     // Language dropdown — populated at runtime from the deployed Strings\{lang}\ folders.
     public ObservableCollection<LanguageOption> Languages { get; } = [];
@@ -149,7 +148,7 @@ public partial class SettingsPageViewModel : ObservableObject
     {
         if (_refreshing) return;
         AppSettings.Instance.EnableWinapp2 = value;
-        AppSettings.Instance.Save();
+        AppSettings.Instance.SaveDatabaseSettings();
         RefreshFileInfo();
     }
 
@@ -157,7 +156,7 @@ public partial class SettingsPageViewModel : ObservableObject
     {
         if (_refreshing) return;
         AppSettings.Instance.EnableWinapp3 = value;
-        AppSettings.Instance.Save();
+        AppSettings.Instance.SaveDatabaseSettings();
         StatusText = value && !File.Exists(Winapp3LocalPath)
             ? ResourceService.Get("St_Winapp3NotDownloaded")
             : "";
@@ -292,21 +291,18 @@ public partial class SettingsPageViewModel : ObservableObject
     [RelayCommand]
     private void ApplyCustomPath()
     {
-        var path = CustomPath.Trim();
-        if (string.IsNullOrEmpty(path))
+        var path = AppSettings.NormalizePath(CustomPath);
+        if (path is not null && !File.Exists(path))
         {
-            AppSettings.Instance.CustomWinapp2Path = null;
-            AppSettings.Instance.Save();
-            IsCustomSource = false;
-            StatusText = "";
+            StatusText = ResourceService.Fmt("St_FileNotFound", path);
             return;
         }
-        if (!File.Exists(path)) { StatusText = ResourceService.Fmt("St_FileNotFound", path); return; }
 
+        CustomPath = path ?? "";
         AppSettings.Instance.CustomWinapp2Path = path;
-        AppSettings.Instance.Save();
-        IsCustomSource = true;
-        StatusText = ResourceService.Get("St_CustomPathSaved");
+        AppSettings.Instance.SaveDatabaseSettings();
+        IsCustomSource = path is not null;
+        StatusText = IsCustomSource ? ResourceService.Get("St_CustomPathSaved") : "";
         RefreshFileInfo();
     }
 
@@ -314,11 +310,7 @@ public partial class SettingsPageViewModel : ObservableObject
     private void RemoveCustomPath()
     {
         CustomPath = "";
-        AppSettings.Instance.CustomWinapp2Path = null;
-        AppSettings.Instance.Save();
-        IsCustomSource = false;
-        StatusText = "";
-        RefreshFileInfo();
+        ApplyCustomPath();
     }
 
     // --- Downloads ------------------------------------------------------------
@@ -327,7 +319,10 @@ public partial class SettingsPageViewModel : ObservableObject
     private async Task DownloadLatestAsync()
     {
         if (await DownloadFileAsync(Winapp2Url, AppPaths.Writable("Winapp2.ini"), "Winapp2"))
+        {
+            AppSettings.NotifyDatabasesChanged();
             Refresh();
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanDownload))]
@@ -336,7 +331,7 @@ public partial class SettingsPageViewModel : ObservableObject
         if (await DownloadFileAsync(Winapp3Url, AppPaths.Writable("Winapp3.ini"), "Winapp3"))
         {
             AppSettings.Instance.EnableWinapp3 = true;
-            AppSettings.Instance.Save();
+            AppSettings.Instance.SaveDatabaseSettings();
             Refresh();
         }
     }
@@ -355,7 +350,6 @@ public partial class SettingsPageViewModel : ObservableObject
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);   // Store: data folder may not exist yet
             await File.WriteAllTextAsync(destination, content);
             StatusText      = ResourceService.Fmt("St_Downloaded", label, content.Length / 1024);
-            RestartRequired = true;
             return true;
         }
         catch (Exception ex) { StatusText = ResourceService.Fmt("St_DownloadFailed", ex.Message); return false; }

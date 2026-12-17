@@ -59,7 +59,9 @@ public sealed partial class GeneralSettingsPage : Page
         picker.FileTypeFilter.Add(".ini");
 
         var file = await picker.PickSingleFileAsync();
-        if (file is not null)
-            ViewModel.CustomPath = file.Path;
+        if (file is null) return;
+
+        ViewModel.CustomPath = file.Path;
+        ViewModel.ApplyCustomPathCommand.Execute(null);
     }
 }

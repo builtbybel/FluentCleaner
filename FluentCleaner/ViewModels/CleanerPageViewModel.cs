@@ -15,7 +15,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
     private readonly List<ScanResult> _lastScan = [];       // hand-off between "Analyze" and "Clean"
     private List<CleanerEntry> _loadedEntries    = [];      // installed main-DB entries + all enabled custom entries (custom skips IsInstalled)
-    private List<string> _lastPaths = [];                   // stored so Refresh can reload without the paths being passed again
+    private int _loadedDatabaseRevision = -1;
     private bool _suppressSave;                             // prevents N disk writes when SelectAll/SelectNone fires per-entry callbacks
     private CancellationTokenSource? _cts;                  // lives only during an active scan or clean; null = nothing running
     private bool _scanCancelled;                            // last Analyze got cancelled, Run Cleaner won't clean that half scan
@@ -44,7 +44,8 @@ public partial class CleanerPageViewModel : ObservableObject
     public string SelectedAppName  => SelectedResultLine?.AppName ?? "";           // name of the open entry shown in the detail header
     public string SelectedWarning  => SelectedResultLine?.Result?.Entry.Warning ?? ""; // Winapp2 warning of the open entry, next to Delete
     public bool   HasSelectedWarning => SelectedWarning.Length > 0;
-    public bool   CanRunCleaner    => !IsBusy && Categories.Count > 0;            // bound to IsEnabled on Run Cleaner: Click handler can't disable the button itself
+    public bool   CanRunCleaner    => !IsBusy && IsCatalogueCurrent && Categories.Count > 0;
+    internal bool IsCatalogueCurrent => _loadedDatabaseRevision == AppSettings.DatabaseRevision;
     public bool   IsNotBusy        => !IsBusy;                                     // flips the Analyze/Cancel button: true =show Analyze, false =show Cancel
     public bool   HasRun           => TotalSize.Length > 0 || ResultLines.Count > 0 || (IsBusy && Categories.Count > 0); // run header: from the first run on (also single entry), not during the start-up load
 
@@ -103,30 +104,62 @@ public partial class CleanerPageViewModel : ObservableObject
     // --- Load ---------------------------------------------------------------
     // Parse Winapp2, keep only installed apps, then build the left pane from that.
     [RelayCommand(CanExecute = nameof(CanRefresh))]
-    private async Task RefreshAsync() => await LoadWinapp2Async(_lastPaths);  // reloads from disk
-    private bool CanRefresh() => !IsBusy && _lastPaths.Count > 0;
+    private Task RefreshAsync() => LoadCatalogueAsync();
+    private bool CanRefresh() => !IsBusy;
 
-    public async Task LoadWinapp2Async(IList<string> filePaths)
+    internal Task EnsureCatalogueCurrentAsync() =>
+        IsCatalogueCurrent || IsBusy ? Task.CompletedTask : LoadCatalogueAsync();
+
+    private async Task LoadCatalogueAsync()
     {
-        _lastPaths = [.. filePaths];
-        IsBusy     = true;
+        IsBusy = true;
+        ClearResults();
+        _scanCancelled = false;
+        TotalSize = "";
         StatusText = ResourceService.Get("St_ParsingDatabases");
 
-        // first load uses the preload from App, Refresh or another database reads again
-        var preload = _preload;
-        _preload = null;
-        var catalogue = preload is { } p && p.Paths.SequenceEqual(filePaths, StringComparer.OrdinalIgnoreCase)
-            ? await p.Read
-            : await ReadCatalogueAsync(filePaths);
+        try
+        {
+            do
+            {
+                var revision = AppSettings.DatabaseRevision;
+                var paths = DatabasePaths();
+                var preload = _preload;
+                _preload = null;
 
-        _loadedEntries = catalogue.Installed;
-        RebuildVisibleCategories();
+                Catalogue catalogue;
+                string status;
+                try
+                {
+                    catalogue = preload is { } p && p.Revision == revision &&
+                                p.Paths.SequenceEqual(paths, StringComparer.OrdinalIgnoreCase)
+                        ? await p.Read
+                        : await ReadCatalogueAsync(paths);
+                    status = ResourceService.Fmt("St_AnalysisReady", catalogue.Installed.Count, catalogue.Total);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    catalogue = new Catalogue([], 0);
+                    status = ResourceService.Fmt("St_DatabaseReadFailed", ex.Message);
+                }
 
-        CatalogueCount = catalogue.Total;
-        StatusText = ResourceService.Fmt("St_AnalysisReady", _loadedEntries.Count, catalogue.Total);
-        RefreshCategoryState();
-        IsBusy = false;
-        _ready.TrySetResult();
+                // A download or another settings change can complete while the files are being read.
+                if (revision != AppSettings.DatabaseRevision) continue;
+
+                _loadedEntries = catalogue.Installed;
+                _loadedDatabaseRevision = revision;
+                CatalogueCount = catalogue.Total;
+                StatusText = status;
+                RebuildVisibleCategories();
+                if (!string.IsNullOrWhiteSpace(SearchText)) SetAllExpanded(true);
+                RefreshCategoryState();
+            } while (!IsCatalogueCurrent);
+        }
+        finally
+        {
+            IsBusy = false;
+            _ready.TrySetResult();
+        }
     }
 
     // --- FluentSeeds (the rest lives in FluentSeedDialog) --------------------
@@ -155,21 +188,15 @@ public partial class CleanerPageViewModel : ObservableObject
     public sealed record Catalogue(List<CleanerEntry> Installed, int Total);
 
     // Started by App right after the window shows, handed to the first page load.
-    private static (List<string> Paths, Task<Catalogue> Read)? _preload;
+    private static (int Revision, List<string> Paths, Task<Catalogue> Read)? _preload;
 
-    // database paths from settings, else the bundled Winapp2.ini
-    public static List<string> DatabasePaths()
-    {
-        var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
-        if (paths.Count == 0) paths.Add(AppPaths.Resolve("Winapp2.ini"));
-        return paths;
-    }
+    public static List<string> DatabasePaths() => AppSettings.Instance.ResolveDatabasePaths().ToList();
 
     // reads Winapp2 in the background while the first tab gets built (list was 260 ms late before)
     public static void StartPreload()
     {
         var paths = DatabasePaths();
-        _preload = (paths, ReadCatalogueAsync(paths));
+        _preload = (AppSettings.DatabaseRevision, paths, ReadCatalogueAsync(paths));
     }
 
     // parse, dedupe, installed check, custom entries;no UI, so it can run before the page exists
@@ -199,9 +226,13 @@ public partial class CleanerPageViewModel : ObservableObject
     // CleanerPage calls this on every visit so changes from CustomPage show up immediately
     public async Task RefreshCustomEntriesAsync()
     {
-        if (IsBusy) return;
+        if (IsBusy || !IsCatalogueCurrent) return;
+        var catalogue = _loadedEntries;
+        var customEntries = await _customService.LoadEnabledEntriesAsync();
+        if (IsBusy || !IsCatalogueCurrent || !ReferenceEquals(catalogue, _loadedEntries)) return;
+
         _loadedEntries.RemoveAll(e => e.IsCustom);
-        _loadedEntries.AddRange(await _customService.LoadEnabledEntriesAsync());
+        _loadedEntries.AddRange(customEntries);
         RebuildVisibleCategories();
         RefreshCategoryState();
     }
@@ -266,7 +297,7 @@ public partial class CleanerPageViewModel : ObservableObject
     }
 
     // nothing loaded, nothing to analyze
-    private bool CanAnalyze() => !IsBusy && Categories.Count > 0;
+    private bool CanAnalyze() => CanRunCleaner;
 
     // Full clean pass over the last scan results.
     [RelayCommand(CanExecute = nameof(CanClean))]
@@ -280,7 +311,7 @@ public partial class CleanerPageViewModel : ObservableObject
         }
 
         // found nothing: don't start deleting
-        if (_lastScan.Count == 0) return;
+        if (_lastScan.Count == 0 || !CanClean()) return;
 
         IsBusy             = true;
         SelectedResultLine = null;
@@ -331,14 +362,14 @@ public partial class CleanerPageViewModel : ObservableObject
     }
 
     // Same rule as Analyze: no loaded entries, no cleaning.
-    private bool CanClean() => !IsBusy && Categories.Count > 0;
+    private bool CanClean() => CanRunCleaner;
 
     // --- Single entry -------------------------------------------------------
 
     // Quick scan for a single entry from the little context menu, here [...] button
     public async Task AnalyzeSingleEntryAsync(CleanerEntryViewModel entryVm)
     {
-        if (IsBusy) return;
+        if (!CanAnalyze() || !_loadedEntries.Contains(entryVm.Entry)) return;
 
         IsBusy             = true;
         IsIndeterminate    = true;
@@ -373,7 +404,7 @@ public partial class CleanerPageViewModel : ObservableObject
     // Clean one entry. If it was never scanned, we scan it on the fly first
     public async Task CleanSingleEntryAsync(CleanerEntryViewModel entryVm)
     {
-        if (IsBusy) return;
+        if (!CanClean() || !_loadedEntries.Contains(entryVm.Entry)) return;
 
         IsBusy             = true;
         IsIndeterminate    = true;
@@ -422,7 +453,7 @@ public partial class CleanerPageViewModel : ObservableObject
     // Batch scan for one whole category.
     public async Task AnalyzeCategoryAsync(CleanerCategoryViewModel categoryVm)
     {
-        if (IsBusy) return;
+        if (!CanAnalyze() || !Categories.Contains(categoryVm)) return;
 
         BeginResultsRun(ResourceService.Fmt("St_CategoryScanning", categoryVm.Name));
 
@@ -459,7 +490,7 @@ public partial class CleanerPageViewModel : ObservableObject
     // Batch clean for one category. Missing scans are generated first so the user can stay lazy.
     public async Task CleanCategoryAsync(CleanerCategoryViewModel categoryVm)
     {
-        if (IsBusy) return;
+        if (!CanClean() || !Categories.Contains(categoryVm)) return;
 
         IsBusy             = true;
         IsCleanDone        = false;
@@ -597,15 +628,20 @@ public partial class CleanerPageViewModel : ObservableObject
     // Resets all result state before a new scan or clean run
     private void BeginResultsRun(string status)
     {
-        IsBusy             = true;
+        IsBusy = true;
+        ClearResults();
+        TotalSize = "0 B";
+        StatusText = status;
+    }
+
+    private void ClearResults()
+    {
         SelectedResultLine = null;
         ResultLines.Clear();
         _lastScan.Clear();
-        TotalSize    = "0 B";                                                           // visible immediately so the user sees the counter start
-        OfferElevation = false;                                                         // a new run starts without the last clean's offer
-        IsCleanDone  = false;
-        ScanProgress = 0;                                                               // reset progress bar to zero
-        StatusText   = status;
+        OfferElevation = false;
+        IsCleanDone = false;
+        ScanProgress = 0;
     }
 
     // Snapshot the currently checked entries from the visible list

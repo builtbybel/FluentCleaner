@@ -115,7 +115,29 @@ public class AppSettings
     // -----------------------------------------------------------------------
 
     // re-reads settings.json from disk and replaces the current instance;useful shit after external edits, called after the user saves changes in Settings
-    public static void Reload() => Instance = Load();
+    public static void Reload()
+    {
+        var old = Instance;
+        Instance = Load();
+        if (old.EnableWinapp2 != Instance.EnableWinapp2 || old.EnableWinapp3 != Instance.EnableWinapp3 ||
+            !string.Equals(old.CustomWinapp2Path, Instance.CustomWinapp2Path, StringComparison.OrdinalIgnoreCase))
+            NotifyDatabasesChanged();
+    }
+
+    internal static int DatabaseRevision { get; private set; }
+    internal static event EventHandler? DatabasesChanged;
+
+    internal static void NotifyDatabasesChanged()
+    {
+        DatabaseRevision++;
+        DatabasesChanged?.Invoke(null, EventArgs.Empty);
+    }
+
+    internal void SaveDatabaseSettings()
+    {
+        Save();
+        NotifyDatabasesChanged();
+    }
 
     // yields all active database paths in load order (built-ins first, custom last)
     public IEnumerable<string> ResolveDatabasePaths()
@@ -175,11 +197,11 @@ public class AppSettings
         // they come along so you can read them, but you switch them on yourself
         s.PostCleanEnabled = false;
         Instance = s;
-        Instance.Save();
+        Instance.SaveDatabaseSettings();
     }
 
     // strips quotes and expands %env% variables so paths from the JSON always work
-    private static string? NormalizePath(string? path)
+    internal static string? NormalizePath(string? path)
     {
         if (string.IsNullOrWhiteSpace(path)) return null;
         var result = Environment.ExpandEnvironmentVariables(path.Trim().Trim('"'));

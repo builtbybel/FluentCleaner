@@ -14,8 +14,6 @@ public static class SilentRunner
     public static async Task RunAsync(bool shutdown)
     {
         var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
-        if (paths.Count == 0)
-            paths.Add(AppPaths.Resolve("Winapp2.ini"));
 
         var parser    = new Winapp2Parser();
         var detection = new DetectionService();

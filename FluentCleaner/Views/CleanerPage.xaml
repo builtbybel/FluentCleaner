@@ -62,14 +62,14 @@
 
             <!-- TREE PANE -->
             <Grid Grid.Column="0">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" Margin="12"
                             Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
                     <FontIcon Glyph="&#xE8A5;" FontSize="32"
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                    <TextBlock x:Uid="CleanerHint"
+                    <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Style="{StaticResource CaptionTextBlockStyle}"
-                               TextAlignment="Center" />
+                               TextAlignment="Center" TextWrapping="Wrap" />
                 </StackPanel>
 
                 <!-- Right padding keeps the [...] buttons clear of the scrollbar. -->

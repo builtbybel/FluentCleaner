@@ -75,6 +75,7 @@
   ============================================================ -->
   <data name="St_Loading"><value>Загрузка Winapp2.ini...</value></data>
   <data name="St_ParsingDatabases"><value>Анализ баз данных...</value></data>
+  <data name="St_DatabaseReadFailed"><value>Не удалось загрузить базы правил очистки: {0}</value></data>
   <data name="St_AnalysisReady"><value>Анализ готов — найдено {0} приложений в {1} записях.</value></data>
   <data name="St_NothingSelected"><value>Ничего не выбрано.</value></data>
   <data name="St_Scanning"><value>Сканирование...</value></data>

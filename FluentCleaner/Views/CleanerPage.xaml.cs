@@ -15,6 +15,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     public CleanerPageViewModel ViewModel { get; } = new();
 
     private bool _loaded;
+    private bool _isAttached;
     private bool _sortByName;
     private bool _sortDescending = true;
 
@@ -28,15 +29,30 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         UpdateStatusBar();
 
         // On Loaded, not in the ctor: measured 20 ms faster. The catalogue is preloaded at launch.
-        Loaded += async (_, _) =>
-        {
-            if (_loaded) return;
-            _loaded = true;
-
-            ShowWhatsNewOnce();   // before the load, which saves a first run's selection
-            await ViewModel.LoadWinapp2Async(CleanerPageViewModel.DatabasePaths());
-        };
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
     }
+
+    private async void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        _isAttached = true;
+        AppSettings.DatabasesChanged += OnDatabasesChanged;
+        if (!_loaded)
+        {
+            _loaded = true;
+            ShowWhatsNewOnce();
+        }
+        await ViewModel.EnsureCatalogueCurrentAsync();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        _isAttached = false;
+        AppSettings.DatabasesChanged -= OnDatabasesChanged;
+    }
+
+    private async void OnDatabasesChanged(object? sender, EventArgs e) =>
+        await ViewModel.EnsureCatalogueCurrentAsync();
 
     // Once after an update. A fresh install has no saved selection yet and gets nothing.
     // Saved right away, so the bar doesn't come back if someone just ignores it.
@@ -106,6 +122,10 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
             _sortDescending = true;
             ShowSortGlyph();
         }
+        if (e.PropertyName == nameof(ViewModel.IsBusy) && !ViewModel.IsBusy &&
+            _isAttached && !ViewModel.IsCatalogueCurrent)
+            DispatcherQueue.TryEnqueue(async () => await ViewModel.EnsureCatalogueCurrentAsync());
+
         UpdateStatusBar();
     }
 
