@@ -14,7 +14,7 @@ public partial class CleanerEntryViewModel : ObservableObject
     [ObservableProperty] public partial string SizeText { get; set; } = "";
 
     public string  Name    => Entry.Name;
-    public string? Warning => Entry.Warning;
+    public string? Warning => CleanerWarnings.Localize(Entry);
 
     // Tree label only: under "Microsoft Edge", "Microsoft Edge Caches" reads as "Caches".
     // Results, menus, search and FluentSeeds keep the full name.

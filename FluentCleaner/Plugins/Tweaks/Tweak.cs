@@ -41,8 +41,8 @@ internal sealed class Tweak
     private bool? _admin;               // cached
 
     //english from the ini, a Lang\ file can override it
-    public string Title => RuleText.Get("Name", Name, Name);
-    public string Text => RuleText.Get("Detail", Name, Description);
+    public string Title => TweakDatabase.Translations.Get("Name", Name, Name);
+    public string Text => TweakDatabase.Translations.Get("Detail", Name, Description);
     //plugin categories have no Where_ key, so the raw name is shown
     public string Where => Loc.GetOr("Where_" + Category, Category);
 }

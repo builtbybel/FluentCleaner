@@ -1,4 +1,4 @@
-// PluginPaths and RuleText come from the parent namespace, FluentCleaner.Plugins.
+using FluentCleaner.Services;
 
 namespace FluentCleaner.Plugins.Tweaks;
 
@@ -8,12 +8,14 @@ internal static class TweakDatabase
     private static List<Tweak>? _all;                   // cached until Forget()
 
     public static List<Tweak> All => _all ??= Read();   // sorted by category, then name
+    internal static LocalizedRuleText Translations { get; } =
+        new(language => PluginPaths.FilePath("Tweaks", Path.Combine("Lang", language + ".ini")));
 
     //reload rules and language files on next access
     public static void Forget()
     {
         _all = null;
-        RuleText.Forget();
+        Translations.Forget();
     }
 
     // --- reading -------------------------------------------------------------

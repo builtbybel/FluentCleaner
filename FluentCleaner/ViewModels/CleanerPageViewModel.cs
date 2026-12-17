@@ -42,7 +42,8 @@ public partial class CleanerPageViewModel : ObservableObject
     public bool   IsNotEmpty    => Categories.Count > 0;                           // left panel has content
     public bool   IsShowingDetail  => SelectedResultLine is not null;              // detail panel right of the results is open
     public string SelectedAppName  => SelectedResultLine?.AppName ?? "";           // name of the open entry shown in the detail header
-    public string SelectedWarning  => SelectedResultLine?.Result?.Entry.Warning ?? ""; // Winapp2 warning of the open entry, next to Delete
+    public string SelectedWarning  => SelectedResultLine?.Result?.Entry is { } entry
+        ? CleanerWarnings.Localize(entry) ?? "" : "";
     public bool   HasSelectedWarning => SelectedWarning.Length > 0;
     public bool   CanRunCleaner    => !IsBusy && Categories.Count > 0;            // bound to IsEnabled on Run Cleaner: Click handler can't disable the button itself
     public bool   IsNotBusy        => !IsBusy;                                     // flips the Analyze/Cancel button: true =show Analyze, false =show Cancel

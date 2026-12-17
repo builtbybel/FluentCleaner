@@ -122,6 +122,12 @@
     </Content>
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Strings\CleanerWarnings\*.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <!-- Each plugin's own data files, kept beside its code and deployed to the same relative    -->
   <!-- path. The glob means a rule pack is installed by dropping an .ini into the plugin's     -->
   <!-- folder and uninstalled by deleting it again; no build step knows the file names.        -->
