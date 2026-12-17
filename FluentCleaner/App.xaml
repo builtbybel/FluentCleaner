@@ -21,6 +21,11 @@
                     <SolidColorBrush x:Key="ShellDetailBrush" Color="#F2FCFCFC" />
                     <!-- Terminal: solid, never see-through. Light keeps the solid base grey. -->
                     <SolidColorBrush x:Key="TerminalBrush" Color="#F3F3F3" />
+                    <StaticResource x:Key="RuleCheckBoxOutlineBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedBrush" Color="#757471" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedHoverBrush" Color="#676662" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedPressedBrush" Color="#807F7B" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedMarkBrush" Color="#FFFFFF" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="ShellPanelBrush" Color="#0FFFFFFF" />
@@ -28,12 +33,22 @@
                     <SolidColorBrush x:Key="ShellDetailBrush" Color="#F22C2C2C" />
                     <!-- Windows Terminal's own black (Campbell scheme). -->
                     <SolidColorBrush x:Key="TerminalBrush" Color="#0C0C0C" />
+                    <SolidColorBrush x:Key="RuleCheckBoxOutlineBrush" Color="#92949C" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedBrush" Color="#848381" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedHoverBrush" Color="#92918F" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedPressedBrush" Color="#767573" />
+                    <SolidColorBrush x:Key="RuleCheckBoxCheckedMarkBrush" Color="#111111" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
                     <StaticResource x:Key="ShellPanelBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="ShellContentBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="ShellDetailBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="TerminalBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+                    <StaticResource x:Key="RuleCheckBoxOutlineBrush" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+                    <StaticResource x:Key="RuleCheckBoxCheckedBrush" ResourceKey="SystemColorHighlightColorBrush" />
+                    <StaticResource x:Key="RuleCheckBoxCheckedHoverBrush" ResourceKey="SystemColorHighlightColorBrush" />
+                    <StaticResource x:Key="RuleCheckBoxCheckedPressedBrush" ResourceKey="SystemColorHighlightColorBrush" />
+                    <StaticResource x:Key="RuleCheckBoxCheckedMarkBrush" ResourceKey="SystemColorHighlightTextColorBrush" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 

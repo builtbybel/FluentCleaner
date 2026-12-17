@@ -8,6 +8,89 @@
 
     <Page.Resources>
         <conv:BoolToChevronConverter x:Key="Chevron" />
+        <Style x:Key="RuleCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="7,0,0,0" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CombinedStates">
+                                    <VisualState x:Name="UncheckedNormal" />
+                                    <VisualState x:Name="UncheckedPointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckBorder.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="UncheckedPressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckBorder.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="UncheckedDisabled">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckBorder.BorderBrush" Value="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
+                                            <Setter Target="RuleContent.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedNormal">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckMark.Visibility" Value="Visible" />
+                                            <Setter Target="CheckBorder.Background" Value="{ThemeResource RuleCheckBoxCheckedBrush}" />
+                                            <Setter Target="CheckBorder.BorderThickness" Value="0" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedPointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckMark.Visibility" Value="Visible" />
+                                            <Setter Target="CheckBorder.Background" Value="{ThemeResource RuleCheckBoxCheckedHoverBrush}" />
+                                            <Setter Target="CheckBorder.BorderThickness" Value="0" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedPressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckMark.Visibility" Value="Visible" />
+                                            <Setter Target="CheckBorder.Background" Value="{ThemeResource RuleCheckBoxCheckedPressedBrush}" />
+                                            <Setter Target="CheckBorder.BorderThickness" Value="0" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedDisabled">
+                                        <VisualState.Setters>
+                                            <Setter Target="CheckMark.Visibility" Value="Visible" />
+                                            <Setter Target="CheckMark.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                            <Setter Target="CheckBorder.BorderBrush" Value="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
+                                            <Setter Target="RuleContent.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="CheckBorder" Width="16" Height="16" CornerRadius="3"
+                                    VerticalAlignment="Center" BorderThickness="1"
+                                    BorderBrush="{ThemeResource RuleCheckBoxOutlineBrush}">
+                                <FontIcon x:Name="CheckMark" Glyph="&#xE73E;" FontSize="11"
+                                          FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                          Foreground="{ThemeResource RuleCheckBoxCheckedMarkBrush}"
+                                          Visibility="Collapsed" />
+                            </Border>
+                            <ContentPresenter x:Name="RuleContent" Grid.Column="1"
+                                              Content="{TemplateBinding Content}"
+                                              Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                              Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                              AutomationProperties.AccessibilityView="Raw" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Page.Resources>
 
     <Grid>
@@ -147,7 +230,6 @@
                                                       Padding="4,0,2,0"
                                                       Background="Transparent">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="3" />
                                                         <ColumnDefinition Width="*" />
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
@@ -165,23 +247,12 @@
                                                         </MenuFlyout>
                                                     </Grid.ContextFlyout>
 
-                                                    <!-- Accent bar marks "this will be cleaned". -->
-                                                    <Rectangle Grid.Column="0"
-                                                               Width="3" Height="16"
-                                                               RadiusX="1.5" RadiusY="1.5"
-                                                               Fill="{ThemeResource AccentFillColorDefaultBrush}"
-                                                               VerticalAlignment="Center"
-                                                               Visibility="{x:Bind IsSelected, Mode=OneWay}" />
-
-                                                    <CheckBox Grid.Column="1"
+                                                    <CheckBox Style="{StaticResource RuleCheckBoxStyle}"
                                                               IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
                                                               AutomationProperties.Name="{x:Bind Name}"
                                                               Checked="EntryCheck_Changed"
                                                               Unchecked="EntryCheck_Changed"
-                                                              MinWidth="0" MinHeight="0"
-                                                              Margin="22,0,0,0"
-                                                              Padding="6,0,0,0"
-                                                              VerticalAlignment="Center">
+                                                              Margin="24,0,0,0">
                                                         <!-- Grid, not StackPanel, or long names don't get the "…" -->
                                                         <Grid ColumnSpacing="5">
                                                             <Grid.ColumnDefinitions>
@@ -214,7 +285,7 @@
                                                         </Grid>
                                                     </CheckBox>
 
-                                                    <TextBlock Grid.Column="2"
+                                                    <TextBlock Grid.Column="1"
                                                                Text="{x:Bind SizeText, Mode=OneWay}"
                                                                FontFamily="Cascadia Mono,Consolas"
                                                                FontSize="11"
