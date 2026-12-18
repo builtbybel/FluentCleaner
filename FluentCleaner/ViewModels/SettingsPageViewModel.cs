@@ -207,7 +207,7 @@ public partial class SettingsPageViewModel : ObservableObject
     {
         if (_refreshing) return;
         AppSettings.Instance.GlobalExclusions = value
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)   // the TextBox gives bare \r
             .Select(l => l.Contains('|') ? l : $"PATH|{l}")    // bare paths become PATH exclusions
             .ToList();
         AppSettings.Instance.Save();

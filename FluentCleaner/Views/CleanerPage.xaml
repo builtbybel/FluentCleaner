@@ -452,8 +452,10 @@
 
                         <!-- Cleans only the open entry. -->
                         <Button x:Uid="BtnCleanDetail"
-                                Grid.Column="2"                                VerticalAlignment="Top"
-                                Command="{x:Bind ViewModel.CleanSelectedCommand}" />
+                                Grid.Column="2"
+                                VerticalAlignment="Top"
+                                IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                                Click="CleanDetail_Click" />
                         <Button x:Uid="BtnDetailClose"
                                 Grid.Column="3"
                                 Style="{StaticResource SubtleButtonStyle}"

@@ -25,8 +25,9 @@ public static class PostCleanService
     {
         if (!AppSettings.Instance.PostCleanEnabled) return;
 
+        // WinUI's TextBox puts a bare \r on Enter, Classic writes \r\n
         var lines = AppSettings.Instance.PostCleanCommands
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         foreach (var line in lines)
         {

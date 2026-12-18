@@ -237,12 +237,23 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     private async void EntryClean_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem { Tag: CleanerEntryViewModel vm })
-        {
-            if (!await CheckRunningBrowsersAsync(new[] { vm })) return;
-            if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
+            await CleanEntryAsync(vm);
+    }
 
-            await ViewModel.CleanSingleEntryAsync(vm);
-        }
+    // takes the entry straight from the result, the tree may be filtered by the search
+    private async void CleanDetail_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedResultLine?.Result?.Entry is { } entry)
+            await CleanEntryAsync(new CleanerEntryViewModel(entry));
+    }
+
+    // same browser check and warnings as every other Clean button
+    private async Task CleanEntryAsync(CleanerEntryViewModel vm)
+    {
+        if (!await CheckRunningBrowsersAsync(new[] { vm })) return;
+        if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForEntry(vm))) return;
+
+        await ViewModel.CleanSingleEntryAsync(vm);
     }
 
     private async void EntryExplain_Click(object sender, RoutedEventArgs e)

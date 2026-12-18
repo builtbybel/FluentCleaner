@@ -92,14 +92,6 @@ public partial class CleanerPageViewModel : ObservableObject
     // Back button in the detail pane.
     [RelayCommand] private void ClearDetail() => SelectedResultLine = null;
 
-    // Cleans only the entry currently shown in the detail pane.
-    [RelayCommand] private async Task CleanSelected()
-    {
-        var entry = Categories.SelectMany(c => c.Entries)
-                              .FirstOrDefault(e => e.Name == SelectedResultLine?.AppName);
-        if (entry is not null) await CleanSingleEntryAsync(entry);
-    }
-
     // --- Load ---------------------------------------------------------------
     // Parse Winapp2, keep only installed apps, then build the left pane from that.
     [RelayCommand(CanExecute = nameof(CanRefresh))]
@@ -397,7 +389,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
             var (removed, freedBytes) = await _cleaner.CleanAsync(result, new Progress<string>(msg => StatusText = msg), cts.Token);
             RemoveScanResult(result);
-            entryVm.SizeText = "";
+            UpdateEntrySize(entryVm.Entry, "");   // the detail pane hands in its own vm, so go through the tree row
 
             UpdateTotalsFromLastScan();
             StatusText   = ResourceService.Fmt("St_EntryCleanDone", entryVm.Name, removed, ScanResult.FormatBytes(freedBytes));
