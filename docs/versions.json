@@ -1,15 +1,15 @@
 {
   "classic": {
-    "version": "1.25.401",
+    "version": "1.25.405",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "26.12.22",
+    "version": "26.12.25",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
   "whatsNew": {
-    "tag": "New in 26.12.22",
-    "title": "Merhaba",
-    "text": "FluentCleaner speaks Turkish now, Lithuanian and Brazilian Portuguese got polished, and Store users finally get working Tweaks. Plus the version right in the app menu."
+    "tag": "New in 26.12.25",
+    "title": "Ho ho ho 🎄",
+    "text": "FluentCleaner Wrapped is here: see how much junk you cleared in 2026 and share it in one click. Find it under + > Wrapped. Plus Russian and Turkish, and a lot of translation polish."
   }
 }
