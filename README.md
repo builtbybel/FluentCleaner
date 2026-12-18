@@ -1,11 +1,14 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]
 
+> [!CAUTION]
+> **fluentcleaner.net serves malware**, a cryptominer and infostealer wrapped around a real Classic build. details in [#318](https://github.com/builtbybel/FluentCleaner/issues/318)
+>
+> the only official places: this repo ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) and winget. anything else, no matter how polished (fluentcleaner.org too), isn't me 🛡️
+
 > [!TIP]
 > **still on CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
 > why people come over, side by side, no marketing math.
 
-> [!WARNING]
-> **fake download sites exist.** the only official places are this repo ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) and winget. anything else, no matter how polished (looking at you, old fluentcleaner.org), isn't me. 🛡️
 ---
 
 # FluentCleaner
