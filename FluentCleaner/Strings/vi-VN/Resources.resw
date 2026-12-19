@@ -265,6 +265,18 @@
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Plugin</value></data>
+  <data name="LblRestoreTabs.Text"><value>Khôi phục các tab khi khởi động</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Mở lại các tab từ lần dùng trước theo đúng thứ tự thay vì chỉ mở trang Dọn dẹp.</value></data>
+  <data name="LblHideWarnings.Text"><value>Ẩn thông báo cảnh báo</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Dọn dẹp mà không hỏi về trình duyệt đang mở hay các mục xóa thông tin đăng nhập và dữ liệu đã lưu. Chỉ bật nếu bạn biết rõ mình đã chọn gì.</value></data>
+  <data name="SectionPlugins.Text"><value>Plugin</value></data>
+  <data name="PluginDescTweaks"><value>Các thiết lập Windows bạn có thể bật tắt và khôi phục lại bất cứ lúc nào</value></data>
+  <data name="PluginDescApps"><value>Gỡ bỏ các ứng dụng cài sẵn cùng Windows</value></data>
+  <data name="PluginDescCookies"><value>Giữ đăng nhập ở những trang quan trọng, dọn sạch phần còn lại</value></data>
+  <data name="PluginDescTerminal"><value>Trình dọn dẹp điều khiển bằng dòng lệnh thay vì nhấp chuột</value></data>
+  <data name="PluginDescCustom"><value>Quy tắc riêng của bạn cho những mục Winapp2 chưa hỗ trợ</value></data>
+  <data name="LblPluginsDesc.Text"><value>Chọn các mục xuất hiện trong menu +. Plugin bị tắt sẽ không được tải. Các tab đang mở vẫn giữ nguyên cho đến khi bạn đóng chúng.</value></data>
   <data name="LblLanguage.Text"><value>Ngôn ngữ</value></data>
   <data name="LblLanguageDesc.Text"><value>Ghi đè ngôn ngữ hiển thị. Cần khởi động lại để áp dụng.</value></data>
   <data name="St_LangAuto"><value>Mặc định hệ thống</value></data>
@@ -317,7 +329,7 @@ Mỗi dòng một quy tắc: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Soft
   <data name="SectionAbout.Text"><value>Giới thiệu</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Một ứng dụng của Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
-  <data name="BtnGitHub.Content"><value>GitHub</value></data>
+  <data name="BtnGitHub.Content"><value>Trang web</value></data>
   <data name="BtnReportIssue.Content"><value>Báo lỗi</value></data>
   <data name="BtnFAQ.Content"><value>Câu hỏi thường gặp</value></data>
   <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
