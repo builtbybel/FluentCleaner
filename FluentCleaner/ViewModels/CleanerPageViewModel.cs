@@ -287,8 +287,12 @@ public partial class CleanerPageViewModel : ObservableObject
         int  removed    = 0;
         try
         {
-            var scannedBytes          = _lastScan.Sum(r => r.TotalBytes);
-            (removed, freedBytes)     = await CleanResultsAsync(_lastScan.ToList(), new Progress<string>(msg => StatusText = msg), cts.Token);
+            // only what's still ticked: unchecked after Analyze means keep it (and its warning was never shown).
+            // the saved selection, not the visible list, a search would hide ticked entries
+            var picked                = SavedSelection();
+            var results               = _lastScan.Where(r => picked.Contains(r.Entry.Name)).ToList();
+            var scannedBytes          = results.Sum(r => r.TotalBytes);
+            (removed, freedBytes)     = await CleanResultsAsync(results, new Progress<string>(msg => StatusText = msg), cts.Token);
             var skippedBytes          = scannedBytes - freedBytes;
 
             // list stays empty after cleaning (like Classic), header shows the check and what got freed

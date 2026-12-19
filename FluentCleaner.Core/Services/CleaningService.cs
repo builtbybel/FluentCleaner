@@ -185,10 +185,12 @@ public class CleaningService(ICleanerHost host)
         int count = 0;
         long bytes = 0;
         var registryExclusions = BuildRegistryExclusions(result.Entry);
+        var fileExclusions = BuildFileExclusions(result.Entry);   // again here: an exclusion added after Analyze still counts
 
         foreach (var file in result.FilesToDelete)
         {
             token.ThrowIfCancellationRequested(); //stop between files so we never delete half an entry
+            if (IsExcluded(file, fileExclusions)) continue;
             try
             {
                 // browser cookie stores with a keep list get cleaned row by row, not deleted whole like winapp2 would.
