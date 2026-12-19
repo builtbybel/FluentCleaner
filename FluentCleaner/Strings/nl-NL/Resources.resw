@@ -95,7 +95,8 @@
   <data name="St_AnalysisReady"><value>Analyse voltooid — {0} apps gevonden in {1} vermeldingen.</value></data>
   <data name="St_NothingSelected"><value>Niets geselecteerd.</value></data>
   <data name="St_Scanning"><value>Scannen...</value></data>
-  <data name="St_ScanComplete"><value>Scannen voltooid — {0} bestanden, {1} registeritems ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Scannen voltooid</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} bestanden · {1} registeritems</value></data>
   <data name="St_ScanCancelled"><value>Scan geannuleerd.</value></data>
   <data name="St_Cleaning"><value>Opruimen...</value></data>
   <data name="St_CleanDone"><value>Voltooid — {0} vrijgemaakt · {1} overgeslagen (bestanden in gebruik)</value></data>

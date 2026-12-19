@@ -83,7 +83,8 @@
   <data name="St_AnalysisReady"><value>Analyse klar — {0} apper funnet i {1} oppføringer.</value></data>
   <data name="St_NothingSelected"><value>Ingenting valgt.</value></data>
   <data name="St_Scanning"><value>Skanner...</value></data>
-  <data name="St_ScanComplete"><value>Skanning fullført — {0} filer, {1} registerelementer ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Skanning fullført</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} filer · {1} registerelementer</value></data>
   <data name="St_ScanCancelled"><value>Skanning avbrutt.</value></data>
   <data name="St_Cleaning"><value>Renser...</value></data>
   <data name="St_CleanDone"><value>Fullført — {0} frigjort · {1} hoppet over (filer i bruk)</value></data>

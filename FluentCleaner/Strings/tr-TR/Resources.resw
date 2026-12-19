@@ -221,7 +221,8 @@
   <data name="St_AnalysisReady"><value>Analiz hazır — {1} girdide {0} uygulama bulundu.</value></data>
   <data name="St_NothingSelected"><value>Hiçbir şey seçilmedi.</value></data>
   <data name="St_Scanning"><value>Taranıyor...</value></data>
-  <data name="St_ScanComplete"><value>Analiz tamamlandı: Kaldırılacak {2}, {0} dosya ve {1} kayıt defteri öğesi. Henüz hiçbir şey silinmedi.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Analiz tamamlandı</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} dosya · {1} kayıt defteri öğesi · henüz hiçbir şey silinmedi</value></data>
   <data name="St_ScanCancelled"><value>Tarama iptal edildi.</value></data>
   <data name="St_Cleaning"><value>Temizleniyor...</value></data>
   <data name="St_CleanDone"><value>Temizlik tamamlandı — {1} atlandı (kullanımdaki dosyalar)</value></data>
@@ -252,7 +253,7 @@
   <data name="LblDownloading.Text"><value>İndiriliyor…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner'ı Destekleyin</value></data>
-  <data name="DonationBar.Message"><value>PayPal için bir tutar ve para birimi seçin veya Ko-fi üzerinden projeye destek olun.</value></data>
+  <data name="DonationBar.Message"><value>Ücretsiz, reklamsız, Pro sürümü yok. FluentCleaner size birkaç GB kazandırdıysa, küçük bir bahşiş projeyi ayakta tutar. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Görünüm</value></data>
   <data name="LblTheme.Text"><value>Uygulama teması</value></data>
   <data name="LblThemeDesc.Text"><value>FluentCleaner'ın cihazınızda nasıl görüneceğini seçin.</value></data>

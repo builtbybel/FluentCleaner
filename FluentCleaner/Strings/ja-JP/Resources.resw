@@ -92,7 +92,8 @@
   <data name="St_AnalysisReady"><value>解析が完了しました — {1}件のエントリから{0}個のアプリを検出しました。</value></data>
   <data name="St_NothingSelected"><value>何も選択されていません。</value></data>
   <data name="St_Scanning"><value>スキャン中...</value></data>
-  <data name="St_ScanComplete"><value>スキャン完了 — ファイル{0}件、レジストリ項目{1}件（{2}）</value></data>
+  <data name="St_ScanCompleteTitle"><value>スキャン完了</value></data>
+  <data name="St_ScanCompleteDetail"><value>ファイル{0}件 · レジストリ項目{1}件</value></data>
   <data name="St_ScanCancelled"><value>スキャンをキャンセルしました。</value></data>
   <data name="St_Cleaning"><value>クリーンアップ中...</value></data>
   <data name="St_CleanDone"><value>完了 — {0}を解放 · {1}件をスキップ（使用中のファイル）</value></data>

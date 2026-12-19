@@ -95,7 +95,8 @@
   <data name="St_AnalysisReady"><value>Analisis siap — {0} aplikasi ditemukan dalam {1} entri.</value></data>
   <data name="St_NothingSelected"><value>Tidak ada yang dipilih.</value></data>
   <data name="St_Scanning"><value>Memindai...</value></data>
-  <data name="St_ScanComplete"><value>Analisis selesai: {2} akan dihapus, {0} file dan {1} item registri. Belum ada yang dihapus.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Analisis selesai</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} file · {1} item registri · belum ada yang dihapus</value></data>
   <data name="St_ScanCancelled"><value>Pemindaian dibatalkan.</value></data>
   <data name="St_Cleaning"><value>Membersihkan...</value></data>
   <data name="St_CleanDone"><value>Pembersihan selesai — {1} dilewati (file sedang digunakan)</value></data>
@@ -123,7 +124,7 @@
   <data name="SettingsTitle.Text"><value>Pengaturan</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Dukung FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Pilih nominal dan mata uang untuk PayPal, atau dukung proyek ini melalui Ko-fi.</value></data>
+  <data name="DonationBar.Message"><value>Gratis, tanpa iklan, tanpa versi Pro. Kalau FluentCleaner sudah menghemat beberapa GB untukmu, sedikit dukungan membuatnya terus berjalan. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Tampilan</value></data>
   <data name="LblTheme.Text"><value>Tema aplikasi</value></data>
   <data name="LblThemeDesc.Text"><value>Pilih tema tampilan FluentCleaner di perangkat Anda.</value></data>

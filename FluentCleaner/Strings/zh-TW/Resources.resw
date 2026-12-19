@@ -95,7 +95,8 @@
   <data name="St_AnalysisReady"><value>分析完成 — 在 {1} 個項目中找到 {0} 個應用程式。</value></data>
   <data name="St_NothingSelected"><value>未選取任何項目。</value></data>
   <data name="St_Scanning"><value>正在掃描...</value></data>
-  <data name="St_ScanComplete"><value>掃描完成 — {0} 個檔案，{1} 項登錄項目(共 {2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>掃描完成</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} 個檔案 · {1} 項登錄項目</value></data>
   <data name="St_ScanCancelled"><value>掃描已取消。</value></data>
   <data name="St_Cleaning"><value>正在清理...</value></data>
   <data name="St_CleanDone"><value>清理完成 — 釋放 {0} 空間。{1} 項因檔案佔用已跳過</value></data>

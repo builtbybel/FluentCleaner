@@ -78,7 +78,8 @@
   <data name="St_AnalysisReady"><value>Analyse terminée — {0} applications trouvées dans {1} entrées.</value></data>
   <data name="St_NothingSelected"><value>Rien de sélectionné.</value></data>
   <data name="St_Scanning"><value>Balayage...</value></data>
-  <data name="St_ScanComplete"><value>Scan terminé — {0} fichiers, {1} éléments du registre ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Scan terminé</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} fichiers · {1} éléments du registre</value></data>
   <data name="St_ScanCancelled"><value>Scan annulé.</value></data>
   <data name="St_Cleaning"><value>Nettoyage...</value></data>
   <data name="St_CleanDone"><value>Terminé — {0} libérés · {1} passés (fichiers en utilisation)</value></data>

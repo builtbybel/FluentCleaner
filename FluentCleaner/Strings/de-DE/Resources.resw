@@ -210,7 +210,8 @@
   <data name="St_AnalysisReady"><value>Analyse bereit — {0} Apps in {1} Einträgen gefunden.</value></data>
   <data name="St_NothingSelected"><value>Nichts ausgewählt.</value></data>
   <data name="St_Scanning"><value>Analysiere...</value></data>
-  <data name="St_ScanComplete"><value>Analyse abgeschlossen: {2} werden entfernt, {0} Dateien und {1} Registrierungseinträge. Gelöscht wurde noch nichts.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Analyse abgeschlossen</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} Dateien · {1} Registrierungseinträge · noch nichts gelöscht</value></data>
   <data name="St_ScanCancelled"><value>Analyse abgebrochen.</value></data>
   <data name="St_Cleaning"><value>Bereinige...</value></data>
   <data name="St_CleanDone"><value>Bereinigung abgeschlossen — {1} übersprungen (Dateien in Verwendung)</value></data>
@@ -239,7 +240,7 @@
   <data name="LblDownloading.Text"><value>Wird heruntergeladen…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner unterstützen</value></data>
-  <data name="DonationBar.Message"><value>Wähle für PayPal einen Betrag und eine Währung oder unterstütze das Projekt über Ko-fi.</value></data>
+  <data name="DonationBar.Message"><value>Kostenlos, ohne Werbung, ohne Pro-Version. Wenn dir FluentCleaner ein paar GB gespart hat, hält ein kleines Trinkgeld es am Laufen. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Erscheinungsbild</value></data>
   <data name="LblTheme.Text"><value>App-Design</value></data>
   <data name="LblThemeDesc.Text"><value>Wähle, wie FluentCleaner auf deinem Gerät aussieht.</value></data>

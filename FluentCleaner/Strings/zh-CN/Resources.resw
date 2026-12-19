@@ -96,7 +96,8 @@
   <data name="St_AnalysisReady"><value>分析完成 — 在 {1} 个条目中识别到 {0} 款应用。</value></data>
   <data name="St_NothingSelected"><value>未选中任何项目。</value></data>
   <data name="St_Scanning"><value>正在扫描...</value></data>
-  <data name="St_ScanComplete"><value>扫描完成 — {0} 个文件，{1} 条注册表项（共 {2}）</value></data>
+  <data name="St_ScanCompleteTitle"><value>扫描完成</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} 个文件 · {1} 条注册表项</value></data>
   <data name="St_ScanCancelled"><value>扫描已取消。</value></data>
   <data name="St_Cleaning"><value>正在清理...</value></data>
   <data name="St_CleanDone"><value>清理完成 — 释放 {0} 空间 · {1} 项因文件占用已跳过</value></data>

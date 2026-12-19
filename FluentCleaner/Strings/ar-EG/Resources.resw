@@ -221,7 +221,8 @@
   <data name="St_AnalysisReady"><value>التحليل جاهز: عدد التطبيقات {0} وعدد الإدخالات {1}.</value></data>
   <data name="St_NothingSelected"><value>لم يُحدَّد شيء.</value></data>
   <data name="St_Scanning"><value>جارٍ الفحص...</value></data>
-  <data name="St_ScanComplete"><value>اكتمل التحليل: سيُزال {2}، عدد الملفات {0} وعدد عناصر التسجيل {1}. لم يُحذف أي شيء بعد.</value></data>
+  <data name="St_ScanCompleteTitle"><value>اكتمل التحليل</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} ملف · {1} عنصر تسجيل · لم يُحذف أي شيء بعد</value></data>
   <data name="St_ScanCancelled"><value>أُلغي الفحص.</value></data>
   <data name="St_Cleaning"><value>جارٍ التنظيف...</value></data>
   <data name="St_CleanDone"><value>اكتمل التنظيف، وتم تخطّي {1} (ملفات قيد الاستخدام)</value></data>
@@ -252,7 +253,7 @@
   <data name="LblDownloading.Text"><value>جارٍ التنزيل…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>ادعم FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>اختر مبلغًا وعملة للدفع عبر PayPal، أو ادعم المشروع عبر Ko-fi.</value></data>
+  <data name="DonationBar.Message"><value>مجاني، بلا إعلانات، وبلا نسخة Pro. إذا وفّر لك FluentCleaner بضعة غيغابايت، فإن دعمًا بسيطًا يساعده على الاستمرار. ♥</value></data>
   <data name="SectionAppearance.Text"><value>المظهر</value></data>
   <data name="LblTheme.Text"><value>سمة التطبيق</value></data>
   <data name="LblThemeDesc.Text"><value>اختر شكل FluentCleaner على جهازك.</value></data>

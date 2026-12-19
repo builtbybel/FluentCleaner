@@ -96,7 +96,8 @@
   <data name="St_AnalysisReady"><value>Analiza gotowa - znaleziono — {0} aplikacji w {1} ustawieniach.</value></data>
   <data name="St_NothingSelected"><value>Nic nie zaznaczono.</value></data>
   <data name="St_Scanning"><value>Skanowanie...</value></data>
-  <data name="St_ScanComplete"><value>Skan zakończony — {0} plików, {1} wpisów rejestru ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Skan zakończony</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} plików · {1} wpisów rejestru</value></data>
   <data name="St_ScanCancelled"><value>Skanowanie przerwane.</value></data>
   <data name="St_Cleaning"><value>Czyszczenie...</value></data>
   <data name="St_CleanDone"><value>Zakończono — {0} zwolniono · {1} ominięto (pliki w użyciu)</value></data>
@@ -124,7 +125,7 @@
   <data name="SettingsTitle.Text"><value>Ustawienia</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Wsparcie FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Wybierz kwotę i walutę dla PayPal, lub wesprzyj projekt przez Ko-fi. ♥</value></data>
+  <data name="DonationBar.Message"><value>Za darmo, bez reklam, bez wersji Pro. Jeśli FluentCleaner zwolnił Ci kilka GB, napiwek pomoże mu dalej działać. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Wygląd</value></data>
   <data name="LblTheme.Text"><value>Motyw aplikacji</value></data>
   <data name="LblThemeDesc.Text"><value>Wybierz jak FluentCleaner ma wyglądać na Twoim urządzeniu.</value></data>

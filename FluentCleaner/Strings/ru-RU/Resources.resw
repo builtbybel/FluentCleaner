@@ -201,7 +201,8 @@
   <data name="St_AnalysisReady"><value>Готово к анализу. Подходящих правил: {0} из {1}.</value></data>
   <data name="St_NothingSelected"><value>Ничего не выбрано.</value></data>
   <data name="St_Scanning"><value>Сканирование...</value></data>
-  <data name="St_ScanComplete"><value>Можно освободить {2}. Файлов: {0}. Записей реестра: {1}. Удаление ещё не выполнялось.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Анализ завершён</value></data>
+  <data name="St_ScanCompleteDetail"><value>Файлов: {0} · записей реестра: {1} · удаление ещё не выполнялось</value></data>
   <data name="St_ScanCancelled"><value>Сканирование отменено.</value></data>
   <data name="St_Cleaning"><value>Очистка...</value></data>
   <data name="St_CleanDone"><value>Очистка завершена. Пропущено {1}: файлы используются.</value></data>

@@ -222,7 +222,8 @@
   <data name="St_AnalysisReady"><value>Analizė paruošta — {0} programa(-os) rasta(-os) {1} įraše(-uose).</value></data>
   <data name="St_NothingSelected"><value>Nieko nepasirinkta.</value></data>
   <data name="St_Scanning"><value>Skenuojama...</value></data>
-  <data name="St_ScanComplete"><value>Analizė baigta: bus pašalinta {2}, {0} failas(-ų) ir {1} registro įrašas(-ų). Kol kas nieko nebuvo ištrinta.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Analizė baigta</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} failas(-ų) · {1} registro įrašas(-ų) · kol kas nieko neištrinta</value></data>
   <data name="St_ScanCancelled"><value>Skenavimas atšauktas.</value></data>
   <data name="St_Cleaning"><value>Valymas...</value></data>
   <data name="St_CleanDone"><value>Valymas baigtas — {1} praleistas(-i) (naudojami failai)</value></data>
@@ -253,7 +254,7 @@
   <data name="LblDownloading.Text"><value>Parsisiunčiama…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Paremkite „FluentCleaner“</value></data>
-  <data name="DonationBar.Message"><value>Pasirinkite sumą ir valiutą „PayPal“ sistemai arba paremkite projektą per „Ko-fi“.</value></data>
+  <data name="DonationBar.Message"><value>Nemokama, be reklamų, be Pro versijos. Jei „FluentCleaner“ jums atlaisvino kelis GB, nedidelė parama padės projektui gyvuoti. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Išvaizda</value></data>
   <data name="LblTheme.Text"><value>Programos tema</value></data>
   <data name="LblThemeDesc.Text"><value>Pasirinkite, kaip „FluentCleaner“ atrodys jūsų įrenginyje.</value></data>

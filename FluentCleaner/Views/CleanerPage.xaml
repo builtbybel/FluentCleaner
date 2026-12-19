@@ -262,14 +262,20 @@
                                   Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                   VerticalAlignment="Center"
                                   Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay}" />
-                        <!-- always 2 lines high, else the header jumps with every path -->
-                        <TextBlock Grid.Column="1"
-                                   Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
-                                   FontSize="12"
-                                   LineHeight="16" LineStackingStrategy="BlockLineHeight"
-                                   Height="32"
-                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
-                                   VerticalAlignment="Center" />
+                        <!-- always 2 lines high, else the header jumps with every path.
+                             after an analysis: the state on top, the numbers small and grey below it -->
+                        <StackPanel Grid.Column="1" Height="32" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                                       FontSize="12"
+                                       LineHeight="16" LineStackingStrategy="BlockLineHeight"
+                                       TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{x:Bind ViewModel.StatusDetail, Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.HasStatusDetail, Mode=OneWay}"
+                                       FontSize="12"
+                                       LineHeight="16" LineStackingStrategy="BlockLineHeight"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
                         <TextBlock Grid.Column="2"
                                    Text="{x:Bind ViewModel.TotalSize, Mode=OneWay}"
                                    FontFamily="Cascadia Mono,Consolas"

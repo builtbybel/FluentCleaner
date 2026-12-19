@@ -279,7 +279,8 @@
   <data name="St_AnalysisReady"><value>Análise pronta — {0} aplicativos encontrados em {1} entradas.</value></data>
   <data name="St_NothingSelected"><value>Nada selecionado.</value></data>
   <data name="St_Scanning"><value>Verificando...</value></data>
-  <data name="St_ScanComplete"><value>Verificação concluída — {0} arquivos, {1} itens do registro ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Verificação concluída</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} arquivos · {1} itens do registro</value></data>
   <data name="St_ScanCancelled"><value>Verificação cancelada.</value></data>
   <data name="St_Cleaning"><value>Limpando...</value></data>
   <data name="St_CleanDone"><value>Concluído — {0} de espaço liberado · {1} ignorados (arquivos em uso)</value></data>

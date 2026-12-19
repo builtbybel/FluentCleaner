@@ -222,7 +222,8 @@
   <data name="St_AnalysisReady"><value>Sẵn sàng phân tích — tìm thấy {0} ứng dụng trong {1} mục.</value></data>
   <data name="St_NothingSelected"><value>Chưa chọn mục nào.</value></data>
   <data name="St_Scanning"><value>Đang quét...</value></data>
-  <data name="St_ScanComplete"><value>Phân tích hoàn tất: {2} sẽ được xóa, gồm {0} tệp và {1} mục registry. Chưa có dữ liệu nào bị xóa.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Phân tích hoàn tất</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} tệp · {1} mục registry · chưa có dữ liệu nào bị xóa</value></data>
   <data name="St_ScanCancelled"><value>Đã hủy quét.</value></data>
   <data name="St_Cleaning"><value>Đang dọn dẹp...</value></data>
   <data name="St_CleanDone"><value>Dọn dẹp hoàn tất — đã bỏ qua {1} mục (tệp đang được sử dụng)</value></data>

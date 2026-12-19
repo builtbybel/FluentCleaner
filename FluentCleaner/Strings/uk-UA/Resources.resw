@@ -217,7 +217,8 @@
   <data name="St_AnalysisReady"><value>Готово до аналізу — знайдено програм: {0}; правил у базі: {1}.</value></data>
   <data name="St_NothingSelected"><value>Нічого не вибрано.</value></data>
   <data name="St_Scanning"><value>Сканування...</value></data>
-  <data name="St_ScanComplete"><value>Аналіз завершено: до видалення {2}; файлів: {0}, елементів реєстру: {1}. Нічого ще не видалено.</value></data>
+  <data name="St_ScanCompleteTitle"><value>Аналіз завершено</value></data>
+  <data name="St_ScanCompleteDetail"><value>Файлів: {0} · елементів реєстру: {1} · нічого ще не видалено</value></data>
   <data name="St_ScanCancelled"><value>Сканування скасовано.</value></data>
   <data name="St_Cleaning"><value>Очищення...</value></data>
   <data name="St_CleanDone"><value>Завершено — звільнено {0} · пропущено: {1} (файли використовуються)</value></data>
@@ -248,7 +249,7 @@
   <data name="LblDownloading.Text"><value>Завантаження…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Підтримайте FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Виберіть суму й валюту для PayPal або підтримайте проєкт через Ko-fi. ♥</value></data>
+  <data name="DonationBar.Message"><value>Безкоштовно, без реклами, без Pro-версії. Якщо FluentCleaner звільнив вам кілька ГБ, невеликий внесок допоможе йому жити далі. ♥</value></data>
   <data name="SectionAppearance.Text"><value>Зовнішній вигляд</value></data>
   <data name="LblTheme.Text"><value>Тема програми</value></data>
   <data name="LblThemeDesc.Text"><value>Виберіть, як виглядатиме FluentCleaner на вашому пристрої.</value></data>

@@ -27,6 +27,8 @@ public partial class CleanerPageViewModel : ObservableObject
     [ObservableProperty] public partial ScanResultLine?                                SelectedResultLine { get; set; }   // which result row is currently open in detail view
     [ObservableProperty] public partial string  SearchText { get; set; } = "";                                            // search box
     [ObservableProperty] public partial string  StatusText { get; set; } = ResourceService.Get("St_Loading");                     // run header above the results
+    [ObservableProperty] public partial string  StatusDetail { get; set; } = "";                                          // small grey second line, only after an analysis
+    public bool HasStatusDetail => StatusDetail.Length > 0;
     [ObservableProperty] public partial string  TotalSize     { get; set; } = "";                                        // sum of all scan results
     [ObservableProperty] public partial int     CatalogueCount { get; set; }                                             // entries in the databases, before the installed check
     [ObservableProperty] public partial double  ScanProgress  { get; set; }                                               // 0–100; drives the real progress bar
@@ -72,6 +74,10 @@ public partial class CleanerPageViewModel : ObservableObject
 
     // Results only ever change inside a run, so TotalSize and IsBusy cover the header's visibility.
     partial void OnTotalSizeChanged(string value) => OnPropertyChanged(nameof(HasRun));
+
+    // any new status clears the detail line, so only the analysis that sets one shows it
+    partial void OnStatusTextChanged(string value) => StatusDetail = "";
+    partial void OnStatusDetailChanged(string value) => OnPropertyChanged(nameof(HasStatusDetail));
 
     partial void OnIsBusyChanged(bool value)
     {
@@ -242,7 +248,8 @@ public partial class CleanerPageViewModel : ObservableObject
                 ScanProgress = ++done * 100.0 / total;                                  //progress per entry
             }
             SortResultLines();  //biggest entries first
-            StatusText = ResourceService.Fmt("St_ScanComplete", totalFiles, totalReg, TotalSize);
+            StatusText   = ResourceService.Get("St_ScanCompleteTitle");                                   // the size is big on the right already
+            StatusDetail = ResourceService.Fmt("St_ScanCompleteDetail", totalFiles.ToString("N0"), totalReg.ToString("N0"));
         }
         catch (OperationCanceledException)
         {

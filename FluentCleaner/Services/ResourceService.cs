@@ -59,7 +59,7 @@ public static class ResourceService
     }
 
     //same, with {0} {1} filled in
-    // e.g. ResourceService.Fmt("St_ScanComplete", files, reg, size)
+    // e.g. ResourceService.Fmt("St_ScanCompleteDetail", files, reg)
     public static string Fmt(string key, params object[] args)
     {
         var template = Get(key);

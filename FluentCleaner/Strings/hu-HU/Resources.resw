@@ -92,7 +92,8 @@
   <data name="St_AnalysisReady"><value>Elemzés kész — {0} alkalmazás található {1} bejegyzésben.</value></data>
   <data name="St_NothingSelected"><value>Nincs kijelölés.</value></data>
   <data name="St_Scanning"><value>Vizsgálat...</value></data>
-  <data name="St_ScanComplete"><value>A vizsgálat kész — {0} fájl, {1} rendszerleíró bejegyzés ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>A vizsgálat kész</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} fájl · {1} rendszerleíró bejegyzés</value></data>
   <data name="St_ScanCancelled"><value>A vizsgálat megszakítva.</value></data>
   <data name="St_Cleaning"><value>Tisztítás...</value></data>
   <data name="St_CleanDone"><value>Kész — {0} felszabadítva · {1} kihagyva (fájlok használatban)</value></data>

@@ -82,7 +82,8 @@
   <data name="St_AnalysisReady"><value>Analisi pronta — {0} app trovate in {1} voci.</value></data>
   <data name="St_NothingSelected"><value>Nessuna selezione.</value></data>
   <data name="St_Scanning"><value>Scansione...</value></data>
-  <data name="St_ScanComplete"><value>Scansione completata — {0} file, {1} voci di registro ({2})</value></data>
+  <data name="St_ScanCompleteTitle"><value>Scansione completata</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} file · {1} voci di registro</value></data>
   <data name="St_ScanCancelled"><value>Scansione annullata.</value></data>
   <data name="St_Cleaning"><value>Pulitura...</value></data>
   <data name="St_CleanDone"><value>Completato — {0} liberati · {1} saltati (file in uso)</value></data>
