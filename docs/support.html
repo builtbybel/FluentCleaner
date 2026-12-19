@@ -8,8 +8,121 @@
 <link rel="icon" href="assets/ermine.svg" type="image/svg+xml" />
 <link rel="icon" href="assets/ermine-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="assets/ermine-180.png" />
-<link rel="stylesheet" href="assets/site.css" />
 <style>
+  :root{
+    --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
+    --text:#17151a; --dim:#6b6671; --faint:var(--dim);
+    --accent:#d6007f; --ok:#0f8a4a; --okbg:#e8f6ee;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+      --text:#f2f0f4; --dim:#a39ead; --faint:var(--dim);
+      --accent:#ff2e9a; --ok:#4ad58a; --okbg:#16301f;
+    }
+  }
+  /* clicked the moon/sun? that wins over windows */
+  :root[data-theme="dark"]{
+    --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+    --text:#f2f0f4; --dim:#a39ead; --faint:var(--dim);
+    --accent:#ff2e9a; --ok:#4ad58a; --okbg:#16301f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  a{color:var(--accent)}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  [hidden]{display:none !important}   /* .dl and .chip set display, hidden has to win */
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+
+  /* --- update banner. only shows when the app sent you here and there's something newer --- */
+  .update{display:none; background:color-mix(in srgb, var(--accent) 9%, var(--bg)); color:var(--text);
+          border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); font-size:13px; text-align:center; padding:7px 16px}
+  .update.on{display:block}
+  .update a{font-weight:600; margin-left:8px; text-decoration:none}
+
+  /* --- top bar, microsoft style: one thin line, text links, stays while you scroll --- */
+  .bar{position:sticky; top:0; z-index:10; border-bottom:1px solid var(--line);
+       background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3)}
+  .bar .wrap{display:flex; align-items:center; gap:28px; height:58px}
+  .brand{display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--text); font-weight:600; font-size:16px; flex:none}
+  .brand img{width:28px; height:28px; display:block}
+  .menu{display:flex; gap:24px; font-size:14px}
+  .menu a{color:var(--text); text-decoration:none; opacity:.82}
+  .menu a:hover{opacity:1; text-decoration:underline; text-underline-offset:4px}
+  .right{margin-left:auto; display:flex; align-items:center; gap:10px}
+  .give{display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border:1px solid var(--text); border-radius:4px;
+        color:var(--text); text-decoration:none; font-size:13.5px; font-weight:600; white-space:nowrap}
+  .give:hover{background:var(--text); color:var(--bg)}
+  .give svg{width:14px; height:14px; color:var(--accent)}
+  .give:hover svg{color:inherit}
+  @media (max-width:480px){ .give span{display:none} }   /* phone: just the heart */
+  [id]{scroll-margin-top:72px}   /* anchors land below the sticky bar */
+  .chip{display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:20px;
+        border:1px solid var(--line); font-size:12.5px; color:var(--dim); text-decoration:none; white-space:nowrap}
+  .chip:hover{border-color:var(--accent); color:var(--text)}
+  .chip svg{width:15px; height:15px; flex:none}
+  .chip i{display:none; flex:none; width:7px; height:7px; border-radius:50%; background:var(--faint)}
+  .chip.ok i, .chip.new i{display:block}
+  #stars:not(:empty)::before{content:"· "}
+  @media (max-width:480px){ #stars:not(:empty)::before{content:none} #chipText:has(+ #stars:not(:empty)){display:none} }   /* phone: logo + number only */
+  .chip.ok i{background:var(--ok)} .chip.new i{background:var(--accent)}
+  .chip.new{color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+  .theme{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; flex:none;
+         color:var(--text); cursor:pointer; display:grid; place-items:center; padding:0; transition:transform .3s}
+  .theme:hover{border-color:var(--accent); color:var(--accent)}
+  .theme:active{transform:rotate(40deg)}
+  .theme svg{width:16px; height:16px}
+  .theme .sun{display:none}
+  [data-dark="1"] .theme .sun{display:block}
+  [data-dark="1"] .theme .moon{display:none}
+
+  footer{display:flex; flex-wrap:wrap; gap:8px 22px; padding:28px 0 56px; margin-top:24px; border-top:1px solid var(--line); font-size:13.5px}
+  footer a{color:var(--text); text-underline-offset:3px}
+  footer a:hover{color:var(--accent)}
+  footer .end{margin-left:auto}
+
+
+:root{--faint:var(--dim);--action:#b9006d}
+[data-dark="1"]{color-scheme:dark;--faint:var(--dim)}
+.bar .wrap{gap:22px}
+.menu{gap:19px}
+.menu a[aria-current],.give[aria-current]{color:var(--accent);opacity:1}
+.menu a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.toggle{display:none;border:0;background:none;color:inherit;padding:6px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.intro{padding:clamp(36px,6vw,72px) 0 36px}
+.intro h1{font-size:clamp(35px,5vw,52px);margin:0 0 14px}
+.intro p{font-size:18px;color:var(--dim);max-width:62ch;margin:0}
+.read{max-width:760px;margin:auto;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.read h2{margin:36px 0 10px;font-size:24px}
+.read p{margin:0 0 14px}
+.read li{margin:8px 0}
+.short,.seedbox{border-left:3px solid var(--accent);background:var(--card);padding:20px 24px}
+.foot,.note{font-size:14px;color:var(--dim)}
+footer{margin-top:60px}
+@media(max-width:980px){
+  .toggle{display:grid;place-items:center}
+  .bar .wrap{gap:8px}
+  .menu{display:none;position:absolute;inset:100% 0 auto;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 10px 18px #0001}
+  .menu.open{display:grid;gap:0}
+  .menu a{padding:11px 0}
+}
+@media(max-width:600px){
+  .right{gap:5px}
+  .brand{gap:5px;font-size:15px}
+  .give,.chip{padding:7px;border-radius:4px}
+  .give span,.chip:not(.ok,.new) span{display:none}
+  .chip.ok,.chip.new{font-size:11px;white-space:normal;line-height:1.1}
+  .brand img{width:24px;height:24px}
+  footer .end{margin-left:0}
+}
+@media(max-width:400px){.chip:not(.ok,.new){display:none}.bar .wrap{padding:0 9px}.right{gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start}
   @media (max-width:820px){ .grid{grid-template-columns:minmax(0,1fr)} }   /* minmax: plain fr let the cards outgrow a phone */
   .card{background:var(--card); border:1px solid var(--line); border-radius:5px; padding:22px}
@@ -71,7 +184,7 @@
 </head>
 <body>
 <header class="bar"><div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/ermine.svg" alt="" />FluentCleaner</a>
+    <a class="brand" href="index.html"><img src="assets/ermine.svg" width="28" height="28" alt="" />FluentCleaner</a>
     <nav class="menu" id="links" aria-label="Main">
       <a href="index.html#get">Download</a>
       <a href="index.html#whatsNew">What's new</a>
@@ -88,7 +201,39 @@
     <button class="toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
     </div>
 </div></header>
-<script src="assets/site.js"></script>
+<script>
+(function () {
+  var root = document.documentElement, sys = window.matchMedia("(prefers-color-scheme: dark)"), saved = null;
+  try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
+  function apply(theme) {
+    if (theme) root.setAttribute("data-theme", theme); else root.removeAttribute("data-theme");
+    root.setAttribute("data-dark", (theme ? theme === "dark" : sys.matches) ? "1" : "0");
+  }
+  apply(saved);
+  sys.addEventListener("change", function () { if (!saved) apply(null); });
+  document.getElementById("theme").addEventListener("click", function () {
+    saved = root.getAttribute("data-dark") === "1" ? "light" : "dark";
+    try { localStorage.setItem("fc-theme", saved); } catch (e) {}
+    apply(saved);
+  });
+})();
+(function () {
+  const button = document.querySelector(".toggle");
+  const links = document.getElementById("links");
+  function menu(open) {
+    button.setAttribute("aria-expanded", String(open));
+    links.classList.toggle("open", open);
+  }
+  button.onclick = () => menu(!links.classList.contains("open"));
+  document.addEventListener("click", e => { if (!button.contains(e.target)) menu(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && links.classList.contains("open")) {
+      menu(false);
+      button.focus();
+    }
+  });
+})();
+</script>
 <div class="wrap">
 <main><div class="intro"><h1>Keep FluentCleaner going</h1>
     <p>I build FluentCleaner in my spare time. If it helped you free up a few GB, you can chip in for the next release.</p>
