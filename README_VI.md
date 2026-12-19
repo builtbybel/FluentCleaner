@@ -3,10 +3,6 @@
 > [!NOTE]
 > 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
 
-> [!TIP]
-> **vẫn đang dùng CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
-> lý do mọi người chuyển sang dùng, so sánh trực diện, không chiêu trò quảng cáo.
-
 > [!WARNING]
 > **có nhiều trang tải giả mạo.** những nơi chính thức duy nhất chỉ gồm repo này ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) và winget. bất kỳ trang nào khác, dù làm trau chuốt đến đâu (đang nhìn trang fluentcleaner.org cũ đấy), đều không phải của tôi. 🛡️
 ---

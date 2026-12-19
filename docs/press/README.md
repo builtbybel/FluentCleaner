@@ -34,7 +34,6 @@ FluentCleaner's icon is an ermine, the white weasel, which stood for purity for 
 - GitHub: https://github.com/builtbybel/FluentCleaner
 - Microsoft Store: https://apps.microsoft.com/detail/9N7FRSWZ400T
 - Website: https://builtbybel.github.io/FluentCleaner
-- Coming from CCleaner: https://builtbybel.github.io/FluentCleaner/switch
 
 ## Files in this folder
 | File | Use |

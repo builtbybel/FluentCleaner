@@ -3,10 +3,6 @@
 > [!NOTE]
 > 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
 
-> [!TIP]
-> **masih pakai CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
-> alasan orang-orang beralih, perbandingan langsung, tanpa hitungan marketing.
-
 > [!WARNING]
 > **situs download palsu benar-benar ada.** satu-satunya sumber resmi hanyalah repo ini ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner), dan winget. selain itu, serapi apa pun tampilannya (termasuk fluentcleaner.org yang lama), bukan dari saya. 🛡️
 ---

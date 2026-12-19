@@ -5,10 +5,6 @@
 
 <div dir="rtl">
 
-> [!TIP]
-> **ما زلت تستخدم CCleaner؟** 👈 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
-> لماذا ينتقل الناس إلينا، مقارنة مباشرة بلا حسابات تسويقية.
-
 > [!WARNING]
 > **توجد مواقع تحميل مزيّفة.** الأماكن الرسمية الوحيدة هي هذا المستودع ([Releases](https://github.com/builtbybel/FluentCleaner/releases))، و[Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T)، و[builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner)، وwinget. أي مصدر آخر، مهما بدا متقنًا (أقصد موقع fluentcleaner.org القديم)، ليس مني. 🛡️
 
