@@ -5,6 +5,9 @@
 >
 > the only official places: this repo ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), the [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) and winget. anything else, no matter how polished (fluentcleaner.org too), isn't me 🛡️
 
+> [!NOTE]
+> 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
+
 > [!TIP]
 > **still on CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
 > why people come over, side by side, no marketing math.
@@ -111,9 +114,7 @@ right-click > save as on the links, they point straight at the raw file.
 
 no company behind this, no investors, no marketing department. just one person building a tool because the alternative got worse every year. every bit of support helps keep it going
 
-| PayPal | Ko-fi |
-|---|---|
-| [Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN) | [Support on Ko-fi](https://ko-fi.com/builtbybel) |
+👉 **[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)**: PayPal, card or Ko-fi, any amount
 
 small start, same as CCleaner once was
 
@@ -330,7 +331,7 @@ yes,if you'd like to 😄
 FluentCleaner is a one-person project, not a multi-million dollar company with investors and a marketing department.
 
 If you want to support development financially, you can do so here:
-[PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN)
+[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)
 
 
 </details>

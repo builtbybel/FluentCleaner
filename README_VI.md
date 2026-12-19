@@ -1,5 +1,8 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]
 
+> [!NOTE]
+> 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
+
 > [!TIP]
 > **vẫn đang dùng CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
 > lý do mọi người chuyển sang dùng, so sánh trực diện, không chiêu trò quảng cáo.
@@ -108,9 +111,7 @@ nhấp chuột phải > Lưu liên kết thành (Save link as) vào các link tr
 
 không có công ty đứng sau, không nhà đầu tư, không phòng marketing. chỉ có một người tự làm một công cụ vì các lựa chọn thay thế ngày càng tệ đi qua từng năm. mọi sự ủng hộ đều giúp dự án tiếp tục phát triển
 
-| PayPal | Ko-fi |
-|---|---|
-| [Ủng hộ qua PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN) | [Ủng hộ trên Ko-fi](https://ko-fi.com/builtbybel) |
+👉 **[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)**: PayPal, card or Ko-fi, any amount
 
 khởi đầu nhỏ thôi, giống hệt cách CCleaner từng bắt đầu
 
@@ -327,7 +328,7 @@ có, nếu bạn muốn 😄
 FluentCleaner là dự án của một người, không phải tập đoàn triệu đô có nhà đầu tư và phòng marketing.
 
 Nếu bạn muốn ủng hộ tài chính cho quá trình phát triển, bạn có thể thực hiện tại đây:
-[PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN)
+[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)
 
 
 </details>

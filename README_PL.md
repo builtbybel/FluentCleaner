@@ -1,5 +1,8 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]
 
+> [!NOTE]
+> 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
+
 > [!UWAGA]
 > ## ⚠️ Ostrzegam przed fałszywymi stronami internetowymi FluentCleaner
 >
@@ -80,9 +83,7 @@ _WinGet aktualnie instaluje nowoczesną edycję. FluentCleaner Classic pozostaje
 
 no company behind this, no investors, no marketing department. just one person building a tool because the alternative got worse every year. every bit of support helps keep it going
 
-| PayPal | Ko-fi |
-|---|---|
-| [Wesprzyj z PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN) | [Wesprzyj z Ko-fi](https://ko-fi.com/builtbybel) |
+👉 **[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)**: PayPal, card or Ko-fi, any amount
 
 Skromne początki, podobnie jak kiedyś CCleaner.
 
@@ -299,7 +300,7 @@ Tak, jeśli masz ochotę 😄
 FluentCleaner is a one-person project, not a multi-million dollar company with investors and a marketing department.
 
 If you want to support development financially, you can do so here:
-[PayPal](https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN)
+[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)
 
 
 </details>

@@ -5,22 +5,13 @@ public static class AppLinks
 {
     public const string LatestRelease = "https://github.com/builtbybel/FluentCleaner/releases/latest";
     public const string Issues        = "https://github.com/builtbybel/FluentCleaner/issues";
-    public const string Donate        = "https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN";
-    public const string KoFi          = "https://ko-fi.com/builtbybel";
+    public const string Donate        = "https://builtbybel.github.io/FluentCleaner/support";   // PayPal, card and Ko-fi all live there
     public const string Faq           = "https://github.com/builtbybel/FluentCleaner/blob/main/README.md#faq";
     public const string Site          = "https://builtbybel.github.io/FluentCleaner/";
 
     // The page compares what it is told against versions.json and offers the download.
     public static string CreateUpdateUrl(string edition, string version) =>
         $"{Site}?edition={Uri.EscapeDataString(edition)}&version={Uri.EscapeDataString(version)}";
-
-    public static string CreatePayPalDonationUrl(int amount, string currency)
-    {
-        var item = Uri.EscapeDataString("Support development of FluentCleaner");
-        var business = Uri.EscapeDataString("belim@builtbybel.com");
-        return $"https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business={business}" +
-               $"&amount={amount}&currency_code={Uri.EscapeDataString(currency)}&item_name={item}";
-    }
 
     public static async Task OpenAsync(string url)
     {

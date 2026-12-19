@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Support FluentCleaner</title>
+<meta name="description" content="FluentCleaner is free, no ads, no Pro version. If it saved you a few GB, a tip keeps it going." />
+<link rel="icon" href="assets/ermine.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/ermine-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/ermine-180.png" />
+<style>
+  :root{
+    --bg:#faf9fb; --card:#ffffff; --line:#e7e4ea;
+    --text:#17151a; --dim:#6b6671; --faint:#938d99;
+    --accent:#d6007f; --blue:#1f6feb; --gold:#b8860b; --row:#f6f4f8;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+      --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+      --accent:#ff2e9a; --blue:#58a6ff; --gold:#e3b341; --row:#1d1b23;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0a0f; --card:#17161c; --line:#2a2830;
+    --text:#f2f0f4; --dim:#a39ead; --faint:#726c7a;
+    --accent:#ff2e9a; --blue:#58a6ff; --gold:#e3b341; --row:#1d1b23;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--text);
+       font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+  a{color:var(--accent)}
+  html,body{overflow-x:clip}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 16px}
+
+  .top{display:flex; align-items:center; gap:12px; padding:20px 0}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:650; font-size:16px}
+  .brand img{width:32px; height:32px; display:block}
+  .theme{margin-left:auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent;
+         color:var(--text); cursor:pointer; display:grid; place-items:center; padding:0}
+  .theme:hover{border-color:var(--accent); color:var(--accent)}
+  .theme svg{width:16px; height:16px}
+  .theme .sun{display:none}
+  [data-dark="1"] .theme .sun{display:block}
+  [data-dark="1"] .theme .moon{display:none}
+
+  .hero{text-align:center; padding:32px 0 28px}
+  .hero h1{margin:0 auto 10px; font:700 clamp(30px,4.6vw,46px)/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
+  .hero p{margin:0 auto; font-size:16.5px; color:var(--dim); max-width:600px}
+
+  .grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start}
+  @media (max-width:820px){ .grid{grid-template-columns:minmax(0,1fr)} }   /* minmax: plain fr let the cards outgrow a phone */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px}
+  .card h2{margin:0 0 14px; font-size:15px; font-weight:650}
+  .label{font-size:12.5px; color:var(--dim); margin:0 0 8px}
+
+  /* amount */
+  .amounts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .amounts button, .custom{height:46px; border-radius:10px; border:1px solid var(--line); background:var(--bg);
+                           color:var(--text); font-family:inherit; font-weight:600; font-size:16px; cursor:pointer}
+  .amounts button.on{border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--card))}
+  .row2{display:grid; grid-template-columns:minmax(0,1fr) 110px; gap:8px; margin-top:8px}
+  .custom{padding:0 12px; font-weight:500; cursor:text; width:100%; min-width:0}
+  .custom:focus, select:focus{outline:none; border-color:var(--accent)}
+  select{height:46px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text);
+         font-family:inherit; font-size:15px; padding:0 10px; cursor:pointer}
+
+  /* how */
+  .ways{display:grid; gap:8px; margin-top:18px}
+  .way{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+       cursor:pointer; background:var(--bg)}
+  .way input{accent-color:var(--accent); width:17px; height:17px; margin:0}
+  .way b{font-weight:600}
+  .way small{display:block; color:var(--faint); font-size:12.5px; line-height:1.3}
+  .way:has(input:checked){border-color:var(--accent)}
+
+  .go{display:block; width:100%; margin-top:20px; height:54px; border:0; border-radius:12px; cursor:pointer;
+      background:var(--accent); color:#fff; font-family:inherit; font-weight:700; font-size:17px; box-shadow:0 14px 30px -14px var(--accent)}
+  .go:hover{filter:brightness(1.07)}
+  .fine{margin:12px 0 0; font-size:12.5px; color:var(--faint); text-align:center}
+
+  /* why */
+  .why p{margin:0 0 12px; color:var(--dim)}
+  .why p b{color:var(--text)}
+  .pays{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+  .pays span{border:1px solid var(--line); border-radius:8px; padding:5px 10px; font-size:13px; font-weight:600; background:var(--bg)}
+
+  /* latest */
+  .latest{margin-top:20px}
+  .latest table{width:100%; border-collapse:collapse; font-size:15px}
+  .latest th{text-align:left; font-weight:650; padding:6px 10px; border-bottom:1px solid var(--line)}
+  .latest td{padding:7px 10px}
+  .latest tr:nth-child(even) td{background:var(--row)}
+  .amt{font-weight:650}
+  .amt.mid{color:#fff; background:var(--blue); padding:1px 6px; border-radius:5px}
+  .amt.big{color:#fff; background:var(--gold); padding:1px 6px; border-radius:5px}
+  .sample{display:inline-block; margin-left:8px; font-size:11px; font-weight:600; color:var(--accent);
+          border:1px solid currentColor; border-radius:20px; padding:0 8px; vertical-align:middle}
+  .note{margin:12px 0 0; font-size:12.5px; color:var(--faint)}
+
+  footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
+  footer a{color:var(--faint); text-decoration:none; margin:0 7px}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/ermine.svg" alt="" />FluentCleaner</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="hero">
+    <h1>Keep FluentCleaner going</h1>
+    <p>Free, no ads, no Pro version, nothing phones home. Built in my spare time since April. If it saved you a few GB, a tip keeps it going 💙</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p class="label">How much</p>
+      <div class="amounts" id="amounts">
+        <button type="button" data-v="5">5</button>
+        <button type="button" data-v="10" class="on">10</button>
+        <button type="button" data-v="25">25</button>
+        <button type="button" data-v="49">49</button>
+      </div>
+      <div class="row2">
+        <input class="custom" id="custom" type="number" min="1" step="1" inputmode="numeric" placeholder="Other amount" />
+        <select id="cur" aria-label="Currency"></select>
+      </div>
+
+      <div class="ways" role="radiogroup" aria-label="How to pay">
+        <label class="way"><input type="radio" name="way" value="paypal" checked /><span><b>PayPal</b><small>with your PayPal account</small></span></label>
+        <label class="way"><input type="radio" name="way" value="card" /><span><b>Debit or credit card</b><small>through PayPal, no account needed where PayPal allows it</small></span></label>
+        <label class="way"><input type="radio" name="way" value="kofi" /><span><b>Ko-fi</b><small>a coffee on ko-fi.com, any amount</small></span></label>
+      </div>
+
+      <button class="go" id="go" type="button">Support FluentCleaner</button>
+      <p class="fine">A tip, not a purchase. Nothing gets unlocked, FluentCleaner stays free for everyone.</p>
+    </div>
+
+    <div class="card why">
+      <h2>Why it matters</h2>
+      <p><b>One person, every evening.</b> Cleaning rules, fixes, two editions, translations from all over the world. No company behind it, no investor, no data deal.</p>
+      <p><b>No upsell, ever.</b> Other cleaners ask you to pay to remove their nags. FluentCleaner doesn't nag, so it only lives from people who choose to give back.</p>
+      <p class="label">Ways to pay</p>
+      <div class="pays"><span>PayPal</span><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Ko-fi</span></div>
+    </div>
+  </div>
+
+  <div class="card latest">
+    <h2>Latest support <span class="sample" id="sampleTag" hidden>sample data</span></h2>
+    <table>
+      <thead><tr><th>Date</th><th>Amount</th><th>Country</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Only date, amount and country are shown here. Never names or emails.</p>
+  </div>
+
+  <footer>
+    <a href="./">Home</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner/releases">Releases</a>·
+    <a href="privacy.html">Privacy</a>
+  </footer>
+
+</div>
+
+<script>
+// theme: same as the other pages, follows windows until you click moon/sun
+(function () {
+  var root = document.documentElement, sys = window.matchMedia("(prefers-color-scheme: dark)"), saved = null;
+  try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
+  function apply(theme) {
+    if (theme) root.setAttribute("data-theme", theme); else root.removeAttribute("data-theme");
+    root.setAttribute("data-dark", (theme ? theme === "dark" : sys.matches) ? "1" : "0");
+  }
+  apply(saved);
+  sys.addEventListener("change", function () { if (!saved) apply(null); });
+  document.getElementById("theme").addEventListener("click", function () {
+    saved = root.getAttribute("data-dark") === "1" ? "light" : "dark";
+    try { localStorage.setItem("fc-theme", saved); } catch (e) {}
+    apply(saved);
+  });
+})();
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PAYPAL = "belim@builtbybel.com";            // same account the app's donate menu uses
+  var KOFI = "https://ko-fi.com/builtbybel";
+  var amount = 10;
+
+  // only currencies PayPal takes for donations, with amounts that make sense in each (nobody tips 5 yen)
+  var CURRENCIES = {
+    EUR: ["€",   [5, 10, 25, 49]],         USD: ["$",   [5, 10, 25, 49]],
+    GBP: ["£",   [5, 10, 25, 49]],         CHF: ["Fr.", [5, 10, 25, 49]],
+    CAD: ["$",   [10, 20, 50, 100]],       AUD: ["$",   [10, 20, 50, 100]],
+    NZD: ["$",   [10, 20, 50, 100]],       SGD: ["$",   [10, 20, 50, 100]],
+    HKD: ["$",   [50, 100, 250, 500]],     SEK: ["kr",  [50, 100, 250, 500]],
+    NOK: ["kr",  [50, 100, 250, 500]],     DKK: ["kr",  [50, 100, 250, 500]],
+    PLN: ["zł",  [20, 50, 100, 200]],      CZK: ["Kč",  [100, 250, 500, 1000]],
+    HUF: ["Ft",  [2000, 4000, 10000, 20000]], ILS: ["₪", [20, 50, 100, 200]],
+    MXN: ["$",   [100, 200, 500, 1000]],   BRL: ["R$",  [25, 50, 100, 250]],
+    JPY: ["¥",   [500, 1000, 2500, 5000]]
+  };
+  Object.keys(CURRENCIES).forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c; o.textContent = CURRENCIES[c][0] + " " + c;
+    $("cur").appendChild(o);
+  });
+
+  // pick an amount, or type one, the other side clears
+  $("amounts").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); });
+    amount = +b.dataset.v; $("custom").value = "";
+  });
+  // the buttons follow the picked currency: €5 / ¥500 / kr 50, the second one stays picked
+  function labels() {
+    var c = CURRENCIES[$("cur").value], s = c[0];
+    [].forEach.call($("amounts").children, function (x, i) {
+      x.dataset.v = c[1][i];
+      x.textContent = (s.length > 1 ? s + " " : s) + c[1][i].toLocaleString("en-US");
+      x.classList.toggle("on", i === 1);
+    });
+    amount = c[1][1]; $("custom").value = "";
+  }
+  $("cur").addEventListener("change", labels);
+  labels();
+  $("custom").addEventListener("input", function () {
+    var v = Math.floor(+this.value);
+    if (v > 0) { amount = v; [].forEach.call($("amounts").children, function (x) { x.classList.remove("on"); }); }
+  });
+
+  // paypal's classic donation link takes amount and currency; landing_page=billing opens the card form first
+  $("go").addEventListener("click", function () {
+    var way = document.querySelector("input[name=way]:checked").value;
+    if (way === "kofi") { window.open(KOFI, "_blank", "noopener"); return; }
+    var url = "https://www.paypal.com/cgi-bin/webscr?cmd=_donations"
+      + "&business=" + encodeURIComponent(PAYPAL)
+      + "&amount=" + amount
+      + "&currency_code=" + $("cur").value
+      + "&item_name=" + encodeURIComponent("Support FluentCleaner")
+      + (way === "card" ? "&landing_page=billing" : "");
+    window.open(url, "_blank", "noopener");
+  });
+
+  // latest support: support.json next to this page, filled by hand (or a job later)
+  function day(iso) { return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }); }
+  function render(data) {
+    $("sampleTag").hidden = !data.sample;
+    $("rows").innerHTML = data.items.length ? "" : "<tr><td colspan='3'>Nothing here yet. Be the first 💙</td></tr>";
+    data.items.slice(0, 15).forEach(function (it) {
+      var tr = document.createElement("tr");
+      var cls = it.amount >= 50 ? "amt big" : it.amount >= 25 ? "amt mid" : "amt";
+      tr.innerHTML = "<td></td><td><span></span></td><td></td>";
+      tr.children[0].textContent = day(it.date);
+      tr.children[1].firstChild.className = cls;
+      var sym = (CURRENCIES[it.currency] || [it.currency + " "])[0];
+      tr.children[1].firstChild.textContent = (sym.length > 1 ? sym + " " : sym) + it.amount.toLocaleString("en-US");
+      tr.children[2].textContent = it.country;   // just the code, windows draws no flag emoji
+      $("rows").appendChild(tr);
+    });
+  }
+  fetch("support.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render)
+    .catch(function () { $("rows").innerHTML = "<tr><td colspan='3'>Couldn't load the list right now.</td></tr>"; });
+})();
+</script>
+</body>
+</html>
