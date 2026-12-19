@@ -23,6 +23,13 @@ public sealed partial class SettingsPage : Page
         ["About"]      = typeof(AboutSettingsPage),
     };
 
+    // a glyph in front of each section, like Windows' own settings (Segoe Fluent Icons)
+    private static readonly Dictionary<string, string> Glyphs = new()
+    {
+        ["General"] = "", ["Exclusions"] = "", ["Tasks"] = "", ["History"] = "",
+        ["AI"] = "", ["Scheduler"] = "", ["Plugins"] = "", ["About"] = "",
+    };
+
     // one ViewModel for all section pages, handed over on navigation
     public SettingsPageViewModel ViewModel { get; } = new();
 
@@ -30,6 +37,16 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         SupportButton.Content = ResourceService.Get("AppMenuDonate/Text");   // "Support the project", already translated
+
+        // x:Uid already put the translated name in, the glyph just goes in front of it
+        foreach (var item in SettingsNav.Items.OfType<ListViewItem>())
+            if (item is { Tag: string tag, Content: string name } && Glyphs.TryGetValue(tag, out var glyph))
+                item.Content = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal, Spacing = 12,
+                    Children = { new FontIcon { Glyph = glyph, FontSize = 16 }, new TextBlock { Text = name } }
+                };
+
         SettingsNav.SelectedIndex = 0;   // opens General
 
         // every time the tab shows: re-read settings.json (a right-click exclusion may have changed it)
