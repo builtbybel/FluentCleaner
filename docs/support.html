@@ -271,7 +271,7 @@ footer{margin-top:60px}
     </div>
   </div>
 
-  <div class="card latest">
+  <div class="card latest" id="latest" hidden>
     <h2>Latest support <span class="sample" id="sampleTag" hidden>sample data</span></h2>
     <table>
       <thead><tr><th>Date</th><th>Amount</th><th>Country</th></tr></thead>
@@ -357,8 +357,10 @@ footer{margin-top:60px}
   function day(iso) { return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }); }
   function render(data) {
     $("sampleTag").hidden = !data.sample;
-    $("rows").innerHTML = data.items.length ? "" : "<tr><td colspan='3'>Nothing here yet. Be the first 💙</td></tr>";
-    data.items.slice(0, 15).forEach(function (it) {
+    var items = data.items.filter(it => it.amount !== 0);
+    $("latest").hidden = !items.length;
+    $("rows").replaceChildren();
+    items.slice(0, 15).forEach(function (it) {
       var tr = document.createElement("tr");
       var cls = it.amount >= 50 ? "amt big" : it.amount >= 25 ? "amt mid" : "amt";
       tr.innerHTML = "<td></td><td><span></span></td><td></td>";
@@ -371,7 +373,10 @@ footer{margin-top:60px}
     });
   }
   fetch("support.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render)
-    .catch(function () { $("rows").innerHTML = "<tr><td colspan='3'>Couldn't load the list right now.</td></tr>"; });
+    .catch(function () {
+      $("latest").hidden = false;
+      $("rows").innerHTML = "<tr><td colspan='3'>Couldn't load the list right now.</td></tr>";
+    });
 })();
 </script>
 </body>
