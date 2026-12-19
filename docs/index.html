@@ -81,11 +81,6 @@
   [data-dark="1"] .theme .sun{display:block}
   [data-dark="1"] .theme .moon{display:none}
 
-  /* --- hero: just the words, the two cards below do the showing --- */
-  .hero{text-align:center; padding:48px 0 36px}
-  .ver{font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.16em; color:var(--accent); text-transform:uppercase; min-height:11px}
-  .hero h1{margin:14px auto 12px; font:600 clamp(32px,5vw,52px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
-  .hero .lead{margin:0 auto; font-size:17px; color:var(--dim); max-width:560px}
   .hint{margin-top:14px; font-size:13px; color:var(--faint)}
   .hint a{font-weight:600; text-decoration:none}
   .hint a:hover{text-decoration:underline}
@@ -153,7 +148,7 @@
   .rowcard .txt{flex:1; min-width:0}
   .rowcard h3{margin:0 0 4px; font:600 22px/1.25 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.01em}
   .rowcard p{margin:0; color:var(--dim); font-size:14.5px}
-  .rowcard code{font:12.5px "Cascadia Mono",Consolas,monospace; color:var(--text); word-break:break-all}
+
   .rowcard .acts{display:flex; gap:10px; flex:none; flex-wrap:wrap}
   .solid, .line{display:inline-block; padding:9px 18px; border-radius:6px; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap}
   .solid{background:var(--text); color:var(--bg)}
@@ -201,6 +196,92 @@
     .ed:hover, .ed:focus-within{transform:none}
     .ed:hover .pic img, .ed:hover .pic video{transform:none}
   }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{width:100vw;margin-inline:calc(50% - 50vw);text-align:center;padding:clamp(44px,9svh,110px) 0 clamp(56px,8svh,96px);background:linear-gradient(color-mix(in srgb,#6ca9ef 32%,var(--bg)),var(--bg))}
+.hero h1{font-size:clamp(42px,5.6vw,88px);letter-spacing:-.035em;margin:0 16px clamp(36px,6svh,72px);text-wrap:balance}
+.stage{position:relative;width:min(94vw,150svh,1480px);margin:auto;aspect-ratio:2.25;isolation:isolate}
+.stage a{position:absolute;border-radius:7px;overflow:hidden;box-shadow:0 15px 40px #14102930,0 1px 5px #14102925;transition:transform .25s}
+.stage a:hover,.stage a:focus-visible{z-index:2;transform:translateY(-4px)}
+.modern{width:63%;left:3%;top:0;aspect-ratio:1010/645}
+.modern img{position:absolute;left:-11.3%;top:-12%;width:122.8%}
+.classic{width:47%;right:3%;bottom:0}
+.classic img,.preview img,.preview video{width:100%;height:auto;display:block}
+.guide{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
+.guide button{display:block;width:100%;text-align:left;background:none;color:var(--text);font:inherit;font-size:19px;font-weight:600;cursor:pointer;border:0;border-left:3px solid var(--line);padding:16px 18px}
+.guide button small{display:block;margin:8px 0 0;font-size:15px;font-weight:400;line-height:1.55;color:var(--dim)}
+.guide button[aria-pressed=false] small{display:none}
+.preview{margin:0;min-width:0}
+.preview img,.preview video{border-radius:8px}
+.preview figcaption{font-size:14px;color:var(--dim);margin-top:12px}
+.frame{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:31/20}
+.frame img{transform-origin:top left;transition:transform .4s}
+.frame[data-step="0"] img{transform:scale(1.95) translate(-5%,-6%)}
+.frame[data-step="2"] img{transform:scale(1.75) translate(-40%,-10%)}
+.frame[data-step="3"] img{transform:scale(2.35) translate(-54%,-57%)}
+@media(max-width:800px){
+ .stage{aspect-ratio:1.7}
+ .modern{left:0;width:78%}
+ .classic{right:0;width:58%}
+}
+@media(prefers-reduced-motion:reduce){.stage a,.frame img{transition:none}}
+
+.download:has(+ #editions:popover-open) svg{transform:rotate(180deg)}
+#why{width:100vw;margin-inline:calc(50% - 50vw);position:relative;scroll-margin-top:58px;background:#11122c;color:white}
+.story{min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:5vh 5vw 10vh;background:radial-gradient(ellipse at 87% 35%,#2875a8,transparent 58%),radial-gradient(ellipse at 46% 100%,#842878,transparent 65%),#10122e}
+.story h2{margin:0;font-size:clamp(30px,3vw,54px)}
+.guide{grid-template-columns:30% 65%}
+.guide button{color:#d5d7ed;border-color:#ffffff40;padding:14px 0 14px 18px;font-size:clamp(18px,1.55vw,28px)}
+.guide button[aria-pressed=true],.guide button:hover{color:white;border-color:white;background:none}
+.guide button small,.preview figcaption{color:#f5f4ff}
+.preview{width:100%;max-width:102vh;justify-self:center}
+.preview video,.frame{box-shadow:0 20px 70px #08041d60}
+.preview figcaption{margin-bottom:0}
+@media(min-height:660px) and (min-width:801px) and (prefers-reduced-motion:no-preference){
+ #why{height:calc(280svh - 58px)}
+ .story{position:sticky;top:58px;height:calc(100svh - 58px);padding-block:3vh 8vh;gap:3vh}
+ .preview{max-width:98svh}
+ .story h2{font-size:min(3.6vw,6vh)}
+ .guide button{padding-block:1.55vh;font-size:clamp(18px,1.55vw,3vh)}
+}
+@media(max-width:800px){
+ .guide{grid-template-columns:1fr;gap:18px}
+ .story{padding:32px 5vw 86px;gap:24px}
+ .guide button{padding:9px 12px}
+ .guide button small{font-size:14px}
+}
+@media(max-width:540px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
+ #why{height:calc(280svh - 58px)}
+ .story{position:sticky;top:58px;height:calc(100svh - 58px);gap:14px;padding-block:12px 78px}
+ .preview{max-width:45svh}
+ .preview figcaption{display:none}
+}
+.download,#editions{position:fixed;inset:auto 3vw 24px auto;z-index:9;border:1px solid #0001;background:white;color:#191526;box-shadow:0 5px 30px #1a154433;font:inherit;font-weight:600}
+.download{display:flex;align-items:center;gap:12px;border-radius:32px;padding:13px 22px;cursor:pointer;box-shadow:0 4px 24px #19123640,0 0 24px #55c5ff55}
+.download:hover{background:#f3f5ff}
+.download img,#editions img{width:28px;height:28px}
+#editions{bottom:92px;margin:0;padding:6px;border-radius:14px;width:min(340px,94vw);max-height:calc(100dvh - 106px)}
+#editions a{display:flex;align-items:center;gap:14px;border-radius:9px;color:inherit;text-decoration:none;padding:12px}
+#editions a:hover,#editions a:focus-visible{background:#f0f3fa}
+#editions small{display:block;color:#575369;font-weight:400}
+footer{padding-bottom:105px}
+#why{padding:0}
+.hero h1,.story h2{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600;line-height:1.15}
+.modern video{position:absolute;left:-10.3%;top:-11%;width:120.6%;height:auto;opacity:0}
+.modern video.playing{opacity:1}
+#get{text-align:center;padding-top:56px}
+#get .duo,#get .rowcard{text-align:left}
+#get .hint{margin:10px 0 26px;color:var(--dim)}
+
+#editions .winget{border-top:1px solid #ddd;padding:12px;font-size:14px}
+.winget code{display:block;font:13px/1.5 Consolas,monospace;user-select:all;overflow-wrap:anywhere}
+.winget button{float:right;cursor:pointer;border:0;background:none;color:#a00060;font:inherit}
+@media(max-width:600px){.download{padding:9px 15px;bottom:12px}#editions{bottom:70px}.faqhead{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .duo,.rowcard{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+  @keyframes appear{from{opacity:.25;translate:0 32px}to{opacity:1;translate:0 0}}
+ }
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -213,7 +294,7 @@
     <nav class="menu" aria-label="Main">
       <a href="#get">Download</a>
       <a href="#whatsNew">What's new</a>
-      <a href="switch">Coming from CCleaner?</a>
+      <a href="#why">Take the tour</a>
       <a href="#faq">Help</a>
     </nav>
     <div class="right">
@@ -229,15 +310,39 @@
 
 <div class="wrap">
 
-  <div class="hero" id="top">
-    <div class="ver" id="ver"></div>
-    <h1>Clean, tweak and debloat Windows.</h1>
-    <p class="lead">4,100+ cleaning rules, tweaks and a debloater. Free, no ads, no Pro version, and nothing phones home.</p>
-    <div class="hint" id="hint">Two editions, same cleaning engine. Pick yours ↓</div>
-  </div>
+  <section class="hero" id="top">
+    <h1>Meet FluentCleaner</h1>
+    <div class="stage">
+      <a class="modern" href="#cModern"><img src="assets/app-light.jpg" alt="Explore FluentCleaner Modern with its file preview" />
+        <video muted loop playsinline preload="none" aria-hidden="true"></video>
+      </a>
+      <a class="classic" href="#cClassic"><img src="assets/classic.png" width="1106" height="713" style="height:auto" alt="Explore FluentCleaner Classic with its Windows and Applications checklists" /></a>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="story">
+    <h2>From the first scan to a clean PC</h2>
+    <div class="guide">
+      <div role="group" aria-label="Cleanup steps">
+        <button type="button" aria-pressed="true">Pick what to scan<small>Expand a category on the left. For a first pass, try your browser cache. Leave cookies unchecked to keep your sign-ins.</small></button>
+        <button type="button" aria-pressed="false">Run an analysis<small>Click Analyze to see how much space each selection takes up. Play the short recording to see a real scan. No files are deleted here.</small></button>
+        <button type="button" aria-pressed="false">Look inside a result<small>Click an entry to see its files and paths. In this example, Windows Widgets has just two small files. The Recycle Bin accounts for most of the space.</small></button>
+        <button type="button" aria-pressed="false">Clean on your terms<small>Uncheck anything you need to keep and analyze again. When you’re happy with the selection, click Run Cleaner.</small></button>
+      </div>
+      <figure class="preview">
+        <div class="frame" data-step="0"><img src="assets/app-light.jpg" width="1240" height="800" alt="Cleaner categories, scan results, file details and cleanup controls" /></div>
+        <video hidden controls muted playsinline preload="none" poster="assets/loop-light.jpg" src="assets/loop-light.mp4" width="1240" height="800" aria-label="A seven-second scan in FluentCleaner"></video>
+        <figcaption aria-live="polite">The left pane groups cleaning rules by app and Windows feature.</figcaption>
+      </figure>
+    </div>
+    </div>
+  </section>
 
   <!-- one card per edition. the differences and the downloads sit on the card itself -->
-  <section id="get" style="padding-top:0">
+  <section id="get">
+    <h2>Choose your edition</h2>
+    <p class="hint" id="hint">Two editions, same cleaning engine. Both free and open source.</p>
     <div class="duo">
       <article class="ed" id="cModern">
         <div class="pic">
@@ -292,7 +397,7 @@
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
       <div class="txt">
         <h3>All downloads</h3>
-        <p>Every release and older versions, Winsys2.ini on its own, logos and screenshots. Or one line: <code>winget install --id Builtbybel.FluentCleaner --exact</code></p>
+        <p>Every release and older versions, Winsys2.ini on its own, logos and screenshots.</p>
       </div>
       <div class="acts">
         <a class="solid" href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>
@@ -343,8 +448,8 @@
       <details><summary><span class="no">06</span><span class="q">Can I run it without a window, from Task Scheduler?</span><span class="pm"></span></summary><div class="a">
         <p>Yes. <code>FluentCleaner.exe /AUTO</code> cleans your saved selection silently and exits. Add <code>/SHUTDOWN</code> to turn the PC off afterwards. Every run is logged to <code>%AppData%\FluentCleaner\auto.log</code>, and there's a scheduler right in the settings too.</p>
       </div></details>
-      <details><summary><span class="no">07</span><span class="q">Can I use my own winapp2 database?</span><span class="pm"></span></summary><div class="a">
-        <p>Yes. Grab any flavor (or build your own), then point FluentCleaner at it under Settings. The official community database lives at <a href="https://github.com/MoscaDotTo/Winapp2">MoscaDotTo/Winapp2</a>.</p>
+      <details><summary><span class="no">07</span><span class="q">Can I keep my own winapp2.ini?</span><span class="pm"></span></summary><div class="a">
+        <p>Yes. Open Settings → General and choose your existing file, or start with the 4,100+ included rules. The official community database lives at <a href="https://github.com/MoscaDotTo/Winapp2">MoscaDotTo/Winapp2</a>.</p>
       </div></details>
       <details><summary><span class="no">08</span><span class="q">Why no registry cleaner?</span><span class="pm"></span></summary><div class="a">
         <p>On purpose. Windows loads registry keys on demand, ten thousand orphaned entries make no measurable difference. Removing the wrong one can break an app. The upside is placebo, the downside is a broken install. Shipping a feature to look good rather than do good would be dishonest.</p>
@@ -358,10 +463,34 @@
       <details><summary><span class="no">11</span><span class="q">Can I support development?</span><span class="pm"></span></summary><div class="a">
         <p>If you'd like to. FluentCleaner is one person, no investors, no marketing department. The <a href="support">support page</a> takes PayPal, card or Ko-fi, any amount.</p>
       </div></details>
+      <details><summary><span class="no">12</span><span class="q">Do I need a subscription?</span><span class="pm"></span></summary><div class="a">
+        <p>Both editions are free. There’s no Pro upgrade, advertising or account to set up. You can <a href="https://github.com/builtbybel/FluentCleaner">read the source</a> or <a href="support.html">support development</a>.</p>
+      </div></details>
+      <details><summary><span class="no">13</span><span class="q">Where do my scan results go?</span><span class="pm"></span></summary><div class="a">
+        <p>They stay on your PC. The <a href="privacy.html">privacy page</a> explains what happens when you update the rules or request an optional AI explanation.</p>
+      </div></details>
+      <details><summary><span class="no">14</span><span class="q">Can I remove Windows.old?</span><span class="pm"></span></summary><div class="a">
+        <p>Run as administrator to see what Windows offers through its own cleanup tools. Keep the previous installation if you might need to roll back.</p>
+      </div></details>
     </div>
   </section>
 
   <p class="fact"><b>Did you know?</b> <span id="factText"></span></p>
+
+<button class="download" popovertarget="editions">
+  <img src="press/icon-modern-256.png" alt="" />Download
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M3 10.5 8 5.5 13 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<div id="editions" popover>
+  <a id="storeLink"><img src="press/icon-modern-256.png" alt="" /><span>Modern · Microsoft Store<small>Windows 10 / 11 · x64 and ARM64</small></span></a>
+  <a id="zipLink"><img src="press/icon-modern-256.png" alt="" /><span>Modern · Portable ZIP<small>Windows 10 / 11 · x64</small></span></a>
+  <a id="classicLink"><img src="press/icon-classic-256.png" alt="" /><span>Classic · Portable ZIP<small>Windows 7–11</small></span></a>
+  <div class="winget"><button type="button" id="copyCommand">Copy</button>WinGet
+    <code id="command">winget install --id Builtbybel.FluentCleaner --exact</code>
+  </div>
+</div>
 
   <footer>
     <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>
@@ -369,13 +498,13 @@
     <a href="privacy.html">Privacy</a>
     <a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>
     <a href="https://x.com/builtbybel">X</a>
-    <a class="end" href="switch">Still on CCleaner?</a>
+    <a class="end" href="#why">Take the tour</a>
   </footer>
 
 </div>
 
 <script>
-// theme: follows windows until you click moon/sun, then remembers it (only this browser). same as switch
+// theme: follows windows until you click moon/sun, then remembers it (only this browser).
 (function () {
   var root = document.documentElement, sys = window.matchMedia("(prefers-color-scheme: dark)"), saved = null;
   try { saved = localStorage.getItem("fc-theme"); } catch (e) {}
@@ -445,7 +574,7 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var m = data.modern || {}, c = data.classic || {};
-      if (m.version) { $("ver").textContent = "v" + m.version + " · Weasel"; $("mv").textContent = "v" + m.version + " · x64, no install"; }   // no version on the store button, microsoft decides when it lands there
+      if (m.version) { $("mv").textContent = "v" + m.version + " · x64, no install"; }   // no version on the store button, microsoft decides when it lands there
       if (c.version) $("cv").textContent = "v" + c.version + " · 1 MB · .NET 4.8";
       if (m.downloadUrl) $("hZip").href = m.downloadUrl;
       if (c.downloadUrl) $("cl").href = c.downloadUrl;
@@ -474,6 +603,89 @@
       }
     })
     .catch(function () {});   // no version list, page still works
+
+  const preview = document.querySelector(".modern");
+  const clip = preview.querySelector("video");
+  function playPreview() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mode = document.documentElement.dataset.dark === "1" ? "dark" : "light";
+    clip.src = "assets/loop-" + mode + ".mp4";
+    clip.play().then(() => {
+      if (!clip.paused) clip.classList.add("playing");
+    }).catch(() => {});
+  }
+  function stopPreview() {
+    clip.pause();
+    clip.classList.remove("playing");
+  }
+  preview.addEventListener("mouseenter", playPreview);
+  preview.addEventListener("mouseleave", stopPreview);
+  preview.addEventListener("focus", playPreview);
+  preview.addEventListener("blur", stopPreview);
+
+  $("editions").addEventListener("beforetoggle", function (event) {
+    if (event.newState !== "open") return;
+    $("storeLink").href = $("hStore").href;
+    $("zipLink").href = $("hZip").href;
+    $("zipLink").hidden = $("hZip").hidden;
+    $("classicLink").href = $("cl").href;
+    $("zipLink").querySelector("small").textContent = $("mv").textContent;
+    $("classicLink").querySelector("small").textContent = $("cv").textContent;
+    $("copyCommand").textContent = "Copy";
+  });
+  $("copyCommand").onclick = async function () {
+    try {
+      await navigator.clipboard.writeText($("command").textContent);
+      this.textContent = "Copied";
+    } catch {
+      window.getSelection().selectAllChildren($("command"));
+      this.textContent = "Ctrl+C";
+    }
+  };
+
+  const steps = document.querySelectorAll(".guide button");
+  const frame = document.querySelector(".frame");
+  const scan = document.querySelector(".preview video");
+  const caption = document.querySelector(".preview figcaption");
+  const notes = [
+    caption.textContent,
+    "Analyze shows a preview of the space you could recover.",
+    "The details pane lists the files behind each result.",
+    "Run Cleaner applies your selection."
+  ];
+  const tour = document.querySelector("#why");
+  const story = tour.querySelector(".story");
+  let current = 0;
+  function showStep(index) {
+    if (index === current) return;
+    current = index;
+    steps.forEach((step, i) => step.setAttribute("aria-pressed", i === index));
+    scan.pause();
+    scan.hidden = index !== 1;
+    frame.hidden = index === 1;
+    frame.dataset.step = index;
+    caption.textContent = notes[index];
+  }
+
+  function followScroll() {
+    const distance = tour.offsetHeight - story.offsetHeight;
+    if (distance <= 0) return;
+    const progress = (58 - tour.getBoundingClientRect().top) / distance;
+    showStep(Math.round(Math.min(1, Math.max(0, progress)) * (steps.length - 1)));
+  }
+  steps.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const distance = tour.offsetHeight - story.offsetHeight;
+      if (distance > 0) {
+        const start = scrollY + tour.getBoundingClientRect().top - 58;
+        window.scrollTo({top:start + distance * index / (steps.length - 1), behavior:"instant"});
+      }
+      showStep(index);
+    });
+  });
+  window.addEventListener("scroll", followScroll, {passive:true});
+  window.addEventListener("resize", followScroll);
+  followScroll();
 
   // modern card loop: only the one matching the theme plays, only while it's on screen, never with reduced motion
   var loops = document.querySelectorAll("#cModern video"), seen = false;
