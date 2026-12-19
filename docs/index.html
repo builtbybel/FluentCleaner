@@ -44,11 +44,25 @@
   .update.on{display:block}
   .update a{font-weight:600; margin-left:8px; text-decoration:none}
 
-  /* --- top bar --- */
-  .top{display:flex; align-items:center; gap:12px; padding:20px 0}
-  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:650; font-size:16px}
-  .brand img{width:32px; height:32px; display:block}
-  .chip{margin-left:auto; display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:20px;
+  /* --- top bar, microsoft style: one thin line, text links, stays while you scroll --- */
+  .bar{position:sticky; top:0; z-index:10; border-bottom:1px solid var(--line);
+       background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3)}
+  .bar .wrap{display:flex; align-items:center; gap:28px; height:58px}
+  .brand{display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--text); font-weight:600; font-size:16px; flex:none}
+  .brand img{width:28px; height:28px; display:block}
+  .menu{display:flex; gap:24px; font-size:14px}
+  .menu a{color:var(--text); text-decoration:none; opacity:.82}
+  .menu a:hover{opacity:1; text-decoration:underline; text-underline-offset:4px}
+  .right{margin-left:auto; display:flex; align-items:center; gap:10px}
+  .give{display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border:1px solid var(--text); border-radius:4px;
+        color:var(--text); text-decoration:none; font-size:13.5px; font-weight:600; white-space:nowrap}
+  .give:hover{background:var(--text); color:var(--bg)}
+  .give svg{width:14px; height:14px; color:var(--accent)}
+  .give:hover svg{color:inherit}
+  @media (max-width:900px){ .menu{display:none} }
+  @media (max-width:480px){ .give span{display:none} }   /* phone: just the heart */
+  [id]{scroll-margin-top:72px}   /* anchors land below the sticky bar */
+  .chip{display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:20px;
         border:1px solid var(--line); font-size:12.5px; color:var(--dim); text-decoration:none; white-space:nowrap}
   .chip:hover{border-color:var(--accent); color:var(--text)}
   .chip svg{width:15px; height:15px; flex:none}
@@ -70,7 +84,7 @@
   /* --- hero: just the words, the two cards below do the showing --- */
   .hero{text-align:center; padding:48px 0 36px}
   .ver{font:500 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.16em; color:var(--accent); text-transform:uppercase; min-height:11px}
-  .hero h1{margin:14px auto 12px; font:700 clamp(32px,5vw,52px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
+  .hero h1{margin:14px auto 12px; font:600 clamp(32px,5vw,52px)/1.08 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em}
   .hero .lead{margin:0 auto; font-size:17px; color:var(--dim); max-width:560px}
   .hint{margin-top:14px; font-size:13px; color:var(--faint)}
   .hint a{font-weight:600; text-decoration:none}
@@ -142,58 +156,58 @@
   /* --- sections --- */
   h2{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
   section{padding:28px 0}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
-  .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:hidden}
-  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg,#ff2e9a,#8b5cff); opacity:.7}
-  .log{display:block; font:600 11px/1 "Cascadia Mono",Consolas,monospace; letter-spacing:.08em; color:var(--accent); margin-bottom:10px}
-  .card h3{margin:0 0 6px; font-size:15px}
-  .card p{margin:0; font-size:14px; color:var(--dim)}
-  .card p a{color:inherit; text-underline-offset:2px}
-  .row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
 
-  /* what's new, filled from versions.json */
-  .new{display:flex; gap:18px; align-items:flex-start}
-  .new img{width:56px; height:56px; flex:none}
-  .new .pill{display:inline-block; padding:2px 9px; border-radius:20px; margin-bottom:8px;
-             background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
-  .new h3{font-size:17px}
-  .notes{display:inline-block; margin-top:10px; font-size:13.5px; font-weight:600; text-decoration:none}
-  .notes:hover{text-decoration:underline}
+  /* --- microsoft style below the editions: wide row cards, a numbered faq, plain underlined links --- */
+  .rowcard{display:flex; align-items:center; gap:22px; padding:26px 28px; margin-top:18px; background:var(--card);
+           border:1px solid var(--line); border-radius:16px}
+  .rowcard > img, .rowcard > .ico{width:56px; height:56px; flex:none; border-radius:12px; border:1px solid var(--line); padding:8px; background:var(--bg)}
+  .rowcard .ico{display:grid; place-items:center; color:var(--accent)}
+  .rowcard .ico svg{width:26px; height:26px}
+  .rowcard .txt{flex:1; min-width:0}
+  .rowcard h3{margin:0 0 4px; font:600 22px/1.25 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.01em}
+  .rowcard p{margin:0; color:var(--dim); font-size:14.5px}
+  .rowcard code{font:12.5px "Cascadia Mono",Consolas,monospace; color:var(--text); word-break:break-all}
+  .rowcard .acts{display:flex; gap:10px; flex:none; flex-wrap:wrap}
+  .solid, .line{display:inline-block; padding:9px 18px; border-radius:6px; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap}
+  .solid{background:var(--text); color:var(--bg)}
+  .solid:hover{opacity:.88}
+  .line{border:1px solid var(--text); color:var(--text)}
+  .line:hover{background:var(--text); color:var(--bg)}
+  .pill{display:inline-block; padding:1px 9px; border-radius:20px; margin-bottom:6px;
+        background:linear-gradient(90deg,#ff2e9a,#7b2ff7); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+  @media (max-width:720px){ .rowcard{flex-wrap:wrap; padding:22px} .rowcard .acts{width:100%} }
 
-  /* all downloads, folded */
-  .all{margin-top:20px; padding:0}
-  .all::before{display:none}
-  .all summary{display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; list-style:none}
-  .all summary::-webkit-details-marker{display:none}
-  .all summary span{font-size:13px; color:var(--dim)}
-  .all summary::after{content:""; margin-left:auto; flex:none; width:7px; height:7px; margin-top:-4px;
-                      border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:rotate(45deg); transition:transform .2s, margin .2s}
-  .all[open] summary::after{transform:rotate(-135deg); margin-top:4px}
-  .all ul{margin:0; padding:0 20px 16px 38px; font-size:14px; color:var(--dim)}
-  .all li{margin:4px 0}
-  .all code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; color:var(--text); word-break:break-all}
+  .faqhead{display:flex; align-items:center; gap:12px; margin:56px 0 18px}
+  .faqhead h2{margin:0; font:600 32px/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.02em}
+  .faqhead .tools{margin-left:auto; display:flex; gap:8px}
+  .faqhead button{border:1px solid var(--text); background:transparent; color:var(--text); border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer}
+  .faqhead button:hover{background:var(--text); color:var(--bg)}
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{display:grid; grid-template-columns:70px 1fr 40px; align-items:center; gap:12px; padding:20px 0; cursor:pointer; list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq .no{font:600 14px "Segoe UI Variable Text","Segoe UI",sans-serif; color:var(--accent)}
+  .faq .q{font:600 18px/1.35 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+  .faq .pm{width:40px; height:40px; border-radius:8px; background:var(--text); color:var(--bg); display:grid; place-items:center; font-size:22px; line-height:1}
+  .faq .pm::before{content:"+"}
+  .faq details[open] .pm{background:var(--accent); color:#fff}
+  .faq details[open] .pm::before{content:"−"}
+  .faq .a{padding:0 52px 24px 82px; color:var(--dim); font-size:15px}
+  .faq .a p{margin:0 0 10px}
+  .faq .a ul, .faq .a ol{margin:0 0 10px; padding-left:20px}
+  .faq .a code{font:13px "Cascadia Mono",Consolas,monospace; color:var(--text)}
+  .faq .a a{color:var(--accent)}
+  @media (max-width:720px){ .faq summary{grid-template-columns:44px 1fr 36px} .faq .pm{width:36px; height:36px} .faq .a{padding:0 0 20px 0} }
 
-  /* random personal line */
-  .fact{border-left:3px solid var(--accent); padding:16px 18px; background:var(--card); border-radius:0 12px 12px 0}
-  .fact b{display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:5px}
-  .fact p{margin:0; font-size:14.5px}
+  /* random personal line, quiet, right above the links */
+  .fact{margin:48px 0 0; font-size:14px; color:var(--dim)}
+  .fact b{color:var(--text); font-weight:600}
   .fact a{color:inherit; text-underline-offset:2px}
 
-  footer{padding:36px 0 56px; font-size:12.5px; color:var(--faint); text-align:center}
-  footer a{color:var(--faint); text-decoration:none; margin:0 7px}
+  footer{display:flex; flex-wrap:wrap; gap:8px 22px; padding:28px 0 56px; margin-top:24px; border-top:1px solid var(--line); font-size:13.5px}
+  footer a{color:var(--text); text-underline-offset:3px}
   footer a:hover{color:var(--accent)}
-
-  /* where am i: dots on the right edge, the lit one is the section you're in. not on phones */
-  .dots{position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:5; display:none; flex-direction:column; gap:14px}
-  @media (min-width:1180px){ .js .dots{display:flex} }
-  .dots a{position:relative; display:block; width:10px; height:10px; border-radius:50%;
-          border:1.5px solid var(--faint); transition:background .3s, border-color .3s, box-shadow .3s, transform .3s}
-  .dots a:hover{border-color:#ff2e9a; transform:scale(1.2)}
-  .dots a.on{background:#ff2e9a; border-color:#ff2e9a; box-shadow:0 0 12px #ff2e9a}
-  .dots span{position:absolute; right:20px; top:50%; transform:translate(6px,-50%); opacity:0; pointer-events:none; white-space:nowrap;
-             padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; color:var(--text);
-             background:var(--card); border:1px solid var(--line); transition:opacity .2s, transform .2s}
-  .dots a:hover span{opacity:1; transform:translate(0,-50%)}
+  footer .end{margin-left:auto}
 
   @media (prefers-reduced-motion:reduce){
     .ed, .ed .pic img, .ed .pic video, .more{transition:none}
@@ -207,17 +221,26 @@
 
 <div class="update" id="update"></div>
 
-<div class="wrap">
-
-  <header class="top">
+<header class="bar"><div class="wrap">
     <a class="brand" href="./"><img src="assets/ermine.svg" alt="" />FluentCleaner</a>
+    <nav class="menu" aria-label="Main">
+      <a href="#get">Download</a>
+      <a href="#whatsNew">What's new</a>
+      <a href="switch">Coming from CCleaner?</a>
+      <a href="#faq">Help</a>
+    </nav>
+    <div class="right">
+    <a class="give" href="support"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.6 2.6C12 6.2 13.5 5 15.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg><span>Support</span></a>
     <!-- github by default. if the app sent you here it turns into the update status -->
     <a class="chip" id="chip" href="https://github.com/builtbybel/FluentCleaner"><i></i><svg id="ghIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span id="chipText">Star on GitHub</span><span id="stars"></span></a>
     <button class="theme" id="theme" type="button" aria-label="Switch light / dark">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
-  </header>
+    </div>
+</div></header>
+
+<div class="wrap">
 
   <div class="hero" id="top">
     <div class="ver" id="ver"></div>
@@ -277,68 +300,89 @@
       </article>
     </div>
 
-    <details class="card all">
-      <summary><b>All downloads</b><span>every release, winget, Winsys2.ini, requirements, press kit</span></summary>
-      <ul>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>, older versions included</li>
-        <li>winget: <code>winget install --id Builtbybel.FluentCleaner --exact</code></li>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/releases/latest">Winsys2.ini</a>, the Windows cleaning rules on their own, attached to every release</li>
-        <li>The Store version can't run Windows Update Cleanup, Windows doesn't let Store apps do that one. The ZIP can</li>
-        <li><a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>: logos, icons, screenshots</li>
-      </ul>
-    </details>
+    <!-- every other way in, one wide row like microsoft's insiders card -->
+    <div class="rowcard">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+      <div class="txt">
+        <h3>All downloads</h3>
+        <p>Every release and older versions, Winsys2.ini on its own, logos and screenshots. Or one line: <code>winget install --id Builtbybel.FluentCleaner --exact</code></p>
+      </div>
+      <div class="acts">
+        <a class="solid" href="https://github.com/builtbybel/FluentCleaner/releases">All releases</a>
+        <a class="line" href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>
+      </div>
+    </div>
   </section>
 
-  <section id="whatsNew" hidden>
-    <div class="card new">
+  <!-- filled from versions.json, stays hidden without it -->
+  <section id="whatsNew" hidden style="padding-top:0">
+    <div class="rowcard" style="margin-top:0">
       <img src="assets/ermine.svg" alt="" />
-      <div>
+      <div class="txt">
         <span class="pill" id="wnTag"></span>
         <h3 id="wnTitle"></h3>
         <p id="wnText"></p>
-        <a class="notes" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes →</a>
+      </div>
+      <div class="acts">
+        <a class="solid" id="wnLink" href="https://github.com/builtbybel/FluentCleaner/releases/latest">Release notes</a>
+        <a class="line" href="support">Support</a>
       </div>
     </div>
   </section>
 
-  <section id="support">
-    <div class="grid" style="align-items:start">
-      <div class="card">
-        <span class="log">ONE PERSON</span>
-        <h3>No ads, no telemetry, no price tag</h3>
-        <p>Nearly twenty years of Windows tools, written by one person in the evenings. If FluentCleaner saved you a few GB, you can pay me back in caffeine.</p>
-        <div class="row">
-          <a class="btn primary" href="support">Support FluentCleaner</a>
-        </div>
-      </div>
-      <div class="card">
-        <span class="log">SUPPORT</span>
-        <h3>Something broke?</h3>
-        <p>Open an issue on GitHub, I read every one of them. Ideas and questions go there too.</p>
-        <div class="row">
-          <a class="btn" href="https://github.com/builtbybel/FluentCleaner/issues">Report a bug</a>
-          <a class="btn" href="https://github.com/builtbybel/FluentCleaner">Source code</a>
-        </div>
-      </div>
-      <div class="card">
-        <span class="log">ON X</span>
-        <h3>Follow along</h3>
-        <p>Ugly work-in-progress screenshots, new rules, the occasional rant. Usually before anything ships.</p>
-        <div class="row"><a class="btn" href="https://x.com/builtbybel">@builtbybel</a></div>
-      </div>
+  <!-- the faq from the readme, shortened for the page -->
+  <section id="faq">
+    <div class="faqhead">
+      <h2>Questions</h2>
+      <div class="tools"><button type="button" id="faqOpen">Expand all</button><button type="button" id="faqClose">Collapse all</button></div>
+    </div>
+    <div class="faq" id="faqList">
+      <details><summary><span class="no">01</span><span class="q">Will this make my PC faster?</span><span class="pm"></span></summary><div class="a">
+        <p>Honestly? It depends, and that's not a cop-out. On a modern PC with plenty of free space you probably won't notice a big speed boost. But Microsoft itself says low storage can slow Windows down and even block updates.</p>
+        <p>Other good reasons: reclaim space that got eaten over months, fix apps with a broken cache, smaller backups, privacy (browser data, recent file lists, leftovers of uninstalled apps). Or just because a tidy system feels better. Also valid.</p>
+      </div></details>
+      <details><summary><span class="no">02</span><span class="q">Is it safe?</span><span class="pm"></span></summary><div class="a">
+        <p>As safe as what you tick. Nothing runs before you select it, and every rule targets exactly what it names, no broad "delete everything in temp". Analyze shows you every file first. That said, it deletes files, so back up what matters.</p>
+      </div></details>
+      <details><summary><span class="no">03</span><span class="q">What even is winapp2.ini?</span><span class="pm"></span></summary><div class="a">
+        <p>A community-maintained database of cleaning rules, thousands of entries built up over 15+ years. It tells FluentCleaner exactly which temp folders, caches and registry keys belong to which app. No guessing, no wildcards across your whole drive. Every entry is specific and readable.</p>
+      </div></details>
+      <details><summary><span class="no">04</span><span class="q">Which Windows versions are supported?</span><span class="pm"></span></summary><div class="a">
+        <p>FluentCleaner: Windows 10 1809 or newer and Windows 11. No Windows 11 requirement, WinUI 3 or not. Classic runs on Windows 7, 8, 10 and 11 with nothing but .NET 4.8.</p>
+      </div></details>
+      <details><summary><span class="no">05</span><span class="q">The ZIP won't start or shows "Unknown Hard Error"</span><span class="pm"></span></summary><div class="a">
+        <p>The portable ZIP needs the <a href="https://aka.ms/windowsappsdk/2.7/2.7.2/windowsappruntimeinstall-x64.exe">Windows App Runtime 2.7</a>. Install it, restart Windows, done. The Store version brings everything along.</p>
+      </div></details>
+      <details><summary><span class="no">06</span><span class="q">Can I run it without a window, from Task Scheduler?</span><span class="pm"></span></summary><div class="a">
+        <p>Yes. <code>FluentCleaner.exe /AUTO</code> cleans your saved selection silently and exits. Add <code>/SHUTDOWN</code> to turn the PC off afterwards. Every run is logged to <code>%AppData%\FluentCleaner\auto.log</code>, and there's a scheduler right in the settings too.</p>
+      </div></details>
+      <details><summary><span class="no">07</span><span class="q">Can I use my own winapp2 database?</span><span class="pm"></span></summary><div class="a">
+        <p>Yes. Grab any flavor (or build your own), then point FluentCleaner at it under Settings. The official community database lives at <a href="https://github.com/MoscaDotTo/Winapp2">MoscaDotTo/Winapp2</a>.</p>
+      </div></details>
+      <details><summary><span class="no">08</span><span class="q">Why no registry cleaner?</span><span class="pm"></span></summary><div class="a">
+        <p>On purpose. Windows loads registry keys on demand, ten thousand orphaned entries make no measurable difference. Removing the wrong one can break an app. The upside is placebo, the downside is a broken install. Shipping a feature to look good rather than do good would be dishonest.</p>
+      </div></details>
+      <details><summary><span class="no">09</span><span class="q">Can I translate FluentCleaner?</span><span class="pm"></span></summary><div class="a">
+        <p>Yes please. It's plain files: copy the English one, translate the text, leave the keys alone, open a pull request. The full steps are in the <a href="https://github.com/builtbybel/FluentCleaner#faq">README</a>.</p>
+      </div></details>
+      <details><summary><span class="no">10</span><span class="q">Where can I follow along, or report a bug?</span><span class="pm"></span></summary><div class="a">
+        <p>Work-in-progress screenshots and early builds go to <a href="https://x.com/builtbybel">X</a>. Bugs, ideas and questions to <a href="https://github.com/builtbybel/FluentCleaner/issues">GitHub issues</a>, I read every one.</p>
+      </div></details>
+      <details><summary><span class="no">11</span><span class="q">Can I support development?</span><span class="pm"></span></summary><div class="a">
+        <p>If you'd like to. FluentCleaner is one person, no investors, no marketing department. The <a href="support">support page</a> takes PayPal, card or Ko-fi, any amount.</p>
+      </div></details>
     </div>
   </section>
 
-  <div class="fact"><b>Did you know</b><p id="factText"></p></div>
+  <p class="fact"><b>Did you know?</b> <span id="factText"></span></p>
 
   <footer>
-    <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/releases">Releases</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/issues">Support</a>·
-    <a href="privacy.html">Privacy</a>·
-    <a href="switch">Still on CCleaner?</a>·
-    <a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>·
+    <a href="https://github.com/builtbybel/FluentCleaner">GitHub</a>
+    <a href="https://github.com/builtbybel/FluentCleaner/releases">Release notes</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/builtbybel/FluentCleaner/tree/main/docs/press">Press kit</a>
     <a href="https://x.com/builtbybel">X</a>
+    <a class="end" href="switch">Still on CCleaner?</a>
   </footer>
 
 </div>
@@ -482,24 +526,10 @@
     }).catch(function () {});
   }
 
-  // dots on the right. a section counts as "here" once it crosses the middle of the screen
-  var nav = document.createElement("nav"), dots = {};
-  nav.className = "dots"; nav.setAttribute("aria-label", "Sections");
-  [["top", "Start"], ["get", "Get it"], ["whatsNew", "What's new"], ["support", "Support"]].forEach(function (s) {
-    var a = document.createElement("a"); a.href = "#" + s[0]; a.innerHTML = "<span></span>"; a.firstChild.textContent = s[1];
-    nav.appendChild(a); dots[s[0]] = a;
-  });
-  document.body.appendChild(nav);
-  if ("IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (list) {
-      list.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        for (var k in dots) dots[k].classList.toggle("on", k === e.target.id);
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    for (var id in dots) spy.observe($(id));
-  }
-  dots.top.classList.add("on");
+  // faq: open or close every question at once
+  function faqAll(open) { Array.prototype.forEach.call($("faqList").children, function (d) { d.open = open; }); }
+  $("faqOpen").addEventListener("click", function () { faqAll(true); });
+  $("faqClose").addEventListener("click", function () { faqAll(false); });
 
   // live star count next to the github button. rate limited or offline = just no number
   if (!version) fetch("https://api.github.com/repos/builtbybel/FluentCleaner")
