@@ -8,10 +8,6 @@
 > [!NOTE]
 > 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
 
-> [!TIP]
-> **still on CCleaner?** 👉 [builtbybel.github.io/FluentCleaner/switch](https://builtbybel.github.io/FluentCleaner/switch)
-> why people come over, side by side, no marketing math.
-
 ---
 
 # FluentCleaner
