@@ -150,7 +150,7 @@ footer{margin-top:60px}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .compare h3{font-size:23px;margin:18px 0 10px}
 .compare img{width:48px;height:48px;display:block}
-details{border-bottom:1px solid var(--line)}
+details:not(:last-of-type){border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:17px}
 details p{max-width:72ch}
 @media(max-width:800px){
