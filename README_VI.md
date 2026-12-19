@@ -1,10 +1,12 @@
 [<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]
 
-> [!NOTE]
-> 💙 **free, no ads, no Pro version.** if FluentCleaner saved you a few GB, [support it here](https://builtbybel.github.io/FluentCleaner/support). PayPal, card or Ko-fi, any amount.
+> [!CAUTION]
+> **fluentcleaner.net phát tán phần mềm độc hại**, gồm trình đào tiền ảo và phần mềm đánh cắp thông tin được bọc quanh bản Classic thật. chi tiết tại [#318](https://github.com/builtbybel/FluentCleaner/issues/318)
+>
+> những nơi chính thức duy nhất: repo này ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) và winget. bất kỳ trang nào khác, dù làm trau chuốt đến đâu (kể cả fluentcleaner.org), đều không phải của tôi 🛡️
 
-> [!WARNING]
-> **có nhiều trang tải giả mạo.** những nơi chính thức duy nhất chỉ gồm repo này ([Releases](https://github.com/builtbybel/FluentCleaner/releases)), [Microsoft Store](https://apps.microsoft.com/detail/9N7FRSWZ400T), [builtbybel.github.io/FluentCleaner](https://builtbybel.github.io/FluentCleaner) và winget. bất kỳ trang nào khác, dù làm trau chuốt đến đâu (đang nhìn trang fluentcleaner.org cũ đấy), đều không phải của tôi. 🛡️
+> [!NOTE]
+> 💙 **miễn phí, không quảng cáo, không bản Pro.** nếu FluentCleaner giúp bạn giải phóng vài GB, hãy [ủng hộ tại đây](https://builtbybel.github.io/FluentCleaner/support). PayPal, thẻ ngân hàng hoặc Ko-fi, tùy tâm.
 ---
 
 # FluentCleaner
@@ -107,7 +109,7 @@ nhấp chuột phải > Lưu liên kết thành (Save link as) vào các link tr
 
 không có công ty đứng sau, không nhà đầu tư, không phòng marketing. chỉ có một người tự làm một công cụ vì các lựa chọn thay thế ngày càng tệ đi qua từng năm. mọi sự ủng hộ đều giúp dự án tiếp tục phát triển
 
-👉 **[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)**: PayPal, card or Ko-fi, any amount
+👉 **[builtbybel.github.io/FluentCleaner/support](https://builtbybel.github.io/FluentCleaner/support)**: PayPal, thẻ ngân hàng hoặc Ko-fi, tùy tâm
 
 khởi đầu nhỏ thôi, giống hệt cách CCleaner từng bắt đầu
 
