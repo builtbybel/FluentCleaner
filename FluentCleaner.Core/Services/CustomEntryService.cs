@@ -80,7 +80,8 @@ public class CustomEntryService
             return false;
 
         Directory.CreateDirectory(CustomDir);
-        File.WriteAllText(target, content);
+        // WinUI's TextBox hands over bare \r, other editors showed the file as one long line
+        File.WriteAllText(target, content.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", "\r\n"));
         if (existingPath is not null && renamed)
             File.Delete(existingPath);
         return true;

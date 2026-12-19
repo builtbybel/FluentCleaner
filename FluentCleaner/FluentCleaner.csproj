@@ -15,8 +15,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>26.12.22</AssemblyVersion>
-    <FileVersion>26.12.22</FileVersion>
+    <AssemblyVersion>26.12.26</AssemblyVersion>
+    <FileVersion>26.12.26</FileVersion>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -49,6 +49,8 @@
   <ItemGroup Condition="'$(StoreBuild)' != 'true'">
     <None Remove="Package.appxmanifest" />
     <AppxManifest Remove="Package.appxmanifest" />
+    <!-- the example custom cleaner for the ZIP, switched off until someone renames it to .ini -->
+    <Content Include="Custom\Deep Clean.ini.disabled" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

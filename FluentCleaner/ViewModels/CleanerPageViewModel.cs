@@ -95,7 +95,7 @@ public partial class CleanerPageViewModel : ObservableObject
     // --- Load ---------------------------------------------------------------
     // Parse Winapp2, keep only installed apps, then build the left pane from that.
     [RelayCommand(CanExecute = nameof(CanRefresh))]
-    private async Task RefreshAsync() => await LoadWinapp2Async(_lastPaths);  // reloads from disk
+    private async Task RefreshAsync() => await LoadWinapp2Async(DatabasePaths());  // reloads from disk, with the databases switched on right now
     private bool CanRefresh() => !IsBusy && _lastPaths.Count > 0;
 
     public async Task LoadWinapp2Async(IList<string> filePaths)
