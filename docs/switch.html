@@ -123,18 +123,15 @@ footer{margin-top:60px}
 }
 @media(max-width:400px){.chip:not(.ok,.new){display:none}.bar .wrap{padding:0 9px}.right{gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.hero{text-align:center;padding:clamp(38px,5vw,64px) 0 0}
-.hero h1{font-size:clamp(36px,5.4vw,62px);letter-spacing:-.04em;margin:10px 0 16px}
+.hero{width:100vw;margin-inline:calc(50% - 50vw);text-align:center;padding:clamp(44px,9svh,110px) 0 clamp(56px,8svh,96px);background:linear-gradient(color-mix(in srgb,#6ca9ef 32%,var(--bg)),var(--bg))}
+.hero h1{font-size:clamp(42px,5.6vw,88px);letter-spacing:-.035em;margin:0 16px clamp(36px,6svh,72px);text-wrap:balance}
 main p{color:var(--dim);font-size:17px;margin:0 0 18px}
-.hero p{max-width:62ch;margin:0 auto 24px;text-wrap:balance}
 .kicker{font-size:15px;color:var(--accent);font-weight:600}
 .actions{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
-.hero .actions{justify-content:center}
 .actions a{font-weight:600;text-underline-offset:4px}
 .cta{display:inline-block;background:var(--action);color:white;padding:10px 20px;border-radius:4px;text-decoration:none;font-weight:600}
 .cta:hover{background:#98005e}
-.stage{position:relative;margin:36px 0 0;aspect-ratio:2.25;isolation:isolate}
-.stage:before{content:"";position:absolute;inset:5% 2% 2%;z-index:-1;background:radial-gradient(ellipse at 30% 55%,#e966c14d,transparent 58%),radial-gradient(ellipse at 72% 45%,#448fff66,transparent 55%);filter:blur(32px)}
+.stage{position:relative;width:min(94vw,150svh,1480px);margin:auto;aspect-ratio:2.25;isolation:isolate}
 .stage a{position:absolute;border-radius:7px;overflow:hidden;box-shadow:0 15px 40px #14102930,0 1px 5px #14102925;transition:transform .25s}
 .stage a:hover,.stage a:focus-visible{z-index:2;transform:translateY(-4px)}
 .modern{width:63%;left:3%;top:0;aspect-ratio:1010/645}
@@ -176,13 +173,12 @@ details p{max-width:72ch}
  .modern{left:0;width:78%}
  .classic{right:0;width:58%}
  .guide button{padding:11px 14px}
- .hero p,main p{font-size:16px}
+ main p{font-size:16px}
  .compare{gap:44px}
 }
 @media(prefers-reduced-motion:reduce){.stage a,.frame img{transition:none}}
 
-.hero{width:min(1340px,94vw);margin-inline:calc(50% - min(670px,47vw))}
-.stage{width:min(100%,135vh);margin-inline:auto}
+.download:has(+ #editions:popover-open) svg{transform:rotate(180deg)}
 #why{width:100vw;margin-inline:calc(50% - 50vw);position:relative;scroll-margin-top:58px;background:#11122c;color:white}
 .story{min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:5vh 5vw 10vh;background:radial-gradient(ellipse at 87% 35%,#2875a8,transparent 58%),radial-gradient(ellipse at 46% 100%,#842878,transparent 65%),#10122e}
 .story h2{margin:0;font-size:clamp(30px,3vw,54px)}
@@ -225,7 +221,7 @@ details p{max-width:72ch}
 footer{padding-bottom:105px}
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
-  .stage,.compare article,.chapter h2{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
+  .compare article,.chapter h2{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
   @keyframes appear{from{opacity:.25;transform:translateY(32px)}to{opacity:1;transform:none}}
  }
 }
@@ -286,10 +282,7 @@ footer{padding-bottom:105px}
 <div class="wrap">
 <main>
   <section class="hero">
-    <span class="kicker">Coming from CCleaner?</span>
-    <h1>Meet FluentCleaner.</h1>
-    <p>Find out what’s taking up space on your Windows PC. Review the files before you delete them. Both editions are free and open source.</p>
-    <div class="actions"><a class="cta" href="#get">Choose your edition</a><a href="#why">See how it works ↓</a></div>
+    <h1>Meet FluentCleaner</h1>
     <div class="stage">
       <a class="modern" href="#modern"><img src="assets/app-light.jpg" alt="Explore FluentCleaner Modern with its file preview" /></a>
       <a class="classic" href="#classic"><img src="assets/classic.png" width="1106" height="713" style="height:auto" alt="Explore FluentCleaner Classic with its Windows and Applications checklists" /></a>
@@ -342,7 +335,12 @@ footer{padding-bottom:105px}
     <details><summary>Can I remove Windows.old?</summary><p>Run as administrator to see what Windows offers through its own cleanup tools. Keep the previous installation if you might need to roll back.</p></details>
   </section>
 </main>
-<button class="download" popovertarget="editions"><img src="press/icon-modern-256.png" alt="" />Download <span aria-hidden="true">⌃</span></button>
+<button class="download" popovertarget="editions">
+  <img src="press/icon-modern-256.png" alt="" />Download
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M3 10.5 8 5.5 13 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
 <div id="editions" popover>
   <a href="https://apps.microsoft.com/detail/9N7FRSWZ400T?mode=direct"><img src="press/icon-modern-256.png" alt="" /><span>Modern<small>Microsoft Store · Windows 10 / 11</small></span></a>
   <a href="https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"><img src="press/icon-classic-256.png" alt="" /><span>Classic<small>Portable ZIP · Windows 7–11</small></span></a>
