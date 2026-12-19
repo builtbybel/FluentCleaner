@@ -6,7 +6,7 @@
     { "date": "2026-12-19", "amount": 0, "currency": "EUR", "country": "AT" },
     { "date": "2026-12-19", "amount": 0,  "currency": "USD", "country": "US" },
     { "date": "2026-12-18", "amount": 0, "currency": "EUR", "country": "DE" },
-    { "date": "2026-12-18", "amount": 1, "currency": "EUR", "country": "NL" },
+    { "date": "2026-12-18", "amount": 0, "currency": "EUR", "country": "NL" },
     { "date": "2026-12-18", "amount": 0, "currency": "GBP", "country": "GB" },
     { "date": "2026-12-17", "amount": 0, "currency": "EUR", "country": "CH" },
     { "date": "2026-12-17", "amount": 0,  "currency": "EUR", "country": "BE" },
