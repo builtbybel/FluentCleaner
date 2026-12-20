@@ -311,6 +311,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     {
         if (!ViewModel.RunCleanerCommand.CanExecute(null)) return;
 
+        // cleaning goes by everything ticked, so the warnings must see everything too, not just what the search shows
+        (Application.Current as App)?.MainWindow?.ClearSearch();
         if (!await CheckRunningBrowsersAsync()) return;
         if (!await ConfirmWarningsAsync(ViewModel.GetWarningsForSelectedEntries())) return;
 
