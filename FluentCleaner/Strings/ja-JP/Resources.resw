@@ -121,7 +121,7 @@
   <data name="SettingsTitle.Text"><value>設定</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleanerはオープンソース化を進めています。</value></data>
-  <data name="DonationBar.Message"><value>このアプリの開発には多くの時間をかけています。役に立ったと感じたら、感謝の気持ちとして寄付していただけると大きな支えになります。♥</value></data>
+  <data name="DonationBar.Message"><value>このアプリの開発には多くの時間をかけています。役に立ったと感じたら、感謝の気持ちとして寄付していただけると大きな支えになります。</value></data>
   <data name="SectionAppearance.Text"><value>外観</value></data>
   <data name="LblTheme.Text"><value>アプリのテーマ</value></data>
   <data name="LblThemeDesc.Text"><value>デバイス上でのFluentCleanerの外観を選択します。</value></data>

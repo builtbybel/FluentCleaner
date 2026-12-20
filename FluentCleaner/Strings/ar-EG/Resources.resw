@@ -253,7 +253,7 @@
   <data name="LblDownloading.Text"><value>جارٍ التنزيل…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>ادعم FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>مجاني، بلا إعلانات، وبلا نسخة Pro. إذا وفّر لك FluentCleaner بضعة غيغابايت، فإن دعمًا بسيطًا يساعده على الاستمرار. ♥</value></data>
+  <data name="DonationBar.Message"><value>مجاني، بلا إعلانات، وبلا نسخة Pro. إذا وفّر لك FluentCleaner بضعة غيغابايت، فإن دعمًا بسيطًا يساعده على الاستمرار.</value></data>
   <data name="SectionAppearance.Text"><value>المظهر</value></data>
   <data name="LblTheme.Text"><value>سمة التطبيق</value></data>
   <data name="LblThemeDesc.Text"><value>اختر شكل FluentCleaner على جهازك.</value></data>

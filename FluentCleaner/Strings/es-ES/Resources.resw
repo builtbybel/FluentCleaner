@@ -254,7 +254,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="LblDownloading.Text"><value>Descargando…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Apoyar a FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Gratis, sin anuncios, sin versión Pro. Si FluentCleaner te ha liberado unos cuantos GB, una propina lo mantiene vivo. ♥</value></data>
+  <data name="DonationBar.Message"><value>Gratis, sin anuncios, sin versión Pro. Si FluentCleaner te ha liberado unos cuantos GB, una propina lo mantiene vivo.</value></data>
   <data name="SectionAppearance.Text"><value>Apariencia</value></data>
   <data name="LblTheme.Text"><value>Modo de color</value></data>
   <data name="LblThemeDesc.Text"><value>Aspecto general de color de la interfaz de FluentCleaner.</value></data>

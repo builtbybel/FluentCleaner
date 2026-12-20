@@ -121,7 +121,7 @@
   <data name="SettingsTitle.Text"><value>Beállítások</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>A FluentCleaner nyílt forráskódúvá válik.</value></data>
-  <data name="DonationBar.Message"><value>Sok munka fekszik ebben a projektben — ha segít neked, és szívesen megköszönnéd, egy adomány sokat jelentene. ♥</value></data>
+  <data name="DonationBar.Message"><value>Sok munka fekszik ebben a projektben — ha segít neked, és szívesen megköszönnéd, egy adomány sokat jelentene.</value></data>
   <data name="SectionAppearance.Text"><value>Megjelenés</value></data>
   <data name="LblTheme.Text"><value>Alkalmazás témája</value></data>
   <data name="LblThemeDesc.Text"><value>Válaszd ki, hogyan nézzen ki a FluentCleaner az eszközödön.</value></data>

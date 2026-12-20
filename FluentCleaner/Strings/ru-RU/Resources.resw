@@ -231,7 +231,7 @@
   <!-- Settings Page — donation InfoBar -->
   <data name="LblDownloading.Text"><value>Загрузка…</value></data>
   <data name="DonationBar.Title"><value>FluentCleaner становится открытым исходным кодом.</value></data>
-  <data name="DonationBar.Message"><value>Вложено много работы — если это помогает вам и вы хотите сказать спасибо, пожертвование будет очень значимым. ♥</value></data>
+  <data name="DonationBar.Message"><value>Вложено много работы — если это помогает вам и вы хотите сказать спасибо, пожертвование будет очень значимым.</value></data>
   <data name="SectionAppearance.Text"><value>Внешний вид</value></data>
   <data name="LblTheme.Text"><value>Тема приложения</value></data>
   <data name="LblThemeDesc.Text"><value>Выберите, как FluentCleaner выглядит на вашем устройстве.</value></data>

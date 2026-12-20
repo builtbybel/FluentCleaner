@@ -125,7 +125,7 @@
   <data name="SettingsTitle.Text"><value>Ustawienia</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Wsparcie FluentCleaner</value></data>
-  <data name="DonationBar.Message"><value>Za darmo, bez reklam, bez wersji Pro. Jeśli FluentCleaner zwolnił Ci kilka GB, napiwek pomoże mu dalej działać. ♥</value></data>
+  <data name="DonationBar.Message"><value>Za darmo, bez reklam, bez wersji Pro. Jeśli FluentCleaner zwolnił Ci kilka GB, napiwek pomoże mu dalej działać.</value></data>
   <data name="SectionAppearance.Text"><value>Wygląd</value></data>
   <data name="LblTheme.Text"><value>Motyw aplikacji</value></data>
   <data name="LblThemeDesc.Text"><value>Wybierz jak FluentCleaner ma wyglądać na Twoim urządzeniu.</value></data>

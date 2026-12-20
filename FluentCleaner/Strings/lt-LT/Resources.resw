@@ -254,7 +254,7 @@
   <data name="LblDownloading.Text"><value>Parsisiunčiama…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Paremkite „FluentCleaner“</value></data>
-  <data name="DonationBar.Message"><value>Nemokama, be reklamų, be Pro versijos. Jei „FluentCleaner“ jums atlaisvino kelis GB, nedidelė parama padės projektui gyvuoti. ♥</value></data>
+  <data name="DonationBar.Message"><value>Nemokama, be reklamų, be Pro versijos. Jei „FluentCleaner“ jums atlaisvino kelis GB, nedidelė parama padės projektui gyvuoti.</value></data>
   <data name="SectionAppearance.Text"><value>Išvaizda</value></data>
   <data name="LblTheme.Text"><value>Programos tema</value></data>
   <data name="LblThemeDesc.Text"><value>Pasirinkite, kaip „FluentCleaner“ atrodys jūsų įrenginyje.</value></data>

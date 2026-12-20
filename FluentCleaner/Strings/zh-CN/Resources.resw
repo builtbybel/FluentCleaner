@@ -125,7 +125,7 @@
   <data name="SettingsTitle.Text"><value>设置</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner 是开源的。</value></data>
-  <data name="DonationBar.Message"><value>这款软件耗费了大量开发精力，如果它对你有所帮助，若愿意表达支持，捐赠将是对开发者莫大的鼓励。♥</value></data>
+  <data name="DonationBar.Message"><value>这款软件耗费了大量开发精力，如果它对你有所帮助，若愿意表达支持，捐赠将是对开发者莫大的鼓励。</value></data>
   <data name="SectionAppearance.Text"><value>外观设置</value></data>
   <data name="LblTheme.Text"><value>应用主题</value></data>
   <data name="LblThemeDesc.Text"><value>自定义 FluentCleaner 在设备上的显示样式。</value></data>

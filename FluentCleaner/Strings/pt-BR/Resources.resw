@@ -302,7 +302,7 @@
   <data name="SettingsTitle.Text"><value>Configurações</value></data>
   <data name="LblDownloading.Text"><value>Baixando</value></data>
   <data name="DonationBar.Title"><value>O FluentCleaner está se tornando código aberto.</value></data>
-  <data name="DonationBar.Message"><value>Trabalho muito nisso - se isso ajuda você e tem vontade de agradecer, uma doação ajudaria bastante. ♥</value></data>
+  <data name="DonationBar.Message"><value>Trabalho muito nisso - se isso ajuda você e tem vontade de agradecer, uma doação ajudaria bastante.</value></data>
   <data name="SectionAppearance.Text"><value>Aparência</value></data>
   <data name="LblTheme.Text"><value>Tema</value></data>
   <data name="LblThemeDesc.Text"><value>Escolha a aparência do FluentCleaner no seu dispositivo.</value></data>

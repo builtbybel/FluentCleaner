@@ -124,7 +124,7 @@
   <data name="SettingsTitle.Text"><value>Instellingen</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner wordt open source.</value></data>
-  <data name="DonationBar.Message"><value>Ik heb hier veel werk in gestoken — als je er iets aan hebt en wilt bedanken, dan zou een donatie veel voor mij betekenen. ♥</value></data>
+  <data name="DonationBar.Message"><value>Ik heb hier veel werk in gestoken — als je er iets aan hebt en wilt bedanken, dan zou een donatie veel voor mij betekenen.</value></data>
   <data name="SectionAppearance.Text"><value>Uiterlijk</value></data>
   <data name="LblTheme.Text"><value>App-thema</value></data>
   <data name="LblThemeDesc.Text"><value>Kies hoe FluentCleaner er op je apparaat uitziet.</value></data>
