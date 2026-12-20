@@ -133,9 +133,6 @@ public sealed partial class MainWindow : Window
 
     // --- App menu (∨) -----------------------------------------------------------
 
-    private async void Donate_Click(object sender, RoutedEventArgs e) =>
-        await AppLinks.OpenAsync(AppLinks.Donate);
-
     private async void Website_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.Site);
 
