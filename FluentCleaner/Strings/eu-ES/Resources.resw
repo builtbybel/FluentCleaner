@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ============================================================
+       TRANSLATOR CREDIT
+       Leave the value empty in the source (en-US) file.
+       Each translator fills this in their own Strings\{lang}\Resources.resw,
+       e.g.: Translation: Jane Doe · jane.example.com
+  ============================================================ -->
+  <data name="LblTranslatorCredit"><value>jokinzengotita</value></data>
+
+  <!-- ============================================================
+       MAIN WINDOW
+  ============================================================ -->
+  <data name="NavCleaner.Content"><value>Garbitzailea</value></data>
+  <data name="NavTerminal.Content"><value>Terminala</value></data>
+  <data name="NavCustom.Content"><value>Pertsonalizatua</value></data>
+  <data name="SearchBox.PlaceholderText"><value>Bilatu</value></data>
+
+  <!-- Main Window — tab strip and address bar (x:Uid) -->
+  <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Fitxa berria</value></data>
+  <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Itxi</value></data>
+  <!-- Main Window — donation TeachingTip -->
+  <data name="DonationBanner.Title"><value>FluentCleaner gustuko duzu?</value></data>
+  <data name="DonationBanner.Subtitle"><value>Aplikazio honek denbora aurrezten badizu, kontuan hartu haren garapena babestea.</value></data>
+  <data name="Donation_OtherAmount"><value>Beste zenbateko bat…</value></data>
+  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
+  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
+  <data name="BtnDonateLater.Content"><value>Agian geroago</value></data>
+
+  <!-- ============================================================
+       CLEANER PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="CleanerHint.Text"><value>Winapp2.ini automatikoki kargatzen da aplikazioa abiaraztean.</value></data>
+
+  <!-- ============================================================
+       APPS PAGE — uninstaller, classified by Rules\AppRules.ini
+  ============================================================ -->
+  <data name="NavApps.Content"><value>Aplikazioak</value></data>
+  <data name="AppsHint.Text"><value>Windowsi zer dagoen instalatuta galdetzen.</value></data>
+  <data name="ColApp.Text"><value>Aplikazioa</value></data>
+  <data name="ColPublisher.Text"><value>Argitaratzailea</value></data>
+  <data name="ColKind.Text"><value>Mota</value></data>
+  <data name="ColSafety.Text"><value>Balorazioa</value></data>
+  <data name="CmbSafety.PlaceholderText"><value>Balorazioa</value></data>
+  <data name="ChkOnlyRemovable.Content"><value>Ken daitekeena soilik</value></data>
+  <data name="BtnAppsScan.Content"><value>Egiaztatu berriro</value></data>
+  <data name="BtnAppsRemove.Content"><value>Desinstalatu hautatutakoak</value></data>
+  <data name="St_AppPackage"><value>Store aplikazioa</value></data>
+  <data name="St_AppProgram"><value>Programa</value></data>
+  <data name="St_AppProtected"><value>Babestua</value></data>
+  <data name="St_AppCandidate"><value>Kentzeko segurua</value></data>
+  <data name="St_AppPersonal"><value>Zuk instalatua</value></data>
+  <data name="St_AppRemoved"><value>Kenduta</value></data>
+  <data name="St_AppsAllLevels"><value>Balorazio guztiak</value></data>
+  <data name="St_AppsFound"><value>{0} aplikazio zerrendatuta.</value></data>
+  <data name="St_AppsRemoved"><value>{0} desinstalatuta.</value></data>
+  <data name="St_AppsStarted"><value>{0}: desinstalatzaile-leiho bat geratu da irekita.</value></data>
+  <data name="St_AppsFailedList"><value>Huts egin du: {0}</value></data>
+  <data name="St_AppsPartialTitle"><value>Ezin izan dira Store aplikazioak zerrendatu</value></data>
+  <data name="St_AppsNothingPicked"><value>Ez da ezer hautatu.</value></data>
+  <data name="St_AppsConfirmTitle"><value>{0} aplikazio desinstalatu nahi dituzu?</value></data>
+  <data name="St_AppsConfirmTitleOne"><value>{0} desinstalatu nahi duzu?</value></data>
+  <data name="St_AppsAndMore"><value>… eta beste {0}</value></data>
+  <data name="St_AppsConfirmRemove"><value>Desinstalatu</value></data>
+  <data name="St_AppsConfirmCancel"><value>Utzi</value></data>
+  <data name="Apps_Protected"><value>Windowsek babesten du aplikazio hau.</value></data>
+  <data name="Apps_Failed"><value>Desinstalazioa ez da osatu.</value></data>
+  <data name="Apps_Timeout"><value>Desinstalazioak gehiegi iraun du eta gelditu egin da.</value></data>
+  <data name="Apps_Removing"><value>{0} kentzen…</value></data>
+  <data name="Apps_RemovingProgram"><value>{0} programaren desinstalatzailea exekutatzen…</value></data>
+  <data name="Progress_Apps"><value>Windowsi zer dagoen instalatuta galdetzen…</value></data>
+  <data name="Progress_AppChecking"><value>{0} irakurtzen ({1}/{2})…</value></data>
+  <data name="Progress_AppsFound"><value>{0} aplikazio zerrendatuta.</value></data>
+
+  <!-- ============================================================
+       TWEAKS PAGE — registry catalogue read from Rules\*.ini
+  ============================================================ -->
+  <data name="NavTweaks.Content"><value>Doikuntzak</value></data>
+  <data name="TweaksHint.Text"><value>Ordenagailu honek dagoeneko zer ezarpen dituen egiaztatzen.</value></data>
+  <!-- Category names of the tweak catalogue. The key is Where_ plus the Category the .ini
+       writes; a pack whose category has no key here simply shows its raw name. -->
+  <data name="Where_Ads"><value>Iragarkiak</value></data>
+  <data name="Where_AI"><value>AA</value></data>
+  <data name="Where_Appearance"><value>Itxura</value></data>
+  <data name="Where_Edge"><value>Edge</value></data>
+  <data name="Where_Explorer"><value>Fitxategi-arakatzailea</value></data>
+  <data name="Where_Gaming"><value>Jokoak</value></data>
+  <data name="Where_Privacy"><value>Pribatutasuna</value></data>
+  <data name="Where_System"><value>Sistema</value></data>
+  <data name="Where_Taskbar"><value>Ataza-barra</value></data>
+  <data name="Where_Updates"><value>Eguneraketak</value></data>
+
+  <!-- Row context menus (tweaks and apps) -->
+  <data name="MenuCopyRegPath.Text"><value>Kopiatu erregistroko bidea</value></data>
+  <data name="MenuOpenRegedit.Text"><value>Ireki Erregistro-editorean</value></data>
+  <data name="MenuUninstallOne.Text"><value>Desinstalatu aplikazio hau</value></data>
+  <data name="MenuCopyAppId.Text"><value>Kopiatu identifikatzailea</value></data>
+  <data name="St_TweaksPathCopied"><value>Erregistroko bidea kopiatu da.</value></data>
+  <data name="St_AppsIdCopied"><value>Identifikatzailea kopiatu da.</value></data>
+
+  <data name="ColTweak.Text"><value>Ezarpena</value></data>
+  <data name="ColCategory.Text"><value>Kategoria</value></data>
+  <data name="ColState.Text"><value>Egoera</value></data>
+  <data name="TweakStateApplied.Text"><value>Aplikatuta</value></data>
+  <data name="TweakStateOpen.Text"><value>Zain</value></data>
+  <data name="CmbCategory.PlaceholderText"><value>Kategoria</value></data>
+  <data name="ChkOnlyOpen.Content"><value>Zain daudenak soilik</value></data>
+  <data name="BtnRestartExplorer.Content"><value>Berrabiarazi Arakatzailea</value></data>
+  <data name="St_TweaksAllCategories"><value>Kategoria guztiak</value></data>
+  <data name="St_TweaksNeedAdmin"><value>Ezarpen batzuek administratzaile-eskubideak behar dituzte.</value></data>
+  <data name="St_TweaksNeedReboot"><value>Windows berrabiarazi behar da.</value></data>
+  <data name="St_TweaksNeedExplorer"><value>Arakatzailea berrabiarazi behar da hau ikusteko.</value></data>
+  <data name="St_TweaksFailedList"><value>Huts egin du: {0}</value></data>
+  <data name="BtnTweaksScan.Content"><value>Egiaztatu berriro</value></data>
+  <data name="BtnTweaksApply.Content"><value>Aplikatu hautatutakoak</value></data>
+  <data name="St_TweakApply"><value>Aplikatu</value></data>
+  <data name="St_TweakReset"><value>Berrezarri</value></data>
+  <data name="St_TweaksChecked"><value>{0} ezarpen egiaztatuta.</value></data>
+  <data name="St_TweaksScanFailed"><value>Ezin izan da katalogoa egiaztatu</value></data>
+  <data name="St_TweaksApplied"><value>{0} aplikatuta, {1} berrezarrita.</value></data>
+  <data name="St_TweaksPartly"><value>{0} aplikatuta, {1} berrezarrita, {2} huts eginda.</value></data>
+  <data name="Tweak_Conflict"><value>hautatutako beste ezarpen batekin gatazkan dago</value></data>
+  <data name="Progress_Checking"><value>{0} egiaztatzen ({1}/{2})…</value></data>
+  <data name="Progress_Checked"><value>{0} ezarpen egiaztatuta.</value></data>
+  <data name="Progress_Applying"><value>{0} aplikatzen…</value></data>
+  <data name="Progress_Resetting"><value>{0} berrezartzen…</value></data>
+  <data name="Progress_Completed"><value>{0} / {1} eginda.</value></data>
+
+  <!-- Cleaner Page — result and detail column headers -->
+  <data name="ColName.Text"><value>Izena</value></data>
+  <data name="ColSize.Text"><value>Tamaina</value></data>
+  <data name="BtnRestartElevated.Text"><value>Berrabiarazi administratzaile gisa</value></data>
+
+  <!-- Cleaner Page — category labels. Only the generic ones CategoryResolver
+       defines are listed; brand names (Firefox, Spotify, …) and section names that
+       come from Winapp2 itself keep whatever the database calls them. -->
+  <data name="Cat_Applications"><value>Aplikazioak</value></data>
+  <data name="Cat_Internet"><value>Internet</value></data>
+  <data name="Cat_Multimedia"><value>Multimedia</value></data>
+  <data name="Cat_Utilities"><value>Utilitateak</value></data>
+  <data name="Cat_Windows"><value>Windows</value></data>
+  <data name="Cat_StoragebyWindows"><value>Biltegiratzea (Windowsen arabera)</value></data>
+  <data name="St_UpdatedTo"><value>FluentCleaner {0} bertsiora eguneratu da.</value></data>
+  <data name="BtnWhatsNew.Content"><value>Berritasunak</value></data>
+  <data name="Cat_OtherApplications"><value>Beste aplikazio batzuk</value></data>
+
+  <data name="MenuSelectAll.Text"><value>Hautatu guztiak</value></data>
+  <data name="MenuSelectNone.Text"><value>Ez hautatu bat ere</value></data>
+  <data name="MenuSelectDefaults.Text"><value>Leheneratu egoera lehenetsia</value></data>
+  <data name="MenuAnalyzeNamed"><value>Aztertu {0}</value></data>
+  <data name="MenuCleanNamed"><value>Garbitu {0}</value></data>
+  <data name="MenuExplainEntry.Text"><value>Azaldu AArekin</value></data>
+  <data name="MenuShowSource.Text"><value>Erakutsi iturburua</value></data>
+  <data name="LblAIDesc.Text"><value>Egin klik eskuineko botoiarekin Garbitzailea orriko edozein sarreratan → Azaldu AArekin. Aukeratu Groq, OpenAI edo Anthropic. Ez da ezer bidaltzen zuk berariaz eskatu gabe. Zure API gakoa behar da.</value></data>
+  <data name="LblAICustomHint.Text"><value>💡 Gakoa gordetakoan, Garbitzaile pertsonalizatuak orrian ere AA desblokeatzen da — deskribatu zer garbitu nahi duzun, eta erabiltzeko prest dagoen Winapp2 sarrera bat sortuko du zuretzat.</value></data>
+  <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Ezabatu fitxategi hauek orain</value></data>
+  <data name="BtnCleanDetail.Content"><value>Ezabatu</value></data>
+  <data name="MenuExcludeFile.Text"><value>Baztertu fitxategia</value></data>
+  <data name="MenuExcludeFolder.Text"><value>Baztertu karpeta</value></data>
+  <data name="MenuExcludeRegKey.Text"><value>Baztertu erregistro-gakoa</value></data>
+  <data name="BtnAnalyze.Content"><value>Aztertu</value></data>
+  <data name="BtnCancel.Content"><value>Utzi</value></data>
+  <data name="BtnRunCleaner.Content"><value>Exekutatu garbitzailea</value></data>
+
+  <!-- Cleaner Page — IPageActions (built in code) -->
+  <data name="St_MenuSelectAll"><value>Hautatu guztiak</value></data>
+  <data name="St_MenuSelectNone"><value>Ez hautatu bat ere</value></data>
+  <data name="St_MenuSelectDefaults"><value>Leheneratu egoera lehenetsia</value></data>
+  <data name="St_MenuRefresh"><value>Freskatu</value></data>
+
+  <!-- Cleaner Page — detail view labels -->
+
+  <!-- Cleaner Page — result line suffixes (used in code) -->
+  <data name="SuffixFiles"><value>fitxategi</value></data>
+  <data name="SuffixRegistry"><value>erregistroa</value></data>
+  <data name="SuffixFilesSingular"><value>fitxategi</value></data>
+  <data name="SuffixRegistryItems"><value>erregistro-elementu</value></data>
+  <data name="LabelCleaningComplete"><value>Garbiketa osatu da.</value></data>
+
+  <!-- Cleaner Page — dialogs -->
+  <data name="DlgBrowsersTitle"><value>Nabigatzaileak abian</value></data>
+  <data name="DlgBrowsersContinue"><value>Jarraitu hala ere</value></data>
+  <data name="DlgBrowsersCancel"><value>Utzi</value></data>
+  <data name="DlgBrowsersMessage"><value>Itxi aplikazio hauek emaitza hobeak lortzeko:\n{0}\n\nIrekita dauden nabigatzaileek cache- eta historia-fitxategiak blokeatzen dituzte — garbiketan saltatu egingo dira.</value></data>
+  <data name="DlgWarningTitle"><value>Garbiketa-abisua</value></data>
+  <data name="DlgWarningContinue"><value>Jarraitu</value></data>
+  <data name="DlgWarningCancel"><value>Utzi</value></data>
+  <data name="DlgWarningMessage"><value>Hautatutako Winapp2 sarrerek abisu hauek dituzte:</value></data>
+  <data name="DlgExplainThinking"><value>Pentsatzen…</value></data>
+  <data name="DlgExplainClose"><value>Itxi</value></data>
+  <data name="DlgSourceCopy"><value>Kopiatu</value></data>
+  <data name="DlgSourceReport"><value>Jakinarazi sarrera</value></data>
+  <data name="DlgSourceDryRun"><value>Simulazioa</value></data>
+  <data name="DlgSourceHint"><value>Editatu arauak, eta exekutatu Simulazioa bat etortzeak aurreikusteko.</value></data>
+  <data name="DlgSourceScanning"><value>Eskaneatzen…</value></data>
+  <data name="DlgSourceNoEntry"><value>Sarrera baliogabea — Detect eta FileKey bat behar ditu.</value></data>
+  <data name="DlgSourceFound"><value>{0} fitxategi · {1}</value></data>
+  <data name="DlgSourceMore"><value>… eta beste {0}</value></data>
+  <data name="DlgSourceError"><value>Eskaneatzeak huts egin du: {0}</value></data>
+  <data name="DlgSourceCancel"><value>Utzi</value></data>
+  <data name="DlgSourceCancelled"><value>Bertan behera utzita.</value></data>
+  <data name="DlgRestartTitle"><value>Berrabiarazi egin behar da</value></data>
+  <data name="DlgRestartMessage"><value>FluentCleaner berrabiarazi egin behar da aldaketak aplikatzeko.</value></data>
+  <data name="DlgRestartNow"><value>Berrabiarazi orain</value></data>
+  <data name="DlgRestartLater"><value>Geroago</value></data>
+
+  <!-- ============================================================
+       STATUS MESSAGES — CleanerPageViewModel (format strings)
+  ============================================================ -->
+  <data name="St_Loading"><value>Winapp2.ini kargatzen...</value></data>
+
+  <!-- Cleaner Page — status bar (built in code from these parts) -->
+  <data name="St_StatusSelected"><value>{1} elementutatik {0} hautatuta</value></data>  <data name="St_DetailMore"><value>… eta beste {0:N0}</value></data>
+
+  <data name="St_ParsingDatabases"><value>Datu-baseak analizatzen...</value></data>
+  <data name="St_AnalysisReady"><value>Azterketa prest — {0} aplikazio aurkitu dira {1} sarreratan.</value></data>
+  <data name="St_NothingSelected"><value>Ez da ezer hautatu.</value></data>
+  <data name="St_Scanning"><value>Eskaneatzen...</value></data>
+  <data name="St_ScanCompleteTitle"><value>Analisia amaituta</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} fitxategi · {1} erregistro-elementu · oraindik ez da ezer ezabatu</value></data>
+  <data name="St_ScanCancelled"><value>Eskaneatzea bertan behera utzi da.</value></data>
+  <data name="St_Cleaning"><value>Garbitzen...</value></data>
+  <data name="St_CleanDone"><value>Garbiketa osatu da — {1} saltatuta (erabiltzen ari diren fitxategiak)</value></data>
+  <data name="St_CleanDoneSimple"><value>Garbiketa osatu da — {0} elementu kendu dira</value></data>
+  <data name="St_CleanCancelledBytes"><value>Garbiketa bertan behera utzi da — {0} askatu dira orain arte.</value></data>
+  <data name="St_CleanCancelled"><value>Garbiketa bertan behera utzi da.</value></data>
+  <data name="St_EntryScanned"><value>{0}: {1} fitxategi, {2} erregistro-elementu</value></data>
+  <data name="St_EntryNothingToClean"><value>{0}: ez dago garbitzeko ezer.</value></data>
+  <data name="St_EntryCleanDone"><value>{0}: {1} elementu kenduta · {2} askatuta.</value></data>
+  <data name="St_CategoryScanning"><value>{0} eskaneatzen...</value></data>
+  <data name="St_CategoryScanned"><value>{0} eskaneatuta — {1} sarrera.</value></data>
+  <data name="St_CategoryCleaning"><value>{0} garbitzen...</value></data>
+  <data name="St_CategoryCleanDone"><value>{0}: {1} elementu kenduta · {2} askatuta.</value></data>
+  <data name="St_EntryScanningProgress"><value>{0} eskaneatzen...</value></data>
+  <data name="St_ExcludedFile"><value>Baztertuta: {0}</value></data>
+  <data name="St_ExcludedFolder"><value>Baztertuta: {0}</value></data>
+
+  <!-- CleaningService progress messages -->
+  <data name="Prog_Deleted"><value>Ezabatuta: {0}</value></data>
+  <data name="Prog_Registry"><value>Erregistroa: {0}</value></data>
+
+  <!-- ============================================================
+       SETTINGS PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="SettingsTitle.Text"><value>Ezarpenak</value></data>
+
+  <!-- Settings Page — database download progress -->
+  <data name="LblDownloading.Text"><value>Deskargatzen…</value></data>
+  <!-- Settings Page — donation InfoBar -->
+  <data name="DonationBar.Title"><value>Babestu FluentCleaner</value></data>
+  <data name="DonationBar.Message"><value>Doan, iragarkirik eta Pro bertsiorik gabe. FluentCleaner-ek GB batzuk askatzen lagundu badizu, eskupeko batek proiektua aurrera eramaten laguntzen du.</value></data>
+  <data name="SectionAppearance.Text"><value>Itxura</value></data>
+  <data name="LblTheme.Text"><value>Aplikazioaren gaia</value></data>
+  <data name="LblThemeDesc.Text"><value>Aukeratu nolakoa izango den FluentCleaner zure gailuan.</value></data>
+  <data name="ThemeSystem.Content"><value>Sistemaren lehenetsia</value></data>
+  <data name="ThemeLight.Content"><value>Argia</value></data>
+  <data name="ThemeDark.Content"><value>Iluna</value></data>
+  <data name="LblBackdrop.Text"><value>Leihoaren atzealdea</value></data>
+  <data name="LblBackdropDesc.Text"><value>Fitxen eta tresna-barren atzeko materiala. Mica Alt koloretsuagoa da, eta Akrilikoa zeharrargia.</value></data>
+  <data name="BackdropMica.Content"><value>Mica</value></data>
+  <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
+  <data name="BackdropAcrylic.Content"><value>Akrilikoa</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Pluginak</value></data>
+  <data name="LblRestoreTabs.Text"><value>Leheneratu fitxak abiaraztean</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Azken aldiko fitxak ordena berean irekitzen ditu, garbitzailea soilik ireki beharrean.</value></data>
+  <data name="LblHideWarnings.Text"><value>Ezkutatu abisu-mezuak</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Nabigatzaile irekiei edo hasitako saioak eta gordetako datuak ezabatzen dituzten sarrerei buruz galdetu gabe garbitzen du. Markatutakoa ezagutzen baduzu soilik.</value></data>
+  <data name="SectionPlugins.Text"><value>Pluginak</value></data>
+  <data name="PluginDescTweaks"><value>Aktibatu eta berriro desaktiba ditzakezun Windows ezarpenak</value></data>
+  <data name="PluginDescApps"><value>Bota Windowsekin batera etorri ziren aplikazioak</value></data>
+  <data name="PluginDescCookies"><value>Mantendu saioa hasita garrantzitsua den tokietan, eta garbitu gainerakoa</value></data>
+  <data name="PluginDescTerminal"><value>Garbitzailea, klik egin beharrean idatziz</value></data>
+  <data name="PluginDescCustom"><value>Zure arau propioak Winapp2-k ezagutzen ez dituen gauzetarako</value></data>
+  <data name="LblPluginsDesc.Text"><value>Aukeratu zer eskaintzen duen + menuak. Desaktibatzen duzun plugina ez da batere kargatzen. Dagoeneko irekita dauden fitxek irekita jarraitzen dute zuk itxi arte.</value></data>
+  <data name="LblLanguage.Text"><value>Hizkuntza</value></data>
+  <data name="LblLanguageDesc.Text"><value>Gainidatzi bistaratze-hizkuntza. Berrabiarazi egin behar da aplikatzeko.</value></data>
+  <data name="St_LangAuto"><value>Sistemaren lehenetsia</value></data>
+  <data name="SectionDatabase.Text"><value>Datu-basea</value></data>
+  <data name="LblDatabaseDesc.Text"><value>Aukeratu zein sarrera-zerrenda kargatzen diren eskaneatzeko eta garbitzeko.</value></data>
+  <data name="LblWinapp2.Text"><value>Winapp2</value></data>
+  <data name="BtnUpdateWinapp2.Content"><value>Eguneratu</value></data>
+  <data name="LblWinapp3.Text"><value>Winapp3</value></data>
+  <data name="LblWinapp3Tag.Text"><value>oldarkorra · zure ardurapean</value></data>
+  <data name="LblWinapp3Desc.Text"><value>  —  arau batzuek unitate osoan ezabatzen dute. Bat ere ez dago markatuta hasieran: markatu behar duzuna soilik eta begiratu aurrebista garbitu aurretik.</value></data>
+  <data name="BtnDownloadWinapp3.Content"><value>Deskargatu</value></data>
+  <data name="BtnUpdateWinapp3.Content"><value>Eguneratu</value></data>
+  <data name="TxtCustomPath.PlaceholderText"><value>Datu-base pertsonalizatuaren bidea (.ini)</value></data>
+  <data name="BtnBrowse.Content"><value>Arakatu…</value></data>
+  <data name="BtnApplyPath.Content"><value>Aplikatu</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Kendu datu-base pertsonalizatua</value></data>
+  <data name="SectionPostClean.Text"><value>Garbiketaren ondorengo atazak</value></data>
+  <data name="LblPostCleanDesc.Text"><value>Komando bat lerro bakoitzeko — garbiketa bakoitzaren ondoren hurrenez hurren exekutatzen dira.</value></data>
+  <data name="SectionExclusions.Text"><value>Bazterketa orokorrak</value></data>
+  <data name="LblExclusionsDesc.Text"><value>Hemen zerrendatutako bideak ez dira inoiz garbitzen, eta datu-baseko arau guztien gainetik daude. Biderik azkarrena: Aztertu ondoren, egin klik eskuineko botoiarekin xehetasunetako fitxategi edo erregistro-lerro batean.
+Arau bat lerro bakoitzeko: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</value></data>
+  <data name="LnkProtectedPaths.Content"><value>Ikusi bide babestuak</value></data>
+  <data name="DlgProtectedTitle"><value>Bide babestuak</value></data>
+  <data name="DlgProtectedDesc"><value>Hauek beti saltatzen dira, datu-baseak dioena dioela. Nabigatzaile-hedapenen datuak dituzte, eta aplikazio batzuek (pasahitz-kudeatzaileak, iragarki-blokeatzaileak) ez dute haiek gabe funtzionatzen.</value></data>
+  <data name="SectionHistory.Text"><value>Historia</value></data>
+  <data name="LblHistoryDesc.Text"><value>Egin denboran zehar zenbat zabor metatzen den jarraipena.</value></data>
+  <data name="LblCleanHistory.Text"><value>Garbiketa-historia</value></data>
+  <data name="BtnClearHistory.Content"><value>Garbitu historia</value></data>
+  <data name="SectionScheduler.Text"><value>Garbiketa programatua</value></data>
+  <data name="LblSchedulerDesc.Text"><value>/AUTO aukeraren garbiketa bera exekutatzen du Windowsen Ataza-programatzailearen bidez. Ataza saioa hasita duzun bitartean soilik exekutatzen da, eta ez du administratzaile-eskubiderik behar.</value></data>
+  <data name="SchedulerEnabled.Header"><value>Gaitu garbiketa programatua</value></data>
+  <data name="SchedulerFrequency.Header"><value>Maiztasuna</value></data>
+  <data name="SchedulerTime.Header"><value>Ordua</value></data>
+  <data name="SchedulerShutdown.Content"><value>Itzali ordenagailua amaitzean</value></data>
+  <data name="SchedulerApply.Content"><value>Aplikatu</value></data>
+  <data name="SchedulerOpen.Content"><value>Ireki Windowsen Ataza-programatzailea</value></data>
+  <data name="SectionAI.Text"><value>AA bidezko azalpenak</value></data>
+  <data name="LblAIOptIn.Text"><value>aukerakoa</value></data>
+  <data name="LblAIPreview.Text"><value>aurrebista</value></data>
+  <data name="BtnAIDiscussion.Content"><value>Zer iritzi duzu? Batu eztabaidara →</value></data>
+  <data name="CboAIProvider.Header"><value>Hornitzailea</value></data>
+  <data name="BtnSaveApiKey.Content"><value>Gorde</value></data>
+  <data name="BtnTestApiKey.Content"><value>Probatu</value></data>
+  <data name="BtnGetApiKey.Content"><value>Lortu gakoa</value></data>
+  <data name="SectionBackup.Text"><value>Babeskopia</value></data>
+  <data name="LblBackupDesc.Text"><value>Esportatu edo inportatu zure ezarpenak JSON fitxategi gisa. Jarri settings.json fitxategi bat exe-aren ondoan modu eramangarrirako.</value></data>
+  <data name="BtnExport.Content"><value>Esportatu</value></data>
+  <data name="BtnImport.Content"><value>Inportatu</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Modu eramangarria aktibo — ezarpenak exe-aren ondoan gordeta</value></data>
+  <data name="SectionAbout.Text"><value>Honi buruz</value></data>
+  <data name="LblCopyright.Text"><value>© 2026 Belim-en aplikazio bat</value></data>
+  <!-- (LblTranslatorCredit is defined at the top of this file) -->
+  <data name="BtnGitHub.Content"><value>Webgunea</value></data>
+  <data name="BtnReportIssue.Content"><value>Jakinarazi arazo bat</value></data>
+  <data name="BtnFAQ.Content"><value>Ohiko galderak</value></data>
+  <data name="LblInsiderBadge.Text"><value>INSIDER</value></data>
+
+  <!-- Settings Page — code strings -->
+  <data name="St_Winapp3NotDownloaded"><value>Winapp3 ez da oraindik deskargatu — egin klik Deskargatu aukeran.</value></data>
+  <data name="St_HistoryNone"><value>oraindik ez da exekuziorik erregistratu</value></data>
+  <data name="St_HistorySummary"><value>{0} exekuzio · {1} askatuta guztira</value></data>
+  <data name="St_HistoryItems"><value>{0} elementu</value></data>
+  <data name="St_FileNotFound"><value>Ez da fitxategia aurkitu: {0}</value></data>
+  <data name="St_CustomPathSaved"><value>Bide pertsonalizatua gorde da.</value></data>
+  <data name="St_Downloading"><value>{0} deskargatzen…</value></data>
+  <data name="St_Downloaded"><value>{0} deskargatuta — {1} KB</value></data>
+  <data name="St_DownloadFailed"><value>Deskargak huts egin du: {0}</value></data>
+  <data name="St_FileInfoNotDownloaded"><value>Deskargatu gabe</value></data>
+  <data name="St_FileInfo"><value>{0} sarrera  •  {1} KB  •  {2}</value></data>
+  <data name="St_ApiKeyMissing"><value>⚠ Idatzi API gako bat lehenik.</value></data>
+  <data name="St_ApiKeyTesting"><value>Probatzen…</value></data>
+  <data name="Scheduler_FreqDaily"><value>Egunero</value></data>
+  <data name="Scheduler_FreqWeekly"><value>Astero (astelehenean)</value></data>
+  <data name="Scheduler_FreqLogon"><value>Saioa hastean</value></data>
+  <data name="Scheduler_StatusActive"><value>✓ Ataza programatua aktibo dago.</value></data>
+  <data name="Scheduler_StatusInactive"><value>✗ Ez dago programatuta.</value></data>
+  <data name="Scheduler_Applying"><value>Aplikatzen…</value></data>
+  <data name="Scheduler_ErrorExecutablePath"><value>Ezin izan da FluentCleaner exekutagarriaren bidea zehaztu.</value></data>
+  <data name="Scheduler_ResultCreated"><value>Ataza programatua sortu da.</value></data>
+  <data name="Scheduler_ResultNothingToRemove"><value>Ez dago kentzeko ezer.</value></data>
+  <data name="Scheduler_ResultRemoved"><value>Ataza programatua kendu da.</value></data>
+  <data name="Scheduler_ErrorSchtasks"><value>Windowsen Ataza-programatzaileak huts egin du.</value></data>
+  <data name="St_ExportSuccess"><value>Ezarpenak hona esportatu dira: {0}</value></data>
+  <data name="St_ExportFailed"><value>Esportazioak huts egin du: {0}</value></data>
+  <data name="St_ImportSuccess"><value>Ezarpenak hemendik inportatu dira: {0}</value></data>
+  <data name="St_ImportFailed"><value>Inportazioak huts egin du: {0}</value></data>
+
+  <!-- ============================================================
+       CUSTOM PAGE — static XAML strings (x:Uid)
+  ============================================================ -->
+  <data name="CustomTitle.Text"><value>Garbitzaile pertsonalizatuak</value></data>
+  <data name="CustomEmptyHint.Text"><value>Oraindik ez dago garbitzaile pertsonalizaturik.</value></data>
+  <data name="CustomEmptyHint2.Text"><value>Sortu garbitzaile berri bat — hemen agertuko da automatikoki.</value></data>
+  <data name="MenuEditEntry.Text"><value>Editatu</value></data>
+  <data name="MenuDeleteEntry.Text"><value>Ezabatu</value></data>
+  <data name="MenuTestEntry.Text"><value>Probatu Arau-laborategian</value></data>
+  <data name="BtnNewCleaner.Content"><value>+ Garbitzaile berria</value></data>
+
+  <!-- Custom Page — code strings -->
+  <data name="St_CustomStatus"><value>{0} garbitzaile · {1} gaituta</value></data>
+  <data name="St_CustomMenuOpenFolder"><value>Ireki Custom karpeta</value></data>
+  <data name="St_CustomToggleFailed"><value>Aktibatzeak/desaktibatzeak huts egin du: {0}</value></data>
+  <data name="St_CustomDeleteTitle"><value>«{0}» ezabatu nahi duzu?</value></data>
+  <data name="St_CustomDeleteMessage"><value>Garbitzaile pertsonalizatua betiko kentzen du honek.</value></data>
+  <data name="St_CustomDeleteConfirm"><value>Ezabatu</value></data>
+  <data name="St_CustomDeleteCancel"><value>Utzi</value></data>
+  <data name="St_CustomEntryNone"><value>ez da sarrerarik analizatu</value></data>
+  <data name="St_CustomEntryOne"><value>Sarrera 1 · {0}</value></data>
+  <data name="St_CustomEntryMany"><value>{0} sarrera · {1}</value></data>
+  <data name="St_CustomEntryEnabled"><value>gaituta</value></data>
+  <data name="St_CustomEntryDisabled"><value>desgaituta</value></data>
+
+  <!-- New Cleaner Dialog -->
+  <data name="DlgNewCleanerSave"><value>Gorde</value></data>
+  <data name="DlgNewCleanerCancel"><value>Utzi</value></data>
+  <data name="DlgNewCleanerNameHeader"><value>Izena</value></data>
+  <data name="DlgNewCleanerNamePlaceholder"><value>Nire garbitzailea</value></data>
+  <data name="DlgNewCleanerAiPlaceholder"><value>Sortu AArekin - deskribatu zer garbitu (emaitzak alda daitezke)</value></data>
+  <data name="DlgNewCleanerGenerate.Content"><value>Sortu</value></data>
+  <data name="DlgNewCleanerGenerateBtn"><value>Sortu</value></data>
+  <data name="DlgNewCleanerContentLabel"><value>Edukia</value></data>
+  <data name="DlgNewCleanerLoadTemplate.Content"><value>Kargatu txantiloia</value></data>
+  <data name="DlgNewCleanerNameTaken"><value>Badago izen hori duen garbitzaile pertsonalizatu bat.</value></data>
+  <data name="DlgNewCleanerNameInvalid"><value>Izenak ezin ditu karaktere hauek izan: \ / : * ? " &lt; &gt; |</value></data>
+  <data name="DlgNewCleanerSaveFailed"><value>Ezin izan da gorde: {0}</value></data>
+  <data name="DlgNewCleanerTitleNew"><value>Garbitzaile pertsonalizatu berria</value></data>
+  <data name="DlgNewCleanerTitleEdit"><value>Editatu — {0}</value></data>
+  <data name="DlgNewCleanerGenerating"><value>…</value></data>
+
+  <!-- ============================================================
+       AI EXPLAINER
+  ============================================================ -->
+  <data name="AI_ApiError"><value>{0} APIaren errorea: {1}</value></data>
+  <data name="AI_NoResponse"><value>Ez da erantzunik jaso.</value></data>
+  <data name="AI_NetworkError"><value>Ezin izan da {0} atzitu: {1}</value></data>
+  <data name="AI_NoKeyShort"><value>Ez dago API gakorik konfiguratuta — joan Ezarpenak → AA bidezko azalpenak atalera.</value></data>
+
+  <!-- ============================================================
+       TERMINAL / CLI
+  ============================================================ -->
+  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
+  <data name="CLI_Welcome"><value>FluentCleaner Terminala linean.</value></data>
+  <data name="CLI_Databases"><value>Datu-baseak: {0} aktibo — {1} sarrera detektatuta</value></data>
+  <data name="CLI_HelpHint"><value>Idatzi 'help' komandoak ikusteko.</value></data>
+  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
+  <data name="CLI_UnknownCommand"><value>  '{0}' komando ezezaguna. Idatzi 'help'.</value></data>
+  <data name="CLI_NoDrives"><value>  Ez da unitaterik aurkitu.</value></data>
+  <data name="CLI_ThemeUsage"><value>  Erabilera: theme dark | light | system</value></data>
+  <data name="CLI_ThemeSet"><value>  Gaia '{0}' gisa ezarri da.</value></data>
+  <data name="CLI_NoMatch"><value>  Ez dago '{0}' testuarekin bat datorren sarrerarik.</value></data>
+  <data name="CLI_CleanEntry"><value>  {0}: {1} elementu · {2}</value></data>
+  <data name="CLI_CleanDone"><value>  Eginda — {0} elementu kenduta · {1} askatuta.</value></data>
+  <data name="CLI_NothingToClean"><value>  Ez dago garbitzeko ezer.</value></data>
+  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} fitxategi · {2} erregistro · {3}</value></data>
+  <data name="CLI_AnalyzeTotal"><value>  Guztira: {0} aurkituta.</value></data>
+  <data name="CLI_NothingFound"><value>  Ez da ezer aurkitu.</value></data>
+  <data name="CLI_ListEntries"><value>  — {0} sarrera.</value></data>
+  <data name="CLI_ListCategories"><value>  — {0} kategoria.</value></data>
+
+  <!-- Settings navigator / Cookie Manager -->
+  <data name="SettingsNavGeneral.Content"><value>Orokorra</value></data>
+  <data name="SettingsNavCookies.Content"><value>Cookieak</value></data>
+  <data name="SettingsNavExclusions.Content"><value>Bazterketak</value></data>
+  <data name="SettingsNavTasks.Content"><value>Atazak</value></data>
+  <data name="SettingsNavHistory.Content"><value>Historia</value></data>
+  <data name="SettingsNavAI.Content"><value>AA</value></data>
+  <data name="SettingsNavScheduler.Content"><value>Programatzailea</value></data>
+  <data name="SettingsNavAbout.Content"><value>Honi buruz</value></data>
+  <data name="Cookies_Title"><value>Cookieak</value></data>
+  <data name="Cookies_Subtitle"><value>Aukeratu nabigatzailearen garbiketaren ondoren mantendu behar diren webguneetako cookieak</value></data>
+  <data name="Cookies_Available"><value>Aurkitutako cookieak</value></data>
+  <data name="Cookies_Kept"><value>Mantendu beharreko cookieak</value></data>
+  <data name="Cookies_Search"><value>Bilatu</value></data>
+  <data name="Cookies_Refresh"><value>Freskatu</value></data>
+  <data name="Cookies_Scanning"><value>Nabigatzaileetako cookieak irakurtzen…</value></data>
+  <data name="Cookies_Status"><value>{0} webgune aurkitu dira {1} nabigatzaile-profiletan.</value></data>
+  <data name="Cookies_StatusUnavailable"><value>{0} webgune aurkitu dira {1} nabigatzaile-profiletan · {2} ez daude erabilgarri. Itxi nabigatzaileak eta freskatu.</value></data>
+  <data name="Cookies_DeleteUnavailable"><value>Ezin izan dira {0} nabigatzaile-profil aldatu. Itxi nabigatzaileak eta saiatu berriro.</value></data>
+  <data name="Cookies_MiKeep"><value>Mantendu</value></data>
+  <data name="Cookies_MiDelete"><value>Ezabatu</value></data>
+  <data name="Cookies_MiRemove"><value>Kendu</value></data>
+  <data name="Cookies_MiImport"><value>Inportatu...</value></data>
+  <data name="Cookies_MiExport"><value>Esportatu...</value></data>
+  <data name="Cookies_TextFiles"><value>Testu-fitxategiak</value></data>
+  <data name="Cleaning_CleanedCookies"><value>{0} cookie garbitu dira: {1}</value></data>
+
+  <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Ezarpenak eta gehiago</value></data>
+  <data name="BtnAppMenu.AutomationProperties.Name"><value>Aplikazioaren menua</value></data>
+  <data name="AppMenuSettings.Text"><value>Ezarpenak</value></data>
+  <data name="AppMenuDonate.Text"><value>Babestu proiektua</value></data>
+  <data name="AppMenuUpdates.Text"><value>Bilatu eguneraketak</value></data>
+  <data name="ShareSelection.Text"><value>Partekatu hautapena</value></data>
+  <data name="SC_Title"><value>FluentSeed</value></data>
+  <data name="SC_Intro"><value>FluentSeed bat zure hautapena da, testu-lerro bakar batean. Hemen itsasten duenak sarrera berak hautatuta izango ditu. Fitxategirik, biderik edo zure ordenagailuari buruzko ezer ez.</value></data>
+  <data name="SC_OwnHeader"><value>Zure hautapena</value></data>
+  <data name="SC_OwnSummary"><value>{0} hautatuta</value></data>
+  <data name="SC_OwnEmpty"><value>Oraindik ez dago ezer hautatuta garbitzailean.</value></data>
+  <data name="SC_Copy"><value>Kopiatu</value></data>
+  <data name="SC_Copied"><value>Kopiatuta</value></data>
+  <data name="SC_CopyLink"><value>Kopiatu esteka gisa</value></data>
+  <data name="SC_PasteHeader"><value>Erabili FluentSeed bat</value></data>
+  <data name="SC_PastePlaceholder"><value>Itsatsi FC1- aurrizkiarekin hasten den FluentSeed bat</value></data>
+  <data name="SC_Invalid"><value>Hori ez da FluentSeed bat.</value></data>
+  <data name="SC_Match"><value>{1} sarreratik {0} aurkitu dira ordenagailu honetan</value></data>
+  <data name="SC_None"><value>Sarrera hauetako bat ere ez da ordenagailu honi aplikatzen.</value></data>
+  <data name="SC_NotInstalled"><value>{0} sarrera ez dituzun aplikazioetarako dira.</value></data>
+  <data name="SC_Unknown"><value>{0} sarrera ezezagunak dira zure Winapp2-rentzat. Bertsio berriago batek izan ditzake.</value></data>
+  <data name="SC_ApplyNote"><value>Aplikatzean, zure hautapena ordeztu eta azterketa bat exekutatzen da. Ez da ezer ezabatzen Exekutatu garbitzailea sakatu arte.</value></data>
+  <data name="SC_Busy"><value>Itxaron abian den eskaneatzea amaitu arte, eta ireki hau berriro.</value></data>
+  <data name="SC_Apply"><value>Aplikatu eta aztertu</value></data>
+  <data name="SC_Restore"><value>Aurreko hautapena</value></data>
+  <data name="SC_Close"><value>Itxi</value></data>
+</root>
