@@ -223,7 +223,7 @@
   <data name="St_NothingSelected"><value>Nieko nepasirinkta.</value></data>
   <data name="St_Scanning"><value>Skenuojama...</value></data>
   <data name="St_ScanCompleteTitle"><value>Analizė baigta</value></data>
-  <data name="St_ScanCompleteDetail"><value>{0} failas(-ų) · {1} registro įrašas(-ų) · kol kas nieko neištrinta</value></data>
+  <data name="St_ScanCompleteDetail"><value>{0} failas(-ų) · {1} registro įrašas(-ų) · kol kas nieko nebuvo ištrinta</value></data>
   <data name="St_ScanCancelled"><value>Skenavimas atšauktas.</value></data>
   <data name="St_Cleaning"><value>Valymas...</value></data>
   <data name="St_CleanDone"><value>Valymas baigtas — {1} praleistas(-i) (naudojami failai)</value></data>
@@ -254,7 +254,7 @@
   <data name="LblDownloading.Text"><value>Parsisiunčiama…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Paremkite „FluentCleaner“</value></data>
-  <data name="DonationBar.Message"><value>Nemokama, be reklamų, be Pro versijos. Jei „FluentCleaner“ jums atlaisvino kelis GB, nedidelė parama padės projektui gyvuoti.</value></data>
+  <data name="DonationBar.Message"><value>Nemokama, be reklamų, nėra „Pro“ versijos. Jei „FluentCleaner“ padėjo sutaupyti kelis GB, nedidelė auka padės projektui gyvuoti toliau.</value></data>
   <data name="SectionAppearance.Text"><value>Išvaizda</value></data>
   <data name="LblTheme.Text"><value>Programos tema</value></data>
   <data name="LblThemeDesc.Text"><value>Pasirinkite, kaip „FluentCleaner“ atrodys jūsų įrenginyje.</value></data>
@@ -266,6 +266,18 @@
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrylic</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Papildiniai</value></data>
+  <data name="LblRestoreTabs.Text"><value>Atkurti korteles paleidžiant</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Atidaro korteles ta pačia tvarka kaip ankstesniame seanse, o ne tik „Valytojas“.</value></data>
+  <data name="LblHideWarnings.Text"><value>Slėpti įspėjamuosius pranešimus</value></data>
+  <data name="LblHideWarningsDesc.Text"><value>Valoma neatsižvelgiant į atidarytas naršykles ar įrašus, kurie pašalina prisijungimo ar išsaugotus duomenis. Tik jei žinote ką pažymėjote.</value></data>
+  <data name="SectionPlugins.Text"><value>Papildiniai</value></data>
+  <data name="PluginDescTweaks"><value>„Windows“ nustatymai, kuriuos galite įjungti ir vėl išjungti</value></data>
+  <data name="PluginDescApps"><value>Pašalinkite programas, kurios buvo įdiegtos kartu su „Windows“</value></data>
+  <data name="PluginDescCookies"><value>Likite prisijungę ten, kur tai svarbu, o visa kita išvalykite</value></data>
+  <data name="PluginDescTerminal"><value>Valytojas – įvestas klaviatūra, o ne pasirinktas spustelėjimu</value></data>
+  <data name="PluginDescCustom"><value>Jūsų pačių nustatytos taisyklės dalykams, kurių „Winapp2“ nežino</value></data>
+  <data name="LblPluginsDesc.Text"><value>Pasirinkite, ką siūlo „+“ meniu. Išjungtas įskiepis daugiau neįkeliamas. Jau atverti skirtukai lieka tol, kol juos uždarote.</value></data>
   <data name="LblLanguage.Text"><value>Kalba</value></data>
   <data name="LblLanguageDesc.Text"><value>Pakeisti sąsajos kalbą. Kad pakeitimai įsigaliotų, reikia restartuoti programą.</value></data>
   <data name="St_LangAuto"><value>Kaip sistemos</value></data>
