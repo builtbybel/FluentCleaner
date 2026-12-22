@@ -25,12 +25,29 @@ public sealed partial class GeneralSettingsPage : Page
     }
 
     // the shell hands its one ViewModel to every section page
-    protected override void OnNavigatedTo(NavigationEventArgs e) => ViewModel = (SettingsPageViewModel)e.Parameter;
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        ViewModel = (SettingsPageViewModel)e.Parameter;
+        ViewModel.PropertyChanged -= ViewModel_PropertyChanged;   // cached page, this runs on every visit
+        ViewModel.PropertyChanged += ViewModel_PropertyChanged;
+    }
+
+    // a downloaded database only counts after a restart, the cleaner read the old one at start
+    private async void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(ViewModel.RestartRequired) || !ViewModel.RestartRequired) return;
+        ViewModel.RestartRequired = false;   // so the next download asks again
+        await AskRestartAsync();
+    }
 
     private async void LangCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!_pageReady || ViewModel.IsRefreshing) return;
+        await AskRestartAsync();
+    }
 
+    private async Task AskRestartAsync()
+    {
         // Only one ContentDialog at a time; the choice is saved either way.
         if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(XamlRoot)
                 .Any(p => p.Child is ContentDialog)) return;

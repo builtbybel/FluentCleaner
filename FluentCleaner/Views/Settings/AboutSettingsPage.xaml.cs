@@ -52,9 +52,9 @@ public sealed partial class AboutSettingsPage : Page
         try
         {
             AppSettings.ExportTo(file.Path);
-            ViewModel.StatusText = ResourceService.Fmt("St_ExportSuccess", Path.GetFileName(file.Path));
+            ShowBackupStatus(ResourceService.Fmt("St_ExportSuccess", Path.GetFileName(file.Path)));
         }
-        catch (Exception ex) { ViewModel.StatusText = ResourceService.Fmt("St_ExportFailed", ex.Message); }
+        catch (Exception ex) { ShowBackupStatus(ResourceService.Fmt("St_ExportFailed", ex.Message)); }
     }
 
     // the cookie page picks up the imported keep list itself when it shows next
@@ -70,8 +70,14 @@ public sealed partial class AboutSettingsPage : Page
         {
             AppSettings.ImportFrom(file.Path);
             ViewModel.Refresh();
-            ViewModel.StatusText = ResourceService.Fmt("St_ImportSuccess", Path.GetFileName(file.Path));
+            ShowBackupStatus(ResourceService.Fmt("St_ImportSuccess", Path.GetFileName(file.Path)));
         }
-        catch (Exception ex) { ViewModel.StatusText = ResourceService.Fmt("St_ImportFailed", ex.Message); }
+        catch (Exception ex) { ShowBackupStatus(ResourceService.Fmt("St_ImportFailed", ex.Message)); }
+    }
+
+    private void ShowBackupStatus(string text)
+    {
+        BackupStatus.Text = text;
+        BackupStatus.Visibility = Visibility.Visible;
     }
 }

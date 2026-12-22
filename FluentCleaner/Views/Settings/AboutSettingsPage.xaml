@@ -23,13 +23,12 @@
                             <Button x:Uid="BtnExport" Click="ExportSettings_Click" MinWidth="90" />
                             <Button x:Uid="BtnImport" Click="ImportSettings_Click" MinWidth="90" />
                         </StackPanel>
-                        <!-- export/import result;used to show up in the database card on General -->
-                        <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                        <!-- export/import result only, the database status stays on General -->
+                        <TextBlock x:Name="BackupStatus"
                                    FontSize="11"
                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                    TextWrapping="Wrap"
-                                   Visibility="{x:Bind ViewModel.StatusText, Mode=OneWay,
-                                       Converter={StaticResource NullToVisibilityConverter}}" />
+                                   Visibility="Collapsed" />
                         <TextBlock x:Uid="LblPortableActive"
                                    FontSize="11"
                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
