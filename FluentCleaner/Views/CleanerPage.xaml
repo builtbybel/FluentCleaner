@@ -151,7 +151,6 @@
                                                       Padding="4,0,2,0"
                                                       Background="Transparent">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="3" />
                                                         <ColumnDefinition Width="*" />
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
@@ -169,21 +168,13 @@
                                                         </MenuFlyout>
                                                     </Grid.ContextFlyout>
 
-                                                    <!-- Accent bar marks "this will be cleaned". -->
-                                                    <Rectangle Grid.Column="0"
-                                                               Width="3" Height="16"
-                                                               RadiusX="1.5" RadiusY="1.5"
-                                                               Fill="{ThemeResource AccentFillColorDefaultBrush}"
-                                                               VerticalAlignment="Center"
-                                                               Visibility="{x:Bind IsSelected, Mode=OneWay}" />
-
-                                                    <CheckBox Grid.Column="1"
-                                                              IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                                    <!-- no accent bar next to it anymore, the tick already says "will be cleaned" -->
+                                                    <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
                                                               AutomationProperties.Name="{x:Bind Name}"
                                                               Checked="EntryCheck_Changed"
                                                               Unchecked="EntryCheck_Changed"
                                                               MinWidth="0" MinHeight="0"
-                                                              Margin="22,0,0,0"
+                                                              Margin="25,0,0,0"
                                                               Padding="6,0,0,0"
                                                               VerticalAlignment="Center">
                                                         <!-- Grid, not StackPanel, or long names don't get the "…" -->
@@ -218,7 +209,7 @@
                                                         </Grid>
                                                     </CheckBox>
 
-                                                    <TextBlock Grid.Column="2"
+                                                    <TextBlock Grid.Column="1"
                                                                Text="{x:Bind SizeText, Mode=OneWay}"
                                                                FontFamily="Cascadia Mono,Consolas"
                                                                FontSize="11"
