@@ -51,11 +51,11 @@ public partial class CleanerCategoryViewModel : ObservableObject
     {
         ["Developer Tools"]        = ("", 0x2EC4B6),   // code; Section= in our Winapp2.ini
         ["Microsoft Edge"]         = ("", 0x3FA7E0),   // globe
-        ["Internet"]               = ("", 0x4FC3F7),
+        ["Internet"]               = ("", 0x1FB8CD),   // cyan, Edge right above is blue
         ["Applications"]           = ("", 0x9C7BE8),   // app tiles
         ["Multimedia"]             = ("", 0xE8669B),   // video
         ["Utilities"]              = ("", 0x67C98B),   // wrench
-        ["Storage (by Windows)"]   = ("", 0x3FA7E0),   // hard drive, like Settings > Storage
+        ["Storage (by Windows)"]   = ("", 0x7D8FA8),   // hard drive, like Settings > Storage. slate, so the blues at the top don't melt into one
         ["Windows"]                =("", 0x3FA7E0),   // monitor
         ["Mozilla Firefox"]        = ("", 0xFF8A3D),
         ["Opera"]                  = ("", 0xE8544C),
@@ -73,6 +73,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
         ["Spotify"]                = ("", 0x4CC25F),   // music
         ["iTunes"]                 = ("", 0xE8669B),
         ["WhatsApp"]               = ("", 0x4CC25F),   // chat bubble
+        ["Adobe"]                  = ("", 0xE8544C),   // palette
         ["Games"]                  = ("", 0x9C7BE8),   // controller
     };
 
