@@ -56,7 +56,7 @@ public partial class CleanerCategoryViewModel : ObservableObject
         ["Multimedia"]             = ("", 0xE8669B),   // video
         ["Utilities"]              = ("", 0x67C98B),   // wrench
         ["Storage (by Windows)"]   = ("", 0x7D8FA8),   // hard drive, like Settings > Storage. slate, so the blues at the top don't melt into one
-        ["Windows"]                =("", 0x3FA7E0),   // monitor
+        ["Windows"]                =("", 0x0078D4),   // monitor, the deep Windows blue so it doesn't blend into Edge below
         ["Mozilla Firefox"]        = ("", 0xFF8A3D),
         ["Opera"]                  = ("", 0xE8544C),
         ["Opera GX"]               = ("", 0xE8544C),
