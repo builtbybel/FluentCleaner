@@ -154,6 +154,9 @@
                                 Background="{ThemeResource ControlFillColorDefaultBrush}"
                                 Style="{StaticResource SubtleButtonStyle}">
                             <FontIcon Glyph="&#xE710;" FontSize="13" />
+                            <Button.KeyboardAccelerators>
+                                <KeyboardAccelerator Modifiers="Control" Key="T" />
+                            </Button.KeyboardAccelerators>
                             <Button.Flyout>
                                 <MenuFlyout x:Name="NewTabFlyout"
                                             Placement="BottomEdgeAlignedLeft"

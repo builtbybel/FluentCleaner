@@ -124,15 +124,12 @@
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center" />
 
-                                            <!-- category colour as a little tile, white glyph on top -->
-                                            <Border Grid.Column="1"
-                                                    Width="22" Height="22" CornerRadius="6"
-                                                    Background="{x:Bind IconBrush}"
-                                                    VerticalAlignment="Center"
-                                                    Margin="2,0,8,0">
-                                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="12"
-                                                          Foreground="White" />
-                                            </Border>
+                                            <!-- like the PowerToys nav: no tile, just a bigger coloured glyph -->
+                                            <FontIcon Grid.Column="1"
+                                                      Glyph="{x:Bind Glyph}" FontSize="16"
+                                                      Foreground="{x:Bind IconBrush}"
+                                                      VerticalAlignment="Center"
+                                                      Margin="4,0,10,0" />
 
                                             <TextBlock Grid.Column="2"
                                                        Text="{x:Bind DisplayName}"
