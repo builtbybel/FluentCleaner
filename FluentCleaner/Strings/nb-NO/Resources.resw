@@ -30,7 +30,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini lastes automatisk ved oppstart.</value></data>
+  <data name="CleanerHint.Text"><value>Ingen oppføringer lastet. Slå på en database under Database nederst.</value></data>
   <data name="MenuSelectAll.Text"><value>Velg alle</value></data>
   <data name="MenuSelectNone.Text"><value>Velg ingen</value></data>
   <data name="MenuSelectDefaults.Text"><value>Velg standardvalg</value></data>
@@ -47,7 +47,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Velg alle</value></data>
   <data name="St_MenuSelectNone"><value>Velg ingen</value></data>
-  <data name="St_MenuSelectDefaults"><value>Velg standardvalg</value></data>
   <data name="St_MenuRefresh"><value>Oppdater</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -129,12 +128,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>eksperimentell</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  mer aggressive oppføringer, bruk på eget ansvar.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  Windows&apos; egne Diskopprydding-behandlere, under Storage (by Windows). De fleste finnes også under Windows: kryss av for bare én av dem.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Last ned</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Oppdater</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Egendefinert databasesti (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Bla gjennom…</value></data>
-  <data name="BtnApplyPath.Content"><value>Bruk</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Fjern egendefinert database</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Fjern egendefinert database</value></data>
   <data name="SectionPostClean.Text"><value>Oppgaver etter rensing</value></data>
   <data name="LblPostCleanDesc.Text"><value>Én kommando per linje — kjøres i rekkefølge etter hver rensing.</value></data>
   <data name="SectionExclusions.Text"><value>Globale unntak</value></data>

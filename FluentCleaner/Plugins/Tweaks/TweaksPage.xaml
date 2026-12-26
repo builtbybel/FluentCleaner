@@ -215,16 +215,22 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- link to WinRules.ini, looks like "Share selection" in the cleaner -->
-            <HyperlinkButton FontSize="11"
-                             Padding="0" MinWidth="0" MinHeight="0"
-                             VerticalAlignment="Center"
-                             Click="Rules_Click">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xEA86;" FontSize="14" />
-                    <TextBlock Text="WinRules.ini" />
-                </StackPanel>
-            </HyperlinkButton>
+            <!-- the count is the menu, same as in the cleaner. WinRules.ini lives in there too -->
+            <DropDownButton Style="{StaticResource StatusBarButtonStyle}" Margin="-6,0,0,0"
+                            Content="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
+                <DropDownButton.Flyout>
+                    <MenuFlyout Placement="TopEdgeAlignedLeft">
+                        <MenuFlyoutItem x:Uid="MenuSelectAll" Command="{x:Bind ViewModel.SelectAllCommand}" />
+                        <MenuFlyoutItem x:Uid="MenuSelectNone" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem Text="WinRules.ini" Click="Rules_Click">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xEA86;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                    </MenuFlyout>
+                </DropDownButton.Flyout>
+            </DropDownButton>
 
             <TextBlock Grid.Column="1"
                        Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"

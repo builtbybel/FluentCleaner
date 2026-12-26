@@ -31,7 +31,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>程序启动时将自动加载 Winapp2.ini 文件。</value></data>
+  <data name="CleanerHint.Text"><value>未加载任何条目。请在下方的“清理数据库”中开启一个数据库。</value></data>
   <data name="MenuSelectAll.Text"><value>全选</value></data>
   <data name="MenuSelectNone.Text"><value>取消全选</value></data>
   <data name="MenuSelectDefaults.Text"><value>选择默认项</value></data>
@@ -49,7 +49,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>全选</value></data>
   <data name="St_MenuSelectNone"><value>取消全选</value></data>
-  <data name="St_MenuSelectDefaults"><value>选择默认项</value></data>
   <data name="St_MenuRefresh"><value>刷新</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -142,12 +141,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>实验性功能</value></data>
   <data name="LblWinapp3Desc.Text"><value>  — 清理规则更激进，请自行承担使用风险。</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  — Windows 自带的磁盘清理处理程序，位于 Storage (by Windows) 下。大多数在 Windows 下也有：两者只勾选其一。</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>下载</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>更新</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>自定义数据库路径（.ini 文件）</value></data>
   <data name="BtnBrowse.Content"><value>浏览…</value></data>
-  <data name="BtnApplyPath.Content"><value>应用</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>移除自定义数据库</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>移除自定义数据库</value></data>
   <data name="SectionPostClean.Text"><value>清理后执行任务</value></data>
   <data name="LblPostCleanDesc.Text"><value>每行一条命令，每次清理完成后按顺序自动运行。</value></data>
   <data name="SectionExclusions.Text"><value>全局排除项</value></data>

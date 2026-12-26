@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini tự động tải khi khởi động.</value></data>
+  <data name="CleanerHint.Text"><value>Chưa tải mục nào. Hãy bật một cơ sở dữ liệu trong mục Cơ sở dữ liệu bên dưới.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -170,7 +170,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Chọn tất cả</value></data>
   <data name="St_MenuSelectNone"><value>Bỏ chọn tất cả</value></data>
-  <data name="St_MenuSelectDefaults"><value>Khôi phục trạng thái mặc định</value></data>
   <data name="St_MenuRefresh"><value>Làm mới</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -288,12 +287,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>mạnh tay · tự chịu rủi ro</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  một số quy tắc xóa trên toàn bộ ổ đĩa. Không có mục nào được chọn sẵn: chỉ tích những gì bạn cần và kiểm tra kỹ bản xem trước trước khi dọn.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  các trình xử lý Disk Cleanup của chính Windows, trong Bộ nhớ (của Windows). Hầu hết cũng có trong Windows: chỉ chọn một trong hai.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Tải xuống</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Cập nhật</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Đường dẫn cơ sở dữ liệu tùy chỉnh (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Duyệt…</value></data>
-  <data name="BtnApplyPath.Content"><value>Áp dụng</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Xóa cơ sở dữ liệu tùy chỉnh</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Xóa cơ sở dữ liệu tùy chỉnh</value></data>
   <data name="SectionPostClean.Text"><value>Tác vụ sau khi dọn</value></data>
   <data name="LblPostCleanDesc.Text"><value>Mỗi dòng một lệnh — chạy tuần tự sau mỗi lần dọn dẹp.</value></data>
   <data name="SectionExclusions.Text"><value>Loại trừ toàn cục</value></data>

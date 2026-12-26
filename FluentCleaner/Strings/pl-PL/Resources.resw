@@ -31,7 +31,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini wczytuja się automatycznie przy uruchomieniu.</value></data>
+  <data name="CleanerHint.Text"><value>Nie wczytano żadnych wpisów. Włącz bazę danych w sekcji „Baza danych” na dole.</value></data>
   <data name="MenuSelectAll.Text"><value>Zaznacz wszystko</value></data>
   <data name="MenuSelectNone.Text"><value>Odznacz wszystko</value></data>
   <data name="MenuSelectDefaults.Text"><value>Zaznacz domyślne</value></data>
@@ -49,7 +49,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Zaznacz wszystko</value></data>
   <data name="St_MenuSelectNone"><value>Odznacz wszystko</value></data>
-  <data name="St_MenuSelectDefaults"><value>Zaznacz domyślne</value></data>
   <data name="St_MenuRefresh"><value>Odśwież</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -142,12 +141,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>eksperymentalnie</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  więcej agresywnych wpisów, używasz na własne ryzyko.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  własne programy obsługi Oczyszczania dysku systemu Windows, w sekcji Storage (by Windows). Większość jest też w sekcji Windows: zaznacz tylko jedno z nich.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Pobierz</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Aktualizuj</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Ścieżka do bazy użytkownika (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Przeglądaj…</value></data>
-  <data name="BtnApplyPath.Content"><value>Zastosuj</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Usuń bazę użytkownika</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Usuń bazę użytkownika</value></data>
   <data name="SectionPostClean.Text"><value>Zadanie po czyszczeniu</value></data>
   <data name="LblPostCleanDesc.Text"><value>Jedno polecenie na linię — uruchamiane sekwencyjne po zakończeniu każdego czyszczenia.</value></data>
   <data name="SectionExclusions.Text"><value>Wykluczenia globalne</value></data>

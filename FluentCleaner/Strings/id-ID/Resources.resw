@@ -30,7 +30,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini otomatis dimuat saat startup.</value></data>
+  <data name="CleanerHint.Text"><value>Tidak ada entri yang dimuat. Aktifkan database melalui Database di bawah.</value></data>
   <data name="MenuSelectAll.Text"><value>Pilih semua</value></data>
   <data name="MenuSelectNone.Text"><value>Batal pilih semua</value></data>
   <data name="MenuSelectDefaults.Text"><value>Pulihkan pengaturan bawaan</value></data>
@@ -48,7 +48,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pilih semua</value></data>
   <data name="St_MenuSelectNone"><value>Batal pilih semua</value></data>
-  <data name="St_MenuSelectDefaults"><value>Pulihkan pengaturan bawaan</value></data>
   <data name="St_MenuRefresh"><value>Segarkan</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -141,12 +140,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>agresif · risiko sendiri</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  beberapa aturan menghapus file di seluruh drive. Tidak ada yang dicentang otomatis: centang seperlunya dan periksa pratinjau sebelum membersihkan.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  penangan Pembersihan Disk bawaan Windows, di bawah Penyimpanan (oleh Windows). Sebagian besar juga ada di Windows: centang salah satu saja.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Unduh</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Perbarui</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Jalur database kustom (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Telusuri…</value></data>
-  <data name="BtnApplyPath.Content"><value>Terapkan</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Hapus database kustom</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Hapus database kustom</value></data>
   <data name="SectionPostClean.Text"><value>Tugas setelah pembersihan</value></data>
   <data name="LblPostCleanDesc.Text"><value>Satu perintah per baris — dijalankan berurutan setelah setiap pembersihan.</value></data>
   <data name="SectionExclusions.Text"><value>Pengecualian global</value></data>

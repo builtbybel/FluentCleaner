@@ -48,6 +48,24 @@ public sealed partial class AppsPageViewModel : ObservableObject
     partial void OnSafetyFilterChanged(string value) => Rebuild();
     partial void OnOnlyRemovableChanged(bool value) => Rebuild();
 
+    // --- selection -----------------------------------------------------------
+
+    // "3 of 80 selected", out of the ones you can actually remove. menu on it lives in the status bar
+    public string SelectionText => ResourceService.Fmt("St_StatusSelected", _all.Count(r => r.IsSelected), _all.Count(r => r.CanRemove));
+
+    // protected apps never get ticked
+    [RelayCommand]
+    private void SelectAll()
+    {
+        foreach (var row in Rows) row.IsSelected = row.CanRemove;
+    }
+
+    [RelayCommand]
+    private void SelectNone()
+    {
+        foreach (var row in Rows) row.IsSelected = false;
+    }
+
     // --- outcome -------------------------------------------------------------
 
     [ObservableProperty] public partial bool InfoOpen { get; set; }
@@ -79,6 +97,9 @@ public sealed partial class AppsPageViewModel : ObservableObject
             var scan = await PackageService.ScanAsync(progress);
 
             _all = scan.Apps.Select(a => new AppRowViewModel(a)).ToList();
+            foreach (var row in _all)   // any tick, by hand or select all, and the count follows
+                row.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(row.IsSelected)) OnPropertyChanged(nameof(SelectionText)); };
+            OnPropertyChanged(nameof(SelectionText));
             Rebuild();
 
             // store apps failed, programs are still there;show what's missing

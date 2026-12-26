@@ -127,7 +127,7 @@
   <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
   <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Depois</value></data>
-  <data name="CleanerHint.Text"><value>O Winapp2.ini é carregado automaticamente na inicialização.</value></data>
+  <data name="CleanerHint.Text"><value>Nenhuma entrada carregada. Ative um banco de dados em “Banco de dados”, lá embaixo.</value></data>
   <data name="NavApps.Content"><value>Aplicativos</value></data>
   <data name="AppsHint.Text"><value>Perguntando ao Windows o que está instalado.</value></data>
   <data name="ColApp.Text"><value>Aplicativo</value></data>
@@ -240,7 +240,6 @@
   <data name="BtnRunCleaner.Content"><value>Executar limpeza</value></data>
   <data name="St_MenuSelectAll"><value>Selecionar tudo</value></data>
   <data name="St_MenuSelectNone"><value>Selecionar nenhum</value></data>
-  <data name="St_MenuSelectDefaults"><value>Selecionar padrão</value></data>
   <data name="St_MenuRefresh"><value>Atualizar</value></data>
   <data name="SuffixFiles"><value>arquivos</value></data>
   <data name="SuffixRegistry"><value>registro</value></data>
@@ -336,12 +335,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>experimental</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  entradas mais agressivas, use por sua conta e risco.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  os manipuladores da Limpeza de Disco do Windows, em Armazenamento (do Windows). A maioria também está em Windows: marque só um dos dois.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Baixar</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Atualizar</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Caminho do banco de dados personalizado (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Procurar…</value></data>
-  <data name="BtnApplyPath.Content"><value>Aplicar</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Remover banco de dados personalizado</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Remover banco de dados personalizado</value></data>
   <data name="SectionPostClean.Text"><value>Tarefas pós-limpeza</value></data>
   <data name="LblPostCleanDesc.Text"><value>Um comando por linha — é executado sequencialmente após cada passagem da limpeza.</value></data>
   <data name="SectionExclusions.Text"><value>Exclusões globais</value></data>

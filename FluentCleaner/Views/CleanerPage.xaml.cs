@@ -1,5 +1,4 @@
-﻿using System.Collections.Specialized;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
@@ -23,9 +22,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         InitializeComponent();
 
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-        ViewModel.Categories.CollectionChanged += OnCategoriesChanged;
-
-        UpdateStatusBar();
+        DatabasesLink.Changed += Refresh;   // flipped a switch or updated down in the footer? fresh rules right here, same as F5
 
         // On Loaded, not in the ctor: measured 20 ms faster. The catalogue is preloaded at launch.
         Loaded += async (_, _) =>
@@ -79,14 +76,8 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     }
 
     // --- IPageActions --------------------------------------------------------
-    public void BuildActions(MenuFlyout flyout)
-    {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => ViewModel.SelectAllCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => ViewModel.SelectNoneCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectDefaults"), () => ViewModel.SelectDefaultsCommand.Execute(null));
-        flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
-    }
+    // just Refresh up here, select all/none/defaults sit on the count down in the status bar
+    public void BuildActions(MenuFlyout flyout) => flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
 
     // CanExecute keeps F5 from starting a second load while one is running.
     public void Refresh()
@@ -95,7 +86,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
             ViewModel.RefreshCommand.Execute(null);
     }
 
-    // --- Status bar ----------------------------------------------------------
+    // --- Sorting -------------------------------------------------------------
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -106,20 +97,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
             _sortDescending = true;
             ShowSortGlyph();
         }
-        UpdateStatusBar();
     }
-
-    private void OnCategoriesChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateStatusBar();
-
-    private void EntryCheck_Changed(object sender, RoutedEventArgs e) => UpdateStatusBar();
-
-    // Counts span the whole tree, so they are computed here rather than bound.
-    // Scan status and results live in the run header above the results.
-    private void UpdateStatusBar()
-    {
-        var entries = ViewModel.Categories.SelectMany(c => c.Entries).ToList();
-        // "140 of 179 selected", the 4116 in the whole database never helped anyone
-        StatusCounts.Text = ResourceService.Fmt("St_StatusSelected", entries.Count(entry => entry.IsSelected), entries.Count);    }
 
     // Offered in the run header after a clean that skipped files (OfferElevation).
     private void RestartElevated_Click(object sender, RoutedEventArgs e)

@@ -27,7 +27,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>A Winapp2.ini automatikusan betöltődik induláskor.</value></data>
+  <data name="CleanerHint.Text"><value>Nincs betöltött bejegyzés. Kapcsolj be egy adatbázist lent, az „Adatbázis” alatt.</value></data>
   <data name="MenuSelectAll.Text"><value>Összes kijelölése</value></data>
   <data name="MenuSelectNone.Text"><value>Kijelölés törlése</value></data>
   <data name="MenuSelectDefaults.Text"><value>Alapértelmezettek kijelölése</value></data>
@@ -45,7 +45,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Összes kijelölése</value></data>
   <data name="St_MenuSelectNone"><value>Kijelölés törlése</value></data>
-  <data name="St_MenuSelectDefaults"><value>Alapértelmezettek kijelölése</value></data>
   <data name="St_MenuRefresh"><value>Frissítés</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -138,12 +137,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>kísérleti</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  agresszívabb bejegyzések, saját felelősségre használd.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  a Windows saját Lemezkarbantartó-kezelői, a Storage (by Windows) alatt. A legtöbb a Windows alatt is megvan: csak az egyiket jelöld be.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Letöltés</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Frissítés</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Egyéni adatbázis elérési útja (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Tallózás…</value></data>
-  <data name="BtnApplyPath.Content"><value>Alkalmaz</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Egyéni adatbázis eltávolítása</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Egyéni adatbázis eltávolítása</value></data>
   <data name="SectionPostClean.Text"><value>Tisztítás utáni feladatok</value></data>
   <data name="LblPostCleanDesc.Text"><value>Soronként egy parancs — minden tisztítási kör után egymás után lefutnak.</value></data>
   <data name="SectionExclusions.Text"><value>Globális kizárások</value></data>

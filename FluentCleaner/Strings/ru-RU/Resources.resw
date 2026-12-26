@@ -116,7 +116,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini загружается автоматически при запуске.</value></data>
+  <data name="CleanerHint.Text"><value>Записи не загружены. Включите базу данных в разделе «База данных» внизу.</value></data>
   <data name="MenuSelectAll.Text"><value>Выбрать все</value></data>
   <data name="MenuSelectNone.Text"><value>Снять все</value></data>
   <data name="MenuSelectDefaults.Text"><value>Выбрать по умолчанию</value></data>
@@ -152,7 +152,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Выбрать все</value></data>
   <data name="St_MenuSelectNone"><value>Снять все</value></data>
-  <data name="St_MenuSelectDefaults"><value>Выбрать по умолчанию</value></data>
   <data name="St_MenuRefresh"><value>Обновить</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -265,12 +264,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>экспериментальный</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  более агрессивные записи, используйте на свой страх и риск.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  встроенные обработчики очистки диска Windows, в разделе «Хранилище Windows». Большинство есть и в разделе Windows: отмечайте что-то одно.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Скачать</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Обновить</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Путь к пользовательской базе данных (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Обзор…</value></data>
-  <data name="BtnApplyPath.Content"><value>Применить</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Удалить пользовательскую базу данных</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Удалить пользовательскую базу данных</value></data>
   <data name="SectionPostClean.Text"><value>Задачи после очистки</value></data>
   <data name="LblPostCleanDesc.Text"><value>Одна команда в строке — выполняется последовательно после каждого прохода очистки.</value></data>
   <data name="SectionExclusions.Text"><value>Глобальные исключения</value></data>

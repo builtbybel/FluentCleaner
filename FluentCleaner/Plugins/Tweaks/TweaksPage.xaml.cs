@@ -68,7 +68,7 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
         var regedit = new MenuFlyoutItem { Text = ResourceService.Get("MenuOpenRegedit/Text") };
         regedit.Click += (_, _) => OpenRegedit();
 
-        // only row stuff here, select all/none is in the [...] menu
+        // only row stuff here, select all/none is on the count down in the status bar
         var menu = new MenuFlyout();
         menu.Items.Add(_applyItem);
         menu.Items.Add(new MenuFlyoutSeparator());
@@ -106,13 +106,8 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
 
     // --- IPageActions --------------------------------------------------------
 
-    public void BuildActions(MenuFlyout flyout)
-    {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false));
-        flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
-    }
+    // just Refresh up here, select all/none sit on the count down in the status bar
+    public void BuildActions(MenuFlyout flyout) => flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
 
     // Forget() = re-read the ini files, new rules show up without restarting the app
     public async void Refresh()
@@ -120,11 +115,5 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
         if (ViewModel.IsBusy) return;
         Tweaks.TweakDatabase.Forget();
         await ViewModel.ScanAsync();
-    }
-
-    private void SetAll(bool selected)
-    {
-        foreach (var row in ViewModel.Rows) row.IsSelected = selected && row.IsOpen;   // applied ones stay out, a tick there resets them
-        if (selected) ViewModel.OnlyOpen = true;   // show what got ticked, not a wall of greyed rows
     }
 }

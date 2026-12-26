@@ -51,6 +51,7 @@ public class AppSettings
     // which built-in databases to load on startup
     public bool EnableWinapp2 { get; set; } = true;
     public bool EnableWinapp3 { get; set; } = false;
+    public bool EnableWinsys2 { get; set; } = true;   // on, so anyone who already dropped the file next to the exe keeps it
 
     // post-clean commands;one per line; global on/off switch
     public bool   PostCleanEnabled  { get; set; } = false;
@@ -129,7 +130,7 @@ public class AppSettings
         // before Winapp3 on purpose: same name in both = first one wins, and Winapp3's version is the "Dangerous" one
         var winSys = AppPaths.Resolve("Winsys.ini");
         if (winSys is not null && File.Exists(winSys) && WinSysCleaner.IsElevated) yield return winSys;
-        if (AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
+        if (EnableWinsys2 && AppPaths.Resolve("Winsys2.ini") is { } winSys2 && File.Exists(winSys2)) yield return winSys2;   // optional extras, work without admin
         if (EnableWinapp3)
         {
             var p = AppPaths.Resolve("Winapp3.ini");

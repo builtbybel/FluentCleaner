@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini se carga automáticamente al iniciar el sistema.</value></data>
+  <data name="CleanerHint.Text"><value>No se cargó ninguna entrada. Activa una base de datos en «Bases de datos», abajo.</value></data>
   
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -171,7 +171,6 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Seleccionar todo</value></data>
   <data name="St_MenuSelectNone"><value>No seleccionar nada</value></data>
-  <data name="St_MenuSelectDefaults"><value>Seleccionar predeterminados</value></data>
   <data name="St_MenuRefresh"><value>Actualizar</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -288,12 +287,13 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>agresivo · bajo responsabilidad propia</value></data>
   <data name="LblWinapp3Desc.Text"><value>   Algunas reglas afectan a toda la unidad y ninguna viene marcada por defecto. Marcar solo las necesarias y comprobar antes de limpiar.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  los controladores del Liberador de espacio de Windows, en Almacenamiento (según Windows). La mayoría también están en Windows: marca solo uno de los dos.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Descargar</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Actualizar</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Ruta de base de datos personalizada (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Buscar…</value></data>
-  <data name="BtnApplyPath.Content"><value>Aplicar</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Borrar base de datos personalizada</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Borrar base de datos personalizada</value></data>
   <data name="SectionPostClean.Text"><value>Tareas posteriores a la limpieza</value></data>
   <data name="LblPostCleanDesc.Text"><value>Permite introducir comandos de tareas a ejecutar secuencialmente después de cada limpieza. Un comando por línea.</value></data>
   <data name="SectionExclusions.Text"><value>Exclusiones globales</value></data>

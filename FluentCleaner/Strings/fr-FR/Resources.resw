@@ -30,7 +30,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini se charge automatiquement au démarrage.</value></data>
+  <data name="CleanerHint.Text"><value>Aucune entrée chargée. Activez une base de données sous « Base de données » en bas.</value></data>
   <data name="MenuSelectAll.Text"><value>Selectionner tous</value></data>
   <data name="MenuSelectNone.Text"><value>Ne rien sélectionner</value></data>
   <data name="MenuSelectDefaults.Text"><value>Sélectionner les options par défaut</value></data>
@@ -46,7 +46,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Sélectionner tout</value></data>
   <data name="St_MenuSelectNone"><value>Ne rien sélectionner</value></data>
-  <data name="St_MenuSelectDefaults"><value>Sélectionner les valeurs par défaut</value></data>
   <data name="St_MenuRefresh"><value>Rafraîchir</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -124,12 +123,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>expérimental</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  entrées plus agressives, utiliser à vos propres risques.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  les gestionnaires du Nettoyage de disque de Windows, sous Storage (by Windows). La plupart figurent aussi sous Windows : cochez l’un ou l’autre.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Charger</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Mettre à jour</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Chemin de base de données personnalisé (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Parcourir…</value></data>
-  <data name="BtnApplyPath.Content"><value>Appliquer</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Enlever la base de données personnalisée</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Enlever la base de données personnalisée</value></data>
   <data name="SectionPostClean.Text"><value>Taches Post-nettoyage</value></data>
   <data name="LblPostCleanDesc.Text"><value>Une commande par ligne - se lance séquentiellement après chaque passe de nettoyage.</value></data>
   <data name="SectionExclusions.Text"><value>Exclusions globales</value></data>

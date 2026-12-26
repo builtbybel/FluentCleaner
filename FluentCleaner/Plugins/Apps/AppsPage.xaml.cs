@@ -111,7 +111,7 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
             ViewModel.StatusText = ResourceService.Get("St_AppsIdCopied");
         };
 
-        // only row stuff here, select all/none is in the [...] menu
+        // only row stuff here, select all/none is on the count down in the status bar
         var menu = new MenuFlyout();
         menu.Items.Add(_removeItem);
         menu.Items.Add(new MenuFlyoutSeparator());
@@ -125,20 +125,8 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
 
     // --- IPageActions --------------------------------------------------------
 
-    public void BuildActions(MenuFlyout flyout)
-    {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false));
-        flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
-    }
+    // just Refresh up here, select all/none sit on the count down in the status bar
+    public void BuildActions(MenuFlyout flyout) => flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
 
     public async void Refresh() => await ViewModel.ScanAsync();
-
-    // protected apps never get ticked
-    private void SetAll(bool selected)
-    {
-        foreach (var row in ViewModel.Rows)
-            row.IsSelected = selected && row.CanRemove;
-    }
 }

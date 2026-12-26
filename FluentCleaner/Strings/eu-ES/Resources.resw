@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini automatikoki kargatzen da aplikazioa abiaraztean.</value></data>
+  <data name="CleanerHint.Text"><value>Ez da sarrerarik kargatu. Aktibatu datu-base bat beheko «Datu-basea» atalean.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -170,7 +170,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Hautatu guztiak</value></data>
   <data name="St_MenuSelectNone"><value>Ez hautatu bat ere</value></data>
-  <data name="St_MenuSelectDefaults"><value>Leheneratu egoera lehenetsia</value></data>
   <data name="St_MenuRefresh"><value>Freskatu</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -287,12 +286,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>oldarkorra · zure ardurapean</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  arau batzuek unitate osoan ezabatzen dute. Bat ere ez dago markatuta hasieran: markatu behar duzuna soilik eta begiratu aurrebista garbitu aurretik.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  Windowsen disko-garbiketaren kudeatzaileak, Biltegiratzea (Windowsen arabera) atalean. Gehienak Windows atalean ere badaude: markatu bietako bat bakarrik.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Deskargatu</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Eguneratu</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Datu-base pertsonalizatuaren bidea (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Arakatu…</value></data>
-  <data name="BtnApplyPath.Content"><value>Aplikatu</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Kendu datu-base pertsonalizatua</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Kendu datu-base pertsonalizatua</value></data>
   <data name="SectionPostClean.Text"><value>Garbiketaren ondorengo atazak</value></data>
   <data name="LblPostCleanDesc.Text"><value>Komando bat lerro bakoitzeko — garbiketa bakoitzaren ondoren hurrenez hurren exekutatzen dira.</value></data>
   <data name="SectionExclusions.Text"><value>Bazterketa orokorrak</value></data>

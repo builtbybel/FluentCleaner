@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>يُحمَّل Winapp2.ini تلقائيًا عند بدء التشغيل.</value></data>
+  <data name="CleanerHint.Text"><value>لم يتم تحميل أي إدخالات. فعّل قاعدة بيانات من «قاعدة البيانات» في الأسفل.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -170,7 +170,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>تحديد الكل</value></data>
   <data name="St_MenuSelectNone"><value>إلغاء تحديد الكل</value></data>
-  <data name="St_MenuSelectDefaults"><value>استعادة الحالة الافتراضية</value></data>
   <data name="St_MenuRefresh"><value>تحديث</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -275,12 +274,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>شديدة · على مسؤوليتك</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  بعض القواعد تحذف من القرص بأكمله. لا يكون أي منها محددًا في البداية: حدّد ما تحتاجه فقط وتحقق من المعاينة قبل التنظيف.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  معالجات تنظيف القرص الخاصة بـ Windows، ضمن «التخزين (بواسطة Windows)». معظمها موجود أيضًا ضمن Windows: حدّد أحدهما فقط.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>تنزيل</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>تحديث</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>مسار قاعدة بيانات مخصصة (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>استعراض…</value></data>
-  <data name="BtnApplyPath.Content"><value>تطبيق</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>إزالة قاعدة البيانات المخصصة</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>إزالة قاعدة البيانات المخصصة</value></data>
   <data name="SectionPostClean.Text"><value>مهام ما بعد التنظيف</value></data>
   <data name="LblPostCleanDesc.Text"><value>أمر واحد في كل سطر، وتُشغَّل بالترتيب بعد كل عملية تنظيف.</value></data>
   <data name="SectionExclusions.Text"><value>الاستثناءات العامة</value></data>

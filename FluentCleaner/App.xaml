@@ -47,6 +47,17 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+            <!-- status bar buttons (the count, Database): grey, no frame, a little hover. one place, so they never drift apart again -->
+            <Style x:Key="StatusBarButtonStyle" TargetType="Button">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="Padding" Value="6,2" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

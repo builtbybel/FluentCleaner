@@ -34,7 +34,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini завантажується автоматично під час запуску.</value></data>
+  <data name="CleanerHint.Text"><value>Записи не завантажено. Увімкніть базу даних у розділі «База даних» унизу.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -164,7 +164,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Вибрати все</value></data>
   <data name="St_MenuSelectNone"><value>Зняти всі позначки</value></data>
-  <data name="St_MenuSelectDefaults"><value>Відновити стандартні налаштування</value></data>
   <data name="St_MenuRefresh"><value>Оновити</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -271,12 +270,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>експериментальна</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  агресивніші правила, використовуйте на власний ризик.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  власні обробники очищення диска Windows, у розділі Storage (by Windows). Більшість є і в розділі Windows: позначайте щось одне.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Завантажити</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Оновити</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Шлях до власної бази даних (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Огляд…</value></data>
-  <data name="BtnApplyPath.Content"><value>Застосувати</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Вилучити власну базу даних</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Вилучити власну базу даних</value></data>
   <data name="SectionPostClean.Text"><value>Завдання після очищення</value></data>
   <data name="LblPostCleanDesc.Text"><value>По одній команді в рядку — команди виконуються послідовно після кожного очищення.</value></data>
   <data name="SectionExclusions.Text"><value>Глобальні винятки</value></data>

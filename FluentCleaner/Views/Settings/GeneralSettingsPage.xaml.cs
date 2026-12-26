@@ -4,11 +4,10 @@ using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
-using Microsoft.Windows.Storage.Pickers;
 
 namespace FluentCleaner.Views.Settings;
 
-// Settings > General: appearance and the databases
+// Settings > General: looks and behavior. the databases moved down to the cleaner's footer
 public sealed partial class GeneralSettingsPage : Page
 {
     private bool _pageReady;   // the language box fires once while loading, that's no reason to ask for a restart
@@ -18,27 +17,11 @@ public sealed partial class GeneralSettingsPage : Page
     public GeneralSettingsPage()
     {
         InitializeComponent();
-
-        // x:Uid doesn't reach a Run.
-        RunWinapp3Desc.Text = ResourceService.Get("LblWinapp3Desc/Text");
         Loaded += (_, _) => _pageReady = true;
     }
 
     // the shell hands its one ViewModel to every section page
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        ViewModel = (SettingsPageViewModel)e.Parameter;
-        ViewModel.PropertyChanged -= ViewModel_PropertyChanged;   // cached page, this runs on every visit
-        ViewModel.PropertyChanged += ViewModel_PropertyChanged;
-    }
-
-    // a downloaded database only counts after a restart, the cleaner read the old one at start
-    private async void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName != nameof(ViewModel.RestartRequired) || !ViewModel.RestartRequired) return;
-        ViewModel.RestartRequired = false;   // so the next download asks again
-        await AskRestartAsync();
-    }
+    protected override void OnNavigatedTo(NavigationEventArgs e) => ViewModel = (SettingsPageViewModel)e.Parameter;
 
     private async void LangCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -68,15 +51,5 @@ public sealed partial class GeneralSettingsPage : Page
             Process.Start(AppPaths.ExePath!);
             Application.Current.Exit();
         }
-    }
-
-    private async void BrowseButton_Click(object sender, RoutedEventArgs e)
-    {
-        var picker = new FileOpenPicker(App.MainWindowId) { SuggestedStartLocation = PickerLocationId.Downloads };
-        picker.FileTypeFilter.Add(".ini");
-
-        var file = await picker.PickSingleFileAsync();
-        if (file is not null)
-            ViewModel.CustomPath = file.Path;
     }
 }

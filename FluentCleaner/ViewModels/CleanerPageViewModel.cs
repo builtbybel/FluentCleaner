@@ -15,7 +15,6 @@ public partial class CleanerPageViewModel : ObservableObject
 
     private readonly List<ScanResult> _lastScan = [];       // hand-off between "Analyze" and "Clean"
     private List<CleanerEntry> _loadedEntries    = [];      // installed main-DB entries + all enabled custom entries (custom skips IsInstalled)
-    private List<string> _lastPaths = [];                   // stored so Refresh can reload without the paths being passed again
     private bool _suppressSave;                             // prevents N disk writes when SelectAll/SelectNone fires per-entry callbacks
     private CancellationTokenSource? _cts;                  // lives only during an active scan or clean; null = nothing running
     private bool _scanCancelled;                            // last Analyze got cancelled, Run Cleaner won't clean that half scan
@@ -49,6 +48,8 @@ public partial class CleanerPageViewModel : ObservableObject
     public bool   CanRunCleaner    => !IsBusy && Categories.Count > 0;            // bound to IsEnabled on Run Cleaner: Click handler can't disable the button itself
     public bool   IsNotBusy        => !IsBusy;                                     // flips the Analyze/Cancel button: true =show Analyze, false =show Cancel
     public bool   HasRun           => TotalSize.Length > 0 || ResultLines.Count > 0 || (IsBusy && Categories.Count > 0); // run header: from the first run on (also single entry), not during the start-up load
+    public string SelectionText    => ResourceService.Fmt("St_StatusSelected",                                    // "140 of 179 selected" down in the status bar, the 4116 in the whole database never helped anyone
+                                          Categories.Sum(c => c.Entries.Count(e => e.IsSelected)), Categories.Sum(c => c.Entries.Count));
 
     // --- Property change hooks ----------------------------------------------
 
@@ -102,11 +103,10 @@ public partial class CleanerPageViewModel : ObservableObject
     // Parse Winapp2, keep only installed apps, then build the left pane from that.
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task RefreshAsync() => await LoadWinapp2Async(DatabasePaths());  // reloads from disk, with the databases switched on right now
-    private bool CanRefresh() => !IsBusy && _lastPaths.Count > 0;
+    private bool CanRefresh() => !IsBusy && Ready.IsCompleted;   // not before the first load, an empty one counts too
 
     public async Task LoadWinapp2Async(IList<string> filePaths)
     {
-        _lastPaths = [.. filePaths];
         IsBusy     = true;
         StatusText = ResourceService.Get("St_ParsingDatabases");
 
@@ -155,13 +155,8 @@ public partial class CleanerPageViewModel : ObservableObject
     // Started by App right after the window shows, handed to the first page load.
     private static (List<string> Paths, Task<Catalogue> Read)? _preload;
 
-    // database paths from settings, else the bundled Winapp2.ini
-    public static List<string> DatabasePaths()
-    {
-        var paths = AppSettings.Instance.ResolveDatabasePaths().ToList();
-        if (paths.Count == 0) paths.Add(AppPaths.Resolve("Winapp2.ini"));
-        return paths;
-    }
+    // whatever's switched on. all off = empty cleaner, on purpose, the hint says where to fix it
+    public static List<string> DatabasePaths() => AppSettings.Instance.ResolveDatabasePaths().ToList();
 
     // reads Winapp2 in the background while the first tab gets built (list was 260 ms late before)
     public static void StartPreload()
@@ -577,8 +572,9 @@ public partial class CleanerPageViewModel : ObservableObject
                 // or a search would eat everything it hides
                 entryVm.PropertyChanged += (_, e) =>
                 {
-                    if (e.PropertyName == nameof(CleanerEntryViewModel.IsSelected))
-                        SaveSelection(entryVm);
+                    if (e.PropertyName != nameof(CleanerEntryViewModel.IsSelected)) return;
+                    SaveSelection(entryVm);
+                    OnPropertyChanged(nameof(SelectionText));   // any tick, by hand, select all or a seed, and the count follows
                 };
 
                 catVm.Entries.Add(entryVm);
@@ -593,6 +589,7 @@ public partial class CleanerPageViewModel : ObservableObject
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(IsNotEmpty));
         OnPropertyChanged(nameof(CanRunCleaner));
+        OnPropertyChanged(nameof(SelectionText));
         AnalyzeCommand.NotifyCanExecuteChanged();
         RunCleanerCommand.NotifyCanExecuteChanged();
     }

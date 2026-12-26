@@ -23,7 +23,7 @@
                             <Button x:Uid="BtnExport" Click="ExportSettings_Click" MinWidth="90" />
                             <Button x:Uid="BtnImport" Click="ImportSettings_Click" MinWidth="90" />
                         </StackPanel>
-                        <!-- export/import result only, the database status stays on General -->
+                        <!-- export/import result only, the database status is in the cleaner's footer -->
                         <TextBlock x:Name="BackupStatus"
                                    FontSize="11"
                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"

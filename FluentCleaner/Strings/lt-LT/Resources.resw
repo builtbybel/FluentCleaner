@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>„Winapp2.ini“ failas įkeliamas automatiškai paleidžiant sistemą.</value></data>
+  <data name="CleanerHint.Text"><value>Neįkelta jokių įrašų. Įjunkite duomenų bazę apačioje, skiltyje „Duomenų bazės“.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -170,7 +170,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pažymėti viską</value></data>
   <data name="St_MenuSelectNone"><value>Nuimti pažymėjimą</value></data>
-  <data name="St_MenuSelectDefaults"><value>Atkurti numatytąją būseną</value></data>
   <data name="St_MenuRefresh"><value>Atnaujinti</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -288,12 +287,13 @@
   <data name="LblWinapp3.Text"><value>„Winapp3“</value></data>
   <data name="LblWinapp3Tag.Text"><value>agresyvesni įrašai · naudokite atsargiai</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  kai kurios taisyklės ištrina duomenis iš viso disko. Nė viena iš jų nėra pažymėta iš anksto: pažymėkite tik tai, ko reikia, ir prieš valymą atlikite patikrinimą.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  „Windows“ disko valymo tvarkyklės, skiltyje Saugykla (naudojama „Windows“). Dauguma yra ir skiltyje „Windows“: pažymėkite tik vieną iš jų.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Atsisiųsti</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Atnaujinti</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Kelias iki personalizuotos DB (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Naršyti…</value></data>
-  <data name="BtnApplyPath.Content"><value>Taikyti</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Pašalinti personalizuotą DB</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Pašalinti personalizuotą DB</value></data>
   <data name="SectionPostClean.Text"><value>Veiksmai po valymo</value></data>
   <data name="LblPostCleanDesc.Text"><value>Viena komanda eilutėje — vykdoma paeiliui po kiekvieno valymo ciklo.</value></data>
   <data name="SectionExclusions.Text"><value>Globalios išimtys</value></data>

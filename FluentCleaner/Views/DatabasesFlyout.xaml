@@ -1,0 +1,184 @@
+<UserControl x:Class="FluentCleaner.Views.DatabasesFlyout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- "Database" in the footer, same look as the count next to it. tooltip = Winapp2 info with its date -->
+    <Button Style="{StaticResource StatusBarButtonStyle}"
+            ToolTipService.ToolTip="{x:Bind ViewModel.Winapp2Info, Mode=OneWay}">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <FontIcon Glyph="&#xEA99;" FontSize="14" />
+            <TextBlock x:Uid="SectionDatabase" />
+            <!-- rules older than a month. no words needed, the tooltip has the date -->
+            <Ellipse Width="6" Height="6" Fill="DarkOrange" VerticalAlignment="Center"
+                     Visibility="{x:Bind ViewModel.IsOutdated, Mode=OneWay}" />
+        </StackPanel>
+        <Button.Flyout>
+            <Flyout Placement="TopEdgeAlignedLeft" Opening="Flyout_Opening">
+                <!-- 400, not more: flyouts cap at 456 incl. padding, wider = ugly sideways scrollbar -->
+                <StackPanel Width="400" Spacing="14">
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Uid="SectionDatabase" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="LblDatabaseDesc" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+
+                    <!-- all databases in one card -->
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1" CornerRadius="6">
+                        <StackPanel>
+
+                            <!-- Winapp2 -->
+                            <Grid ColumnSpacing="10" Padding="14,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="Winapp2Label" x:Uid="LblWinapp2" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind ViewModel.Winapp2Info, Mode=OneWay}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Button x:Uid="BtnUpdateWinapp2"
+                                        Grid.Column="1" VerticalAlignment="Center"
+                                        Command="{x:Bind ViewModel.DownloadWinapp2Command}"
+                                        Visibility="{x:Bind ViewModel.EnableWinapp2, Mode=OneWay}" />
+                                <ToggleSwitch Grid.Column="2"
+                                              IsOn="{x:Bind ViewModel.EnableWinapp2, Mode=TwoWay}"
+                                              AutomationProperties.LabeledBy="{x:Bind Winapp2Label}"
+                                              OnContent="" OffContent=""
+                                              MinWidth="0" Margin="0,0,-8,0"
+                                              VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                            <!-- Winapp3, with its warning right under the name -->
+                            <Grid ColumnSpacing="10" Padding="14,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="1" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock x:Name="Winapp3Label" x:Uid="LblWinapp3" FontWeight="SemiBold" />
+                                        <Border Background="OrangeRed" CornerRadius="3"
+                                                Padding="4,1" VerticalAlignment="Center">
+                                            <TextBlock x:Uid="LblWinapp3Tag" FontSize="10" Foreground="White" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                        <Run Text="{x:Bind ViewModel.Winapp3Info, Mode=OneWay}" />
+                                        <Run x:Name="RunWinapp3Desc"
+                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <!-- Download (not yet on disk) / Update (already downloaded) -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <Button x:Uid="BtnDownloadWinapp3"
+                                            Command="{x:Bind ViewModel.DownloadWinapp3Command}"
+                                            Visibility="{x:Bind ViewModel.Winapp3NotAvailable, Mode=OneWay}" />
+                                    <Button x:Uid="BtnUpdateWinapp3"
+                                            Command="{x:Bind ViewModel.DownloadWinapp3Command}"
+                                            Visibility="{x:Bind ViewModel.Winapp3Available, Mode=OneWay}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="2"
+                                              IsOn="{x:Bind ViewModel.EnableWinapp3, Mode=TwoWay}"
+                                              AutomationProperties.LabeledBy="{x:Bind Winapp3Label}"
+                                              OnContent="" OffContent=""
+                                              MinWidth="0" Margin="0,0,-8,0"
+                                              VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                            <!-- Winsys2: Windows' own Disk Cleanup handlers, under Storage (by Windows) -->
+                            <Grid ColumnSpacing="10" Padding="14,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="Winsys2Label" Text="Winsys2" FontWeight="SemiBold" />
+                                    <TextBlock FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                        <Run Text="{x:Bind ViewModel.Winsys2Info, Mode=OneWay}" />
+                                        <Run x:Name="RunWinsys2Desc"
+                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <Button x:Uid="BtnDownloadWinapp3"
+                                            Command="{x:Bind ViewModel.DownloadWinsys2Command}"
+                                            Visibility="{x:Bind ViewModel.Winsys2NotAvailable, Mode=OneWay}" />
+                                    <Button x:Uid="BtnUpdateWinapp3"
+                                            Command="{x:Bind ViewModel.DownloadWinsys2Command}"
+                                            Visibility="{x:Bind ViewModel.Winsys2Available, Mode=OneWay}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="2"
+                                              IsOn="{x:Bind ViewModel.EnableWinsys2, Mode=TwoWay}"
+                                              AutomationProperties.LabeledBy="{x:Bind Winsys2Label}"
+                                              OnContent="" OffContent=""
+                                              MinWidth="0" Margin="0,0,-8,0"
+                                              VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                            <!-- your own file, a row like the rest. Browse picks it, ✕ drops it -->
+                            <Grid ColumnSpacing="10" Padding="14,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="CustomLabel" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind ViewModel.CustomInfo, Mode=OneWay}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Button x:Uid="BtnBrowse" Grid.Column="1" VerticalAlignment="Center"
+                                        Click="Browse_Click" />
+                                <Button x:Uid="BtnRemovePath" Grid.Column="2" VerticalAlignment="Center"
+                                        Command="{x:Bind ViewModel.RemoveCustomPathCommand}"
+                                        Visibility="{x:Bind ViewModel.IsCustomSource, Mode=OneWay}">
+                                    <FontIcon Glyph="&#xE711;" FontSize="12" />
+                                </Button>
+                            </Grid>
+
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8"
+                                Visibility="{x:Bind ViewModel.StatusText, Mode=OneWay,
+                                    Converter={StaticResource NullToVisibilityConverter}}">
+                        <ProgressRing Width="14" Height="14"
+                                      IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                                      Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                                   FontSize="11" TextWrapping="Wrap" MaxWidth="376"
+                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    </StackPanel>
+
+                    <!-- the rules are hand work. small ask, right where you see what you get -->
+                    <StackPanel Spacing="10">
+                        <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" />
+                        <HyperlinkButton FontSize="11" Padding="0" MinHeight="0"
+                                         NavigateUri="https://builtbybel.github.io/FluentCleaner/support">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xEB52;" FontSize="12" />
+                                <TextBlock x:Uid="AppMenuDonate" />
+                            </StackPanel>
+                        </HyperlinkButton>
+                    </StackPanel>
+                </StackPanel>
+            </Flyout>
+        </Button.Flyout>
+    </Button>
+</UserControl>

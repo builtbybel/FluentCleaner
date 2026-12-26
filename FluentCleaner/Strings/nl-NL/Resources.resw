@@ -30,7 +30,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini laadt automatisch bij het opstarten.</value></data>
+  <data name="CleanerHint.Text"><value>Geen items geladen. Zet onderaan bij Database een database aan.</value></data>
   <data name="MenuSelectAll.Text"><value>Alles selecteren</value></data>
   <data name="MenuSelectNone.Text"><value>Niets selecteren</value></data>
   <data name="MenuSelectDefaults.Text"><value>Selecteer standaarden</value></data>
@@ -48,7 +48,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Alles selecteren</value></data>
   <data name="St_MenuSelectNone"><value>Niets selecteren</value></data>
-  <data name="St_MenuSelectDefaults"><value>Standaarden selecteren</value></data>
   <data name="St_MenuRefresh"><value>Vernieuwen</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -141,12 +140,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>experimenteel</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  meer agressieve ingaves, gebruik op eigen risico.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  de eigen Schijfopruiming-handlers van Windows, onder Storage (by Windows). De meeste staan ook onder Windows: vink er maar één van aan.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Download</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Update</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Aangepast database-path (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Bladeren…</value></data>
-  <data name="BtnApplyPath.Content"><value>Toepassen</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Aangepaste database verwijderen</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Aangepaste database verwijderen</value></data>
   <data name="SectionPostClean.Text"><value>Taken na opruimen</value></data>
   <data name="LblPostCleanDesc.Text"><value>Een opdracht per regel — wordt na elke opschoonronde achtereenvolgens uitgevoerd.</value></data>
   <data name="SectionExclusions.Text"><value>Algemene uitsluitingen</value></data>

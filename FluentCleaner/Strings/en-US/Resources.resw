@@ -35,7 +35,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini loads automatically at startup.</value></data>
+  <data name="CleanerHint.Text"><value>No entries loaded. Switch on a database under Database below.</value></data>
 
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -170,7 +170,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Select all</value></data>
   <data name="St_MenuSelectNone"><value>Select none</value></data>
-  <data name="St_MenuSelectDefaults"><value>Restore default state</value></data>
   <data name="St_MenuRefresh"><value>Refresh</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -287,12 +286,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>aggressive · own risk</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  some rules delete across the whole drive. None start ticked: tick only what you need and check the preview before cleaning.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  Windows&apos; own Disk Cleanup handlers, under Storage (by Windows). Most are under Windows too: tick one or the other.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Download</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Update</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Custom database path (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Browse…</value></data>
-  <data name="BtnApplyPath.Content"><value>Apply</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Remove custom database</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Remove custom database</value></data>
   <data name="SectionPostClean.Text"><value>Post-clean tasks</value></data>
   <data name="LblPostCleanDesc.Text"><value>One command per line — runs sequentially after every clean pass.</value></data>
   <data name="SectionExclusions.Text"><value>Global exclusions</value></data>

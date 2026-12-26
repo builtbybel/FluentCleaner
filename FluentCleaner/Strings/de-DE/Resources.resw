@@ -30,7 +30,7 @@
   <!-- ============================================================
        CLEANER PAGE
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.ini wird beim Start automatisch geladen.</value></data>
+  <data name="CleanerHint.Text"><value>Keine Einträge geladen. Schalte unten unter „Datenbank“ eine Datenbank ein.</value></data>
 
   <!-- ============================================================
        APPS PAGE — Deinstallation, eingestuft über Rules\AppRules.ini
@@ -164,7 +164,6 @@
 
   <data name="St_MenuSelectAll"><value>Alle auswählen</value></data>
   <data name="St_MenuSelectNone"><value>Keine auswählen</value></data>
-  <data name="St_MenuSelectDefaults"><value>Standardzustand wiederherstellen</value></data>
   <data name="St_MenuRefresh"><value>Aktualisieren</value></data>
 
 
@@ -274,12 +273,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>aggressiv · eigene Gefahr</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  manche Regeln löschen auf dem ganzen Laufwerk. Nichts ist vorausgewählt: Hake nur an, was du brauchst, und prüfe die Vorschau vor dem Reinigen.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  die Datenträgerbereinigung von Windows, unter Speicher (durch Windows). Die meisten gibt es auch unter Windows: nur eins von beiden anhaken.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Herunterladen</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Aktualisieren</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Eigener Datenbankpfad (.ini)</value></data>
   <data name="BtnBrowse.Content"><value>Durchsuchen…</value></data>
-  <data name="BtnApplyPath.Content"><value>Anwenden</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Eigene Datenbank entfernen</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>Eigene Datenbank entfernen</value></data>
   <data name="SectionPostClean.Text"><value>Aufgaben nach der Bereinigung</value></data>
   <data name="LblPostCleanDesc.Text"><value>Ein Befehl pro Zeile — wird nach jedem Bereinigungsvorgang ausgeführt.</value></data>
   <data name="SectionExclusions.Text"><value>Globale Ausschlüsse</value></data>

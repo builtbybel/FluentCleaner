@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.Net.Http;
 
 namespace FluentCleaner.ViewModels;
 
@@ -15,28 +14,7 @@ public record LanguageOption(string Code, string Name);
 
 public partial class SettingsPageViewModel : ObservableObject
 {
-    private const string Winapp2Url  = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini";
-    private const string Winapp3Url  = "https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini";
-
-    // read from Resolve, downloads go to Writable (both next to the exe in the ZIP)
-    private static string Winapp2LocalPath  => AppPaths.Resolve("Winapp2.ini");
-    private static string Winapp3LocalPath  => AppPaths.Resolve("Winapp3.ini");
-
     // --- Observable state -----------------------------------------------------
-
-    // Database toggles
-    [ObservableProperty] public partial bool   EnableWinapp2 { get; set; } = true;
-    [ObservableProperty] public partial bool   EnableWinapp3 { get; set; }
-    [ObservableProperty] public partial bool   Winapp3Available { get; set; }    // Winapp3.ini exists on disk
-    [ObservableProperty] public partial bool   Winapp3NotAvailable { get; set; } // inverse; drives the Download button
-    [ObservableProperty] public partial bool   IsCustomSource { get; set; }      // custom path row has a saved value
-
-    // File-info strings shown below each database row
-    [ObservableProperty] public partial string Winapp2Info { get; set; } = "";
-    [ObservableProperty] public partial string Winapp3Info { get; set; } = "";
-
-    // Custom database path
-    [ObservableProperty] public partial string CustomPath { get; set; } = "";
 
     // Post-clean tasks
     [ObservableProperty] public partial bool   PostCleanEnabled  { get; set; }
@@ -51,14 +29,11 @@ public partial class SettingsPageViewModel : ObservableObject
     [ObservableProperty] public partial string HistorySummary { get; set; } = "";
     public ObservableCollection<HistoryRow> HistoryRows { get; } = [];
 
-    // Shared
-    [ObservableProperty] public partial string StatusText { get; set; } = "";
-    [ObservableProperty] public partial bool   IsBusy { get; set; }             // single ring for all downloads
+    // Appearance and behavior
     [ObservableProperty] public partial int    ThemeIndex    { get; set; }
     [ObservableProperty] public partial int    BackdropIndex { get; set; }
     [ObservableProperty] public partial bool   RestoreTabs   { get; set; }
     [ObservableProperty] public partial bool   HideWarnings  { get; set; }
-    [ObservableProperty] public partial bool   RestartRequired { get; set; }
 
     // Language dropdown — populated at runtime from the deployed Strings\{lang}\ folders.
     public ObservableCollection<LanguageOption> Languages { get; } = [];
@@ -141,33 +116,6 @@ public partial class SettingsPageViewModel : ObservableObject
             return string.IsNullOrEmpty(name) ? code : char.ToUpper(name[0]) + name[1..];
         }
         catch { return code; }   // unknown tag? show the raw code rather than crashing
-    }
-
-    // --- Database toggles -----------------------------------------------------
-
-    partial void OnEnableWinapp2Changed(bool value)
-    {
-        if (_refreshing) return;
-        AppSettings.Instance.EnableWinapp2 = value;
-        AppSettings.Instance.Save();
-        RefreshFileInfo();
-    }
-
-    partial void OnEnableWinapp3Changed(bool value)
-    {
-        if (_refreshing) return;
-        AppSettings.Instance.EnableWinapp3 = value;
-        AppSettings.Instance.Save();
-        StatusText = value && !File.Exists(Winapp3LocalPath)
-            ? ResourceService.Get("St_Winapp3NotDownloaded")
-            : "";
-        RefreshFileInfo();
-    }
-
-    partial void OnIsBusyChanged(bool value)
-    {
-        DownloadLatestCommand.NotifyCanExecuteChanged();
-        DownloadWinapp3Command.NotifyCanExecuteChanged();
     }
 
     // --- Post-clean tasks -----------------------------------------------------
@@ -264,12 +212,6 @@ public partial class SettingsPageViewModel : ObservableObject
 
         _refreshing = true;
 
-        EnableWinapp2       = s.EnableWinapp2;
-        EnableWinapp3       = s.EnableWinapp3;
-        Winapp3Available    = File.Exists(Winapp3LocalPath);
-        Winapp3NotAvailable = !Winapp3Available;
-        CustomPath          = s.CustomWinapp2Path ?? "";
-        IsCustomSource      = !string.IsNullOrWhiteSpace(s.CustomWinapp2Path);
         PostCleanEnabled         = s.PostCleanEnabled;
         PostCleanCommands        = s.PostCleanCommands;
         GlobalExclusionsEnabled  = s.GlobalExclusionsEnabled;
@@ -284,101 +226,5 @@ public partial class SettingsPageViewModel : ObservableObject
 
         _refreshing = false;
         BuildHistoryRows();
-        RefreshFileInfo();
-    }
-
-    // --- Custom database path -------------------------------------------------
-
-    [RelayCommand]
-    private void ApplyCustomPath()
-    {
-        var path = CustomPath.Trim();
-        if (string.IsNullOrEmpty(path))
-        {
-            AppSettings.Instance.CustomWinapp2Path = null;
-            AppSettings.Instance.Save();
-            IsCustomSource = false;
-            StatusText = "";
-            return;
-        }
-        if (!File.Exists(path)) { StatusText = ResourceService.Fmt("St_FileNotFound", path); return; }
-
-        AppSettings.Instance.CustomWinapp2Path = path;
-        AppSettings.Instance.Save();
-        IsCustomSource = true;
-        StatusText = ResourceService.Get("St_CustomPathSaved");
-        RefreshFileInfo();
-    }
-
-    [RelayCommand]
-    private void RemoveCustomPath()
-    {
-        CustomPath = "";
-        AppSettings.Instance.CustomWinapp2Path = null;
-        AppSettings.Instance.Save();
-        IsCustomSource = false;
-        StatusText = "";
-        RefreshFileInfo();
-    }
-
-    // --- Downloads ------------------------------------------------------------
-
-    [RelayCommand(CanExecute = nameof(CanDownload))]
-    private async Task DownloadLatestAsync()
-    {
-        if (await DownloadFileAsync(Winapp2Url, AppPaths.Writable("Winapp2.ini"), "Winapp2"))
-            Refresh();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanDownload))]
-    private async Task DownloadWinapp3Async()
-    {
-        if (await DownloadFileAsync(Winapp3Url, AppPaths.Writable("Winapp3.ini"), "Winapp3"))
-        {
-            AppSettings.Instance.EnableWinapp3 = true;
-            AppSettings.Instance.Save();
-            Refresh();
-        }
-    }
-
-    private bool CanDownload() => !IsBusy;
-
-    // Returns true on success, false on failure (error already written to StatusText).
-    private async Task<bool> DownloadFileAsync(string url, string destination, string label)
-    {
-        IsBusy = true;
-        StatusText = ResourceService.Fmt("St_Downloading", label);
-        try
-        {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-            var content = await http.GetStringAsync(url);
-            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);   // Store: data folder may not exist yet
-            await File.WriteAllTextAsync(destination, content);
-            StatusText      = ResourceService.Fmt("St_Downloaded", label, content.Length / 1024);
-            RestartRequired = true;
-            return true;
-        }
-        catch (Exception ex) { StatusText = ResourceService.Fmt("St_DownloadFailed", ex.Message); return false; }
-        finally              { IsBusy = false; }
-    }
-
-    // --- File info helpers ----------------------------------------------------
-
-    private void RefreshFileInfo()
-    {
-        Winapp2Info = BuildFileInfo(Winapp2LocalPath);
-        Winapp3Info = BuildFileInfo(Winapp3LocalPath);
-    }
-
-    private static string BuildFileInfo(string path)
-    {
-        try
-        {
-            if (!File.Exists(path)) return ResourceService.Get("St_FileInfoNotDownloaded");
-            var fi    = new FileInfo(path);
-            var lines = File.ReadLines(path).Count(l => l.StartsWith('[') && !l.StartsWith("[Winapp2"));
-            return ResourceService.Fmt("St_FileInfo", lines, fi.Length / 1024, fi.LastWriteTime.ToString("yyyy-MM-dd"));
-        }
-        catch { return ""; }
     }
 }

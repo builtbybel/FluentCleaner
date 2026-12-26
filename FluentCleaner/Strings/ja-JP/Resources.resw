@@ -27,7 +27,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>Winapp2.iniは起動時に自動で読み込まれます。</value></data>
+  <data name="CleanerHint.Text"><value>項目が読み込まれていません。下の「データベース」からデータベースをオンにしてください。</value></data>
   <data name="MenuSelectAll.Text"><value>すべて選択</value></data>
   <data name="MenuSelectNone.Text"><value>すべて選択解除</value></data>
   <data name="MenuSelectDefaults.Text"><value>既定項目を選択</value></data>
@@ -45,7 +45,6 @@
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>すべて選択</value></data>
   <data name="St_MenuSelectNone"><value>すべて選択解除</value></data>
-  <data name="St_MenuSelectDefaults"><value>既定項目を選択</value></data>
   <data name="St_MenuRefresh"><value>最新の情報に更新</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -138,12 +137,13 @@
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
   <data name="LblWinapp3Tag.Text"><value>試験的</value></data>
   <data name="LblWinapp3Desc.Text"><value>  —  より積極的に項目を削除します。自己責任で使用してください。</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  —  Windows 標準のディスク クリーンアップ ハンドラーで、Storage (by Windows) に表示されます。多くは Windows にもあるため、どちらか一方だけを選んでください。</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>ダウンロード</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>更新</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>カスタムデータベースのパス（.ini）</value></data>
   <data name="BtnBrowse.Content"><value>参照…</value></data>
-  <data name="BtnApplyPath.Content"><value>適用</value></data>
   <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>カスタムデータベースを削除</value></data>
+  <data name="BtnRemovePath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name"><value>カスタムデータベースを削除</value></data>
   <data name="SectionPostClean.Text"><value>クリーンアップ後のタスク</value></data>
   <data name="LblPostCleanDesc.Text"><value>1行に1つのコマンドを指定し、クリーンアップのたびに上から順に実行します。</value></data>
   <data name="SectionExclusions.Text"><value>グローバル除外設定</value></data>

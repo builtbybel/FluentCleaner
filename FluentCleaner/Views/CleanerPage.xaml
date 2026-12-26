@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:FluentCleaner.ViewModels"
     xmlns:conv="using:FluentCleaner.Converters"
+    xmlns:local="using:FluentCleaner.Views"
     NavigationCacheMode="Required"
     Background="Transparent">
 
@@ -168,8 +169,6 @@
                                                     <!-- no accent bar next to it anymore, the tick already says "will be cleaned" -->
                                                     <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
                                                               AutomationProperties.Name="{x:Bind Name}"
-                                                              Checked="EntryCheck_Changed"
-                                                              Unchecked="EntryCheck_Changed"
                                                               MinWidth="0" MinHeight="0"
                                                               Margin="25,0,0,0"
                                                               Padding="6,0,0,0"
@@ -551,29 +550,27 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- FluentSeed beside the selection it shares. -->
-            <Grid Grid.Column="0" ColumnSpacing="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <!-- grey like the rest of the status bar, pink is for Analyze. turns pink on hover anyway -->
-                <HyperlinkButton FontSize="11"
-                                 Padding="0" MinWidth="0" MinHeight="0"
-                                 VerticalAlignment="Center"
-                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                 Click="ShareSelection_Click">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE72D;" FontSize="14" />
-                        <TextBlock x:Uid="ShareSelection" />
-                    </StackPanel>
-                </HyperlinkButton>
-                <TextBlock x:Name="StatusCounts"
-                           Grid.Column="1"
-                           FontSize="11"
-                           VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           TextTrimming="CharacterEllipsis" />            </Grid>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2">
+                <!-- the count is the menu. all things selection live here, the main menu stays out of it -->
+                <DropDownButton Style="{StaticResource StatusBarButtonStyle}" Margin="-6,0,0,0"
+                                Content="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="TopEdgeAlignedLeft">
+                            <MenuFlyoutItem x:Uid="MenuSelectAll" Command="{x:Bind ViewModel.SelectAllCommand}" />
+                            <MenuFlyoutItem x:Uid="MenuSelectNone" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+                            <MenuFlyoutItem x:Uid="MenuSelectDefaults" Command="{x:Bind ViewModel.SelectDefaultsCommand}" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem x:Uid="ShareSelection" Click="ShareSelection_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE72D;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+                <!-- databases live in DatabasesFlyout, any change there reloads this tab -->
+                <local:DatabasesFlyout x:Name="DatabasesLink" VerticalAlignment="Center" />
+            </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Grid>

@@ -56,6 +56,23 @@ public sealed partial class TweaksPageViewModel : ObservableObject
 
     partial void OnSelectedRowChanged(TweakRowViewModel? value) => OnPropertyChanged(nameof(HasSelection));
 
+    // the ticks, not the highlighted row. "12 of 80 selected", the menu on it lives in the status bar
+    public string SelectionText => ResourceService.Fmt("St_StatusSelected", _all.Count(r => r.IsSelected), _all.Count);
+
+    // applied ones stay out, a tick there resets them. then show what got ticked, not a wall of greyed rows
+    [RelayCommand]
+    private void SelectAll()
+    {
+        foreach (var row in Rows) row.IsSelected = row.IsOpen;
+        OnlyOpen = true;
+    }
+
+    [RelayCommand]
+    private void SelectNone()
+    {
+        foreach (var row in Rows) row.IsSelected = false;
+    }
+
     // --- outcome of the last run ---------------------------------------------
 
     [ObservableProperty] public partial bool InfoOpen { get; set; }
@@ -98,6 +115,9 @@ public sealed partial class TweaksPageViewModel : ObservableObject
             var findings = await Task.Run(() => Scanner.Scan(progress));
 
             _all = findings.Select(f => new TweakRowViewModel(f)).ToList();
+            foreach (var row in _all)   // any tick, by hand or select all, and the count follows
+                row.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(row.IsSelected)) OnPropertyChanged(nameof(SelectionText)); };
+            OnPropertyChanged(nameof(SelectionText));
             RefreshCategories();
             Rebuild();
 
