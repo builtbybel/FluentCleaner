@@ -119,6 +119,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         _loadedEntries = catalogue.Installed;
         RebuildVisibleCategories();
+        DropStaleResults();   // new rules, the old Analyze doesn't count anymore
 
         CatalogueCount = catalogue.Total;
         StatusText = ResourceService.Fmt("St_AnalysisReady", _loadedEntries.Count, catalogue.Total);
@@ -196,6 +197,7 @@ public partial class CleanerPageViewModel : ObservableObject
         _loadedEntries.RemoveAll(e => e.IsCustom);
         _loadedEntries.AddRange(await _customService.LoadEnabledEntriesAsync());
         RebuildVisibleCategories();
+        DropStaleResults();
         RefreshCategoryState();
     }
 
@@ -267,6 +269,7 @@ public partial class CleanerPageViewModel : ObservableObject
     private async Task RunCleanerAsync()
     {
         //no scan yet? fine, we just do one first. cancelled halfway = the user wants out, not a partial clean
+        DropStaleResults();   // belt and braces: never clean by rules that aren't loaded anymore
         if (_lastScan.Count == 0)
         {
             await AnalyzeAsync();
@@ -673,6 +676,16 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         var existing = _lastScan.FirstOrDefault(r => r.Entry == entry);
         if (existing is not null) RemoveScanResult(existing);
+    }
+
+    // rules got reloaded (database switch, update, F5, custom file). results from the old ones go,
+    // or Run Cleaner and the detail pane's Delete would clean by rules that are gone or changed
+    private void DropStaleResults()
+    {
+        var stale = _lastScan.Where(r => !_loadedEntries.Contains(r.Entry)).ToList();
+        foreach (var result in stale) RemoveScanResult(result);
+        if (SelectedResultLine?.Result is { } open && !_loadedEntries.Contains(open.Entry)) SelectedResultLine = null;
+        if (stale.Count > 0) UpdateTotalsFromLastScan();
     }
 
     // stale result out of both places, memory and screen
