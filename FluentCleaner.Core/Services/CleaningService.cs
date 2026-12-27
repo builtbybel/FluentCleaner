@@ -236,7 +236,7 @@ public class CleaningService(ICleanerHost host)
         // REMOVESELF: prune directories that are now empty
         foreach (var fk in result.Entry.FileKeys.Where(fk => fk.Flag == FileKeyFlag.RemoveSelf))
             foreach (var resolved in _expander.ResolvePaths(fk.Path))
-                TryPruneEmptyDirs(resolved);
+                TryPruneEmptyDirs(resolved, fileExclusions);   // same exclusions the files got
 
         // Recycle Bin only: desktop icon stayed full after cleaning until you opened it, so tell Explorer
         if (result.FilesToDelete.Any(f => f.IndexOf(@"\$Recycle.Bin\", StringComparison.OrdinalIgnoreCase) >= 0))
@@ -316,19 +316,21 @@ public class CleaningService(ICleanerHost host)
     /* Cleans up empty folders left behind by a REMOVESELF clean.
        Order matters: deepest first, so parent directories become empty before we try to delete them.
        The root folder itself is deleted last if it ends up empty too. */
-    private static void TryPruneEmptyDirs(string path)
+    private static void TryPruneEmptyDirs(string path, List<ExclusionRule> exclusions)
     {
         if (!Directory.Exists(path)) return;
+        // excluded = stays, empty or not. the folder itself and everything under it
+        bool Kept(string dir) => exclusions.Any(r => (dir.TrimEnd('\\') + "\\").StartsWith(r.DirPrefix, StringComparison.OrdinalIgnoreCase));
         try
         {
             foreach (var sub in Directory.GetDirectories(path, "*", SearchOption.AllDirectories)
                                          .OrderByDescending(d => d.Length))
             {
-                if (Directory.GetFileSystemEntries(sub).Length == 0)
+                if (Directory.GetFileSystemEntries(sub).Length == 0 && !Kept(sub))     // subfolders, deepest first
                     Directory.Delete(sub);
             }
 
-            if (Directory.GetFileSystemEntries(path).Length == 0)
+            if (Directory.GetFileSystemEntries(path).Length == 0 && !Kept(path))   // the folder itself, last
                 Directory.Delete(path);
         }
         catch { }
