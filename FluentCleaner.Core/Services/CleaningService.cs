@@ -222,6 +222,7 @@ public class CleaningService(ICleanerHost host)
 
         foreach (var regItem in result.RegistryToDelete)
         {
+            token.ThrowIfCancellationRequested();   // cancel stops registry too, not just files. outside the try, the catch would eat it
             try
             {
                 if (DeleteRegistryItem(regItem, registryExclusions))
