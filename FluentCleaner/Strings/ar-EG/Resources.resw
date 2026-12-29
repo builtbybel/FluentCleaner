@@ -27,9 +27,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>هل يعجبك FluentCleaner؟</value></data>
   <data name="DonationBanner.Subtitle"><value>إذا كان هذا التطبيق يوفّر وقتك، ففكّر في دعم تطويره.</value></data>
-  <data name="Donation_OtherAmount"><value>مبلغ آخر…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>ربما لاحقًا</value></data>
 
   <!-- ============================================================
@@ -57,7 +54,6 @@
   <data name="St_AppPersonal"><value>خاص بك</value></data>
   <data name="St_AppRemoved"><value>أُزيل</value></data>
   <data name="St_AppsAllLevels"><value>كل التقييمات</value></data>
-  <data name="St_AppsFound"><value>عدد التطبيقات المعروضة: {0}.</value></data>
   <data name="St_AppsRemoved"><value>عدد التطبيقات التي أُلغي تثبيتها: {0}.</value></data>
   <data name="St_AppsStarted"><value>عدد التطبيقات التي تركت نافذة إلغاء التثبيت مفتوحة: {0}.</value></data>
   <data name="St_AppsFailedList"><value>تعذّر: {0}</value></data>
@@ -120,7 +116,6 @@
   <data name="BtnTweaksApply.Content"><value>تطبيق المحدد</value></data>
   <data name="St_TweakApply"><value>تطبيق</value></data>
   <data name="St_TweakReset"><value>إعادة التعيين</value></data>
-  <data name="St_TweaksChecked"><value>عدد الإعدادات التي فُحصت: {0}.</value></data>
   <data name="St_TweaksScanFailed"><value>تعذّر فحص القائمة</value></data>
   <data name="St_TweaksApplied"><value>المطبّق: {0}، المعاد تعيينه: {1}.</value></data>
   <data name="St_TweaksPartly"><value>المطبّق: {0}، المعاد تعيينه: {1}، المتعذّر: {2}.</value></data>
@@ -169,7 +164,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>تحديد الكل</value></data>
-  <data name="St_MenuSelectNone"><value>إلغاء تحديد الكل</value></data>
   <data name="St_MenuRefresh"><value>تحديث</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -214,7 +208,8 @@
   <data name="St_Loading"><value>جارٍ تحميل Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusSelected"><value>المحدد: {0} من {1}</value></data>  <data name="St_DetailMore"><value>… وغيرها ({0:N0})</value></data>
+  <data name="St_StatusSelected"><value>المحدد: {0} من {1}</value></data>
+    <data name="St_DetailMore"><value>… وغيرها ({0:N0})</value></data>
 
   <data name="St_ParsingDatabases"><value>جارٍ تحليل قواعد البيانات...</value></data>
   <data name="St_AnalysisReady"><value>التحليل جاهز: عدد التطبيقات {0} وعدد الإدخالات {1}.</value></data>
@@ -249,7 +244,6 @@
   <data name="SettingsTitle.Text"><value>الإعدادات</value></data>
 
   <!-- Settings Page — database download progress -->
-  <data name="LblDownloading.Text"><value>جارٍ التنزيل…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>ادعم FluentCleaner</value></data>
   <data name="DonationBar.Message"><value>مجاني، بلا إعلانات، وبلا نسخة Pro. إذا وفّر لك FluentCleaner بضعة غيغابايت، فإن دعمًا بسيطًا يساعده على الاستمرار.</value></data>

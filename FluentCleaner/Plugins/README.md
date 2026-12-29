@@ -68,7 +68,7 @@ is not read as a catalogue, because the search does not descend into subfolders.
 ## Writing a new plugin
 
 1. New folder here, namespace `FluentCleaner.Plugins.<Name>`.
-2. A `Page` implementing `ISearchablePage` / `IPageActions` from `FluentCleaner.Views` where it
+2. A `Page` implementing `ISearchablePage` / `IRefreshablePage` / `IPageActions` from `FluentCleaner.Views` where it
    makes sense; the window supplies the search box, the `[...]` menu and the breadcrumb.
 3. One line in `NewTabKinds`, plus `NavYourTool.Content` in `Strings\en-US` and `Strings\de-DE`.
 

@@ -23,8 +23,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Liker du FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Hvis denne appen sparer deg for tid, kan du vurdere å støtte utviklingen.</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Kanskje senere</value></data>
 
   <!-- ============================================================
@@ -46,7 +44,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Velg alle</value></data>
-  <data name="St_MenuSelectNone"><value>Velg ingen</value></data>
   <data name="St_MenuRefresh"><value>Oppdater</value></data>
 
   <!-- Cleaner Page — detail view labels -->

@@ -27,9 +27,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Patinka „FluentCleaner“?</value></data>
   <data name="DonationBanner.Subtitle"><value>Jei ši programa padeda jums sutaupyti laiko, apsvarstykite galimybę paremti jos kūrimą.</value></data>
-  <data name="Donation_OtherAmount"><value>Kita suma…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>„PayPal“</value></data>
-  <data name="BtnDonateKoFi.Content"><value>„Ko-fi“</value></data>
   <data name="BtnDonateLater.Content"><value>Gal vėliau</value></data>
 
   <!-- ============================================================
@@ -57,7 +54,6 @@
   <data name="St_AppPersonal"><value>Jūsų</value></data>
   <data name="St_AppRemoved"><value>Išdiegta</value></data>
   <data name="St_AppsAllLevels"><value>Visi reitingai</value></data>
-  <data name="St_AppsFound"><value>{0} programa(-ų) sąraše.</value></data>
   <data name="St_AppsRemoved"><value>{0} išdiegta.</value></data>
   <data name="St_AppsStarted"><value>{0} paliko atidarytą pašalinimo programos langą.</value></data>
   <data name="St_AppsFailedList"><value>Nepavyko: {0}</value></data>
@@ -120,7 +116,6 @@
   <data name="BtnTweaksApply.Content"><value>Taikyti pasirinktus</value></data>
   <data name="St_TweakApply"><value>Taikyti</value></data>
   <data name="St_TweakReset"><value>Atstatyti</value></data>
-  <data name="St_TweaksChecked"><value>patikrinta {0} nuostatų.</value></data>
   <data name="St_TweaksScanFailed"><value>Katalogo patikrinti nepavyko</value></data>
   <data name="St_TweaksApplied"><value>{0} pritaikyta, {1} atstatyta.</value></data>
   <data name="St_TweaksPartly"><value>{0} pritaikyta, {1} atstatyta, {2} nepavyko.</value></data>
@@ -169,7 +164,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pažymėti viską</value></data>
-  <data name="St_MenuSelectNone"><value>Nuimti pažymėjimą</value></data>
   <data name="St_MenuRefresh"><value>Atnaujinti</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -250,7 +244,6 @@
   <data name="SettingsTitle.Text"><value>Nuostatos</value></data>
 
   <!-- Settings Page — database download progress -->
-  <data name="LblDownloading.Text"><value>Parsisiunčiama…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Paremkite „FluentCleaner“</value></data>
   <data name="DonationBar.Message"><value>Nemokama, be reklamų, nėra „Pro“ versijos. Jei „FluentCleaner“ padėjo sutaupyti kelis GB, nedidelė auka padės projektui gyvuoti toliau.</value></data>

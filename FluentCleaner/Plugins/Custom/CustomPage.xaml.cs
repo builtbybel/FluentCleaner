@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 namespace FluentCleaner.Plugins.Custom;
 
 // Lists the user's own Winapp2 entries. CustomEntryService does all the file work;
-// the enabled ones show up in the cleaner on its next visit.
+// the enabled ones show up in the cleaner after F5 (or Refresh in its menu).
 public sealed partial class CustomPage : Page, IPageActions, ISearchablePage
 {
     private readonly ObservableCollection<CustomEntryVm> _entries = [];

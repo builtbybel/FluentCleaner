@@ -121,7 +121,7 @@ public sealed partial class TweaksPageViewModel : ObservableObject
             RefreshCategories();
             Rebuild();
 
-            StatusText = ResourceService.Fmt("St_TweaksChecked", _all.Count);
+            StatusText = "";   // the count next to it says it already. this line is for progress and results
         }
         catch (Exception ex)
         {

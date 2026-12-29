@@ -5,12 +5,11 @@ using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Navigation;
 
 namespace FluentCleaner.Views;
 
 /// <summary>Cleaner page: entry tree on the left, results on the right, one footer.</summary>
-public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, IRefreshablePage
+public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePage
 {
     public CleanerPageViewModel ViewModel { get; } = new();
 
@@ -59,12 +58,6 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         UpdateNotice.IsOpen = false;
         await AppLinks.OpenAsync(AppLinks.LatestRelease);
     }
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-        if (_loaded)
-            _ = ViewModel.RefreshCustomEntriesAsync();
-    }
 
     // --- ISearchablePage -----------------------------------------------------
     public void OnSearch(string text) => ViewModel.SearchText = text;
@@ -79,11 +72,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
         await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
     }
 
-    // --- IPageActions --------------------------------------------------------
-    // just Refresh up here, select all/none/defaults sit on the count down in the status bar
-    public void BuildActions(MenuFlyout flyout) => flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
-
-    // CanExecute keeps F5 from starting a second load while one is running.
+    // F5 and Refresh in the app menu. CanExecute keeps a second load from starting while one runs
     public void Refresh()
     {
         if (ViewModel.RefreshCommand.CanExecute(null))

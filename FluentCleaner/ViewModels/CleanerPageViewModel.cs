@@ -11,7 +11,6 @@ public partial class CleanerPageViewModel : ObservableObject
 {
     // --- Services & fields --------------------------------------------------
     private readonly CleaningService   _cleaner       = new(new CleanerHost());
-    private readonly CustomEntryService _customService = new();
 
     private readonly List<ScanResult> _lastScan = [];       // hand-off between "Analyze" and "Clean"
     private List<CleanerEntry> _loadedEntries    = [];      // installed main-DB entries + all enabled custom entries (custom skips IsInstalled)
@@ -187,19 +186,6 @@ public partial class CleanerPageViewModel : ObservableObject
 
         return new Catalogue(installed, all.Count);
     });
-
-    // --- Custom Entries ------------------------------------------------------------
-    // Re-reads only the Custom/folder;skips the full Winapp2 reload.
-    // CleanerPage calls this on every visit so changes from CustomPage show up immediately
-    public async Task RefreshCustomEntriesAsync()
-    {
-        if (IsBusy) return;
-        _loadedEntries.RemoveAll(e => e.IsCustom);
-        _loadedEntries.AddRange(await _customService.LoadEnabledEntriesAsync());
-        RebuildVisibleCategories();
-        DropStaleResults();
-        RefreshCategoryState();
-    }
 
     // --- Analyze & Clean ----------------------------------------------------
     //  Same two operations (Analyze / Clean) exist at three scopes:

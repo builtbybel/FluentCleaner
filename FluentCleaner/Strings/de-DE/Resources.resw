@@ -22,9 +22,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Gefällt dir FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Wenn dir diese App Zeit spart, unterstütze gerne die Weiterentwicklung.</value></data>
-  <data name="Donation_OtherAmount"><value>Anderer Betrag…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Vielleicht später</value></data>
 
   <!-- ============================================================
@@ -52,7 +49,6 @@
   <data name="St_AppPersonal"><value>Von dir</value></data>
   <data name="St_AppRemoved"><value>Entfernt</value></data>
   <data name="St_AppsAllLevels"><value>Alle Einstufungen</value></data>
-  <data name="St_AppsFound"><value>{0} Apps aufgelistet.</value></data>
   <data name="St_AppsRemoved"><value>{0} deinstalliert.</value></data>
   <data name="St_AppsStarted"><value>{0} haben ein Deinstallationsfenster offen gelassen.</value></data>
   <data name="St_AppsFailedList"><value>Fehlgeschlagen: {0}</value></data>
@@ -115,7 +111,6 @@
   <data name="BtnTweaksApply.Content"><value>Auswahl anwenden</value></data>
   <data name="St_TweakApply"><value>Anwenden</value></data>
   <data name="St_TweakReset"><value>Zurücksetzen</value></data>
-  <data name="St_TweaksChecked"><value>{0} Einstellungen geprüft.</value></data>
   <data name="St_TweaksScanFailed"><value>Der Katalog konnte nicht geprüft werden</value></data>
   <data name="St_TweaksApplied"><value>{0} angewendet, {1} zurückgesetzt.</value></data>
   <data name="St_TweaksPartly"><value>{0} angewendet, {1} zurückgesetzt, {2} fehlgeschlagen.</value></data>
@@ -163,7 +158,6 @@
   <data name="BtnRunCleaner.Content"><value>Bereinigen</value></data>
 
   <data name="St_MenuSelectAll"><value>Alle auswählen</value></data>
-  <data name="St_MenuSelectNone"><value>Keine auswählen</value></data>
   <data name="St_MenuRefresh"><value>Aktualisieren</value></data>
 
 
@@ -203,7 +197,8 @@
   <data name="St_Loading"><value>Lade Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — Statusleiste (wird im Code aus diesen Teilen gebaut) -->
-  <data name="St_StatusSelected"><value>{0} von {1} ausgewählt</value></data>  <data name="St_DetailMore"><value>… und {0:N0} weitere</value></data>
+  <data name="St_StatusSelected"><value>{0} von {1} ausgewählt</value></data>
+    <data name="St_DetailMore"><value>… und {0:N0} weitere</value></data>
 
   <data name="St_ParsingDatabases"><value>Datenbanken werden geladen...</value></data>
   <data name="St_AnalysisReady"><value>Analyse bereit — {0} Apps in {1} Einträgen gefunden.</value></data>
@@ -236,7 +231,6 @@
   <data name="SettingsTitle.Text"><value>Einstellungen</value></data>
 
   <!-- Settings Page — Fortschritt beim Datenbank-Download -->
-  <data name="LblDownloading.Text"><value>Wird heruntergeladen…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>FluentCleaner unterstützen</value></data>
   <data name="DonationBar.Message"><value>Kostenlos, ohne Werbung, ohne Pro-Version. Wenn dir FluentCleaner ein paar GB gespart hat, hält ein kleines Trinkgeld es am Laufen.</value></data>

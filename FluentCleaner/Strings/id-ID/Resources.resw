@@ -23,8 +23,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Suka pakai FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Jika aplikasi ini menghemat waktu Anda, pertimbangkan untuk mendukung pengembangannya.</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Mungkin nanti</value></data>
 
   <!-- ============================================================
@@ -47,7 +45,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Pilih semua</value></data>
-  <data name="St_MenuSelectNone"><value>Batal pilih semua</value></data>
   <data name="St_MenuRefresh"><value>Segarkan</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -324,7 +321,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <!-- Tabs & Donation -->
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Tab baru</value></data>
   <data name="BtnDetailClose.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Tutup</value></data>
-  <data name="Donation_OtherAmount"><value>Nominal lain…</value></data>
 
   <!-- Apps Page -->
   <data name="NavApps.Content"><value>Aplikasi</value></data>
@@ -344,7 +340,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="St_AppPersonal"><value>Milik Anda</value></data>
   <data name="St_AppRemoved"><value>Dihapus</value></data>
   <data name="St_AppsAllLevels"><value>Semua penilaian</value></data>
-  <data name="St_AppsFound"><value>{0} aplikasi ditampilkan.</value></data>
   <data name="St_AppsRemoved"><value>{0} dihapus instalasinya.</value></data>
   <data name="St_AppsStarted"><value>{0} masih membuka jendela penghapus instalasi.</value></data>
   <data name="St_AppsFailedList"><value>Gagal: {0}</value></data>
@@ -400,7 +395,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="BtnTweaksApply.Content"><value>Terapkan pilihan</value></data>
   <data name="St_TweakApply"><value>Terapkan</value></data>
   <data name="St_TweakReset"><value>Reset</value></data>
-  <data name="St_TweaksChecked"><value>{0} pengaturan diperiksa.</value></data>
   <data name="St_TweaksScanFailed"><value>Katalog tidak dapat diperiksa</value></data>
   <data name="St_TweaksApplied"><value>{0} diterapkan, {1} direset.</value></data>
   <data name="St_TweaksPartly"><value>{0} diterapkan, {1} direset, {2} gagal.</value></data>
@@ -432,7 +426,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="St_DetailMore"><value>… dan {0:N0} lainnya</value></data>
 
   <!-- Settings & Custom Cleaner Additions -->
-  <data name="LblDownloading.Text"><value>Mengunduh…</value></data>
   <data name="LblBackdrop.Text"><value>Latar jendela</value></data>
   <data name="LblBackdropDesc.Text"><value>Material di balik tab dan toolbar. Mica Alt lebih berwarna, Acrylic tembus pandang.</value></data>
   <data name="BackdropMica.Content"><value>Mica</value></data>

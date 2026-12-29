@@ -27,9 +27,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Enjoying FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>If this app saves you time, consider supporting its development.</value></data>
-  <data name="Donation_OtherAmount"><value>Other amount…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Maybe later</value></data>
 
   <!-- ============================================================
@@ -57,7 +54,6 @@
   <data name="St_AppPersonal"><value>Yours</value></data>
   <data name="St_AppRemoved"><value>Removed</value></data>
   <data name="St_AppsAllLevels"><value>All ratings</value></data>
-  <data name="St_AppsFound"><value>{0} apps listed.</value></data>
   <data name="St_AppsRemoved"><value>{0} uninstalled.</value></data>
   <data name="St_AppsStarted"><value>{0} left an uninstaller window open.</value></data>
   <data name="St_AppsFailedList"><value>Failed: {0}</value></data>
@@ -120,7 +116,6 @@
   <data name="BtnTweaksApply.Content"><value>Apply selected</value></data>
   <data name="St_TweakApply"><value>Apply</value></data>
   <data name="St_TweakReset"><value>Reset</value></data>
-  <data name="St_TweaksChecked"><value>{0} settings checked.</value></data>
   <data name="St_TweaksScanFailed"><value>The catalogue could not be checked</value></data>
   <data name="St_TweaksApplied"><value>{0} applied, {1} reset.</value></data>
   <data name="St_TweaksPartly"><value>{0} applied, {1} reset, {2} failed.</value></data>
@@ -169,7 +164,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Select all</value></data>
-  <data name="St_MenuSelectNone"><value>Select none</value></data>
   <data name="St_MenuRefresh"><value>Refresh</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -214,7 +208,8 @@
   <data name="St_Loading"><value>Loading Winapp2.ini...</value></data>
 
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusSelected"><value>{0} of {1} selected</value></data>  <data name="St_DetailMore"><value>… and {0:N0} more</value></data>
+  <data name="St_StatusSelected"><value>{0} of {1} selected</value></data>
+    <data name="St_DetailMore"><value>… and {0:N0} more</value></data>
 
   <data name="St_ParsingDatabases"><value>Parsing databases...</value></data>
   <data name="St_AnalysisReady"><value>Analysis ready — {0} apps found in {1} entries.</value></data>
@@ -249,7 +244,6 @@
   <data name="SettingsTitle.Text"><value>Settings</value></data>
 
   <!-- Settings Page — database download progress -->
-  <data name="LblDownloading.Text"><value>Downloading…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Support FluentCleaner</value></data>
   <data name="DonationBar.Message"><value>Free, no ads, no Pro version. If FluentCleaner saved you a few GB, a tip keeps it going.</value></data>

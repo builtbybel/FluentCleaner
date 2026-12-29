@@ -111,7 +111,7 @@ public sealed partial class AppsPageViewModel : ObservableObject
                 InfoOpen = true;
             }
 
-            StatusText = ResourceService.Fmt("St_AppsFound", _all.Count);
+            StatusText = "";   // the count next to it says it already. this line is for progress and results
         }
         finally
         {
@@ -180,7 +180,7 @@ public sealed partial class AppsPageViewModel : ObservableObject
             InfoMessage = string.Join("  ", parts);
             InfoOpen = true;
 
-            StatusText = ResourceService.Fmt("St_AppsFound", _all.Count);
+            StatusText = "";   // the info bar above has the result
         }
         finally
         {

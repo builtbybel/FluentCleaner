@@ -1,6 +1,6 @@
 using FluentCleaner.Services;
 using Windows.ApplicationModel.DataTransfer;
-using FluentCleaner.Views;   // ISearchablePage, IPageActions
+using FluentCleaner.Views;   // ISearchablePage, IRefreshablePage
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;   // RightTappedRoutedEventArgs
@@ -9,7 +9,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;   // FlyoutShowOptions
 namespace FluentCleaner.Plugins.Apps;
 
 //apps tab: uninstall store apps and programs
-public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRefreshablePage
+public sealed partial class AppsPage : Page, ISearchablePage, IRefreshablePage
 {
     public AppsPageViewModel ViewModel { get; } = new();
 
@@ -126,10 +126,7 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
 
     public void OnSearch(string text) => ViewModel.SearchText = text;
 
-    // --- IPageActions --------------------------------------------------------
-
-    // just Refresh up here, select all/none sit on the count down in the status bar
-    public void BuildActions(MenuFlyout flyout) => flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
+    // --- Refresh (F5 and the app menu) ----------------------------------------
 
     public async void Refresh() => await ViewModel.ScanAsync();
 }

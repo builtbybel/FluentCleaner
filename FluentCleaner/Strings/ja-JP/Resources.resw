@@ -20,8 +20,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>FluentCleanerを気に入っていただけましたか？</value></data>
   <data name="DonationBanner.Subtitle"><value>このアプリが時間の節約に役立ったら、開発への支援をご検討ください。</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>後で検討する</value></data>
 
   <!-- ============================================================
@@ -44,7 +42,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>すべて選択</value></data>
-  <data name="St_MenuSelectNone"><value>すべて選択解除</value></data>
   <data name="St_MenuRefresh"><value>最新の情報に更新</value></data>
 
   <!-- Cleaner Page — detail view labels -->

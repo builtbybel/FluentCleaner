@@ -26,9 +26,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>Подобається FluentCleaner?</value></data>
   <data name="DonationBanner.Subtitle"><value>Якщо ця програма заощаджує ваш час, підтримайте її розробку.</value></data>
-  <data name="Donation_OtherAmount"><value>Інша сума…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Можливо, пізніше</value></data>
 
   <!-- ============================================================
@@ -56,7 +53,6 @@
   <data name="St_AppPersonal"><value>Встановлена користувачем</value></data>
   <data name="St_AppRemoved"><value>Видалено</value></data>
   <data name="St_AppsAllLevels"><value>Усі оцінки</value></data>
-  <data name="St_AppsFound"><value>Програм у списку: {0}.</value></data>
   <data name="St_AppsRemoved"><value>Видалено програм: {0}.</value></data>
   <data name="St_AppsStarted"><value>Вікна засобів видалення залишилися відкритими для програм: {0}.</value></data>
   <data name="St_AppsFailedList"><value>Не вдалося виконати: {0}</value></data>
@@ -119,7 +115,6 @@
   <data name="BtnTweaksApply.Content"><value>Застосувати вибрані</value></data>
   <data name="St_TweakApply"><value>Застосувати</value></data>
   <data name="St_TweakReset"><value>Скинути</value></data>
-  <data name="St_TweaksChecked"><value>Перевірено налаштувань: {0}.</value></data>
   <data name="St_TweaksScanFailed"><value>Не вдалося перевірити каталог</value></data>
   <data name="St_TweaksApplied"><value>Застосовано: {0}, скинуто: {1}.</value></data>
   <data name="St_TweaksPartly"><value>Застосовано: {0}, скинуто: {1}, не вдалося: {2}.</value></data>
@@ -163,7 +158,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Вибрати все</value></data>
-  <data name="St_MenuSelectNone"><value>Зняти всі позначки</value></data>
   <data name="St_MenuRefresh"><value>Оновити</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -189,7 +183,6 @@
   <data name="DlgSourceCopy"><value>Копіювати</value></data>
   <data name="DlgSourceReport"><value>Повідомити про проблему з правилом</value></data>
   <data name="DlgSourceDryRun"><value>Пробний запуск</value></data>
-  <data name="RuleLabTitle"><value>Лабораторія правил — {0}</value></data>
   <data name="DlgSourceHint"><value>Відредагуйте правила, а потім виконайте пробний запуск, щоб переглянути знайдені елементи.</value></data>
   <data name="DlgSourceScanning"><value>Сканування…</value></data>
   <data name="DlgSourceNoEntry"><value>Немає дійсного правила — потрібні Detect і FileKey.</value></data>
@@ -245,7 +238,6 @@
   <data name="SettingsTitle.Text"><value>Налаштування</value></data>
 
   <!-- Settings Page — database download progress -->
-  <data name="LblDownloading.Text"><value>Завантаження…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Підтримайте FluentCleaner</value></data>
   <data name="DonationBar.Message"><value>Безкоштовно, без реклами, без Pro-версії. Якщо FluentCleaner звільнив вам кілька ГБ, невеликий внесок допоможе йому жити далі.</value></data>
@@ -381,7 +373,6 @@
   <data name="DlgNewCleanerGenerate.Content"><value>Створити</value></data>
   <data name="DlgNewCleanerGenerateBtn"><value>Створити</value></data>
   <data name="DlgNewCleanerContentLabel"><value>Вміст</value></data>
-  <data name="DlgNewCleanerTest"><value>Перевірити в лабораторії правил</value></data>
   <data name="DlgNewCleanerLoadTemplate.Content"><value>Завантажити шаблон</value></data>
   <data name="DlgNewCleanerNameTaken"><value>Власне правило очищення з такою назвою вже існує.</value></data>
   <data name="DlgNewCleanerNameInvalid"><value>Назва не може містити символи \ / : * ? " &lt; &gt; |</value></data>

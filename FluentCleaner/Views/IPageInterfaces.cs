@@ -25,6 +25,7 @@ public interface IRefreshablePage
     void Refresh();
 }
 
+// flyout.AddItem("Text", () => ...): a menu entry in one line instead of three. pages build their app menu items with it
 public static class MenuFlyoutExtensions
 {
     public static void AddItem(this MenuFlyout flyout, string label, Action action)

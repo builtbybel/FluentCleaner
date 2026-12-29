@@ -27,9 +27,6 @@
   <!-- Main Window — donation TeachingTip -->
   <data name="DonationBanner.Title"><value>FluentCleaner gustuko duzu?</value></data>
   <data name="DonationBanner.Subtitle"><value>Aplikazio honek denbora aurrezten badizu, kontuan hartu haren garapena babestea.</value></data>
-  <data name="Donation_OtherAmount"><value>Beste zenbateko bat…</value></data>
-  <data name="BtnDonatePayPal.Content"><value>PayPal</value></data>
-  <data name="BtnDonateKoFi.Content"><value>Ko-fi</value></data>
   <data name="BtnDonateLater.Content"><value>Agian geroago</value></data>
 
   <!-- ============================================================
@@ -57,7 +54,6 @@
   <data name="St_AppPersonal"><value>Zuk instalatua</value></data>
   <data name="St_AppRemoved"><value>Kenduta</value></data>
   <data name="St_AppsAllLevels"><value>Balorazio guztiak</value></data>
-  <data name="St_AppsFound"><value>{0} aplikazio zerrendatuta.</value></data>
   <data name="St_AppsRemoved"><value>{0} desinstalatuta.</value></data>
   <data name="St_AppsStarted"><value>{0}: desinstalatzaile-leiho bat geratu da irekita.</value></data>
   <data name="St_AppsFailedList"><value>Huts egin du: {0}</value></data>
@@ -120,7 +116,6 @@
   <data name="BtnTweaksApply.Content"><value>Aplikatu hautatutakoak</value></data>
   <data name="St_TweakApply"><value>Aplikatu</value></data>
   <data name="St_TweakReset"><value>Berrezarri</value></data>
-  <data name="St_TweaksChecked"><value>{0} ezarpen egiaztatuta.</value></data>
   <data name="St_TweaksScanFailed"><value>Ezin izan da katalogoa egiaztatu</value></data>
   <data name="St_TweaksApplied"><value>{0} aplikatuta, {1} berrezarrita.</value></data>
   <data name="St_TweaksPartly"><value>{0} aplikatuta, {1} berrezarrita, {2} huts eginda.</value></data>
@@ -169,7 +164,6 @@
 
   <!-- Cleaner Page — IPageActions (built in code) -->
   <data name="St_MenuSelectAll"><value>Hautatu guztiak</value></data>
-  <data name="St_MenuSelectNone"><value>Ez hautatu bat ere</value></data>
   <data name="St_MenuRefresh"><value>Freskatu</value></data>
 
   <!-- Cleaner Page — detail view labels -->
@@ -214,7 +208,8 @@
   <data name="St_Loading"><value>Winapp2.ini kargatzen...</value></data>
 
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusSelected"><value>{1} elementutatik {0} hautatuta</value></data>  <data name="St_DetailMore"><value>… eta beste {0:N0}</value></data>
+  <data name="St_StatusSelected"><value>{1} elementutatik {0} hautatuta</value></data>
+    <data name="St_DetailMore"><value>… eta beste {0:N0}</value></data>
 
   <data name="St_ParsingDatabases"><value>Datu-baseak analizatzen...</value></data>
   <data name="St_AnalysisReady"><value>Azterketa prest — {0} aplikazio aurkitu dira {1} sarreratan.</value></data>
@@ -249,7 +244,6 @@
   <data name="SettingsTitle.Text"><value>Ezarpenak</value></data>
 
   <!-- Settings Page — database download progress -->
-  <data name="LblDownloading.Text"><value>Deskargatzen…</value></data>
   <!-- Settings Page — donation InfoBar -->
   <data name="DonationBar.Title"><value>Babestu FluentCleaner</value></data>
   <data name="DonationBar.Message"><value>Doan, iragarkirik eta Pro bertsiorik gabe. FluentCleaner-ek GB batzuk askatzen lagundu badizu, eskupeko batek proiektua aurrera eramaten laguntzen du.</value></data>
