@@ -136,7 +136,7 @@ public sealed partial class MainWindow : Window
     // only the window's own commands live here. the bar is Views/CommandPalette, the page in front and settings add their own lines
     private void Palette_Click(object sender, RoutedEventArgs e)
     {
-        var commands = PluginCatalog.Visible.Select(k => new PaletteItem("", PluginCatalog.Label(k), "", () => AddTab(k))).ToList();
+        var commands = PluginCatalog.Visible.Select(k => new PaletteItem(k.Glyph, PluginCatalog.Label(k), "", () => AddTab(k))).ToList();
         if (ActivePage is IRefreshablePage page) commands.Add(new("", ResourceService.Get("St_MenuRefresh"), "F5", page.Refresh));
         if (ActivePage is ISearchablePage) commands.Add(new("", AppMenuSearch.Text, "Ctrl+F", () => Search_Click(this, new())));
         commands.Add(new("", ResourceService.Get("AppMenuSettings/Text"), "", () => Settings_Click(this, new())));
