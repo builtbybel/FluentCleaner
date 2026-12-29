@@ -322,10 +322,13 @@ public class CleaningService(ICleanerHost host)
         if (!Directory.Exists(path)) return;
         // excluded = stays, empty or not. the folder itself and everything under it
         bool Kept(string dir) => exclusions.Any(r => (dir.TrimEnd('\\') + "\\").StartsWith(r.DirPrefix, StringComparison.OrdinalIgnoreCase));
+        // deepest first, and never through a link, same as the file walk
+        IEnumerable<string> Dirs(string dir) => Directory.GetDirectories(dir)
+            .Where(d => (File.GetAttributes(d) & FileAttributes.ReparsePoint) == 0)
+            .SelectMany(d => Dirs(d).Append(d));
         try
         {
-            foreach (var sub in Directory.GetDirectories(path, "*", SearchOption.AllDirectories)
-                                         .OrderByDescending(d => d.Length))
+            foreach (var sub in Dirs(path).ToList())
             {
                 if (Directory.GetFileSystemEntries(sub).Length == 0 && !Kept(sub))     // subfolders, deepest first
                     Directory.Delete(sub);

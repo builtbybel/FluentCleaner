@@ -132,7 +132,8 @@ public class PathExpander
                 ? Directory.GetFileSystemEntries(basePath, wildcard)
                 : Directory.GetDirectories(basePath, wildcard);
 
-            foreach (var match in matches)
+            // no links. a junction in %Temp% would hand us someone's D:\Photos as "temp"
+            foreach (var match in matches.Where(m => (File.GetAttributes(m) & FileAttributes.ReparsePoint) == 0))
             {
                 if (remaining.Length == 0)
                     results.Add(match);
