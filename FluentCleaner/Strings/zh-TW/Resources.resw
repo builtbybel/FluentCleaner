@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>清理工具</value></data>
-  <data name="NavTerminal.Content"><value>終端機</value></data>
   <data name="NavCustom.Content"><value>自訂</value></data>
   <data name="SearchBox.PlaceholderText"><value>搜尋</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -264,28 +263,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>清理 firefox  ·  分析 chrome  ·  說明</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner 終端機線上。</value></data>
-  <data name="CLI_Databases"><value>已啟用資料庫: {0} 個 — 偵測到 {1} 條清理規則</value></data>
-  <data name="CLI_HelpHint"><value>輸入 help 以查看命令。</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  未知命令 '{0}'。輸入 help 查看說明。</value></data>
-  <data name="CLI_NoDrives"><value>  找不到磁碟。</value></data>
-  <data name="CLI_ThemeUsage"><value>  使用格式: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  佈景已設定為 '{0}'。</value></data>
-  <data name="CLI_NoMatch"><value>  找不到符合 '{0}' 的清理項目。</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} 個項目。釋放 {2} 空間</value></data>
-  <data name="CLI_CleanDone"><value>  執行完成 — 刪除 {0} 個項目。釋放 {1} 空間。</value></data>
-  <data name="CLI_NothingToClean"><value>  無需清理。</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} 個檔案。{2} 個登錄項目。總計 {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  總計: 找到 {0}。</value></data>
-  <data name="CLI_NothingFound"><value>  未找到任何項目。</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} 個項目。</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} 個類別。</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>設定及其他</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Settings</value></data>
   <data name="AppMenuDonate.Text"><value>支持本專案</value></data>
   <data name="AppMenuUpdates.Text"><value>檢查更新</value></data>
+  <data name="AppMenuCommands.Text"><value>命令列</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>命令，或輸入項目（如 firefox）進行分析或清理…</value></data>
 </root>

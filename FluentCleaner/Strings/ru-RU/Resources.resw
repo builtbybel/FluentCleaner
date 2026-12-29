@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Очистка</value></data>
-  <data name="NavTerminal.Content"><value>Терминал</value></data>
   <data name="NavCustom.Content"><value>Пользовательские правила</value></data>
   <data name="SearchBox.PlaceholderText"><value>Поиск</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -244,7 +243,6 @@
   <data name="PluginDescTweaks"><value>Применение и сброс параметров Windows</value></data>
   <data name="PluginDescApps"><value>Просмотр и удаление установленных приложений</value></data>
   <data name="PluginDescCookies"><value>Выбор файлов cookie, которые нужно сохранить при очистке</value></data>
-  <data name="PluginDescTerminal"><value>Управление очисткой с помощью команд</value></data>
   <data name="PluginDescCustom"><value>Создание собственных правил очистки</value></data>
   <data name="LblPluginsDesc.Text"><value>Выберите, какие модули показывать в меню «+». Отключённые модули не загружаются. Уже открытые вкладки останутся до закрытия.</value></data>
   <data name="LblLanguage.Text"><value>Язык</value></data>
@@ -387,24 +385,6 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>Терминал FluentCleaner готов к работе.</value></data>
-  <data name="CLI_Databases"><value>Базы данных: {0} активны — обнаружено {1} записей</value></data>
-  <data name="CLI_HelpHint"><value>Введите 'help' для списка команд.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Неизвестная команда '{0}'. Введите 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Диски не найдены.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Использование: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Тема установлена на '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Записей, соответствующих '{0}', не найдено.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} элементов · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Готово — удалено {0} элементов · освобождено {1}.</value></data>
-  <data name="CLI_NothingToClean"><value>  Нечего очищать.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} файлов · {2} записей реестра · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Всего: {0} найдено.</value></data>
-  <data name="CLI_NothingFound"><value>  Ничего не найдено.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} записей.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} категорий.</value></data>
 
   <data name="SettingsNavGeneral.Content"><value>Основные</value></data>
   <data name="SettingsNavCookies.Content"><value>Файлы cookie</value></data>
@@ -457,4 +437,6 @@
   <data name="SC_Apply"><value>Применить и анализировать</value></data>
   <data name="SC_Restore"><value>Восстановить прежний выбор</value></data>
   <data name="SC_Close"><value>Закрыть</value></data>
+  <data name="AppMenuCommands.Text"><value>Панель команд</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Команды или запись, например firefox, для анализа или очистки…</value></data>
 </root>

@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- "Database" in the footer, a link like the count next to it. tooltip = Winapp2 info with its date -->
-    <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Link_Click"
+    <HyperlinkButton x:Name="Link" Style="{StaticResource StatusBarLinkStyle}" Click="Link_Click"
                      ToolTipService.ToolTip="{x:Bind ViewModel.Winapp2Info, Mode=OneWay}">
         <StackPanel Orientation="Horizontal" Spacing="6">
             <FontIcon Glyph="&#xEE94;" FontSize="14" />

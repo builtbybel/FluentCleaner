@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Garbitzailea</value></data>
-  <data name="NavTerminal.Content"><value>Terminala</value></data>
   <data name="NavCustom.Content"><value>Pertsonalizatua</value></data>
   <data name="SearchBox.PlaceholderText"><value>Bilatu</value></data>
 
@@ -267,7 +266,6 @@
   <data name="PluginDescTweaks"><value>Aktibatu eta berriro desaktiba ditzakezun Windows ezarpenak</value></data>
   <data name="PluginDescApps"><value>Bota Windowsekin batera etorri ziren aplikazioak</value></data>
   <data name="PluginDescCookies"><value>Mantendu saioa hasita garrantzitsua den tokietan, eta garbitu gainerakoa</value></data>
-  <data name="PluginDescTerminal"><value>Garbitzailea, klik egin beharrean idatziz</value></data>
   <data name="PluginDescCustom"><value>Zure arau propioak Winapp2-k ezagutzen ez dituen gauzetarako</value></data>
   <data name="LblPluginsDesc.Text"><value>Aukeratu zer eskaintzen duen + menuak. Desaktibatzen duzun plugina ez da batere kargatzen. Dagoeneko irekita dauden fitxek irekita jarraitzen dute zuk itxi arte.</value></data>
   <data name="LblLanguage.Text"><value>Hizkuntza</value></data>
@@ -411,24 +409,6 @@ Arau bat lerro bakoitzeko: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminala linean.</value></data>
-  <data name="CLI_Databases"><value>Datu-baseak: {0} aktibo — {1} sarrera detektatuta</value></data>
-  <data name="CLI_HelpHint"><value>Idatzi 'help' komandoak ikusteko.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  '{0}' komando ezezaguna. Idatzi 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Ez da unitaterik aurkitu.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Erabilera: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Gaia '{0}' gisa ezarri da.</value></data>
-  <data name="CLI_NoMatch"><value>  Ez dago '{0}' testuarekin bat datorren sarrerarik.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} elementu · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Eginda — {0} elementu kenduta · {1} askatuta.</value></data>
-  <data name="CLI_NothingToClean"><value>  Ez dago garbitzeko ezer.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} fitxategi · {2} erregistro · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Guztira: {0} aurkituta.</value></data>
-  <data name="CLI_NothingFound"><value>  Ez da ezer aurkitu.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} sarrera.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategoria.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Orokorra</value></data>
@@ -483,4 +463,6 @@ Arau bat lerro bakoitzeko: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Aplikatu eta aztertu</value></data>
   <data name="SC_Restore"><value>Aurreko hautapena</value></data>
   <data name="SC_Close"><value>Itxi</value></data>
+  <data name="AppMenuCommands.Text"><value>Komando-barra</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Komandoak edo sarrera bat, adib. firefox, aztertu edo garbitzeko…</value></data>
 </root>

@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Pulitore</value></data>
-  <data name="NavTerminal.Content"><value>Terminale</value></data>
   <data name="NavCustom.Content"><value>Personalizzato</value></data>
   <data name="SearchBox.PlaceholderText"><value>Cerca</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -227,28 +226,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>pulisci firefox  ·  analizza chrome  ·  aiuto</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminale online.</value></data>
-  <data name="CLI_Databases"><value>Database: {0} attivi — {1} elementi rilevati</value></data>
-  <data name="CLI_HelpHint"><value>Digitare 'help' per i comandi.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Comando sconosciuto '{0}'. Digita 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Nessuna unità trovata.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Utilizzo: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema impostato come '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Nessuna corrispondenza trovata '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} elementi · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Completato — {0} elementi rimossi · {1} liberati.</value></data>
-  <data name="CLI_NothingToClean"><value>  Nulla da pulire.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} file · {2} registro · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Totale: {0} trovati.</value></data>
-  <data name="CLI_NothingFound"><value>  Nessun risultato trovato.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} elementi.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} categorie.</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Impostazioni e altro</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Impostazioni</value></data>
   <data name="AppMenuDonate.Text"><value>Sostieni il progetto</value></data>
   <data name="AppMenuUpdates.Text"><value>Controlla gli aggiornamenti</value></data>
+  <data name="AppMenuCommands.Text"><value>Barra dei comandi</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Comandi o una voce come firefox da analizzare o pulire…</value></data>
 </root>

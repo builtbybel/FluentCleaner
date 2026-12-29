@@ -65,7 +65,6 @@ public class AppSettings
     // Website domains protected by the Cookie Manager during browser cleaning.
     public List<string> CookieDomainsToKeep { get; set; } = [];
 
-    // backdrop style;terminal-only tweak, no Settings UI on purpose.
     // Window material, chosen in Settings: "mica" (default), "micaalt" or "acrylic".
     public string Backdrop { get; set; } = "mica";
 

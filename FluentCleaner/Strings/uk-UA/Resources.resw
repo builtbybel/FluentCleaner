@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Очищення</value></data>
-  <data name="NavTerminal.Content"><value>Термінал</value></data>
   <data name="NavCustom.Content"><value>Власні правила</value></data>
   <data name="SearchBox.PlaceholderText"><value>Пошук</value></data>
 
@@ -392,24 +391,6 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>Термінал FluentCleaner готовий до роботи.</value></data>
-  <data name="CLI_Databases"><value>Бази даних: активних — {0}, виявлено правил — {1}</value></data>
-  <data name="CLI_HelpHint"><value>Введіть 'help', щоб переглянути список команд.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Невідома команда '{0}'. Введіть 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Диски не знайдено.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Використання: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Встановлено тему '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Не знайдено правил, що відповідають '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: елементів — {1} · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Готово — видалено елементів: {0} · звільнено {1}.</value></data>
-  <data name="CLI_NothingToClean"><value>  Немає даних для очищення.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: файлів — {1} · елементів реєстру — {2} · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Загалом знайдено: {0}.</value></data>
-  <data name="CLI_NothingFound"><value>  Нічого не знайдено.</value></data>
-  <data name="CLI_ListEntries"><value>  — Правил: {0}.</value></data>
-  <data name="CLI_ListCategories"><value>  — Категорій: {0}.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Загальні</value></data>
@@ -464,4 +445,6 @@
   <data name="SC_Apply"><value>Застосувати й аналізувати</value></data>
   <data name="SC_Restore"><value>Попередній вибір</value></data>
   <data name="SC_Close"><value>Закрити</value></data>
+  <data name="AppMenuCommands.Text"><value>Панель команд</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Команди або запис, наприклад firefox, для аналізу чи очищення…</value></data>
 </root>

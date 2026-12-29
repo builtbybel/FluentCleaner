@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Pembersih</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Kustom</value></data>
   <data name="SearchBox.PlaceholderText"><value>Cari</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -265,24 +264,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>Terminal FluentCleaner aktif.</value></data>
-  <data name="CLI_Databases"><value>Database: {0} aktif — {1} entri terdeteksi</value></data>
-  <data name="CLI_HelpHint"><value>Ketik 'help' untuk melihat perintah.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Perintah tidak dikenal '{0}'. Ketik 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Tidak ada drive yang ditemukan.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Penggunaan: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema diatur ke '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Tidak ada entri yang sesuai dengan '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} item · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Selesai — {0} item dihapus · {1} dibebaskan.</value></data>
-  <data name="CLI_NothingToClean"><value>  Tidak ada yang perlu dibersihkan.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} file · {2} registri · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Total: {0} ditemukan.</value></data>
-  <data name="CLI_NothingFound"><value>  Tidak ada yang ditemukan.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} entri.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategori.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Umum</value></data>
@@ -439,7 +420,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="PluginDescTweaks"><value>Ubah pengaturan Windows dan kembalikan lagi</value></data>
   <data name="PluginDescApps"><value>Singkirkan aplikasi bawaan Windows</value></data>
   <data name="PluginDescCookies"><value>Tetap login di situs yang penting, bersihkan sisanya</value></data>
-  <data name="PluginDescTerminal"><value>Pembersih yang diketik, bukan diklik</value></data>
   <data name="PluginDescCustom"><value>Aturan sendiri untuk item yang belum tercakup Winapp2</value></data>
   <data name="LblPluginsDesc.Text"><value>Pilih fitur yang tampil di menu +. Plugin yang dinonaktifkan tidak dimuat sama sekali. Tab yang sudah terbuka tetap ada sampai ditutup.</value></data>
   <data name="DlgNewCleanerNameTaken"><value>Sudah ada pembersih kustom dengan nama tersebut.</value></data>
@@ -468,4 +448,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="SC_Apply"><value>Terapkan dan analisis</value></data>
   <data name="SC_Restore"><value>Pilihan sebelumnya</value></data>
   <data name="SC_Close"><value>Tutup</value></data>
+  <data name="AppMenuCommands.Text"><value>Bilah perintah</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Perintah, atau entri seperti firefox untuk dianalisis/dibersihkan…</value></data>
 </root>

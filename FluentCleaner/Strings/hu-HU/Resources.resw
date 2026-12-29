@@ -14,7 +14,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Tisztítás</value></data>
-  <data name="NavTerminal.Content"><value>Terminál</value></data>
   <data name="NavCustom.Content"><value>Egyéni</value></data>
   <data name="SearchBox.PlaceholderText"><value>Keresés</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -261,28 +260,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminál elindult.</value></data>
-  <data name="CLI_Databases"><value>Adatbázisok: {0} aktív — {1} felismert bejegyzés</value></data>
-  <data name="CLI_HelpHint"><value>Írd be: 'help' a parancsokért.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Ismeretlen parancs: '{0}'. Írd be: 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Nem található meghajtó.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Használat: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Téma beállítva: '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Nincs egyező bejegyzés: '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} elem · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Kész — {0} elem eltávolítva · {1} felszabadítva.</value></data>
-  <data name="CLI_NothingToClean"><value>  Nincs mit tisztítani.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} fájl · {2} rendszerleíró adatbázis · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Összesen: {0} találat.</value></data>
-  <data name="CLI_NothingFound"><value>  Nincs találat.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} bejegyzés.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategória.</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Beállítások és egyebek</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Beállítások</value></data>
   <data name="AppMenuDonate.Text"><value>Projekt támogatása</value></data>
   <data name="AppMenuUpdates.Text"><value>Frissítések keresése</value></data>
+  <data name="AppMenuCommands.Text"><value>Parancssáv</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Parancsok vagy egy bejegyzés, pl. firefox, elemzéshez/tisztításhoz…</value></data>
 </root>

@@ -1,0 +1,43 @@
+<UserControl x:Class="FluentCleaner.Views.CommandPalette"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FluentCleaner.Views">
+
+    <!-- the command bar (Ctrl+K). takes no room itself, the flyout shows wherever Show puts it -->
+    <Grid>
+        <FlyoutBase.AttachedFlyout>
+            <Flyout x:Name="Bar" Placement="Bottom" Opened="Bar_Opened">
+                <!-- flyouts stop at 456 wide by default, the bar wants a bit more -->
+                <Flyout.FlyoutPresenterStyle>
+                    <Style TargetType="FlyoutPresenter">
+                        <Setter Property="MaxWidth" Value="600" />
+                    </Style>
+                </Flyout.FlyoutPresenterStyle>
+                <StackPanel Width="520" Spacing="8">
+                    <TextBox x:Name="Box" x:Uid="PaletteBox"
+                             TextChanged="Box_TextChanged" KeyDown="Box_KeyDown" />
+                    <ListView x:Name="Results" MaxHeight="360"
+                              IsItemClickEnabled="True" ItemClick="Results_ItemClick">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:PaletteItem">
+                                <!-- right margin: shortcuts keep off the scrollbar -->
+                                <Grid ColumnSpacing="12" MinHeight="32" Margin="0,0,14,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Text}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Shortcut}" FontSize="11" VerticalAlignment="Center"
+                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Flyout>
+        </FlyoutBase.AttachedFlyout>
+    </Grid>
+</UserControl>

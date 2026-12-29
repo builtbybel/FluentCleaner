@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Cleaner</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Aangepast</value></data>
   <data name="SearchBox.PlaceholderText"><value>Zoeken</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -264,28 +263,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>Firefox opschonen  ·  Chrome analyseren  ·  hulp</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminal online.</value></data>
-  <data name="CLI_Databases"><value>Databases: {0} actief — {1} gevonden vermeldingen</value></data>
-  <data name="CLI_HelpHint"><value>Typ ‘help’ voor opdrachten.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Onbekende opdracht ‘{0}’. Typ ‘help’.</value></data>
-  <data name="CLI_NoDrives"><value>  Geen schijven gevonden.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Gebruik: thema donker | licht | systeem</value></data>
-  <data name="CLI_ThemeSet"><value>  Thema ingesteld op '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Geen resultaten gevonden voor ‘{0}’.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} items · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Klaar — {0} items verwijderd · {1} vrijgemaakt.</value></data>
-  <data name="CLI_NothingToClean"><value>  Niets op te schonen.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} bestanden · {2} register · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Totaal: {0} gevonden.</value></data>
-  <data name="CLI_NothingFound"><value>  Niets gevonden.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} vermeldingen.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} categorieën.</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Instellingen en meer</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Instellingen</value></data>
   <data name="AppMenuDonate.Text"><value>Steun het project</value></data>
   <data name="AppMenuUpdates.Text"><value>Controleer op updates</value></data>
+  <data name="AppMenuCommands.Text"><value>Opdrachtbalk</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Opdrachten, of een item zoals firefox om te analyseren of op te schonen…</value></data>
 </root>

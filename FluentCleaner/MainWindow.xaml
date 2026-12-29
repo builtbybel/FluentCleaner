@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives"
+    xmlns:views="using:FluentCleaner.Views"
     Title="FluentCleaner">
 
     <!-- Backdrop is set in App.ApplyBackdrop. Two rows like Terminal: tabs, then the page. -->
@@ -108,6 +109,15 @@
                                     <MenuFlyoutItem.KeyboardAccelerators>
                                         <KeyboardAccelerator Modifiers="Control" Key="F" />
                                     </MenuFlyoutItem.KeyboardAccelerators>
+                                </MenuFlyoutItem>
+                                <!-- Ctrl+K works from anywhere, the accelerator lives on this item like Ctrl+F above -->
+                                <MenuFlyoutItem x:Uid="AppMenuCommands" Click="Palette_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE756;" />
+                                    </MenuFlyoutItem.Icon>
+                                    <MenuFlyoutItem.KeyboardAccelerators>
+                                        <KeyboardAccelerator Modifiers="Control" Key="K" />
+                                    </MenuFlyoutItem.KeyboardAccelerators>
                                 </MenuFlyoutItem>                                <MenuFlyoutItem x:Uid="AppMenuSettings" Click="Settings_Click" FontWeight="Bold">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE713;" />
@@ -188,6 +198,10 @@
         <Border x:Name="PageHost"
                 Grid.Row="1"
                 Background="{ThemeResource ShellPanelBrush}" />
+
+        <!-- command bar (Ctrl+K), lives in Views/CommandPalette. takes no room -->
+        <views:CommandPalette x:Name="Palette" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
 
     </Grid>
 </Window>

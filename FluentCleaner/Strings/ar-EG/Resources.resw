@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>المنظف</value></data>
-  <data name="NavTerminal.Content"><value>الطرفية</value></data>
   <data name="NavCustom.Content"><value>مخصص</value></data>
   <data name="SearchBox.PlaceholderText"><value>بحث</value></data>
 
@@ -399,24 +398,6 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>طرفية FluentCleaner متصلة.</value></data>
-  <data name="CLI_Databases"><value>قواعد البيانات النشطة: {0}، الإدخالات المكتشفة: {1}</value></data>
-  <data name="CLI_HelpHint"><value>اكتب 'help' لعرض الأوامر.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  أمر غير معروف '{0}'. اكتب 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  لم يُعثر على أقراص.</value></data>
-  <data name="CLI_ThemeUsage"><value>  الاستخدام: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  ضُبطت السمة على '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  لا توجد إدخالات تطابق '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: العناصر: {1} · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  تم: عدد العناصر المُزالة: {0} · تحرّر {1}.</value></data>
-  <data name="CLI_NothingToClean"><value>  لا شيء للتنظيف.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: الملفات: {1} · التسجيل: {2} · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  الإجمالي: عُثر على {0}.</value></data>
-  <data name="CLI_NothingFound"><value>  لم يُعثر على شيء.</value></data>
-  <data name="CLI_ListEntries"><value>  عدد الإدخالات: {0}.</value></data>
-  <data name="CLI_ListCategories"><value>  عدد الفئات: {0}.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>عام</value></data>
@@ -471,4 +452,6 @@
   <data name="SC_Apply"><value>تطبيق وتحليل</value></data>
   <data name="SC_Restore"><value>التحديد السابق</value></data>
   <data name="SC_Close"><value>إغلاق</value></data>
+  <data name="AppMenuCommands.Text"><value>شريط الأوامر</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>أوامر، أو إدخال مثل firefox لتحليله أو تنظيفه…</value></data>
 </root>

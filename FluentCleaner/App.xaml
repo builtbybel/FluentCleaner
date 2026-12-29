@@ -19,21 +19,16 @@
                     <SolidColorBrush x:Key="ShellPanelBrush" Color="#B3FFFFFF" />
                     <SolidColorBrush x:Key="ShellContentBrush" Color="#B3F9F9F9" />
                     <SolidColorBrush x:Key="ShellDetailBrush" Color="#F2FCFCFC" />
-                    <!-- Terminal: solid, never see-through. Light keeps the solid base grey. -->
-                    <SolidColorBrush x:Key="TerminalBrush" Color="#F3F3F3" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="ShellPanelBrush" Color="#0FFFFFFF" />
                     <SolidColorBrush x:Key="ShellContentBrush" Color="#B3282828" />
                     <SolidColorBrush x:Key="ShellDetailBrush" Color="#F22C2C2C" />
-                    <!-- Windows Terminal's own black (Campbell scheme). -->
-                    <SolidColorBrush x:Key="TerminalBrush" Color="#0C0C0C" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
                     <StaticResource x:Key="ShellPanelBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="ShellContentBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                     <StaticResource x:Key="ShellDetailBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
-                    <StaticResource x:Key="TerminalBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 

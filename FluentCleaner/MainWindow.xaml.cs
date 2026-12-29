@@ -131,6 +131,20 @@ public sealed partial class MainWindow : Window
         else AddTab(PluginCatalog.Settings);
     }
 
+    // --- Command bar (Ctrl+K) --------------------------------------------------
+
+    // only the window's own commands live here. the bar is Views/CommandPalette, the page in front adds its own lines
+    private void Palette_Click(object sender, RoutedEventArgs e)
+    {
+        var commands = PluginCatalog.Visible.Select(k => new PaletteItem("", PluginCatalog.Label(k), "", () => AddTab(k))).ToList();
+        if (ActivePage is IRefreshablePage page) commands.Add(new("", ResourceService.Get("St_MenuRefresh"), "F5", page.Refresh));
+        if (ActivePage is ISearchablePage) commands.Add(new("", AppMenuSearch.Text, "Ctrl+F", () => Search_Click(this, new())));
+        commands.Add(new("", ResourceService.Get("AppMenuSettings/Text"), "", () => Settings_Click(this, new())));
+        commands.Add(new("", "Website", "", () => Website_Click(this, new())));
+        commands.Add(new("", ResourceService.Get("AppMenuUpdates/Text"), "", () => CheckUpdates_Click(this, new())));
+        Palette.Show(Tabs, commands, ActivePage as IPaletteSource);
+    }
+
     // --- App menu (∨) -----------------------------------------------------------
 
     private async void Website_Click(object sender, RoutedEventArgs e) =>

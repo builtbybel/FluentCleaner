@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Valytojas</value></data>
-  <data name="NavTerminal.Content"><value>Terminalas</value></data>
   <data name="NavCustom.Content"><value>Personalizuoti</value></data>
   <data name="SearchBox.PlaceholderText"><value>Paieška</value></data>
 
@@ -267,7 +266,6 @@
   <data name="PluginDescTweaks"><value>„Windows“ nustatymai, kuriuos galite įjungti ir vėl išjungti</value></data>
   <data name="PluginDescApps"><value>Pašalinkite programas, kurios buvo įdiegtos kartu su „Windows“</value></data>
   <data name="PluginDescCookies"><value>Likite prisijungę ten, kur tai svarbu, o visa kita išvalykite</value></data>
-  <data name="PluginDescTerminal"><value>Valytojas – įvestas klaviatūra, o ne pasirinktas spustelėjimu</value></data>
   <data name="PluginDescCustom"><value>Jūsų pačių nustatytos taisyklės dalykams, kurių „Winapp2“ nežino</value></data>
   <data name="LblPluginsDesc.Text"><value>Pasirinkite, ką siūlo „+“ meniu. Išjungtas įskiepis daugiau neįkeliamas. Jau atverti skirtukai lieka tol, kol juos uždarote.</value></data>
   <data name="LblLanguage.Text"><value>Kalba</value></data>
@@ -411,24 +409,6 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>„FluentCleaner“ online terminalas.</value></data>
-  <data name="CLI_Databases"><value>Duomenų bazės: {0} aktyvi(-ių) — {1} aptikti įrašai</value></data>
-  <data name="CLI_HelpHint"><value>Įveskite „help“ komandų sąrašui.</value></data>
-  <data name="CLI_Version"><value>  „FluentCleaner“ {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Nežinoma komanda „{0}“. Įveskite „help“.</value></data>
-  <data name="CLI_NoDrives"><value>  Diskų nerasta.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Naudojimas: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Pasirinkta tema „{0}“.</value></data>
-  <data name="CLI_NoMatch"><value>  Nėra atitinkančių įrašų „{0}“.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} įrašas(-ai) · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Atlikta — {0} įrašas(-ų) pašalintas(-a) · {1} atlaisvintas(-a).</value></data>
-  <data name="CLI_NothingToClean"><value>  Nėra ką valyti.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} failas(-ai) · {2} registras · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Iš viso: {0} rasta.</value></data>
-  <data name="CLI_NothingFound"><value>  Nieko nerasta.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} įrašas(-ai).</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategorija(-os).</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Bendros</value></data>
@@ -483,4 +463,6 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Taikyti ir analizuoti</value></data>
   <data name="SC_Restore"><value>Ankstesni pasirinkimai</value></data>
   <data name="SC_Close"><value>Uždaryti</value></data>
+  <data name="AppMenuCommands.Text"><value>Komandų juosta</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Komandos arba įrašas, pvz., firefox, analizei ar valymui…</value></data>
 </root>

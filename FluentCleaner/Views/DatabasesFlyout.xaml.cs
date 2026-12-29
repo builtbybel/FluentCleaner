@@ -33,7 +33,10 @@ public sealed partial class DatabasesFlyout : UserControl
     }
 
     // HyperlinkButton has no Flyout, Button does. so attach it and open it ourselves
-    private void Link_Click(object sender, RoutedEventArgs e) => FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
+    private void Link_Click(object sender, RoutedEventArgs e) => Open();
+
+    // the command bar opens it too
+    public void Open() => FlyoutBase.ShowAttachedFlyout(Link);
 
     private void Flyout_Opening(object sender, object e) => ViewModel.Refresh();
 

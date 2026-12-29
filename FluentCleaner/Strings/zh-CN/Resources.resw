@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>清理工具</value></data>
-  <data name="NavTerminal.Content"><value>终端</value></data>
   <data name="NavCustom.Content"><value>自定义</value></data>
   <data name="SearchBox.PlaceholderText"><value>搜索</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -264,24 +263,6 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner 终端已就绪。</value></data>
-  <data name="CLI_Databases"><value>已启用数据库：{0} 个 — 共检测 {1} 条清理规则</value></data>
-  <data name="CLI_HelpHint"><value>输入 help 查看全部可用命令。</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  未知命令「{0}」，输入 help 查看帮助。</value></data>
-  <data name="CLI_NoDrives"><value>  未检测到磁盘分区。</value></data>
-  <data name="CLI_ThemeUsage"><value>  使用格式：theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  主题已切换为「{0}」。</value></data>
-  <data name="CLI_NoMatch"><value>  未找到匹配「{0}」的清理条目。</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}：{1} 个项目 · 释放 {2} 空间</value></data>
-  <data name="CLI_CleanDone"><value>  执行完成 — 删除 {0} 项 · 释放 {1} 空间。</value></data>
-  <data name="CLI_NothingToClean"><value>  无需要清理的内容。</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}：{1} 个文件 · {2} 条注册表项 · 合计 {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  总计扫描到：{0} 项垃圾。</value></data>
-  <data name="CLI_NothingFound"><value>  未扫描到垃圾文件。</value></data>
-  <data name="CLI_ListEntries"><value>  — 共 {0} 条清理条目。</value></data>
-  <data name="CLI_ListCategories"><value>  — 共 {0} 个分类。</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>常规</value></data>
@@ -315,4 +296,6 @@
   <data name="AppMenuSettings.Text"><value>设置</value></data>
   <data name="AppMenuDonate.Text"><value>支持本项目</value></data>
   <data name="AppMenuUpdates.Text"><value>检查更新</value></data>
+  <data name="AppMenuCommands.Text"><value>命令栏</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>命令，或输入条目（如 firefox）进行分析或清理…</value></data>
 </root>

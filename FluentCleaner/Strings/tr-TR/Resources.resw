@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Temizleyici</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Özel</value></data>
   <data name="SearchBox.PlaceholderText"><value>Ara</value></data>
 
@@ -267,7 +266,6 @@
   <data name="PluginDescTweaks"><value>Açıp kapatabileceğiniz ve geri alabileceğiniz Windows ayarları</value></data>
   <data name="PluginDescApps"><value>Windows ile birlikte gelen uygulamaları kaldırın</value></data>
   <data name="PluginDescCookies"><value>Önemli sitelerde oturumunuzu koruyun, gerisini temizleyin</value></data>
-  <data name="PluginDescTerminal"><value>Tıklamak yerine yazarak temizlik</value></data>
   <data name="PluginDescCustom"><value>Winapp2'nin bilmedikleri için kendi kurallarınız</value></data>
   <data name="LblPluginsDesc.Text"><value>+ menüsünde nelerin sunulacağını seçin. Kapattığınız bir eklenti hiç yüklenmez. Açık olan sekmeler siz kapatana kadar kalır.</value></data>
   <data name="LblLanguage.Text"><value>Dil</value></data>
@@ -411,24 +409,6 @@ Satır başına bir kural: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminali hazır.</value></data>
-  <data name="CLI_Databases"><value>Veritabanları: {0} etkin — {1} algılanan girdi</value></data>
-  <data name="CLI_HelpHint"><value>Komutlar için 'help' yazın.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Bilinmeyen komut '{0}'. 'help' yazın.</value></data>
-  <data name="CLI_NoDrives"><value>  Sürücü bulunamadı.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Kullanım: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema '{0}' olarak ayarlandı.</value></data>
-  <data name="CLI_NoMatch"><value>  '{0}' ile eşleşen girdi yok.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} öğe · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Tamamlandı — {0} öğe kaldırıldı · {1} alan açıldı.</value></data>
-  <data name="CLI_NothingToClean"><value>  Temizlenecek bir şey yok.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} dosya · {2} kayıt defteri · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Toplam: {0} bulundu.</value></data>
-  <data name="CLI_NothingFound"><value>  Hiçbir şey bulunamadı.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} girdi.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategori.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Genel</value></data>
@@ -483,4 +463,6 @@ Satır başına bir kural: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Uygula ve analiz et</value></data>
   <data name="SC_Restore"><value>Önceki seçim</value></data>
   <data name="SC_Close"><value>Kapat</value></data>
+  <data name="AppMenuCommands.Text"><value>Komut çubuğu</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Komutlar veya analiz ya da temizlik için firefox gibi bir giriş…</value></data>
 </root>

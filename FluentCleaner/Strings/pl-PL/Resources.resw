@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Cleaner</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Użytkownika</value></data>
   <data name="SearchBox.PlaceholderText"><value>Szukaj</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -264,24 +263,6 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>Terminal FluentCleaner.</value></data>
-  <data name="CLI_Databases"><value>Bazy danych: {0} aktywne — {1} wykrytych ustawień</value></data>
-  <data name="CLI_HelpHint"><value>Napisz 'help', aby sprawdzić dostępne polecenia.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Nieznane polecenie '{0}'. Wpisz 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Nie znaleziono dysków.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Użycie: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Motym ustawiony na '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  No entries matching '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} pozycji · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Gotowe — {0} pozycji usuniętych · {1} zolnionych.</value></data>
-  <data name="CLI_NothingToClean"><value>  Nic do czyszczenia.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} plików · {2} rejestrów · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Raem: znaleziono {0}.</value></data>
-  <data name="CLI_NothingFound"><value>  Nic nie znaleziono.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} wpisów.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategorii.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Ogólne</value></data>
@@ -315,4 +296,6 @@
   <data name="AppMenuSettings.Text"><value>Ustawienia</value></data>
   <data name="AppMenuDonate.Text"><value>Wesprzyj projekt</value></data>
   <data name="AppMenuUpdates.Text"><value>Szukaj aktualizacji</value></data>
+  <data name="AppMenuCommands.Text"><value>Pasek poleceń</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Polecenia lub wpis, np. firefox, do analizy lub czyszczenia…</value></data>
 </root>

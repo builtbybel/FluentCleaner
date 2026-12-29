@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Nettoyeur</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Personnalisé</value></data>
   <data name="SearchBox.PlaceholderText"><value>Chercher</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -223,28 +222,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>nettoyer firefox  ·  analyser chrome  ·  aide</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminal en ligne.</value></data>
-  <data name="CLI_Databases"><value>Bases de données: {0} active — {1} entrées détectées</value></data>
-  <data name="CLI_HelpHint"><value>Taper 'help' pour les commandes.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Commande inconnue '{0}'. Taper 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Pas de disques trouvés.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Utilisation: thème foncé | clair | système</value></data>
-  <data name="CLI_ThemeSet"><value>  Thème défini sur '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Aucune entrée ne correspond '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} éléments · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Fait — {0} éléments enlevés · {1} libéré.</value></data>
-  <data name="CLI_NothingToClean"><value>  Rien à nettoyer.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} fichiers · {2} registre · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Total: {0} trouvé.</value></data>
-  <data name="CLI_NothingFound"><value>  Rien trouvé.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} entrées.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} catégories.</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Paramètres et plus</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Paramètres</value></data>
   <data name="AppMenuDonate.Text"><value>Supporter le projet</value></data>
   <data name="AppMenuUpdates.Text"><value>Vérifier les mises à jour</value></data>
+  <data name="AppMenuCommands.Text"><value>Barre de commandes</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Commandes, ou une entrée comme firefox à analyser ou nettoyer…</value></data>
 </root>

@@ -209,7 +209,7 @@ public class CleaningService(ICleanerHost host)
                 }
 
                 var size = new FileInfo(file).Length;
-                // read-only (Go module cache, git objects) would throw, del /f does the same
+                //read-only (Go module cache, git objects) would throw, del /f does the same
                 if (File.GetAttributes(file).HasFlag(FileAttributes.ReadOnly))
                     File.SetAttributes(file, FileAttributes.Normal);
                 File.Delete(file);
@@ -237,7 +237,7 @@ public class CleaningService(ICleanerHost host)
         // REMOVESELF: prune directories that are now empty
         foreach (var fk in result.Entry.FileKeys.Where(fk => fk.Flag == FileKeyFlag.RemoveSelf))
             foreach (var resolved in _expander.ResolvePaths(fk.Path))
-                TryPruneEmptyDirs(resolved, fileExclusions);   // same exclusions the files got
+                TryPruneEmptyDirs(resolved, fileExclusions);   //same exclusions the files got
 
         // Recycle Bin only: desktop icon stayed full after cleaning until you opened it, so tell Explorer
         if (result.FilesToDelete.Any(f => f.IndexOf(@"\$Recycle.Bin\", StringComparison.OrdinalIgnoreCase) >= 0))

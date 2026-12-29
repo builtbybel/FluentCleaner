@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Cleaner</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Custom</value></data>
   <data name="SearchBox.PlaceholderText"><value>Search</value></data>
 
@@ -267,7 +266,6 @@
   <data name="PluginDescTweaks"><value>Windows settings you can flip and flip back</value></data>
   <data name="PluginDescApps"><value>Kick out the apps that came with Windows</value></data>
   <data name="PluginDescCookies"><value>Stay signed in where it matters, clean the rest</value></data>
-  <data name="PluginDescTerminal"><value>The cleaner, typed instead of clicked</value></data>
   <data name="PluginDescCustom"><value>Your own rules for the stuff Winapp2 doesn't know</value></data>
   <data name="LblPluginsDesc.Text"><value>Choose what the + menu offers. A plugin you switch off isn't loaded at all. Tabs that are already open stay until you close them.</value></data>
   <data name="LblLanguage.Text"><value>Language</value></data>
@@ -411,24 +409,6 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner Terminal online.</value></data>
-  <data name="CLI_Databases"><value>Databases: {0} active — {1} detected entries</value></data>
-  <data name="CLI_HelpHint"><value>Type 'help' for commands.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Unknown command '{0}'. Type 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  No drives found.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Usage: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Theme set to '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  No entries matching '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} items · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Done — {0} items removed · {1} freed.</value></data>
-  <data name="CLI_NothingToClean"><value>  Nothing to clean.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} files · {2} registry · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Total: {0} found.</value></data>
-  <data name="CLI_NothingFound"><value>  Nothing found.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} entries.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} categories.</value></data>
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>General</value></data>
@@ -483,4 +463,6 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="SC_Apply"><value>Apply and analyze</value></data>
   <data name="SC_Restore"><value>Previous selection</value></data>
   <data name="SC_Close"><value>Close</value></data>
+  <data name="AppMenuCommands.Text"><value>Command bar</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Commands, or an entry like firefox to analyze or clean…</value></data>
 </root>

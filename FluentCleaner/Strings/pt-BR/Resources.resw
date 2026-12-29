@@ -107,7 +107,6 @@
   <data name="LblTranslatorCredit"><value>Maison da Silva · maisondasilva.com.br</value></data>
   <!-- translation updated by igorruckert -->
   <data name="NavCleaner.Content"><value>Limpeza</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Personalizado</value></data>
   <data name="SearchBox.PlaceholderText"><value>Pesquisar</value></data>
   <data name="BtnNewTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Nova aba</value></data>
@@ -306,7 +305,6 @@
   <data name="PluginDescTweaks"><value>Configurações do Windows que você possam ser alteradas e revertidas</value></data>
   <data name="PluginDescApps"><value>Remoção de aplicativos que acompanham o Windows</value></data>
   <data name="PluginDescCookies"><value>Fica conectado onde for importante e limpa o resto</value></data>
-  <data name="PluginDescTerminal"><value>O limpador, digitado em vez de clicado</value></data>
   <data name="PluginDescCustom"><value>Suas próprias regras para coisas que o Winapp2 não conhece</value></data>
   <data name="LblPluginsDesc.Text"><value>Escolha o que o menu + oferece. Um plugin que você desativou não é carregado. As abas que já estão abertas permanecem até você fechá-las.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
@@ -430,24 +428,6 @@
   <data name="AI_NoResponse"><value>Nenhuma resposta recebida.</value></data>
   <data name="AI_NetworkError"><value>Não foi possível acessar a API Groq: {0}</value></data>
   <data name="AI_NoKeyShort"><value>Nenhuma chave API configurada — vá para Configurações → Explicações da IA.</value></data>
-  <data name="TerminalPlaceholder.PlaceholderText"><value>limpar Firefox  ·  analisar Chrome  ·  ajuda</value></data>
-  <data name="CLI_Welcome"><value>Terminal FluentCleaner online.</value></data>
-  <data name="CLI_Databases"><value>Bancos de dados: {0} ativo — {1} entradas detectadas</value></data>
-  <data name="CLI_HelpHint"><value>Digite &apos;help&apos; para comandos.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Comando desconhecido &apos;{0}&apos;. Digite &apos;help&apos;.</value></data>
-  <data name="CLI_NoDrives"><value>  Nenhuma unidade encontrada.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Uso: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema definido para &apos;{0}&apos;.</value></data>
-  <data name="CLI_NoMatch"><value>  Nenhuma entrada correspondente &apos;{0}&apos;.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} itens · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Concluído — {0} itens removidos · {1} de espaço liberado.</value></data>
-  <data name="CLI_NothingToClean"><value>  Nada para limpar.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} arquivos · {2} registro · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Total: {0} encontrados.</value></data>
-  <data name="CLI_NothingFound"><value>  Nada encontrado.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} entradas.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} categorias.</value></data>
   <data name="SettingsNavGeneral.Content"><value>Geral</value></data>
   <data name="SettingsNavCookies.Content"><value>Cookies</value></data>
   <data name="SettingsNavExclusions.Content"><value>Exclusões</value></data>
@@ -499,4 +479,6 @@
   <data name="SC_Apply"><value>Aplicar e analisar</value></data>
   <data name="SC_Restore"><value>Seleção anterior</value></data>
   <data name="SC_Close"><value>Fechar</value></data>
+  <data name="AppMenuCommands.Text"><value>Barra de comandos</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Comandos ou uma entrada como firefox para analisar ou limpar…</value></data>
 </root>

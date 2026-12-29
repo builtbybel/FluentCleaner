@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Renser</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Egendefinert</value></data>
   <data name="SearchBox.PlaceholderText"><value>Søk</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -228,28 +227,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleaner terminal online.</value></data>
-  <data name="CLI_Databases"><value>Databaser: {0} aktive — {1} oppdagede oppføringer</value></data>
-  <data name="CLI_HelpHint"><value>Skriv 'help' for kommandoer.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Ukjent kommando '{0}'. Skriv 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  Ingen stasjoner funnet.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Bruk: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema satt til '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  Ingen oppføringer samsvarer med '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} elementer · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Fullført — {0} elementer fjernet · {1} frigjort.</value></data>
-  <data name="CLI_NothingToClean"><value>  Ingenting å rense.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} filer · {2} register · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Totalt: {0} funnet.</value></data>
-  <data name="CLI_NothingFound"><value>  Ingenting funnet.</value></data>
-  <data name="CLI_ListEntries"><value>  — {0} oppføringer.</value></data>
-  <data name="CLI_ListCategories"><value>  — {0} kategorier.</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>Innstillinger med mer</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>Innstillinger</value></data>
   <data name="AppMenuDonate.Text"><value>Støtt prosjektet</value></data>
   <data name="AppMenuUpdates.Text"><value>Se etter oppdateringer</value></data>
+  <data name="AppMenuCommands.Text"><value>Kommandofelt</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Kommandoer, eller en oppføring som firefox å analysere eller rydde…</value></data>
 </root>

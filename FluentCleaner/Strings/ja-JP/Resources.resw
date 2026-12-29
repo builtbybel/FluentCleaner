@@ -14,7 +14,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>クリーナー</value></data>
-  <data name="NavTerminal.Content"><value>ターミナル</value></data>
   <data name="NavCustom.Content"><value>カスタム</value></data>
   <data name="SearchBox.PlaceholderText"><value>検索</value></data>
   <!-- Main Window — donation TeachingTip -->
@@ -261,28 +260,12 @@
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>FluentCleanerターミナルが起動しました。</value></data>
-  <data name="CLI_Databases"><value>データベース: {0}件が有効 — {1}件のエントリを検出</value></data>
-  <data name="CLI_HelpHint"><value>コマンド一覧を表示するには「help」と入力してください。</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  不明なコマンド「{0}」です。「help」と入力してください。</value></data>
-  <data name="CLI_NoDrives"><value>  ドライブが見つかりません。</value></data>
-  <data name="CLI_ThemeUsage"><value>  使用方法: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  テーマを「{0}」に設定しました。</value></data>
-  <data name="CLI_NoMatch"><value>  「{0}」に一致するエントリはありません。</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1}項目 · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  完了 — {0}項目を削除し、{1}を解放しました。</value></data>
-  <data name="CLI_NothingToClean"><value>  クリーンアップする項目はありません。</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: ファイル{1}件 · レジストリ{2}件 · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  合計: {0}件を検出しました。</value></data>
-  <data name="CLI_NothingFound"><value>  何も見つかりませんでした。</value></data>
-  <data name="CLI_ListEntries"><value>  — {0}件のエントリ。</value></data>
-  <data name="CLI_ListCategories"><value>  — {0}件のカテゴリー。</value></data>
 
   <data name="BtnAppMenu.ToolTipService.ToolTip"><value>設定など</value></data>
   <data name="BtnAppMenu.AutomationProperties.Name"><value>App menu</value></data>
   <data name="AppMenuSettings.Text"><value>設定</value></data>
   <data name="AppMenuDonate.Text"><value>プロジェクトを支援</value></data>
   <data name="AppMenuUpdates.Text"><value>更新を確認</value></data>
+  <data name="AppMenuCommands.Text"><value>コマンド バー</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>コマンド、または firefox などの項目で分析・クリーンアップ…</value></data>
 </root>

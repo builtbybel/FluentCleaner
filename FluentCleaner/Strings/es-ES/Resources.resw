@@ -17,7 +17,6 @@
        MAIN WINDOW
   ============================================================ -->
   <data name="NavCleaner.Content"><value>Limpiador</value></data>
-  <data name="NavTerminal.Content"><value>Terminal</value></data>
   <data name="NavCustom.Content"><value>Personalizado</value></data>
   <data name="SearchBox.PlaceholderText"><value>Buscar</value></data>
     
@@ -267,7 +266,6 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="PluginDescTweaks"><value>Ajustes de configuración de Windows que se pueden activar/desactivar tantas veces como sea necesario</value></data>
   <data name="PluginDescApps"><value>Desinstala aplicaciones incluso las que vienen por defecto con Windows</value></data>
   <data name="PluginDescCookies"><value>Permite mantener la sesión iniciada donde realmente importa y limpiar el resto</value></data>
-  <data name="PluginDescTerminal"><value>Realiza la misma función que el Limpiador, escribiendo comandos en lugar de marcar con el ratón</value></data>
   <data name="PluginDescCustom"><value>Establece reglas propias de limpieza para lo que Winapp2 desconoce</value></data>
   <data name="LblPluginsDesc.Text"><value>Permite seleccionar los complementos que muestra el menú "+". Los complementos desactivados no se cargarán en próximos inicios. Las pestañas de complementos ya abiertas permanecen abiertas hasta que se cierren.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
@@ -412,24 +410,6 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <!-- ============================================================
        TERMINAL / CLI
   ============================================================ -->
-  <data name="TerminalPlaceholder.PlaceholderText"><value>clean firefox  ·  analyze chrome  ·  help</value></data>
-  <data name="CLI_Welcome"><value>Terminal en línea de FluentCleaner.</value></data>
-  <data name="CLI_Databases"><value>Bases de datos: {0} activa(s) · {1} entradas detectadas</value></data>
-  <data name="CLI_HelpHint"><value>Escribir 'help' para mostrar comandos.</value></data>
-  <data name="CLI_Version"><value>  FluentCleaner {0}</value></data>
-  <data name="CLI_UnknownCommand"><value>  Comando desconocido '{0}'. Escribir 'help'.</value></data>
-  <data name="CLI_NoDrives"><value>  No se han encontrado unidades.</value></data>
-  <data name="CLI_ThemeUsage"><value>  Utilizar: theme dark | light | system</value></data>
-  <data name="CLI_ThemeSet"><value>  Tema establecido en '{0}'.</value></data>
-  <data name="CLI_NoMatch"><value>  No hay entradas coincidentes con '{0}'.</value></data>
-  <data name="CLI_CleanEntry"><value>  {0}: {1} elememtos · {2}</value></data>
-  <data name="CLI_CleanDone"><value>  Hecho: {0} elementos borrados · {1} liberado.</value></data>
-  <data name="CLI_NothingToClean"><value>  No hay nada que limpiar.</value></data>
-  <data name="CLI_AnalyzeEntry"><value>  {0}: {1} archivo(s) · {2} registro(s) · {3}</value></data>
-  <data name="CLI_AnalyzeTotal"><value>  Total encontrado: {0}.</value></data>
-  <data name="CLI_NothingFound"><value>  No se ha encontrado nada.</value></data>
-  <data name="CLI_ListEntries"><value>  → {0} entradas.</value></data>
-  <data name="CLI_ListCategories"><value>  → {0} categorías.</value></data>
   
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>General</value></data>
@@ -484,4 +464,6 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SC_Apply"><value>Aplicar y analizar</value></data>
   <data name="SC_Restore"><value>Selección anterior</value></data>
   <data name="SC_Close"><value>Cerrar</value></data>
+  <data name="AppMenuCommands.Text"><value>Barra de comandos</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Comandos o una entrada como firefox para analizar o limpiar…</value></data>
 </root>
