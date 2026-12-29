@@ -8,18 +8,19 @@ namespace FluentCleaner.Views;
 // one line in the command bar: icon, text, shortcut hint, what it does
 public sealed record PaletteItem(string Glyph, string Text, string Shortcut, Action Run);
 
-// the command bar, all of it. the window hands in its commands, the page in front adds its own (IPaletteSource)
+// the command bar, all of it. the window hands in its commands, the page in front and settings add their own (IPaletteSource)
 public sealed partial class CommandPalette : UserControl
 {
     private List<PaletteItem> _commands = [];
-    private IPaletteSource? _page;
+    private IPaletteSource[] _sources = [];
 
     public CommandPalette() => InitializeComponent();
 
-    public void Show(FrameworkElement anchor, IEnumerable<PaletteItem> commands, IPaletteSource? page)
+    // commands: always there. sources: get the typed text and add what fits (the page in front, settings...)
+    public void Show(FrameworkElement anchor, IEnumerable<PaletteItem> commands, params IPaletteSource?[] sources)
     {
         _commands = [.. commands];
-        _page = page;
+        _sources = [.. sources.OfType<IPaletteSource>()];
         Box.Text = "";
         Fill("");
         Bar.ShowAt(anchor);
@@ -29,11 +30,11 @@ public sealed partial class CommandPalette : UserControl
 
     private void Box_TextChanged(object sender, TextChangedEventArgs e) => Fill(Box.Text.Trim());
 
-    // the window's commands that match first, then the page's. it gets the text and looks up its own stuff
+    // the window's commands that match first, then each source's. they get the text and look up their own stuff
     private void Fill(string text)
     {
         var items = _commands.Where(c => c.Text.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList();
-        if (_page is not null) items.AddRange(_page.CommandsFor(text));
+        foreach (var source in _sources) items.AddRange(source.CommandsFor(text));
         Results.ItemsSource = items;
         Results.SelectedIndex = items.Count > 0 ? 0 : -1;
     }

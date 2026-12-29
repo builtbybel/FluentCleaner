@@ -124,7 +124,15 @@ public partial class App : Application
         }
     }
 
-    // Switches light/dark/system 
+    // saved and switched in one go. Settings > General and the command bar both use it
+    public void SetTheme(string theme)
+    {
+        AppSettings.Instance.Theme = theme;
+        AppSettings.Instance.Save();
+        ApplyTheme(theme);
+    }
+
+    // Switches light/dark/system
     public void ApplyTheme(string? theme)
     {
         var elementTheme = theme switch

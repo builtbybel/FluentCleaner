@@ -59,6 +59,36 @@ public sealed partial class SettingsPage : Page
         SectionFrame.Navigate(page, ViewModel, new SuppressNavigationTransitionInfo());
     }
 
+    // jump straight to one section ("Exclusions"), the command bar uses it
+    public void ShowSection(string tag) =>
+        SettingsNav.SelectedItem = SettingsNav.Items.OfType<ListViewItem>().FirstOrDefault(i => i.Tag as string == tag);
+
+    // --- Command bar ------------------------------------------------------
+    //theme and the sections, from any tab once you type (dark, excl...). they live here, the window
+    //only lists them and knows how to open this page (open)
+    public sealed class PaletteCommands(Action<string> open) : IPaletteSource
+    {
+        public IEnumerable<PaletteItem> CommandsFor(string text)
+        {
+            if (text.Length < 2) yield break;
+
+            var mode = ResourceService.Get("LblTheme/Text");
+            foreach (var (key, theme) in new[] { ("ThemeLight", "Light"), ("ThemeDark", "Dark"), ("ThemeSystem", "") })
+            {
+                var label = $"{mode}: {ResourceService.Get(key + "/Content")}";
+                if (label.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+                    yield return new("", label, "", () => (Application.Current as App)?.SetTheme(theme));
+            }
+
+            var settings = ResourceService.Get("AppMenuSettings/Text");
+            foreach (var tag in Sections.Keys)
+            {
+                var label = $"{settings} › {ResourceService.Get($"SettingsNav{tag}/Content")}";
+                if (label.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new(Glyphs[tag], label, "", () => open(tag));
+            }
+        }
+    }
+
     // --- Donation banner --------------------------------------------------
 
     private void DonationBanner_Dismiss(object sender, RoutedEventArgs e) =>

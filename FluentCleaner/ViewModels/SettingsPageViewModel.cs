@@ -49,10 +49,7 @@ public partial class SettingsPageViewModel : ObservableObject
     partial void OnThemeIndexChanged(int value)
     {
         if (_refreshing) return;
-        var theme = value switch { 1 => "Light", 2 => "Dark", _ => "" };
-        AppSettings.Instance.Theme = theme;
-        AppSettings.Instance.Save();
-        (Microsoft.UI.Xaml.Application.Current as App)?.ApplyTheme(theme);
+        (Microsoft.UI.Xaml.Application.Current as App)?.SetTheme(value switch { 1 => "Light", 2 => "Dark", _ => "" });
     }
 
     // Applied straight away, like the theme; no restart.

@@ -133,7 +133,7 @@ public sealed partial class MainWindow : Window
 
     // --- Command bar (Ctrl+K) --------------------------------------------------
 
-    // only the window's own commands live here. the bar is Views/CommandPalette, the page in front adds its own lines
+    // only the window's own commands live here. the bar is Views/CommandPalette, the page in front and settings add their own lines
     private void Palette_Click(object sender, RoutedEventArgs e)
     {
         var commands = PluginCatalog.Visible.Select(k => new PaletteItem("", PluginCatalog.Label(k), "", () => AddTab(k))).ToList();
@@ -142,7 +142,14 @@ public sealed partial class MainWindow : Window
         commands.Add(new("", ResourceService.Get("AppMenuSettings/Text"), "", () => Settings_Click(this, new())));
         commands.Add(new("", "Website", "", () => Website_Click(this, new())));
         commands.Add(new("", ResourceService.Get("AppMenuUpdates/Text"), "", () => CheckUpdates_Click(this, new())));
-        Palette.Show(Tabs, commands, ActivePage as IPaletteSource);
+        Palette.Show(Tabs, commands, ActivePage as IPaletteSource, new SettingsPage.PaletteCommands(OpenSettingsAt));
+    }
+
+    // settings tab up front (opened or picked), then the section
+    private void OpenSettingsAt(string section)
+    {
+        Settings_Click(this, new());
+        (ActivePage as SettingsPage)?.ShowSection(section);
     }
 
     // --- App menu (∨) -----------------------------------------------------------
