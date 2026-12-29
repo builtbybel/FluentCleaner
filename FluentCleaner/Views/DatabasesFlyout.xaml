@@ -6,7 +6,7 @@
     <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Link_Click"
                      ToolTipService.ToolTip="{x:Bind ViewModel.Winapp2Info, Mode=OneWay}">
         <StackPanel Orientation="Horizontal" Spacing="6">
-            <FontIcon Glyph="&#xEA99;" FontSize="14" />
+            <FontIcon Glyph="&#xEE94;" FontSize="14" />
             <TextBlock x:Uid="SectionDatabase" />
             <!-- rules older than a month. no words needed, the tooltip has the date -->
             <Ellipse Width="6" Height="6" Fill="DarkOrange" VerticalAlignment="Center"

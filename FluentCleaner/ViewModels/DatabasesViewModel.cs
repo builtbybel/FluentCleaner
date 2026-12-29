@@ -36,7 +36,8 @@ public partial class DatabasesViewModel : ObservableObject
     [ObservableProperty] public partial string Winapp3Info { get; set; } = "";
     [ObservableProperty] public partial string Winsys2Info { get; set; } = "";
 
-    // orange dot next to "Database": Winapp2 on and older than 30 days. says "update me" before anyone clicks
+    // orange dot next to "Database": Winapp2 on and older than 14 days. says "update me" before anyone clicks.
+    // 14, not 7: new rules come every few days, but there are quiet weeks too, and a dot that cries wolf gets ignored
     [ObservableProperty] public partial bool   IsOutdated { get; set; }
 
     // own file: "MyRules.ini • 52 entries • …", or the hint while there's none
@@ -198,7 +199,7 @@ public partial class DatabasesViewModel : ObservableObject
                       ? ResourceService.Get("TxtCustomPath/PlaceholderText")
                       : $"{Path.GetFileName(custom)}  •  {BuildFileInfo(custom)}";
         IsOutdated  = EnableWinapp2 && File.Exists(Winapp2LocalPath)
-                      && File.GetLastWriteTime(Winapp2LocalPath) < DateTime.Now.AddDays(-30);   // file date = last download, close enough
+                      && File.GetLastWriteTime(Winapp2LocalPath) < DateTime.Now.AddDays(-14);   // file date = last download, close enough
     }
 
     private static string BuildFileInfo(string path)
