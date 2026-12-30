@@ -135,8 +135,10 @@ public class CleaningService(ICleanerHost host)
         //Real content is always reachable via the canonical path;no need to follow junctions & symlinks
         try
         {
-            dirs = Directory.EnumerateDirectories(root)
-                              .Where(d => (File.GetAttributes(d) & FileAttributes.ReparsePoint) == 0);
+            // attributes straight from the listing, and listed here so a folder gone mid-walk lands in this catch
+            dirs = new DirectoryInfo(root).EnumerateDirectories()
+                              .Where(d => (d.Attributes & FileAttributes.ReparsePoint) == 0)
+                              .Select(d => d.FullName).ToList();
         }
         catch { yield break; }
 
@@ -323,9 +325,9 @@ public class CleaningService(ICleanerHost host)
         // excluded = stays, empty or not. the folder itself and everything under it
         bool Kept(string dir) => exclusions.Any(r => (dir.TrimEnd('\\') + "\\").StartsWith(r.DirPrefix, StringComparison.OrdinalIgnoreCase));
         // deepest first, and never through a link, same as the file walk
-        IEnumerable<string> Dirs(string dir) => Directory.GetDirectories(dir)
-            .Where(d => (File.GetAttributes(d) & FileAttributes.ReparsePoint) == 0)
-            .SelectMany(d => Dirs(d).Append(d));
+        IEnumerable<string> Dirs(string dir) => new DirectoryInfo(dir).EnumerateDirectories()
+            .Where(d => (d.Attributes & FileAttributes.ReparsePoint) == 0)
+            .SelectMany(d => Dirs(d.FullName).Append(d.FullName));
         try
         {
             foreach (var sub in Dirs(path).ToList())

@@ -128,12 +128,12 @@ public class PathExpander
         try
         {
             // If there are more segments after the wildcard, we only care about directories
-            var matches = remaining.Length == 0
-                ? Directory.GetFileSystemEntries(basePath, wildcard)
-                : Directory.GetDirectories(basePath, wildcard);
+            var dir = new DirectoryInfo(basePath);
+            var matches = remaining.Length == 0 ? dir.EnumerateFileSystemInfos(wildcard) : dir.EnumerateDirectories(wildcard);
 
-            // no links. a junction in %Temp% would hand us someone's D:\Photos as "temp"
-            foreach (var match in matches.Where(m => (File.GetAttributes(m) & FileAttributes.ReparsePoint) == 0))
+            // no links. a junction in %Temp% would hand us someone's D:\Photos as "temp".
+            // attributes come with the listing, asking again broke the loop whenever a temp file vanished in between
+            foreach (var match in matches.Where(m => (m.Attributes & FileAttributes.ReparsePoint) == 0).Select(m => m.FullName))
             {
                 if (remaining.Length == 0)
                     results.Add(match);
