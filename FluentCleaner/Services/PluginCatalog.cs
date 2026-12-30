@@ -14,14 +14,11 @@ public static class PluginCatalog
 {
     // glyph and label are shared by the tab, the "+" menu and the Settings page.
     // Optional = false: always there, no switch (the cleaner, settings)
-    public sealed record PageKind(Type PageType, string Glyph, string LabelKey, string Fallback,
-                                  string? Image = null, bool Optional = true);
-
-    private const string AppIcon = "ms-appx:///Assets/AppIcon.ico";
+    public sealed record PageKind(Type PageType, string Glyph, string LabelKey, string Fallback, bool Optional = true);
 
     public static readonly PageKind[] All =
     [
-        new(typeof(CleanerPage),  "", "NavCleaner/Content",  "Cleaner", AppIcon, Optional: false),
+        new(typeof(CleanerPage),  "", "NavCleaner/Content",  "Cleaner", Optional: false),
         new(typeof(TweaksPage),   "", "NavTweaks/Content",   "Tweaks"),
         new(typeof(AppsPage),     "", "NavApps/Content",     "Apps"),
         new(typeof(CookiesPage),  "", "SettingsNavCookies/Content", "Cookies"),

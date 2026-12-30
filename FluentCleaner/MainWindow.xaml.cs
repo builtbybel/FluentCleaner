@@ -4,7 +4,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
-using Microsoft.UI.Xaml.Media.Imaging;
 using PageKind = FluentCleaner.Services.PluginCatalog.PageKind;
 
 namespace FluentCleaner;
@@ -79,10 +78,8 @@ public sealed partial class MainWindow : Window
     // also knows tabs whose page isn't built yet
     private static Type? PageTypeOf(Frame? frame) => frame?.SourcePageType ?? (frame?.Tag as PageKind)?.PageType;
 
-    // Coloured image where set, like Explorer's tabs; otherwise the mono glyph
-    private static IconSource Icon(PageKind kind) => kind.Image is { } uri
-        ? new ImageIconSource { ImageSource = new BitmapImage(new Uri(uri)) }
-        : new FontIconSource { Glyph = kind.Glyph };
+    // every tab its glyph. the app icon sits on the menu button, once is enough
+    private static IconSource Icon(PageKind kind) => new FontIconSource { Glyph = kind.Glyph };
 
     private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -230,7 +227,6 @@ public sealed partial class MainWindow : Window
     private void UpdateSearchIndicator()
     {
         bool active = !string.IsNullOrEmpty(SearchBox.Text);
-        MenuGlyph.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
         MenuGlyphActive.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
     }
 

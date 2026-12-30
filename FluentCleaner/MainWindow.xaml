@@ -69,19 +69,19 @@
                 <TabView.TabStripHeader>
                     <Button x:Name="AppMenuButton"
                             x:Uid="BtnAppMenu"
-                            Width="36"
+                            Width="28"
                             Height="32"
                             Padding="0"
-                            Margin="4,0,2,0"
+                            Margin="16,0,2,0"
                             VerticalAlignment="Center"
-                            Background="{ThemeResource ControlFillColorDefaultBrush}"
                             Style="{StaticResource SubtleButtonStyle}">
-                        <!-- Accent chevron while a filter is active. -->
-                        <Grid>
-                            <FontIcon x:Name="MenuGlyph" Glyph="&#xE70D;" FontSize="14" />
-                            <FontIcon x:Name="MenuGlyphActive" Glyph="&#xE70D;" FontSize="14"
-                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                      Visibility="Collapsed" />
+                        <!-- the app icon is the menu. little dot = a search filter is on -->
+                        <Grid Width="20" Height="20">
+                            <Image Source="ms-appx:///Assets/AppIcon.ico" />
+                            <Ellipse x:Name="MenuGlyphActive" Width="7" Height="7"
+                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0"
+                                     Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                                     Visibility="Collapsed" />
                         </Grid>
                         <!-- Search box, opened by Ctrl+F or the menu item. -->
                         <primitives:FlyoutBase.AttachedFlyout>
