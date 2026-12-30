@@ -7,6 +7,14 @@
       "description": "Prefetch, error reports, memory dumps, Delivery Optimization, setup logs and the thumbnail cache. The stuff Windows keeps around for way too long.",
       "icon": "E74D",
       "color": "#F97316"
+    },
+    {
+      "name": "Claude Code",
+      "file": "claude.ini",
+      "author": "builtbybel",
+      "description": "Caches, logs, backups, file history and old sessions of Claude Code in your .claude folder. Your memory files stay where they are.",
+      "icon": "E756",
+      "color": "#D97757"
     }
   ]
 }
