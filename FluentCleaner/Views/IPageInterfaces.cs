@@ -26,7 +26,7 @@ public interface IRefreshablePage
 }
 
 /// <summary>
-/// Anything that adds its own lines (the page in front, settings) to the command bar (Ctrl+K): they get what's typed, hand back what fits.
+/// Anything that adds its own lines (the page in front, settings) to the command palette (Ctrl+K): they get what's typed, hand back what fits.
 /// </summary>
 public interface IPaletteSource
 {

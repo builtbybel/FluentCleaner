@@ -450,6 +450,6 @@ Eine Regel pro Zeile: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\Ap
   <data name="SC_Apply"><value>Übernehmen und analysieren</value></data>
   <data name="SC_Restore"><value>Vorherige Auswahl</value></data>
   <data name="SC_Close"><value>Schließen</value></data>
-  <data name="AppMenuCommands.Text"><value>Befehlsleiste</value></data>
+  <data name="AppMenuCommands.Text"><value>Befehlspalette</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Befehle oder ein Eintrag wie firefox zum Analysieren/Reinigen…</value></data>
 </root>

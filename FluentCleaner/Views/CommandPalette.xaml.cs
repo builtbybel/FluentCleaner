@@ -5,10 +5,10 @@ using Windows.System;
 
 namespace FluentCleaner.Views;
 
-// one line in the command bar: icon, text, shortcut hint, what it does
+// one line in the command palette: icon, text, shortcut hint, what it does
 public sealed record PaletteItem(string Glyph, string Text, string Shortcut, Action Run);
 
-// the command bar, all of it. the window hands in its commands, the page in front and settings add their own (IPaletteSource)
+// the command palette, all of it. the window hands in its commands, the page in front and settings add their own (IPaletteSource)
 public sealed partial class CommandPalette : UserControl
 {
     private List<PaletteItem> _commands = [];

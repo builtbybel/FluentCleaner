@@ -199,7 +199,7 @@
                 Grid.Row="1"
                 Background="{ThemeResource ShellPanelBrush}" />
 
-        <!-- command bar (Ctrl+K), lives in Views/CommandPalette. takes no room -->
+        <!-- command palette (Ctrl+K), lives in Views/CommandPalette. takes no room -->
         <views:CommandPalette x:Name="Palette" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" />
 
 

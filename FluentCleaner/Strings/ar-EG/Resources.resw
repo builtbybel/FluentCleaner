@@ -452,6 +452,6 @@
   <data name="SC_Apply"><value>تطبيق وتحليل</value></data>
   <data name="SC_Restore"><value>التحديد السابق</value></data>
   <data name="SC_Close"><value>إغلاق</value></data>
-  <data name="AppMenuCommands.Text"><value>شريط الأوامر</value></data>
+  <data name="AppMenuCommands.Text"><value>لوحة الأوامر</value></data>
   <data name="PaletteBox.PlaceholderText"><value>أوامر، أو إدخال مثل firefox لتحليله أو تنظيفه…</value></data>
 </root>

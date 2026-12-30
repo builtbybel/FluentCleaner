@@ -463,6 +463,6 @@ Mỗi dòng một quy tắc: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Soft
   <data name="SC_Apply"><value>Áp dụng và phân tích</value></data>
   <data name="SC_Restore"><value>Lựa chọn trước đó</value></data>
   <data name="SC_Close"><value>Đóng</value></data>
-  <data name="AppMenuCommands.Text"><value>Thanh lệnh</value></data>
+  <data name="AppMenuCommands.Text"><value>Bảng lệnh</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Lệnh, hoặc mục như firefox để phân tích hoặc dọn dẹp…</value></data>
 </root>

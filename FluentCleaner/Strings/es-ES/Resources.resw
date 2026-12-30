@@ -464,6 +464,6 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SC_Apply"><value>Aplicar y analizar</value></data>
   <data name="SC_Restore"><value>Selección anterior</value></data>
   <data name="SC_Close"><value>Cerrar</value></data>
-  <data name="AppMenuCommands.Text"><value>Barra de comandos</value></data>
+  <data name="AppMenuCommands.Text"><value>Paleta de comandos</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Comandos o una entrada como firefox para analizar o limpiar…</value></data>
 </root>

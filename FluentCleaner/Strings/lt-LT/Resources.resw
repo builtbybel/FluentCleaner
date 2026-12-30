@@ -463,6 +463,6 @@ Viena taisyklė eilutėje: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Taikyti ir analizuoti</value></data>
   <data name="SC_Restore"><value>Ankstesni pasirinkimai</value></data>
   <data name="SC_Close"><value>Uždaryti</value></data>
-  <data name="AppMenuCommands.Text"><value>Komandų juosta</value></data>
+  <data name="AppMenuCommands.Text"><value>Komandų paletė</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Komandos arba įrašas, pvz., firefox, analizei ar valymui…</value></data>
 </root>

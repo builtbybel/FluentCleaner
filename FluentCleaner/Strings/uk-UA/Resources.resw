@@ -445,6 +445,6 @@
   <data name="SC_Apply"><value>Застосувати й аналізувати</value></data>
   <data name="SC_Restore"><value>Попередній вибір</value></data>
   <data name="SC_Close"><value>Закрити</value></data>
-  <data name="AppMenuCommands.Text"><value>Панель команд</value></data>
+  <data name="AppMenuCommands.Text"><value>Палітра команд</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Команди або запис, наприклад firefox, для аналізу чи очищення…</value></data>
 </root>

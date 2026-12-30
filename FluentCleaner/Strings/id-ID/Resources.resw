@@ -448,6 +448,6 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="SC_Apply"><value>Terapkan dan analisis</value></data>
   <data name="SC_Restore"><value>Pilihan sebelumnya</value></data>
   <data name="SC_Close"><value>Tutup</value></data>
-  <data name="AppMenuCommands.Text"><value>Bilah perintah</value></data>
+  <data name="AppMenuCommands.Text"><value>Palet perintah</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Perintah, atau entri seperti firefox untuk dianalisis/dibersihkan…</value></data>
 </root>

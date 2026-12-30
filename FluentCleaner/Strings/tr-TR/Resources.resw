@@ -463,6 +463,6 @@ Satır başına bir kural: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Uygula ve analiz et</value></data>
   <data name="SC_Restore"><value>Önceki seçim</value></data>
   <data name="SC_Close"><value>Kapat</value></data>
-  <data name="AppMenuCommands.Text"><value>Komut çubuğu</value></data>
+  <data name="AppMenuCommands.Text"><value>Komut paleti</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Komutlar veya analiz ya da temizlik için firefox gibi bir giriş…</value></data>
 </root>

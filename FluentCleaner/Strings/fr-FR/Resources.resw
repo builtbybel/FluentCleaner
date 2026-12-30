@@ -228,6 +228,6 @@
   <data name="AppMenuSettings.Text"><value>Paramètres</value></data>
   <data name="AppMenuDonate.Text"><value>Supporter le projet</value></data>
   <data name="AppMenuUpdates.Text"><value>Vérifier les mises à jour</value></data>
-  <data name="AppMenuCommands.Text"><value>Barre de commandes</value></data>
+  <data name="AppMenuCommands.Text"><value>Palette de commandes</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Commandes, ou une entrée comme firefox à analyser ou nettoyer…</value></data>
 </root>

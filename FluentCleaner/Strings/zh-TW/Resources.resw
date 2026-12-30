@@ -269,6 +269,6 @@
   <data name="AppMenuSettings.Text"><value>Settings</value></data>
   <data name="AppMenuDonate.Text"><value>支持本專案</value></data>
   <data name="AppMenuUpdates.Text"><value>檢查更新</value></data>
-  <data name="AppMenuCommands.Text"><value>命令列</value></data>
+  <data name="AppMenuCommands.Text"><value>命令選擇區</value></data>
   <data name="PaletteBox.PlaceholderText"><value>命令，或輸入項目（如 firefox）進行分析或清理…</value></data>
 </root>

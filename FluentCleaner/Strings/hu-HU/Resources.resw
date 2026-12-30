@@ -266,6 +266,6 @@
   <data name="AppMenuSettings.Text"><value>Beállítások</value></data>
   <data name="AppMenuDonate.Text"><value>Projekt támogatása</value></data>
   <data name="AppMenuUpdates.Text"><value>Frissítések keresése</value></data>
-  <data name="AppMenuCommands.Text"><value>Parancssáv</value></data>
+  <data name="AppMenuCommands.Text"><value>Parancspaletta</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Parancsok vagy egy bejegyzés, pl. firefox, elemzéshez/tisztításhoz…</value></data>
 </root>

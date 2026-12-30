@@ -218,12 +218,19 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
             await CleanEntryAsync(new CleanerEntryViewModel(entry));
     }
 
-    //the command bar (Ctrl+K): Database, and from two letters on the entries that match
+    //the command palette (Ctrl+K): Database, the two buttons, admin, and from two letters on the entries that match
     // all loaded entries, not just what a search left in the tree. analyze or clean each, same road as the right-click menu
     public IEnumerable<PaletteItem> CommandsFor(string text)
     {
         var database = ResourceService.Get("SectionDatabase/Text");
         if (database.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", database, "", DatabasesLink.Open);
+        // Analyze and Run Cleaner like the buttons down right, only when they'd work. admin like the run header offers it
+        var analyze = ResourceService.Get("BtnAnalyze/Content");
+        if (ViewModel.AnalyzeCommand.CanExecute(null) && analyze.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", analyze, "", () => ViewModel.AnalyzeCommand.Execute(null));
+        var run = ResourceService.Get("BtnRunCleaner/Content");
+        if (ViewModel.CanRunCleaner && run.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", run, "", () => RunCleaner_Click(this, new()));
+        var admin = ResourceService.Get("BtnRestartElevated/Text");
+        if (!WinSysCleaner.IsElevated && !AppPaths.IsPackaged && admin.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", admin, "", () => RestartElevated_Click(this, new()));
         if (text.Length < 2) yield break;
 
         // whole categories first, folder icon so they don't pass for an entry. only the ticked ones get analyzed or cleaned
@@ -296,7 +303,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
             await CleanCategoryAsync(vm);
     }
 
-    // the ticked ones in the category, after the same browser check and warnings. right-click and command bar both go here
+    // the ticked ones in the category, after the same browser check and warnings. right-click and command palette both go here
     private async Task CleanCategoryAsync(CleanerCategoryViewModel vm)
     {
         if (!await CheckRunningBrowsersAsync(vm.Entries.Where(entry => entry.IsSelected).ToList())) return;

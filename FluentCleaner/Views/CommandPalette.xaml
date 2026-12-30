@@ -3,11 +3,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:FluentCleaner.Views">
 
-    <!-- the command bar (Ctrl+K). takes no room itself, the flyout shows wherever Show puts it -->
+    <!-- the command palette (Ctrl+K). takes no room itself, the flyout shows wherever Show puts it -->
     <Grid>
         <FlyoutBase.AttachedFlyout>
             <Flyout x:Name="Bar" Placement="Bottom" Opened="Bar_Opened">
-                <!-- flyouts stop at 456 wide by default, the bar wants a bit more -->
+                <!-- flyouts stop at 456 wide by default, the palette wants a bit more -->
                 <Flyout.FlyoutPresenterStyle>
                     <Style TargetType="FlyoutPresenter">
                         <Setter Property="MaxWidth" Value="600" />

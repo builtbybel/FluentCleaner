@@ -296,6 +296,6 @@
   <data name="AppMenuSettings.Text"><value>Ustawienia</value></data>
   <data name="AppMenuDonate.Text"><value>Wesprzyj projekt</value></data>
   <data name="AppMenuUpdates.Text"><value>Szukaj aktualizacji</value></data>
-  <data name="AppMenuCommands.Text"><value>Pasek poleceń</value></data>
+  <data name="AppMenuCommands.Text"><value>Paleta poleceń</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Polecenia lub wpis, np. firefox, do analizy lub czyszczenia…</value></data>
 </root>

@@ -124,7 +124,7 @@ public partial class App : Application
         }
     }
 
-    // saved and switched in one go. Settings > General and the command bar both use it
+    // saved and switched in one go. Settings > General and the command palette both use it
     public void SetTheme(string theme)
     {
         AppSettings.Instance.Theme = theme;

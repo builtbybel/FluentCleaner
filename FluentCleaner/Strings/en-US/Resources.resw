@@ -463,6 +463,6 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="SC_Apply"><value>Apply and analyze</value></data>
   <data name="SC_Restore"><value>Previous selection</value></data>
   <data name="SC_Close"><value>Close</value></data>
-  <data name="AppMenuCommands.Text"><value>Command bar</value></data>
+  <data name="AppMenuCommands.Text"><value>Command palette</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Commands, or an entry like firefox to analyze or clean…</value></data>
 </root>

@@ -479,6 +479,6 @@
   <data name="SC_Apply"><value>Aplicar e analisar</value></data>
   <data name="SC_Restore"><value>Seleção anterior</value></data>
   <data name="SC_Close"><value>Fechar</value></data>
-  <data name="AppMenuCommands.Text"><value>Barra de comandos</value></data>
+  <data name="AppMenuCommands.Text"><value>Paleta de comandos</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Comandos ou uma entrada como firefox para analisar ou limpar…</value></data>
 </root>

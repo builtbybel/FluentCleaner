@@ -463,6 +463,6 @@ Arau bat lerro bakoitzeko: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="SC_Apply"><value>Aplikatu eta aztertu</value></data>
   <data name="SC_Restore"><value>Aurreko hautapena</value></data>
   <data name="SC_Close"><value>Itxi</value></data>
-  <data name="AppMenuCommands.Text"><value>Komando-barra</value></data>
+  <data name="AppMenuCommands.Text"><value>Komando-paleta</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Komandoak edo sarrera bat, adib. firefox, aztertu edo garbitzeko…</value></data>
 </root>

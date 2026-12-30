@@ -269,6 +269,6 @@
   <data name="AppMenuSettings.Text"><value>Instellingen</value></data>
   <data name="AppMenuDonate.Text"><value>Steun het project</value></data>
   <data name="AppMenuUpdates.Text"><value>Controleer op updates</value></data>
-  <data name="AppMenuCommands.Text"><value>Opdrachtbalk</value></data>
+  <data name="AppMenuCommands.Text"><value>Opdrachtpalet</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Opdrachten, of een item zoals firefox om te analyseren of op te schonen…</value></data>
 </root>

@@ -437,6 +437,6 @@
   <data name="SC_Apply"><value>Применить и анализировать</value></data>
   <data name="SC_Restore"><value>Восстановить прежний выбор</value></data>
   <data name="SC_Close"><value>Закрыть</value></data>
-  <data name="AppMenuCommands.Text"><value>Панель команд</value></data>
+  <data name="AppMenuCommands.Text"><value>Палитра команд</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Команды или запись, например firefox, для анализа или очистки…</value></data>
 </root>

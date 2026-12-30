@@ -59,11 +59,11 @@ public sealed partial class SettingsPage : Page
         SectionFrame.Navigate(page, ViewModel, new SuppressNavigationTransitionInfo());
     }
 
-    // jump straight to one section ("Exclusions"), the command bar uses it
+    // jump straight to one section ("Exclusions"), the command palette uses it
     public void ShowSection(string tag) =>
         SettingsNav.SelectedItem = SettingsNav.Items.OfType<ListViewItem>().FirstOrDefault(i => i.Tag as string == tag);
 
-    // --- Command bar ------------------------------------------------------
+    // --- Command palette --------------------------------------------------
     //theme and the sections, from any tab once you type (dark, excl...). they live here, the window
     //only lists them and knows how to open this page (open)
     public sealed class PaletteCommands(Action<string> open) : IPaletteSource

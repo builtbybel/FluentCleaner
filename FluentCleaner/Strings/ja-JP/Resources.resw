@@ -266,6 +266,6 @@
   <data name="AppMenuSettings.Text"><value>設定</value></data>
   <data name="AppMenuDonate.Text"><value>プロジェクトを支援</value></data>
   <data name="AppMenuUpdates.Text"><value>更新を確認</value></data>
-  <data name="AppMenuCommands.Text"><value>コマンド バー</value></data>
+  <data name="AppMenuCommands.Text"><value>コマンド パレット</value></data>
   <data name="PaletteBox.PlaceholderText"><value>コマンド、または firefox などの項目で分析・クリーンアップ…</value></data>
 </root>

@@ -233,6 +233,6 @@
   <data name="AppMenuSettings.Text"><value>Innstillinger</value></data>
   <data name="AppMenuDonate.Text"><value>Støtt prosjektet</value></data>
   <data name="AppMenuUpdates.Text"><value>Se etter oppdateringer</value></data>
-  <data name="AppMenuCommands.Text"><value>Kommandofelt</value></data>
+  <data name="AppMenuCommands.Text"><value>Kommandopalett</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Kommandoer, eller en oppføring som firefox å analysere eller rydde…</value></data>
 </root>
