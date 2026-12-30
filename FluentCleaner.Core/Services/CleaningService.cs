@@ -332,8 +332,9 @@ public class CleaningService(ICleanerHost host)
         {
             foreach (var sub in Dirs(path).ToList())
             {
-                if (Directory.GetFileSystemEntries(sub).Length == 0 && !Kept(sub))     // subfolders, deepest first
-                    Directory.Delete(sub);
+                // one folder in use (some app works in there) used to stop the whole tree, now it's just skipped
+                try { if (Directory.GetFileSystemEntries(sub).Length == 0 && !Kept(sub)) Directory.Delete(sub); }   // subfolders, deepest first
+                catch { }
             }
 
             if (Directory.GetFileSystemEntries(path).Length == 0 && !Kept(path))   // the folder itself, last
