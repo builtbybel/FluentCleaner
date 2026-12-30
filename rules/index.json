@@ -5,6 +5,7 @@
       "file": "deep-clean.ini",
       "author": "builtbybel",
       "description": "Prefetch, error reports, memory dumps, Delivery Optimization, setup logs and the thumbnail cache. The stuff Windows keeps around for way too long.",
+      "category": "windows",
       "icon": "E74D",
       "color": "#F97316"
     },
@@ -13,6 +14,7 @@
       "file": "claude.ini",
       "author": "builtbybel",
       "description": "Caches, logs, backups, file history and old sessions of Claude Code in your .claude folder. Your memory files stay where they are.",
+      "category": "development",
       "icon": "E756",
       "color": "#D97757"
     }

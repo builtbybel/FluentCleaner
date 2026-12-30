@@ -13,10 +13,13 @@ Cleaners from the community. In FluentCleaner click **Database** down in the cle
   "file": "game-launchers.ini",
   "author": "your-github-name",
   "description": "Caches and logs of Steam, Epic and GOG Galaxy. One or two sentences, that's it.",
+  "category": "games",
   "icon": "E7FC",
   "color": "#22C55E"
 }
 ```
+
+`category` is one of `windows`, `apps`, `browsers`, `development` or `games`. Pick the one that fits best, the gallery sorts by it.
 
 `icon` is a [Segoe Fluent Icons](https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font) code, `color` the tile behind it.
 
