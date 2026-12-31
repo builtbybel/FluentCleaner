@@ -1,16 +1,16 @@
 {
   "classic": {
-    "version": "1.26.430",
+    "version": "1.27.446",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-Classic-net48.zip"
   },
   "modern": {
-    "version": "27.01.01",
+    "version": "27.01.02",
     "downloadUrl": "https://github.com/builtbybel/FluentCleaner/releases/latest/download/FluentCleaner-win-x64.zip"
   },
   "whatsNew": {
-    "tag": "New in 27.01.01",
-    "title": "Ctrl+K, and a security fix",
-    "text": "Hit Ctrl+K and type: open a tab, switch to dark, jump into settings, analyze or clean right away. It replaces the Terminal tab. Also fixes a security issue with link folders in Temp, please update.",
-    "url": ""
+    "tag": "New in 27.01.02",
+    "title": "Rule packs",
+    "text": "Cleaners from the community, one click away: Database down in the cleaner, then Rule packs. See what a pack deletes before you install it, nothing comes ticked. Got rules for an app nobody covers yet? Send me yours.",
+    "url": "https://github.com/builtbybel/FluentCleaner/tree/master/rules"
   }
 }
