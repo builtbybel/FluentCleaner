@@ -106,6 +106,19 @@ FluentCleaner doesn't guess what to delete. every rule comes from one of these f
 
 right-click > save as on the links, they point straight at the raw file.
 
+## 🧩 Rule packs
+
+cleaners from the community, one click away. in the app: **Database** down in the cleaner › **Rule packs**. you see what a pack deletes before you install it, and nothing comes ticked. you decide.
+
+| pack | what it cleans | by |
+|---|---|---|
+| **Deep Clean** | prefetch, error reports, memory dumps, delivery optimization, setup logs, thumbnail cache | builtbybel |
+| **Claude Code** | caches, logs, backups and old sessions in `.claude`. your memory files stay | builtbybel |
+
+got rules for an app winapp2 doesn't cover? [send me your pack](rules/README.md). i read every rule before it goes in, these things delete files after all.
+
+<sub>Modern 27.01.02+. a pack is just a winapp2 .ini, installed it sits in `Custom\` next to your own cleaners. Classic: drop the .ini into its `Custom` folder.</sub>
+
 ## ❤️ Support
 
 no company behind this, no investors, no marketing department. just one person building a tool because the alternative got worse every year. every bit of support helps keep it going
