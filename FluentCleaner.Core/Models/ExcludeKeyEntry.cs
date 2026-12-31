@@ -37,7 +37,7 @@ public class ExcludeKeyEntry
             };
         }
         if (parts.Length > 1) entry.Path    = parts[1].Trim();
-        if (parts.Length > 2) entry.Pattern = parts[2].Trim();
+        if (parts.Length > 2 && parts[2].Trim().Length > 0) entry.Pattern = parts[2].Trim();
 
         return entry;
     }
