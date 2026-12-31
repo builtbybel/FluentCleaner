@@ -12,6 +12,7 @@ namespace FluentCleaner.Views;
 public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePage, IPaletteSource
 {
     public CleanerPageViewModel ViewModel { get; } = new();
+    public DatabasesViewModel Databases { get; } = new();   // the "Database" link down in the footer and its dialog
 
     private bool _loaded;
     private bool _sortByName;
@@ -22,7 +23,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
         InitializeComponent();
 
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-        DatabasesLink.Changed += Refresh;   // flipped a switch or updated down in the footer? fresh rules right here, same as F5
+        Databases.Changed += Refresh;   // flipped a switch, updated, installed a pack? fresh rules right here, same as F5
 
         // On Loaded, not in the ctor: measured 20 ms faster. The catalogue is preloaded at launch.
         Loaded += async (_, _) =>
@@ -32,7 +33,19 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
 
             ShowWhatsNewOnce();   // before the load, which saves a first run's selection
             await ViewModel.LoadWinapp2Async(CleanerPageViewModel.DatabasePaths());
+            Databases.Refresh();  // the link's dot and tooltip, after the cleaner is up
         };
+    }
+
+    private void Databases_Click(object sender, RoutedEventArgs e) => OpenDatabases();
+
+    // the palette opens it too. a second dialog on top isn't allowed, that one just doesn't open
+    private async void OpenDatabases()
+    {
+        Databases.Refresh();
+        try { await new DatabasesDialog(Databases) { XamlRoot = XamlRoot, RequestedTheme = ActualTheme }.ShowAsync(); }
+        catch { }
+        Databases.Refresh();   // the dot, if Winapp2 got updated in there
     }
 
     // Once after an update. A fresh install has no saved selection yet and gets nothing.
@@ -223,7 +236,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
     public IEnumerable<PaletteItem> CommandsFor(string text)
     {
         var database = ResourceService.Get("SectionDatabase/Text");
-        if (database.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", database, "", DatabasesLink.Open);
+        if (database.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", database, "", OpenDatabases);
         // Analyze and Run Cleaner like the buttons down right, only when they'd work. admin like the run header offers it
         var analyze = ResourceService.Get("BtnAnalyze/Content");
         if (ViewModel.AnalyzeCommand.CanExecute(null) && analyze.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", analyze, "", () => ViewModel.AnalyzeCommand.Execute(null));

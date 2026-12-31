@@ -452,4 +452,23 @@ Eine Regel pro Zeile: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\Ap
   <data name="SC_Close"><value>Schließen</value></data>
   <data name="AppMenuCommands.Text"><value>Befehlspalette</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Befehle oder ein Eintrag wie firefox zum Analysieren/Reinigen…</value></data>
+  <data name="DlgRulesTitle.Text"><value>Datenbanken &amp; Regeln</value></data>
+  <data name="NavRulePacks.Text"><value>Regelpakete</value></data>
+  <data name="LblRulePacksDesc"><value>Reiniger aus der Community. Installierte tauchen im Cleaner auf, gereinigt wird erst, wenn du sie anhakst. Ein Klick zeigt, was sie reinigen.</value></data>
+  <data name="LnkSubmitPack.Text"><value>Regelpaket einreichen</value></data>
+  <data name="BtnInstallPack.Content"><value>Installieren</value></data>
+  <data name="LblPackInstalled.Text"><value>Installiert</value></data>
+  <data name="LblRemovePack"><value>Entfernen</value></data>
+  <data name="LblPackCleans.Text"><value>Was es reinigt</value></data>
+  <data name="LblPackBy"><value>von {0}</value></data>
+  <data name="St_PacksCount"><value>{0} verfügbar</value></data>
+  <data name="St_PacksFailed"><value>Regelpakete konnten nicht geladen werden: {0}</value></data>
+  <data name="St_PacksShown"><value>{0} von {1}</value></data>
+  <data name="NavPacksUpdates.Text"><value>Updates</value></data>
+  <data name="NavPacksCategories.Text"><value>Kategorien</value></data>
+  <data name="CatPackApps.Text"><value>Programme</value></data>
+  <data name="CatPackBrowsers.Text"><value>Browser</value></data>
+  <data name="CatPackDev.Text"><value>Entwicklung</value></data>
+  <data name="CatPackGames.Text"><value>Spiele</value></data>
+  <data name="PacksSearch.PlaceholderText"><value>Regelpakete suchen</value></data>
 </root>

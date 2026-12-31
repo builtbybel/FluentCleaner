@@ -17,8 +17,8 @@ public class CustomEntryService
     private readonly Winapp2Parser    _parser    = new();
     private readonly DetectionService _detection = new();
 
-    // Enabled entries as ready-to-use CleanerEntry objects. Detection criteria are honoured
-    // when present and skipped when the user deliberately left them out.
+    // the enabled ones, ready for the cleaner. an entry without Detect or DetectFile never gets here,
+    // the parser drops it already. so a cleaner only shows up when its app is actually there
     public async Task<List<CleanerEntry>> LoadEnabledEntriesAsync()
     {
         var entries = new List<CleanerEntry>();
@@ -27,6 +27,7 @@ public class CustomEntryService
             foreach (var ce in await _parser.ParseFileAsync(path))
             {
                 ce.IsCustom = true;
+                ce.Default = false;   // own cleaners and rule packs start unticked, whatever the file says. you pick them
                 bool hasDetection = ce.DetectFiles.Count > 0 || ce.DetectKeys.Count > 0 || ce.SpecialDetect is not null;
                 if (hasDetection && !_detection.IsInstalled(ce)) continue;
                 entries.RemoveAll(e => string.Equals(e.Name, ce.Name, Ci));

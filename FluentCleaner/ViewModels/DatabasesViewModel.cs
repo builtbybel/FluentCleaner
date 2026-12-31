@@ -5,8 +5,8 @@ using System.Net.Http;
 
 namespace FluentCleaner.ViewModels;
 
-// the databases, all of them: what loads, how old, the downloads.
-// one per cleaner tab, lives in DatabasesFlyout down in the footer
+// the databases, all of them: what loads, how old, the downloads. and the rule packs, further down.
+// one per cleaner tab: the "Database" link in its footer and DatabasesDialog behind it
 public partial class DatabasesViewModel : ObservableObject
 {
     private const string Winapp2Url = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini";
@@ -63,6 +63,8 @@ public partial class DatabasesViewModel : ObservableObject
         IsCustomSource      = !string.IsNullOrWhiteSpace(s.CustomWinapp2Path);
         _refreshing = false;
         RefreshFileInfo();
+        foreach (var pack in _allPacks) pack.Recheck();   // runs before the dialog opens, so the packs are right too
+        CountPacks();
     }
 
     // --- Toggles --------------------------------------------------------------
@@ -185,6 +187,54 @@ public partial class DatabasesViewModel : ObservableObject
         }
         catch (Exception ex) { StatusText = ResourceService.Fmt("St_DownloadFailed", ex.Message); return false; }
         finally              { IsBusy = false; }
+    }
+
+    // --- Rule packs -------------------------------------------------------------
+
+    // the packs install and remove themselves (RulePack). this holds all of them and shows the ones
+    // that fit the nav entry (all, installed, updates or a category) and the search
+    private List<RulePack> _allPacks = [];
+    private string _packView = "all", _packSearch = "";
+    public System.Collections.ObjectModel.ObservableCollection<RulePack> Packs { get; } = [];
+    [ObservableProperty] public partial string PacksStatus { get; set; } = "";
+    [ObservableProperty] public partial bool   PacksLoading { get; set; }
+    [ObservableProperty] public partial string InstalledCount { get; set; } = "";   // the little numbers in the nav, empty at 0
+    [ObservableProperty] public partial string UpdatesCount { get; set; } = "";
+
+    // once per tab, the list doesn't change while you look at it
+    public async Task LoadPacksAsync()
+    {
+        if (_allPacks.Count > 0 || PacksLoading) return;
+        PacksLoading = true;
+        PacksStatus = "";
+        try
+        {
+            _allPacks = await RulePack.LoadAsync(() => { CountPacks(); Changed?.Invoke(); });
+            CountPacks();
+            ShowPacks();
+        }
+        catch (Exception ex) { PacksStatus = ResourceService.Fmt("St_PacksFailed", ex.Message); }
+        finally { PacksLoading = false; }
+    }
+
+    // just a filter over what's loaded. null keeps what was picked before
+    public void ShowPacks(string? view = null, string? search = null)
+    {
+        _packView = view ?? _packView; _packSearch = (search ?? _packSearch).Trim();
+        if (_allPacks.Count == 0) return;
+        Packs.Clear();
+        foreach (var p in _allPacks.Where(p => (_packView switch { "all" => true, "installed" => p.IsInstalled, "updates" => p.IsOutdated, _ => p.Category == _packView })
+                     && (_packSearch.Length == 0 || $"{p.Name} {p.Description} {p.Author}".Contains(_packSearch, StringComparison.CurrentCultureIgnoreCase))))
+            Packs.Add(p);
+        PacksStatus = Packs.Count == _allPacks.Count ? ResourceService.Fmt("St_PacksCount", Packs.Count)
+                                                     : ResourceService.Fmt("St_PacksShown", Packs.Count, _allPacks.Count);
+    }
+
+    private void CountPacks()
+    {
+        int installed = _allPacks.Count(p => p.IsInstalled), updates = _allPacks.Count(p => p.IsOutdated);
+        InstalledCount = installed > 0 ? installed.ToString() : "";
+        UpdatesCount   = updates > 0 ? updates.ToString() : "";
     }
 
     // --- File info helpers ----------------------------------------------------

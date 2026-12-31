@@ -49,8 +49,6 @@
   <ItemGroup Condition="'$(StoreBuild)' != 'true'">
     <None Remove="Package.appxmanifest" />
     <AppxManifest Remove="Package.appxmanifest" />
-    <!-- the example custom cleaner for the ZIP, switched off until someone renames it to .ini -->
-    <Content Include="Custom\Deep Clean.ini.disabled" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

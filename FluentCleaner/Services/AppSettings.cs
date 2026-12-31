@@ -38,6 +38,7 @@ public class AppSettings
     // --- persisted settings -----------------------------------------------
 
     public string? CustomWinapp2Path { get; set; }
+    public string? RulePacksUrl      { get; set; }   // rule packs from somewhere else than GitHub, a folder works too. for testing your own
     public string? Theme             { get; set; }
     public HashSet<string> SelectedEntries { get; set; } = [];
 

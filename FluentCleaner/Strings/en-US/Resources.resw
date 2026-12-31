@@ -465,4 +465,23 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="SC_Close"><value>Close</value></data>
   <data name="AppMenuCommands.Text"><value>Command palette</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Commands, or an entry like firefox to analyze or clean…</value></data>
+  <data name="DlgRulesTitle.Text"><value>Databases &amp; rules</value></data>
+  <data name="NavRulePacks.Text"><value>Rule packs</value></data>
+  <data name="LblRulePacksDesc"><value>Cleaners from the community. Installed ones show up in the cleaner, nothing gets cleaned until you tick it. Click one to see what it cleans.</value></data>
+  <data name="LnkSubmitPack.Text"><value>Submit a rule pack</value></data>
+  <data name="BtnInstallPack.Content"><value>Install</value></data>
+  <data name="LblPackInstalled.Text"><value>Installed</value></data>
+  <data name="LblRemovePack"><value>Remove</value></data>
+  <data name="LblPackCleans.Text"><value>What it cleans</value></data>
+  <data name="LblPackBy"><value>by {0}</value></data>
+  <data name="St_PacksCount"><value>{0} available</value></data>
+  <data name="St_PacksFailed"><value>Couldn't load the rule packs: {0}</value></data>
+  <data name="St_PacksShown"><value>{0} of {1}</value></data>
+  <data name="NavPacksUpdates.Text"><value>Updates</value></data>
+  <data name="NavPacksCategories.Text"><value>Categories</value></data>
+  <data name="CatPackApps.Text"><value>Apps</value></data>
+  <data name="CatPackBrowsers.Text"><value>Browsers</value></data>
+  <data name="CatPackDev.Text"><value>Development</value></data>
+  <data name="CatPackGames.Text"><value>Games</value></data>
+  <data name="PacksSearch.PlaceholderText"><value>Search rule packs</value></data>
 </root>

@@ -572,8 +572,17 @@
                         </MenuFlyout>
                     </FlyoutBase.AttachedFlyout>
                 </HyperlinkButton>
-                <!-- databases live in DatabasesFlyout, any change there reloads this tab -->
-                <local:DatabasesFlyout x:Name="DatabasesLink" VerticalAlignment="Center" />
+                <!-- opens DatabasesDialog, databases and rule packs. orange dot = Winapp2 older than two weeks, the tooltip has the date -->
+                <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Databases_Click"
+                                 AutomationProperties.LabeledBy="{x:Bind DatabasesText}"
+                                 ToolTipService.ToolTip="{x:Bind Databases.Winapp2Info, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xEE94;" FontSize="14" />
+                        <TextBlock x:Name="DatabasesText" x:Uid="SectionDatabase" />
+                        <Ellipse Width="6" Height="6" Fill="DarkOrange" VerticalAlignment="Center"
+                                 Visibility="{x:Bind Databases.IsOutdated, Mode=OneWay}" />
+                    </StackPanel>
+                </HyperlinkButton>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
