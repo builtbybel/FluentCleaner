@@ -4,7 +4,7 @@ Cleaners from the community. In FluentCleaner click **Database** down in the cle
 
 ## Send me yours
 
-1. Write your rules in the usual [Winapp2 format](https://github.com/MoscaDotTo/Winapp2/blob/master/Readme.md). One `.ini` per pack, lowercase name with dashes, like `game-launchers.ini`
+1. Write your rules in the usual [Winapp2 format](https://github.com/builtbybel/FluentCleaner/blob/main/Winapp2-Format_EN.md). One `.ini` per pack, lowercase name with dashes, like `game-launchers.ini`
 2. Add your pack to `index.json`:
 
 ```json
