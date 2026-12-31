@@ -116,7 +116,7 @@
             </ListView>
 
             <StackPanel Grid.Row="3" Spacing="2">
-                <HyperlinkButton NavigateUri="https://github.com/builtbybel/FluentCleaner/tree/master/rules"
+                <HyperlinkButton NavigateUri="https://github.com/builtbybel/FluentCleaner/tree/main/rules"
                                  Foreground="{ThemeResource TextFillColorPrimaryBrush}">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <FontIcon Glyph="&#xE710;" FontSize="14" />

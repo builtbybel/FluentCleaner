@@ -9,9 +9,9 @@ namespace FluentCleaner.ViewModels;
 // one per cleaner tab: the "Database" link in its footer and DatabasesDialog behind it
 public partial class DatabasesViewModel : ObservableObject
 {
-    private const string Winapp2Url = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winapp2.ini";
+    private const string Winapp2Url = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/main/Winapp2.ini";
     private const string Winapp3Url = "https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini";
-    private const string Winsys2Url = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/Winsys2.ini";
+    private const string Winsys2Url = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/main/Winsys2.ini";
 
     // read from Resolve, downloads go to Writable (both next to the exe in the ZIP)
     private static string Winapp2LocalPath => AppPaths.Resolve("Winapp2.ini");

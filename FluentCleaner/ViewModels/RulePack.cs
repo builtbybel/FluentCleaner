@@ -13,7 +13,7 @@ namespace FluentCleaner.ViewModels;
 // installed = it sits in Custom\ like any own cleaner. nothing gets cleaned until someone ticks it
 public partial class RulePack : ObservableObject
 {
-    private const string GitHub = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/master/rules/";
+    private const string GitHub = "https://raw.githubusercontent.com/builtbybel/FluentCleaner/main/rules/";
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30) };   // one for all packs
 
     private readonly string _file, _icon, _color;
