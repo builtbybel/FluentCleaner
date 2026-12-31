@@ -17,6 +17,15 @@
       "category": "development",
       "icon": "E756",
       "color": "#D97757"
+    },
+    {
+      "name": "AI Tools",
+      "file": "ai-tools.ini",
+      "author": "builtbybel",
+      "description": "Web caches of the ChatGPT and Codex apps, Codex's catalog cache and Ollama's logs. Chats, sessions, memories and models stay where they are.",
+      "category": "development",
+      "icon": "E99A",
+      "color": "#10A37F"
     }
   ]
 }
