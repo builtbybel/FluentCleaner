@@ -43,7 +43,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
     public async void OpenDatabases(FrameworkElement? host = null, int page = 0)
     {
         host ??= this;
-        Databases.Refresh();
+        Databases.Refresh(fresh: true);
         try { await new DatabasesDialog(Databases, page) { XamlRoot = host.XamlRoot, RequestedTheme = host.ActualTheme }.ShowAsync(); }
         catch { }
         Databases.Refresh();   // the dot, if Winapp2 got updated in there

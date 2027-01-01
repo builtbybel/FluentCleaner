@@ -48,8 +48,8 @@ public partial class DatabasesViewModel : ObservableObject
 
     private bool _refreshing;
 
-    // reads what AppSettings has right now
-    public void Refresh()
+    // reads what AppSettings has right now. fresh = the window opens, the packs get asked again
+    public void Refresh(bool fresh = false)
     {
         var s = AppSettings.Instance;
         _refreshing = true;
@@ -63,7 +63,7 @@ public partial class DatabasesViewModel : ObservableObject
         IsCustomSource      = !string.IsNullOrWhiteSpace(s.CustomWinapp2Path);
         _refreshing = false;
         RefreshFileInfo();
-        foreach (var pack in _allPacks) pack.Recheck();   // runs before the dialog opens, so the packs are right too
+        if (fresh) _allPacks = []; else foreach (var pack in _allPacks) pack.Recheck();
         CountPacks();
     }
 
