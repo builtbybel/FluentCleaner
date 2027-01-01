@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -210,7 +210,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <!-- Cleaner Page — status bar (built in code from these parts) -->
   <data name="St_StatusSelected"><value>{0} de {1} seleccionados</value></data>
   <data name="St_DetailMore"><value>… y {0:N0} más</value></data>
-
+  
   <data name="St_ParsingDatabases"><value>Analizando bases de datos...</value></data>
   <data name="St_AnalysisReady"><value>Análisis listo: {0} aplicaciones encontradas en {1} entradas.</value></data>
   <data name="St_NothingSelected"><value>No hay nada seleccionado.</value></data>
@@ -258,18 +258,17 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="BackdropMica.Content"><value>Mica</value></data>
   <data name="BackdropMicaAlt.Content"><value>Mica Alt</value></data>
   <data name="BackdropAcrylic.Content"><value>Acrílico</value></data>
-  <data name="SettingsNavPlugins.Content"><value>Herramientas</value></data>
-  <data name="LnkPlugins.Text"><value>Complementos</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Complementos</value></data>
   <data name="LblRestoreTabs.Text"><value>Restablecer pestañas al iniciar</value></data>
   <data name="LblRestoreTabsDesc.Text"><value>Abre las pestañas de la última sesión en el mismo orden que tenían al cierre, en lugar de abrir solo la pestaña «Limpiador».</value></data>
   <data name="LblHideWarnings.Text"><value>Ocultar mensajes de advertencia</value></data>
   <data name="LblHideWarningsDesc.Text"><value>Realiza la limpieza sin preguntar por los navegadores abiertos ni por las entradas que eliminan datos de inicio de sesión y datos guardados. Utilizar solo si se conoce qué opciones están marcadas.</value></data>
-  <data name="SectionPlugins.Text"><value>Herramientas</value></data>
+  <data name="SectionPlugins.Text"><value>Complementos</value></data>
   <data name="PluginDescTweaks"><value>Ajustes de configuración de Windows que se pueden activar/desactivar tantas veces como sea necesario</value></data>
   <data name="PluginDescApps"><value>Desinstala aplicaciones incluso las que vienen por defecto con Windows</value></data>
   <data name="PluginDescCookies"><value>Permite mantener la sesión iniciada donde realmente importa y limpiar el resto</value></data>
   <data name="PluginDescCustom"><value>Establece reglas propias de limpieza para lo que Winapp2 desconoce</value></data>
-  <data name="LblPluginsDesc.Text"><value>Permite seleccionar las herramientas que muestra el menú de la pestaña «+». Las herramientas desactivadas no se cargarán en próximos inicios. Las pestañas de herramientas ya abiertas permanecen abiertas hasta que se cierren.</value></data>
+  <data name="LblPluginsDesc.Text"><value>Permite seleccionar los complementos que muestra el menú de la pestaña «+». Los complementos desactivados no se cargarán en próximos inicios. Las pestañas de complementos ya abiertas permanecen abiertas hasta que se cierren.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
   <data name="LblLanguageDesc.Text"><value>Idioma general de visualización. Es necesario reiniciar para aplicar.</value></data>
   <data name="St_LangAuto"><value>Sistema</value></data>
@@ -278,7 +277,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="LblWinapp2.Text"><value>Winapp2</value></data>
   <data name="BtnUpdateWinapp2.Content"><value>Actualizar</value></data>
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
-  <data name="LblWinapp3Tag.Text"><value>agresivo · se asume el riesgo</value></data>
+  <data name="LblWinapp3Tag.Text"><value>agresivo · bajo responsabilidad propia</value></data>
   <data name="LblWinapp3Desc.Text"><value>  Algunas reglas afectan a toda la unidad y ninguna viene marcada por defecto. Marcar solo las necesarias y comprobar antes de limpiar.</value></data>
   <data name="LblWinsys2Desc.Text"><value>  Entradas del Liberador de espacio de Windows, en «Almacenamiento (según Windows)». La mayoría también están en «Windows». No marcar dos entradas equivalentes.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Descargar</value></data>
@@ -317,10 +316,10 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="BtnTestApiKey.Content"><value>Probar</value></data>
   <data name="BtnGetApiKey.Content"><value>Obtener clave</value></data>
   <data name="SectionBackup.Text"><value>Copia de seguridad</value></data>
-  <data name="LblBackupDesc.Text"><value>Crea una copia de seguridad de la configuración en un archivo settings.json mediante el botón [Exportar]. Ubicar dicho archivo en la carpeta data para utilizar el modo portable.</value></data>
+  <data name="LblBackupDesc.Text"><value>Crea una copia de seguridad de la configuración en un archivo settings.json mediante el botón [Exportar]. Ubicar dicho archivo junto al ejecutable para utilizar el modo portable.</value></data>
   <data name="BtnExport.Content"><value>Exportar</value></data>
   <data name="BtnImport.Content"><value>Importar</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Funcionando en modo portable. Archivo de configuración guardado en la carpeta data.</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Funcionando en modo portable. Archivo de configuración guardado junto al ejecutable.</value></data>
   <data name="SectionAbout.Text"><value>Acerca de</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Aplicación creada por Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
@@ -468,4 +467,26 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SC_Close"><value>Cerrar</value></data>
   <data name="AppMenuCommands.Text"><value>Paleta de comandos</value></data>
   <data name="PaletteBox.PlaceholderText"><value>Introducir comandos o entradas, como firefox, para analizar o limpiar…</value></data>
-</root>
+  <data name="DlgRulesTitle.Text"><value>Bases de datos y reglas</value></data>
+  <data name="NavRulePacks.Text"><value>Paquetes de reglas</value></data>
+  <data name="LblRulePacksDesc"><value>Limpiadores creados por la comunidad. Los que están instalados aparecen en «Limpiador», pero no se limpia nada hasta que no se marque la casilla correspondiente. Hacer clic en uno para ver qué elementos limpia.</value></data>
+  <data name="LnkSubmitPack.Text"><value>Enviar paquete de reglas</value></data>
+  <data name="BtnInstallPack.Content"><value>Instalar</value></data>
+  <data name="LblPackInstalled.Text"><value>Instalado</value></data>
+  <data name="LblRemovePack"><value>Eliminar</value></data>
+  <data name="LblPackCleans.Text"><value>Elementos que limpia</value></data>
+  <data name="LblPackBy"><value>por {0}</value></data>
+  <data name="St_PacksCount"><value>{0} disponibles</value></data>
+  <data name="St_PacksFailed"><value>No se han podido cargar los paquetes de reglas: {0}</value></data>
+  <data name="St_PacksShown"><value>{0} de {1}</value></data>
+  <data name="NavPacksUpdates.Text"><value>Actualizaciones</value></data>
+  <data name="NavPacksCategories.Text"><value>Categorías</value></data>
+  <data name="CatPackApps.Text"><value>Aplicaciones</value></data>
+  <data name="CatPackBrowsers.Text"><value>Navegadores</value></data>
+  <data name="CatPackDev.Text"><value>Desarrollo</value></data>
+  <data name="CatPackGames.Text"><value>Juegos</value></data>
+  <data name="PacksSearch.PlaceholderText"><value>Buscar paquetes de reglas</value></data>
+  <data name="TipRulePacks.Title"><value>Novedad: paquetes de reglas</value></data>
+  <data name="TipRulePacks.Subtitle"><value>Limpiadores creados por la comunidad, a un clic de distancia. Se puede ver los elementos que elimina un paquete antes de instalarlo.</value></data>
+  <data name="TipRulePacks.ActionButtonContent"><value>Mostrar</value></data>
+  </root>
