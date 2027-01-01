@@ -53,7 +53,7 @@ public sealed partial class MainWindow : Window
         var label = PluginCatalog.Label(kind);
         var tab = new TabViewItem
         {
-            Header = new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis },
+            Header = new TextBlock { Text = label, FontSize = 14, TextTrimming = TextTrimming.CharacterEllipsis },
             IconSource = Icon(kind),
             Tag = frame,
             // the first cleaner stays wherever it sits, its X was just noise. a second one from "+" can go again
