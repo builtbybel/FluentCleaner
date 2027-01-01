@@ -101,6 +101,12 @@
                                         Placement="BottomEdgeAlignedLeft"
                                         Opening="AppMenu_Opening">
                                 <MenuFlyoutSeparator x:Name="AppMenuSeparator" />
+                                <MenuFlyoutItem x:Uid="AppMenuSettings" Click="Settings_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE713;" Opacity="0.6" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="LnkPlugins" Click="Plugins_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA86;" Opacity="0.6" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
                                 <!-- Text set in code from SearchBox's placeholder. -->
                                 <MenuFlyoutItem x:Name="AppMenuSearch" Click="Search_Click">
                                     <MenuFlyoutItem.Icon>
@@ -109,18 +115,6 @@
                                     <MenuFlyoutItem.KeyboardAccelerators>
                                         <KeyboardAccelerator Modifiers="Control" Key="F" />
                                     </MenuFlyoutItem.KeyboardAccelerators>
-                                </MenuFlyoutItem>
-                                <MenuFlyoutItem x:Uid="LnkPlugins" Click="Plugins_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA86;" Opacity="0.6" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
-                                <MenuFlyoutItem x:Uid="AppMenuSettings" Click="Settings_Click">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE713;" Opacity="0.6" />
-                                    </MenuFlyoutItem.Icon>
-                                </MenuFlyoutItem>
-                                <!-- "Website" in every language -->
-                                <MenuFlyoutItem Text="Website" Click="Website_Click">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE774;" Opacity="0.6" />
-                                    </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem x:Uid="AppMenuUpdates" Click="CheckUpdates_Click">
                                     <MenuFlyoutItem.Icon>
@@ -137,6 +131,12 @@
                                     </MenuFlyoutItem.KeyboardAccelerators>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
+                                <!-- "Website" in every language -->
+                                <MenuFlyoutItem Text="Website" Click="Website_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE774;" Opacity="0.6" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
                                 <!-- version at the bottom, grey and not clickable. handy for bug reports -->
                                 <MenuFlyoutItem x:Name="AppMenuVersion" IsHitTestVisible="False" IsTabStop="False"
                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

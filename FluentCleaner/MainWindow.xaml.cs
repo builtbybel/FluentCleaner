@@ -168,14 +168,7 @@ public sealed partial class MainWindow : Window
             AppMenu.Items.RemoveAt(0);
         _pageActionCount = 0;
 
-        // every page that can reload gets Refresh, no page has to add it itself
-        if (ActivePage is IRefreshablePage refreshable)
-        {
-            var refresh = new MenuFlyoutItem { Text = ResourceService.Get("St_MenuRefresh") };
-            refresh.Click += (_, _) => refreshable.Refresh();
-            AppMenu.Items.Insert(_pageActionCount++, refresh);
-        }
-
+        // no Refresh in here, F5 and the palette do that
         if (ActivePage is IPageActions provider)
         {
             // Built in a spare flyout and moved over: an item can have only one parent
