@@ -152,7 +152,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\AppIcon.ico" Link="$(ShippedAssets)AppIcon.ico">
+    <Content Include="Assets\AppIcon.ico;Assets\FluentIcons.otf" Link="$(ShippedAssets)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\Winapp2.ini" Link="$(ShippedData)Winapp2.ini">

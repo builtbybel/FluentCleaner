@@ -125,10 +125,10 @@
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center" />
 
-                                            <!-- like the PowerToys nav: no tile, just a bigger coloured glyph -->
+                                            <!-- the colour icon, its colours come with the font -->
                                             <FontIcon Grid.Column="1"
-                                                      Glyph="{x:Bind Glyph}" FontSize="16"
-                                                      Foreground="{x:Bind IconBrush}"
+                                                      Glyph="{x:Bind ColorGlyph}" FontSize="16"
+                                                      FontFamily="{StaticResource FluentIcons}"
                                                       VerticalAlignment="Center"
                                                       Margin="4,0,10,0" />
 
@@ -380,7 +380,7 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <!-- grey on purpose, colour lives in the tree. ThemeResource or dark mode gets black icons -->
-                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="13"
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="13" FontFamily="{StaticResource FluentIcons}"
                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                               VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
@@ -427,7 +427,7 @@
                             <RowDefinition Height="Auto" />   <!-- warning, full width -->
                         </Grid.RowDefinitions>
 
-                        <FontIcon Glyph="{x:Bind ViewModel.SelectedResultLine.Glyph, Mode=OneWay}" FontSize="28"
+                        <FontIcon Glyph="{x:Bind ViewModel.SelectedResultLine.Glyph, Mode=OneWay}" FontSize="28" FontFamily="{StaticResource FluentIcons}"
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                   VerticalAlignment="Top" Margin="0,4,0,0" />
                         <StackPanel Grid.Column="1">

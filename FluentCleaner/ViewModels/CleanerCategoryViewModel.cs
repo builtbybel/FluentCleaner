@@ -44,61 +44,44 @@ public partial class CleanerCategoryViewModel : ObservableObject
 
     // --- Tree icon -----------------------------------------------------------
 
-    // Segoe Fluent Icons glyph + accent per known category. Anything missing keeps the
-    // folder, so a plain folder in the tree means "custom or unrecognised category".
-    // Adding a category is one line; the glyphs were checked against the installed font.
-    private static readonly Dictionary<string, (string Glyph, uint Rgb)> Icons = new()
+    // fluent system icons, a 13 KB cut in assets\FluentIcons.otf. every icon has four code points:
+    // +0 the line one, +2 the colour one. anything missing gets the folder = custom or unknown category
+    private static readonly Dictionary<string, int> Icons = new()
     {
-        ["Developer Tools"]        = ("", 0x2EC4B6),   // code; Section= in our Winapp2.ini
-        ["Microsoft Edge"]         = ("", 0x3FA7E0),   // globe
-        ["Internet"]               = ("", 0x1FB8CD),   // cyan, Edge right above is blue
-        ["Applications"]           = ("", 0x9C7BE8),   // app tiles
-        ["Multimedia"]             = ("", 0xE8669B),   // video
-        ["Utilities"]              = ("", 0x67C98B),   // wrench
-        ["Storage (by Windows)"]   = ("", 0x7D8FA8),   // hard drive, like Settings > Storage. slate, so the blues at the top don't melt into one
-        ["Windows"]                =("", 0x0078D4),   // monitor, the deep Windows blue so it doesn't blend into Edge below
-        ["Mozilla Firefox"]        = ("", 0xFF8A3D),
-        ["Opera"]                  = ("", 0xE8544C),
-        ["Opera GX"]               = ("", 0xE8544C),
-        ["Safari"]                 = ("", 0x4FC3F7),
-        ["Google Chrome"]          = ("", 0xE8C14C),
-        ["Vivaldi"]                = ("", 0xE8544C),
-        ["Arc"]            = ("", 0xE8669B),
-        ["Brave"]                  = ("", 0xFF7139),   // shield
-        ["Avast Secure Browser"]   = ("", 0xFF7A18),
-        ["AVG Secure Browser"]     = ("", 0x4FC3F7),
-        ["Norton Secure Browser"] = ("", 0xE8C14C),
-        ["Avira Secure Browser"]   = ("", 0xE8544C),
-        ["Microsoft Store"]        = ("", 0x4FC3F7),   // shopping bag
-        ["Spotify"]                = ("", 0x4CC25F),   // music
-        ["iTunes"]                 = ("", 0xE8669B),
-        ["WhatsApp"]               = ("", 0x4CC25F),   // chat bubble
-        ["Adobe"]                  = ("", 0xE8544C),   // palette
-        ["Games"]                  = ("", 0x9C7BE8),   // controller
+        ["Developer Tools"]        = 0xF0178,   // code
+        ["Microsoft Edge"]         = 0xF0254,   // globe
+        ["Internet"]               = 0xF0170,   // cloud
+        ["Applications"]           = 0xF0030,
+        ["Multimedia"]             = 0xF04D4,   // video
+        ["Utilities"]              = 0xF0CB8,   // wrench
+        ["Storage (by Windows)"]   = 0xF071C,   // pie, like Settings > Storage
+        ["Windows"]                = 0xF0298,   // laptop
+        ["Mozilla Firefox"]        = 0xF0254,
+        ["Opera"]                  = 0xF0254,
+        ["Opera GX"]               = 0xF0254,
+        ["Safari"]                 = 0xF0254,
+        ["Google Chrome"]          = 0xF0254,
+        ["Vivaldi"]                = 0xF0254,
+        ["Arc"]                    = 0xF0254,
+        ["Brave"]                  = 0xF041C,   // shield
+        ["Avast Secure Browser"]   = 0xF041C,
+        ["AVG Secure Browser"]     = 0xF041C,
+        ["Norton Secure Browser"]  = 0xF041C,
+        ["Avira Secure Browser"]   = 0xF041C,
+        ["Microsoft Store"]        = 0xF2908,   // shop
+        ["Spotify"]                = 0xF0260,   // headphones
+        ["iTunes"]                 = 0xF0260,
+        ["WhatsApp"]               = 0xF2910,   // chat
+        ["Adobe"]                  = 0xF0888,   // paint brush
+        ["Games"]                  = 0xF04CC,   // trophy
     };
 
-    private const string FolderGlyph = "";
-    private const uint FolderRgb = 0xE6B54A;   // muted Windows folder yellow. grey looked switched off next to the colored ones
+    private const int Folder = 0xF2244;
 
-    // Static, so a result row after Analyze gets the same icon as its category in the tree.
-    public static string GlyphFor(string category) =>
-        Icons.TryGetValue(category, out var icon) ? icon.Glyph : FolderGlyph;
+    // static, so a result row after Analyze gets the same icon as its category in the tree
+    public static string GlyphFor(string category) => char.ConvertFromUtf32(Icons.GetValueOrDefault(category, Folder));
 
     public string Glyph => GlyphFor(Name);
-    // colour only in the tree, helps finding Edge or Firefox at a glance. the results list stays grey (see CleanerPage.xaml),
-    // 50 rainbow icons in a row looked like a candy shop. Settings app does it the same:colour in the nav, plain in the content
-    public Microsoft.UI.Xaml.Media.SolidColorBrush IconBrush => Brush(Icons.TryGetValue(Name, out var icon) ? icon.Rgb : FolderRgb);
-
-    // one brush per colour, not one per row
-    private static readonly Dictionary<uint, Microsoft.UI.Xaml.Media.SolidColorBrush> Brushes = new();
-
-    private static Microsoft.UI.Xaml.Media.SolidColorBrush Brush(uint rgb)
-    {
-        if (Brushes.TryGetValue(rgb, out var cached)) return cached;
-
-        var brush = new Microsoft.UI.Xaml.Media.SolidColorBrush(
-            Windows.UI.Color.FromArgb(255, (byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb));
-        Brushes[rgb] = brush;
-        return brush;
-    }
+    // colour only in the tree, the results list stays grey. 50 colourful icons in a row looked like a candy shop
+    public string ColorGlyph => char.ConvertFromUtf32(Icons.GetValueOrDefault(Name, Folder) + 2);
 }

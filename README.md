@@ -398,3 +398,5 @@ fewer features. honest features.
 
 📰 writing about FluentCleaner? logos, icons, screenshots and a short text are in the [press kit](docs/press).
 
+🎨 the icons in the cleaner are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft, MIT licensed.
+

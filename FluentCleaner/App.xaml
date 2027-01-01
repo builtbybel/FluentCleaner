@@ -33,6 +33,7 @@
             </ResourceDictionary.ThemeDictionaries>
 
             <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <FontFamily x:Key="FluentIcons">ms-appx:///Assets/FluentIcons.otf#Seagull Fluent Icons</FontFamily>
 
             <!-- lists just show up, no rows sliding in one by one. that's most of the "heavy" feel -->
             <Style TargetType="ListView">
