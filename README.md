@@ -1,4 +1,4 @@
-[<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]
+[<a href="README.md">English</a>]| [<a href="README_ID.md">Indonesia</a>]| [<a href="README_PL.md">Polski</a>]| [<a href="README_VI.md">Tiếng Việt</a>]| [<a href="README_AR.md">العربية</a>]| [<a href="README_ZH.md">简体中文</a>]
 
 > [!CAUTION]
 > **fluentcleaner.net serves malware**, a cryptominer and infostealer wrapped around a real Classic build. details in [#318](https://github.com/builtbybel/FluentCleaner/issues/318)
