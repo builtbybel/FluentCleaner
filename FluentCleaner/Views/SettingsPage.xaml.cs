@@ -27,7 +27,7 @@ public sealed partial class SettingsPage : Page
     private static readonly Dictionary<string, string> Glyphs = new()
     {
         ["General"] = "", ["Exclusions"] = "", ["Tasks"] = "", ["History"] = "",
-        ["AI"] = "", ["Scheduler"] = "", ["Plugins"] = "", ["About"] = "",
+        ["AI"] = "", ["Scheduler"] = "", ["Plugins"] = "", ["About"] = "",
     };
 
     // one ViewModel for all section pages, handed over on navigation

@@ -106,7 +106,7 @@ public sealed partial class MainWindow : Window
     {
         NewTabFlyout.Items.Clear();
 
-        foreach (var kind in PluginCatalog.Visible)   //switched-off plugins stay out (Settings > Plugins)
+        foreach (var kind in PluginCatalog.Visible)   //switched-off tools stay out (Settings > Tools)
         {
             var item = new MenuFlyoutItem
             {

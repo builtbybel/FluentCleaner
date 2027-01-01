@@ -97,7 +97,7 @@ public class AppSettings
     // Settings > General: no Warning= or open-browser prompts before a clean. off by default, it's your logins
     public bool HideWarnings { get; set; }
 
-    // Plugins switched off in Settings > Plugins ("Tweaks", "Apps", ...), left out of the "+" menu
+    // Tools switched off in Settings > Tools ("Tweaks", "Apps", ...), left out of the "+" menu
     public HashSet<string> HiddenPlugins { get; set; } = [];
 
     // UI language override; "" = follow Windows, "en-US" / "de-DE" = forced

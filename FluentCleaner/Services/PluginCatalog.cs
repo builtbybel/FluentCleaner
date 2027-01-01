@@ -7,7 +7,7 @@ using FluentCleaner.Views;
 namespace FluentCleaner.Services;
 
 // Everything the "+" menu can open: the core (cleaner, settings) and the plugins in Plugins/,
-// plus which plugins the user switched off (Settings > Plugins). the only place that knows them.
+// plus which plugins the user switched off (Settings > Tools). the only place that knows them.
 // a switched-off plugin is never built: its page only exists once its tab opens.
 // new plugin = one line in All, the menu and the Settings page pick it up
 public static class PluginCatalog
@@ -48,7 +48,7 @@ public static class PluginCatalog
         AppSettings.Instance.Save();
     }
 
-    // one line under the name in Settings > Plugins, string key "PluginDesc" + Fallback
+    // one line under the name in Settings > Tools, string key "PluginDesc" + Fallback
     public static string Description(PageKind kind)
     {
         var key = "PluginDesc" + kind.Fallback;

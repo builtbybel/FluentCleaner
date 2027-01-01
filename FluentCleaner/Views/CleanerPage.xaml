@@ -572,13 +572,13 @@
                         </MenuFlyout>
                     </FlyoutBase.AttachedFlyout>
                 </HyperlinkButton>
-                <!-- opens DatabasesDialog, databases and rule packs. orange dot = Winapp2 older than two weeks, the tooltip has the date -->
+                <!-- plugins: databases and rule packs in one window. orange dot = Winapp2 older than two weeks, the tooltip has the date -->
                 <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Databases_Click"
                                  AutomationProperties.LabeledBy="{x:Bind DatabasesText}"
                                  ToolTipService.ToolTip="{x:Bind Databases.Winapp2Info, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xEE94;" FontSize="14" />
-                        <TextBlock x:Name="DatabasesText" x:Uid="SectionDatabase" />
+                        <FontIcon Glyph="&#xEA86;" FontSize="14" />
+                        <TextBlock x:Name="DatabasesText" x:Uid="LnkPlugins" />
                         <Ellipse Width="6" Height="6" Fill="DarkOrange" VerticalAlignment="Center"
                                  Visibility="{x:Bind Databases.IsOutdated, Mode=OneWay}" />
                     </StackPanel>

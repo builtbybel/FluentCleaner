@@ -267,7 +267,8 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
 
   <!-- Settings navigator / Cookie Manager -->
   <data name="SettingsNavGeneral.Content"><value>Umum</value></data>
-  <data name="SettingsNavPlugins.Content"><value>Plugin</value></data>
+  <data name="SettingsNavPlugins.Content"><value>Alat</value></data>
+  <data name="LnkPlugins.Text"><value>Plugin</value></data>
   <data name="SettingsNavCookies.Content"><value>Cookie</value></data>
   <data name="SettingsNavExclusions.Content"><value>Pengecualian</value></data>
   <data name="SettingsNavTasks.Content"><value>Tugas</value></data>
@@ -416,12 +417,12 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="LblRestoreTabsDesc.Text"><value>Membuka tab dari sesi terakhir dengan urutan yang sama, bukan hanya Pembersih.</value></data>
   <data name="LblHideWarnings.Text"><value>Sembunyikan pesan peringatan</value></data>
   <data name="LblHideWarningsDesc.Text"><value>Membersihkan tanpa konfirmasi browser terbuka atau entri yang menghapus login dan data tersimpan. Hanya jika Anda yakin dengan yang dicentang.</value></data>
-  <data name="SectionPlugins.Text"><value>Plugin</value></data>
+  <data name="SectionPlugins.Text"><value>Alat</value></data>
   <data name="PluginDescTweaks"><value>Ubah pengaturan Windows dan kembalikan lagi</value></data>
   <data name="PluginDescApps"><value>Singkirkan aplikasi bawaan Windows</value></data>
   <data name="PluginDescCookies"><value>Tetap login di situs yang penting, bersihkan sisanya</value></data>
   <data name="PluginDescCustom"><value>Aturan sendiri untuk item yang belum tercakup Winapp2</value></data>
-  <data name="LblPluginsDesc.Text"><value>Pilih fitur yang tampil di menu +. Plugin yang dinonaktifkan tidak dimuat sama sekali. Tab yang sudah terbuka tetap ada sampai ditutup.</value></data>
+  <data name="LblPluginsDesc.Text"><value>Pilih fitur yang tampil di menu +. Alat yang dinonaktifkan tidak dimuat sama sekali. Tab yang sudah terbuka tetap ada sampai ditutup.</value></data>
   <data name="DlgNewCleanerNameTaken"><value>Sudah ada pembersih kustom dengan nama tersebut.</value></data>
   <data name="DlgNewCleanerNameInvalid"><value>Nama tidak boleh mengandung \ / : * ? " &lt; &gt; |</value></data>
   <data name="DlgNewCleanerSaveFailed"><value>Tidak dapat menyimpan: {0}</value></data>

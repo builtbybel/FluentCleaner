@@ -235,8 +235,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
     // all loaded entries, not just what a search left in the tree. analyze or clean each, same road as the right-click menu
     public IEnumerable<PaletteItem> CommandsFor(string text)
     {
-        var database = ResourceService.Get("SectionDatabase/Text");
-        if (database.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", database, "", OpenDatabases);
+        var plugins = ResourceService.Get("LnkPlugins/Text");   // "database" still finds it
+        if (plugins.Contains(text, StringComparison.CurrentCultureIgnoreCase) || ResourceService.Get("SectionDatabase/Text").Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            yield return new("", plugins, "", OpenDatabases);
         // Analyze and Run Cleaner like the buttons down right, only when they'd work. admin like the run header offers it
         var analyze = ResourceService.Get("BtnAnalyze/Content");
         if (ViewModel.AnalyzeCommand.CanExecute(null) && analyze.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", analyze, "", () => ViewModel.AnalyzeCommand.Execute(null));

@@ -29,7 +29,7 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <TextBlock x:Uid="DlgRulesTitle" Margin="8,0,0,0" FontWeight="SemiBold" FontSize="15" />
+            <TextBlock x:Uid="LnkPlugins" Margin="8,0,0,0" FontWeight="SemiBold" FontSize="15" />
 
             <!-- searches the packs, within whatever is picked below -->
             <AutoSuggestBox Grid.Row="1" x:Uid="PacksSearch" QueryIcon="Find" TextChanged="Search_TextChanged" />

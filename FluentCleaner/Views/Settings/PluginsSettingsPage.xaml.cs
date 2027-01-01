@@ -3,8 +3,8 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace FluentCleaner.Views.Settings;
 
-// Settings > Plugins: one switch per optional plugin, what's off stays out of the "+" menu.
-// knows no plugin by name, everything comes from PluginCatalog
+// Settings > Tools: one switch per optional tab, what's off stays out of the "+" menu.
+// knows no tool by name, everything comes from PluginCatalog
 public sealed partial class PluginsSettingsPage : Page
 {
     public List<PluginRow> Rows { get; } =
