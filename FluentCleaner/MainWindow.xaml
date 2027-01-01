@@ -104,37 +104,37 @@
                                 <!-- Text set in code from SearchBox's placeholder. -->
                                 <MenuFlyoutItem x:Name="AppMenuSearch" Click="Search_Click">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE721;" />
+                                        <FontIcon Glyph="&#xE721;" Opacity="0.6" />
                                     </MenuFlyoutItem.Icon>
                                     <MenuFlyoutItem.KeyboardAccelerators>
                                         <KeyboardAccelerator Modifiers="Control" Key="F" />
                                     </MenuFlyoutItem.KeyboardAccelerators>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem x:Uid="LnkPlugins" Click="Plugins_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA86;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
-                                <!-- Ctrl+K works from anywhere, the accelerator lives on this item like Ctrl+F above -->
-                                <MenuFlyoutItem x:Uid="AppMenuCommands" Click="Palette_Click">
+                                <MenuFlyoutItem x:Uid="LnkPlugins" Click="Plugins_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA86;" Opacity="0.6" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="AppMenuSettings" Click="Settings_Click">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE756;" />
-                                    </MenuFlyoutItem.Icon>
-                                    <MenuFlyoutItem.KeyboardAccelerators>
-                                        <KeyboardAccelerator Modifiers="Control" Key="K" />
-                                    </MenuFlyoutItem.KeyboardAccelerators>
-                                </MenuFlyoutItem>                                <MenuFlyoutItem x:Uid="AppMenuSettings" Click="Settings_Click" FontWeight="Bold">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE713;" />
+                                        <FontIcon Glyph="&#xE713;" Opacity="0.6" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <!-- "Website" in every language, globe in accent color -->
+                                <!-- "Website" in every language -->
                                 <MenuFlyoutItem Text="Website" Click="Website_Click">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE774;"
-                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                        <FontIcon Glyph="&#xE774;" Opacity="0.6" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem x:Uid="AppMenuUpdates" Click="CheckUpdates_Click">
                                     <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE895;" />
+                                        <FontIcon Glyph="&#xE895;" Opacity="0.6" />
                                     </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <!-- Ctrl+K works from anywhere, the accelerator lives on this item like Ctrl+F above -->
+                                <MenuFlyoutItem x:Uid="AppMenuCommands" Click="Palette_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE756;" Opacity="0.6" />
+                                    </MenuFlyoutItem.Icon>
+                                    <MenuFlyoutItem.KeyboardAccelerators>
+                                        <KeyboardAccelerator Modifiers="Control" Key="K" />
+                                    </MenuFlyoutItem.KeyboardAccelerators>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
                                 <!-- version at the bottom, grey and not clickable. handy for bug reports -->
