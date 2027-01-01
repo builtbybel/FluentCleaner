@@ -31,7 +31,7 @@
   <!-- ============================================================
        CLEANER PAGE — static XAML strings (x:Uid)
   ============================================================ -->
-  <data name="CleanerHint.Text"><value>No se cargó ninguna entrada. Activa una base de datos en «Bases de datos», abajo.</value></data>
+  <data name="CleanerHint.Text"><value>No hay entradas cargadas. Es necesario activar al menos una base de datos en el panel que se abre al pulsar [Bases de datos] en la barra inferior.</value></data>
   
   <!-- ============================================================
        APPS PAGE — uninstaller, classified by Rules\AppRules.ini
@@ -150,9 +150,9 @@
   <data name="MenuCleanNamed"><value>Limpiar {0}</value></data>
   <data name="MenuExplainEntry.Text"><value>Explicar con IA</value></data>
   <data name="MenuShowSource.Text"><value>Mostrar fuente</value></data>
-  <data name="LblAIDesc.Text"><value>Muestra con IA explicaciones de las entradas del Limpiador desde el menú contextual de cada una.
+  <data name="LblAIDesc.Text"><value>Muestra con IA explicaciones de las entradas del «Limpiador» desde el menú contextual de cada una.
 Requiere clave API propia de uno de los proveedores. No se envía nada sin la acción explícita del usuario.</value></data>
-  <data name="LblAICustomHint.Text"><value>💡 Una vez guardada la clave, la página "Limpiadores personalizados" también desbloquea la IA: basta con describir lo que se desea limpiar para poder generar una entrada Winapp2 o un script de PowerShell listo para usar.</value></data>
+  <data name="LblAICustomHint.Text"><value>💡 Una vez guardada la clave, la página «Limpiadores personalizados» también desbloquea la IA: basta con describir lo que se desea limpiar para poder generar una entrada Winapp2 o un script de PowerShell listo para usar.</value></data>
   <data name="BtnCleanDetail.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"><value>Eliminar estos archivos ahora</value></data>
   <data name="BtnCleanDetail.Content"><value>Eliminar</value></data>
   <data name="MenuExcludeFile.Text"><value>Excluir archivo</value></data>
@@ -208,8 +208,9 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="St_Loading"><value>Cargando Winapp2.ini...</value></data>
   
   <!-- Cleaner Page — status bar (built in code from these parts) -->
-  <data name="St_StatusSelected"><value>{0} seleccionados</value></data>
-     
+  <data name="St_StatusSelected"><value>{0} de {1} seleccionados</value></data>
+  <data name="St_DetailMore"><value>… y {0:N0} más</value></data>
+
   <data name="St_ParsingDatabases"><value>Analizando bases de datos...</value></data>
   <data name="St_AnalysisReady"><value>Análisis listo: {0} aplicaciones encontradas en {1} entradas.</value></data>
   <data name="St_NothingSelected"><value>No hay nada seleccionado.</value></data>
@@ -260,7 +261,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="SettingsNavPlugins.Content"><value>Herramientas</value></data>
   <data name="LnkPlugins.Text"><value>Complementos</value></data>
   <data name="LblRestoreTabs.Text"><value>Restablecer pestañas al iniciar</value></data>
-  <data name="LblRestoreTabsDesc.Text"><value>Abre las pestañas de la última sesión en el mismo orden que tenían al cierre, en lugar de abrir solo la pestaña "Limpiador".</value></data>
+  <data name="LblRestoreTabsDesc.Text"><value>Abre las pestañas de la última sesión en el mismo orden que tenían al cierre, en lugar de abrir solo la pestaña «Limpiador».</value></data>
   <data name="LblHideWarnings.Text"><value>Ocultar mensajes de advertencia</value></data>
   <data name="LblHideWarningsDesc.Text"><value>Realiza la limpieza sin preguntar por los navegadores abiertos ni por las entradas que eliminan datos de inicio de sesión y datos guardados. Utilizar solo si se conoce qué opciones están marcadas.</value></data>
   <data name="SectionPlugins.Text"><value>Herramientas</value></data>
@@ -268,7 +269,7 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="PluginDescApps"><value>Desinstala aplicaciones incluso las que vienen por defecto con Windows</value></data>
   <data name="PluginDescCookies"><value>Permite mantener la sesión iniciada donde realmente importa y limpiar el resto</value></data>
   <data name="PluginDescCustom"><value>Establece reglas propias de limpieza para lo que Winapp2 desconoce</value></data>
-  <data name="LblPluginsDesc.Text"><value>Permite seleccionar las herramientas que muestra el menú "+". Las herramientas desactivadas no se cargarán en próximos inicios. Las pestañas de herramientas ya abiertas permanecen abiertas hasta que se cierren.</value></data>
+  <data name="LblPluginsDesc.Text"><value>Permite seleccionar las herramientas que muestra el menú de la pestaña «+». Las herramientas desactivadas no se cargarán en próximos inicios. Las pestañas de herramientas ya abiertas permanecen abiertas hasta que se cierren.</value></data>
   <data name="LblLanguage.Text"><value>Idioma</value></data>
   <data name="LblLanguageDesc.Text"><value>Idioma general de visualización. Es necesario reiniciar para aplicar.</value></data>
   <data name="St_LangAuto"><value>Sistema</value></data>
@@ -277,9 +278,9 @@ Requiere clave API propia de uno de los proveedores. No se envía nada sin la ac
   <data name="LblWinapp2.Text"><value>Winapp2</value></data>
   <data name="BtnUpdateWinapp2.Content"><value>Actualizar</value></data>
   <data name="LblWinapp3.Text"><value>Winapp3</value></data>
-  <data name="LblWinapp3Tag.Text"><value>agresivo · bajo responsabilidad propia</value></data>
-  <data name="LblWinapp3Desc.Text"><value>   Algunas reglas afectan a toda la unidad y ninguna viene marcada por defecto. Marcar solo las necesarias y comprobar antes de limpiar.</value></data>
-  <data name="LblWinsys2Desc.Text"><value>  —  los controladores del Liberador de espacio de Windows, en Almacenamiento (según Windows). La mayoría también están en Windows: marca solo uno de los dos.</value></data>
+  <data name="LblWinapp3Tag.Text"><value>agresivo · se asume el riesgo</value></data>
+  <data name="LblWinapp3Desc.Text"><value>  Algunas reglas afectan a toda la unidad y ninguna viene marcada por defecto. Marcar solo las necesarias y comprobar antes de limpiar.</value></data>
+  <data name="LblWinsys2Desc.Text"><value>  Entradas del Liberador de espacio de Windows, en «Almacenamiento (según Windows)». La mayoría también están en «Windows». No marcar dos entradas equivalentes.</value></data>
   <data name="BtnDownloadWinapp3.Content"><value>Descargar</value></data>
   <data name="BtnUpdateWinapp3.Content"><value>Actualizar</value></data>
   <data name="TxtCustomPath.PlaceholderText"><value>Ruta de base de datos personalizada (.ini)</value></data>
@@ -387,7 +388,7 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="DlgNewCleanerSave"><value>Guardar</value></data>
   <data name="DlgNewCleanerCancel"><value>Cancelar</value></data>
   <data name="DlgNewCleanerNameHeader"><value>Nombre</value></data>
-  <data name="DlgNewCleanerNamePlaceholder"><value>Mi Limpiador</value></data>
+  <data name="DlgNewCleanerNamePlaceholder"><value>Mi limpiador</value></data>
   <data name="DlgNewCleanerAiPlaceholder"><value>Describir qué limpiar y generar con IA (el resultado puede variar)</value></data>
   <data name="DlgNewCleanerGenerate.Content"><value>Generar</value></data>
   <data name="DlgNewCleanerGenerateBtn"><value>Generar</value></data>
@@ -449,7 +450,7 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SC_Intro"><value>FluentSeed es la selección de limpieza del usuario en una sola línea de texto. Cualquier otro que lo pegue en el campo inferior obtendrá las mismas entradas seleccionadas. Sin archivos, sin rutas, sin nada relacionado con el equipo.</value></data>
   <data name="SC_OwnHeader"><value>Selección del usuario</value></data>
   <data name="SC_OwnSummary"><value>{0} entradas selecionadas</value></data>
-  <data name="SC_OwnEmpty"><value>Aún no hay ninguna entrada seleccionada en el limpiador.</value></data>
+  <data name="SC_OwnEmpty"><value>Aún no hay ninguna entrada seleccionada en el «Limpiador».</value></data>
   <data name="SC_Copy"><value>Copiar</value></data>
   <data name="SC_Copied"><value>Copiado</value></data>
   <data name="SC_CopyLink"><value>Copiar enlace</value></data>
@@ -466,5 +467,5 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="SC_Restore"><value>Selección anterior</value></data>
   <data name="SC_Close"><value>Cerrar</value></data>
   <data name="AppMenuCommands.Text"><value>Paleta de comandos</value></data>
-  <data name="PaletteBox.PlaceholderText"><value>Comandos o una entrada como firefox para analizar o limpiar…</value></data>
+  <data name="PaletteBox.PlaceholderText"><value>Introducir comandos o entradas, como firefox, para analizar o limpiar…</value></data>
 </root>
