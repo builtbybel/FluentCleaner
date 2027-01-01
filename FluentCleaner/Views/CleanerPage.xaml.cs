@@ -39,13 +39,11 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
 
     private void Databases_Click(object sender, RoutedEventArgs e) => OpenDatabases();
 
-    // the palette and Plugins in the app menu open it too (host = where it shows). a second dialog on top isn't allowed, that one just doesn't open
+    // the palette and Plugins in the app menu open it too (host = whose window and theme)
     public async void OpenDatabases(FrameworkElement? host = null, int page = 0)
     {
-        host ??= this;
         Databases.Refresh(fresh: true);
-        try { await new DatabasesDialog(Databases, page) { XamlRoot = host.XamlRoot, RequestedTheme = host.ActualTheme }.ShowAsync(); }
-        catch { }
+        await new DatabasesDialog(Databases, page).ShowAsync(host ?? this);
         Databases.Refresh();   // the dot, if Winapp2 got updated in there
     }
 
