@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace FluentCleaner.Services;
@@ -16,19 +17,10 @@ public static class ResourceService
     // Concurrent, because the tweak scanner looks strings up from a background thread.
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> Missing = new();
 
-    //Scans Strings\{lang}\ folders next to the exe for installed languages
-    public static IReadOnlyList<string> GetAvailableLanguages()
-    {
-        var result = new List<string>();
-        var dir = Path.Combine(AppContext.BaseDirectory, "Strings");
-        if (!Directory.Exists(dir)) return result;
-
-        foreach (var sub in Directory.GetDirectories(dir))
-            if (File.Exists(Path.Combine(sub, "Resources.resw")))
-                result.Add(Path.GetFileName(sub));
-
-        return result;
-    }
+    //the Strings\ folder names. the build writes them into the exe (csproj, LanguageList), the strings themselves sit in the .pri
+    public static IReadOnlyList<string> GetAvailableLanguages() =>
+        typeof(ResourceService).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(a => a.Key == "Languages")?.Value?.Split(';') ?? [];
 
     //null / "" = follow Windows display language
     public static void SetLanguage(string? lang)

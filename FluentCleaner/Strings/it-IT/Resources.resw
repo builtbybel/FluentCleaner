@@ -146,10 +146,10 @@
   <data name="BtnTestApiKey.Content"><value>Test</value></data>
   <data name="BtnGetApiKey.Content"><value>Ottieni chiave</value></data>
   <data name="SectionBackup.Text"><value>Backup</value></data>
-  <data name="LblBackupDesc.Text"><value>Esporta o importa le tue impostazioni come file JSON. Trascina il file settings.json nella stessa cartella del file eseguibile (.exe) per avviare la modalità portatile...</value></data>
+  <data name="LblBackupDesc.Text"><value>Esporta o importa le tue impostazioni come file JSON. Trascina il file settings.json nella cartella data per avviare la modalità portatile...</value></data>
   <data name="BtnExport.Content"><value>Esporta</value></data>
   <data name="BtnImport.Content"><value>Importa</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Modalità portatile attiva: le impostazioni vengono memorizzate accanto al file .exe.</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Modalità portatile attiva: le impostazioni vengono memorizzate nella cartella data.</value></data>
   <data name="SectionAbout.Text"><value>Informazioni</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

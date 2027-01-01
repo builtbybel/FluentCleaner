@@ -353,10 +353,10 @@
   <data name="BtnTestApiKey.Content"><value>Testar</value></data>
   <data name="BtnGetApiKey.Content"><value>Obter chave</value></data>
   <data name="SectionBackup.Text"><value>Backup</value></data>
-  <data name="LblBackupDesc.Text"><value>Exporte ou importe suas configurações como um arquivo JSON. Solte o arquivo settings.json próximo ao exe para o modo portátil.</value></data>
+  <data name="LblBackupDesc.Text"><value>Exporte ou importe suas configurações como um arquivo JSON. Solte o arquivo settings.json na pasta data para o modo portátil.</value></data>
   <data name="BtnExport.Content"><value>Exportar</value></data>
   <data name="BtnImport.Content"><value>Importar</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Modo portátil ativo — configurações armazenadas ao lado do executável</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Modo portátil ativo — configurações armazenadas na pasta data</value></data>
   <data name="SectionAbout.Text"><value>Sobre</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Um aplicativo criado por Belim</value></data>
   <data name="BtnGitHub.Content"><value>GitHub</value></data>

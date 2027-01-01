@@ -168,10 +168,10 @@
   <data name="BtnTestApiKey.Content"><value>Teszt</value></data>
   <data name="BtnGetApiKey.Content"><value>Kulcs beszerzése</value></data>
   <data name="SectionBackup.Text"><value>Biztonsági mentés</value></data>
-  <data name="LblBackupDesc.Text"><value>Exportáld vagy importáld a beállításaidat JSON fájlként. Helyezz egy settings.json fájlt az exe mellé a hordozható módhoz.</value></data>
+  <data name="LblBackupDesc.Text"><value>Exportáld vagy importáld a beállításaidat JSON fájlként. Helyezz egy settings.json fájlt a data mappába a hordozható módhoz.</value></data>
   <data name="BtnExport.Content"><value>Exportálás</value></data>
   <data name="BtnImport.Content"><value>Importálás</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Hordozható mód aktív — a beállítások az exe mellett tárolódnak</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Hordozható mód aktív — a beállítások a data mappában tárolódnak</value></data>
   <data name="SectionAbout.Text"><value>Névjegy</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

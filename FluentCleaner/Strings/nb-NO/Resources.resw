@@ -147,10 +147,10 @@
   <data name="BtnTestApiKey.Content"><value>Test</value></data>
   <data name="BtnGetApiKey.Content"><value>Hent nøkkel</value></data>
   <data name="SectionBackup.Text"><value>Sikkerhetskopi</value></data>
-  <data name="LblBackupDesc.Text"><value>Eksporter eller importer innstillingene dine som en JSON-fil. Legg en settings.json ved siden av exe-filen for bærbar modus.</value></data>
+  <data name="LblBackupDesc.Text"><value>Eksporter eller importer innstillingene dine som en JSON-fil. Legg en settings.json i data-mappen for bærbar modus.</value></data>
   <data name="BtnExport.Content"><value>Eksporter</value></data>
   <data name="BtnImport.Content"><value>Importer</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Bærbar modus aktiv — innstillinger lagret ved siden av exe-filen</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Bærbar modus aktiv — innstillinger lagret i data-mappen</value></data>
   <data name="SectionAbout.Text"><value>Om</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

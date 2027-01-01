@@ -25,6 +25,9 @@
        Anything that needs runtime reflection breaks here first, so test the published exe. -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <PublishAot>true</PublishAot>
+    <!-- the .xbf go into the .pri, publish ships no loose ones (PublishXamlResources). already the
+         default for Release, pinned here so an SDK update can't quietly turn it off -->
+    <DisableEmbeddedXbf>false</DisableEmbeddedXbf>
   </PropertyGroup>
   <!-- Store package (MSIX), only with -p:StoreBuild=true. Without it nothing here applies and
        the ZIP build stays exactly as it is. The Store signs the package itself, no certificate. -->
@@ -73,12 +76,18 @@
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
-  <!-- Publish leaves out the compiled XAML (.xbf) and the .pri that a build puts next to
-       the exe, and an unpackaged app loads both by path. -->
+  <!-- Publish leaves out the .pri that a build puts next to the exe, and the app needs it.
+       the compiled XAML (.xbf) stays out: a Release build embeds it into the .pri already -->
   <Target Name="PublishXamlResources" AfterTargets="ComputeFilesToPublish" DependsOnTargets="GetCopyToOutputDirectoryItems">
     <ItemGroup>
-      <ResolvedFileToPublish Include="@(AllItemsFullPathWithTargetPath)" Condition="'%(AllItemsFullPathWithTargetPath.Extension)' == '.xbf'" RelativePath="%(AllItemsFullPathWithTargetPath.TargetPath)" CopyToPublishDirectory="PreserveNewest" />
       <ResolvedFileToPublish Include="$(ProjectPriFullPath)" RelativePath="$(ProjectPriFileName)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <!-- the Windows App SDK brings WebView2 and background tasks along, nothing here uses them -->
+  <Target Name="DropUnusedRuntime" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(StoreBuild)' != 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'WebView2Loader' or '%(Filename)' == 'Microsoft.Web.WebView2.Core' or '%(Filename)' == 'Microsoft.Windows.ApplicationModel.Background.UniversalBGTask'" />
     </ItemGroup>
   </Target>
 
@@ -113,32 +122,43 @@
   <ItemGroup>
     <PRIResource Include="Strings\**\*.resw" />
   </ItemGroup>
-  <!-- Also deploy the raw resw folders next to the exe. The strings still come from the .pri; -->
-  <!-- these copies exist only so the language dropdown can discover available languages at    -->
-  <!-- runtime by scanning Strings\{lang}\ (ResourceService.GetAvailableLanguages).            -->
-  <ItemGroup>
-    <Content Include="Strings\**\*.resw">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+  <!-- the same folders again as the language dropdown's list, written into the exe.
+       ResourceService reads it back, so Strings\ doesn't have to ship next to the exe -->
+  <Target Name="LanguageList" BeforeTargets="GetAssemblyAttributes">
+    <ItemGroup>
+      <_Language Include="$([System.IO.Path]::GetFileName($([System.String]::Copy('%(PRIResource.Directory)').TrimEnd('\'))))" Condition="'%(PRIResource.Extension)' == '.resw'" />
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>Languages</_Parameter1>
+        <_Parameter2>@(_Language->Distinct())</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+  <!-- the ZIP ships its data (databases, plugin rules) in data\, where the user's own files go too.
+       the Store package can't write there, it keeps them at its root and AppPaths falls back to it -->
+  <PropertyGroup>
+    <ShippedData Condition="'$(StoreBuild)' != 'true'">data\</ShippedData>
+    <!-- the icon: lowercase in the ZIP. the Store build keeps Assets, in lowercase its logos land in the .pri twice -->
+    <ShippedAssets>Assets\</ShippedAssets>
+    <ShippedAssets Condition="'$(StoreBuild)' != 'true'">assets\</ShippedAssets>
+  </PropertyGroup>
 
   <!-- Each plugin's own data files, kept beside its code and deployed to the same relative    -->
   <!-- path. The glob means a rule pack is installed by dropping an .ini into the plugin's     -->
   <!-- folder and uninstalled by deleting it again; no build step knows the file names.        -->
   <ItemGroup>
-    <Content Include="Plugins\**\*.ini">
+    <Content Include="Plugins\**\*.ini" Link="$(ShippedData)Plugins\%(RecursiveDir)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\AppIcon.ico">
+    <Content Include="Assets\AppIcon.ico" Link="$(ShippedAssets)AppIcon.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="..\Winapp2.ini">
+    <Content Include="..\Winapp2.ini" Link="$(ShippedData)Winapp2.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="..\Winsys.ini">
+    <Content Include="..\Winsys.ini" Link="$(ShippedData)Winsys.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

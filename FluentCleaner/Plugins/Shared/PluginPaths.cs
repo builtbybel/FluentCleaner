@@ -3,7 +3,7 @@ using FluentCleaner.Services;
 namespace FluentCleaner.Plugins;
 
 /// <summary>
-/// Plugin data at runtime: <c>Plugins\&lt;Name&gt;\</c> next to the exe, same as in the source.
+/// Plugin data at runtime: <c>data\Plugins\&lt;Name&gt;\</c>, same layout as in the source.
 /// Store install: an own copy in the data folder wins, the shipped one is the fallback (see AppPaths).
 /// </summary>
 internal static class PluginPaths

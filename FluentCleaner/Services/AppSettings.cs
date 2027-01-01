@@ -21,9 +21,10 @@ public class AppSettings
     // from the fields further down, which aren't set yet at this point.
     public static AppSettings Instance { get; private set; } = null!;
 
-    // Portable mode: if settings.json sits next to the exe, use it instead of %AppData%.
-    // Drop a settings.json next to FluentCleaner.exe and the app becomes fully portable.
-    private static readonly string PortablePath = Path.Combine(AppContext.BaseDirectory, "settings.json");
+    // Portable mode: if settings.json sits in data\, use it instead of %AppData%.
+    // Drop a settings.json into data\ next to FluentCleaner.exe and the app becomes fully portable.
+    // through AppPaths, so an old one next to the exe has moved in there before this looks
+    private static readonly string PortablePath = AppPaths.Writable("settings.json");
     private static readonly string RoamingPath  = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "FluentCleaner", "settings.json");

@@ -171,10 +171,10 @@
   <data name="BtnTestApiKey.Content"><value>Test</value></data>
   <data name="BtnGetApiKey.Content"><value>Sleutel ophalen</value></data>
   <data name="SectionBackup.Text"><value>Backup</value></data>
-  <data name="LblBackupDesc.Text"><value>Exporteer of importeer je instellingen als een JSON-bestand. Plaats een settings.json-bestand naast het exe-bestand voor de draagbare modus.</value></data>
+  <data name="LblBackupDesc.Text"><value>Exporteer of importeer je instellingen als een JSON-bestand. Plaats een settings.json-bestand in de map data voor de draagbare modus.</value></data>
   <data name="BtnExport.Content"><value>Exporteren</value></data>
   <data name="BtnImport.Content"><value>Importeren</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Draagbare modus actief — instellingen opgeslagen naast het exe-bestand</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Draagbare modus actief — instellingen opgeslagen in de map data</value></data>
   <data name="SectionAbout.Text"><value>Over</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Een Belim-app maken</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

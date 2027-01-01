@@ -315,10 +315,10 @@ Mỗi dòng một quy tắc: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Soft
   <data name="BtnTestApiKey.Content"><value>Kiểm tra</value></data>
   <data name="BtnGetApiKey.Content"><value>Lấy khóa</value></data>
   <data name="SectionBackup.Text"><value>Sao lưu</value></data>
-  <data name="LblBackupDesc.Text"><value>Xuất hoặc nhập cài đặt của bạn dưới dạng tệp JSON. Đặt settings.json cạnh tệp exe để bật chế độ di động.</value></data>
+  <data name="LblBackupDesc.Text"><value>Xuất hoặc nhập cài đặt của bạn dưới dạng tệp JSON. Đặt settings.json vào thư mục data để bật chế độ di động.</value></data>
   <data name="BtnExport.Content"><value>Xuất</value></data>
   <data name="BtnImport.Content"><value>Nhập</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Đang dùng chế độ di động — cài đặt được lưu cạnh tệp exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Đang dùng chế độ di động — cài đặt được lưu trong thư mục data</value></data>
   <data name="SectionAbout.Text"><value>Giới thiệu</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Một ứng dụng của Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

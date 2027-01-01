@@ -172,10 +172,10 @@ Satu aturan per baris: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\A
   <data name="BtnTestApiKey.Content"><value>Uji</value></data>
   <data name="BtnGetApiKey.Content"><value>Dapatkan kunci</value></data>
   <data name="SectionBackup.Text"><value>Cadangan</value></data>
-  <data name="LblBackupDesc.Text"><value>Ekspor atau impor pengaturan Anda sebagai file JSON. Tempatkan settings.json di folder yang sama dengan file exe untuk mode portabel.</value></data>
+  <data name="LblBackupDesc.Text"><value>Ekspor atau impor pengaturan Anda sebagai file JSON. Tempatkan settings.json di folder data untuk mode portabel.</value></data>
   <data name="BtnExport.Content"><value>Ekspor</value></data>
   <data name="BtnImport.Content"><value>Impor</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Mode portabel aktif — pengaturan disimpan di samping exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Mode portabel aktif — pengaturan disimpan di folder data</value></data>
   <data name="SectionAbout.Text"><value>Tentang</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

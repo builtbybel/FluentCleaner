@@ -315,10 +315,10 @@ One rule per line: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App</
   <data name="BtnTestApiKey.Content"><value>Test</value></data>
   <data name="BtnGetApiKey.Content"><value>Get key</value></data>
   <data name="SectionBackup.Text"><value>Backup</value></data>
-  <data name="LblBackupDesc.Text"><value>Export or import your settings as a JSON file. Drop a settings.json next to the exe for portable mode.</value></data>
+  <data name="LblBackupDesc.Text"><value>Export or import your settings as a JSON file. Drop a settings.json into the data folder for portable mode.</value></data>
   <data name="BtnExport.Content"><value>Export</value></data>
   <data name="BtnImport.Content"><value>Import</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Portable mode active — settings stored next to exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Portable mode active — settings stored in the data folder</value></data>
   <data name="SectionAbout.Text"><value>About</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

@@ -315,10 +315,10 @@ Arau bat lerro bakoitzeko: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="BtnTestApiKey.Content"><value>Probatu</value></data>
   <data name="BtnGetApiKey.Content"><value>Lortu gakoa</value></data>
   <data name="SectionBackup.Text"><value>Babeskopia</value></data>
-  <data name="LblBackupDesc.Text"><value>Esportatu edo inportatu zure ezarpenak JSON fitxategi gisa. Jarri settings.json fitxategi bat exe-aren ondoan modu eramangarrirako.</value></data>
+  <data name="LblBackupDesc.Text"><value>Esportatu edo inportatu zure ezarpenak JSON fitxategi gisa. Jarri settings.json fitxategi bat data karpetan modu eramangarrirako.</value></data>
   <data name="BtnExport.Content"><value>Esportatu</value></data>
   <data name="BtnImport.Content"><value>Inportatu</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Modu eramangarria aktibo — ezarpenak exe-aren ondoan gordeta</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Modu eramangarria aktibo — ezarpenak data karpetan gordeta</value></data>
   <data name="SectionAbout.Text"><value>Honi buruz</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Belim-en aplikazio bat</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

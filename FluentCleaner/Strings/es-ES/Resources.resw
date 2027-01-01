@@ -316,10 +316,10 @@ Una ruta por línea: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Software\App
   <data name="BtnTestApiKey.Content"><value>Probar</value></data>
   <data name="BtnGetApiKey.Content"><value>Obtener clave</value></data>
   <data name="SectionBackup.Text"><value>Copia de seguridad</value></data>
-  <data name="LblBackupDesc.Text"><value>Crea una copia de seguridad de la configuración en un archivo settings.json mediante el botón [Exportar]. Ubicar dicho archivo junto al ejecutable para utilizar el modo portable.</value></data>
+  <data name="LblBackupDesc.Text"><value>Crea una copia de seguridad de la configuración en un archivo settings.json mediante el botón [Exportar]. Ubicar dicho archivo en la carpeta data para utilizar el modo portable.</value></data>
   <data name="BtnExport.Content"><value>Exportar</value></data>
   <data name="BtnImport.Content"><value>Importar</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Funcionando en modo portable. Archivo de configuración guardado junto al ejecutable.</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Funcionando en modo portable. Archivo de configuración guardado en la carpeta data.</value></data>
   <data name="SectionAbout.Text"><value>Acerca de</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Aplicación creada por Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

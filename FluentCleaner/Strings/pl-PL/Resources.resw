@@ -171,10 +171,10 @@
   <data name="BtnTestApiKey.Content"><value>Testuj</value></data>
   <data name="BtnGetApiKey.Content"><value>Pobierz klucz</value></data>
   <data name="SectionBackup.Text"><value>Kopia zapasowa</value></data>
-  <data name="LblBackupDesc.Text"><value>Eksport lub import Twoich ustawień jako plik JSON. Umieść settings.json w folderze z plikiem EXE, aby przejść do trybu przenośniego.</value></data>
+  <data name="LblBackupDesc.Text"><value>Eksport lub import Twoich ustawień jako plik JSON. Umieść settings.json w folderze data, aby przejść do trybu przenośniego.</value></data>
   <data name="BtnExport.Content"><value>Eksport</value></data>
   <data name="BtnImport.Content"><value>Import</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Tryb przenośny aktywny — ustawienia zapisane w folderz aplikacji</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Tryb przenośny aktywny — ustawienia zapisane w folderze data</value></data>
   <data name="SectionAbout.Text"><value>O programie</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Belim - twórca aplikacji</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

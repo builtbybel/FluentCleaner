@@ -291,10 +291,10 @@
   <data name="BtnTestApiKey.Content"><value>Проверить</value></data>
   <data name="BtnGetApiKey.Content"><value>Получить ключ</value></data>
   <data name="SectionBackup.Text"><value>Резервное копирование</value></data>
-  <data name="LblBackupDesc.Text"><value>Экспортируйте или импортируйте свои настройки в виде JSON-файла. Поместите settings.json рядом с exe-файлом для портативного режима.</value></data>
+  <data name="LblBackupDesc.Text"><value>Экспортируйте или импортируйте свои настройки в виде JSON-файла. Поместите settings.json в папку data для портативного режима.</value></data>
   <data name="BtnExport.Content"><value>Экспорт</value></data>
   <data name="BtnImport.Content"><value>Импорт</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Портативный режим активен — настройки хранятся рядом с exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Портативный режим активен — настройки хранятся в папке data</value></data>
   <data name="SectionAbout.Text"><value>О программе</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

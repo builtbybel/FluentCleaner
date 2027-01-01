@@ -142,10 +142,10 @@
   <data name="BtnTestApiKey.Content"><value>Tester</value></data>
   <data name="BtnGetApiKey.Content"><value>Obtenir la clé</value></data>
   <data name="SectionBackup.Text"><value>Sauvegarder</value></data>
-  <data name="LblBackupDesc.Text"><value>Exportez ou importez vos paramètres sous forme de fichier JSON. Déposez un fichier settings.json à côté de l'exécutable pour le mode portable.</value></data>
+  <data name="LblBackupDesc.Text"><value>Exportez ou importez vos paramètres sous forme de fichier JSON. Déposez un fichier settings.json dans le dossier data pour le mode portable.</value></data>
   <data name="BtnExport.Content"><value>Exporter</value></data>
   <data name="BtnImport.Content"><value>Importer</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Mode portable actif — paramètres enregistrés à côté du fichier .exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Mode portable actif — paramètres enregistrés dans le dossier data</value></data>
   <data name="SectionAbout.Text"><value>A propos</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

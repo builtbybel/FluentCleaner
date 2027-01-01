@@ -315,10 +315,10 @@ Satır başına bir kural: PATH|C:\Temp · FILE|C:\Logs|*.log · REG|HKCU\Softwa
   <data name="BtnTestApiKey.Content"><value>Test Et</value></data>
   <data name="BtnGetApiKey.Content"><value>Anahtar al</value></data>
   <data name="SectionBackup.Text"><value>Yedekleme</value></data>
-  <data name="LblBackupDesc.Text"><value>Ayarlarınızı bir JSON dosyası olarak dışa veya içe aktarın. Taşınabilir mod için exe'nin yanına bir settings.json dosyası bırakın.</value></data>
+  <data name="LblBackupDesc.Text"><value>Ayarlarınızı bir JSON dosyası olarak dışa veya içe aktarın. Taşınabilir mod için data klasörüne bir settings.json dosyası bırakın.</value></data>
   <data name="BtnExport.Content"><value>Dışa aktar</value></data>
   <data name="BtnImport.Content"><value>İçe aktar</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Taşınabilir mod etkin — ayarlar exe'nin yanında saklanıyor</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Taşınabilir mod etkin — ayarlar data klasöründe saklanıyor</value></data>
   <data name="SectionAbout.Text"><value>Hakkında</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Bir Belim uygulamasıdır</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

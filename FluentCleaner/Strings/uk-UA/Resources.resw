@@ -296,10 +296,10 @@
   <data name="BtnTestApiKey.Content"><value>Перевірити</value></data>
   <data name="BtnGetApiKey.Content"><value>Отримати ключ</value></data>
   <data name="SectionBackup.Text"><value>Резервне копіювання</value></data>
-  <data name="LblBackupDesc.Text"><value>Експортуйте або імпортуйте налаштування у форматі JSON. Для портативного режиму розмістіть settings.json поруч із виконуваним файлом.</value></data>
+  <data name="LblBackupDesc.Text"><value>Експортуйте або імпортуйте налаштування у форматі JSON. Для портативного режиму розмістіть settings.json у папці data.</value></data>
   <data name="BtnExport.Content"><value>Експортувати</value></data>
   <data name="BtnImport.Content"><value>Імпортувати</value></data>
-  <data name="LblPortableActive.Text"><value>📦 Портативний режим активний — налаштування зберігаються поруч із виконуваним файлом</value></data>
+  <data name="LblPortableActive.Text"><value>📦 Портативний режим активний — налаштування зберігаються в папці data</value></data>
   <data name="SectionAbout.Text"><value>Про програму</value></data>
   <data name="LblCopyright.Text"><value>© 2026 Програму створив Belim</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

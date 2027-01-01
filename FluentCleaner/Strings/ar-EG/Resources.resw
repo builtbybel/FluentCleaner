@@ -303,10 +303,10 @@
   <data name="BtnTestApiKey.Content"><value>اختبار</value></data>
   <data name="BtnGetApiKey.Content"><value>الحصول على مفتاح</value></data>
   <data name="SectionBackup.Text"><value>النسخ الاحتياطي</value></data>
-  <data name="LblBackupDesc.Text"><value>صدّر إعداداتك أو استوردها كملف JSON. ضع ملف settings.json بجانب ملف exe لتفعيل الوضع المحمول.</value></data>
+  <data name="LblBackupDesc.Text"><value>صدّر إعداداتك أو استوردها كملف JSON. ضع ملف settings.json في مجلد data لتفعيل الوضع المحمول.</value></data>
   <data name="BtnExport.Content"><value>تصدير</value></data>
   <data name="BtnImport.Content"><value>استيراد</value></data>
-  <data name="LblPortableActive.Text"><value>📦 الوضع المحمول مفعّل: الإعدادات محفوظة بجانب ملف exe</value></data>
+  <data name="LblPortableActive.Text"><value>📦 الوضع المحمول مفعّل: الإعدادات محفوظة في مجلد data</value></data>
   <data name="SectionAbout.Text"><value>حول</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->

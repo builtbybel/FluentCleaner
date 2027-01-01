@@ -171,10 +171,10 @@
   <data name="BtnTestApiKey.Content"><value>测试密钥</value></data>
   <data name="BtnGetApiKey.Content"><value>获取密钥</value></data>
   <data name="SectionBackup.Text"><value>配置备份</value></data>
-  <data name="LblBackupDesc.Text"><value>将设置导出/导入为 JSON 文件；将 settings.json 放置程序同目录即可开启便携模式。</value></data>
+  <data name="LblBackupDesc.Text"><value>将设置导出/导入为 JSON 文件；将 settings.json 放入 data 文件夹即可开启便携模式。</value></data>
   <data name="BtnExport.Content"><value>导出</value></data>
   <data name="BtnImport.Content"><value>导入</value></data>
-  <data name="LblPortableActive.Text"><value>📦 已启用便携模式 — 配置文件存放于程序同目录</value></data>
+  <data name="LblPortableActive.Text"><value>📦 已启用便携模式 — 配置文件存放于 data 文件夹</value></data>
   <data name="SectionAbout.Text"><value>关于</value></data>
   <data name="LblCopyright.Text"><value>© 2026 A Belim app creation</value></data>
   <!-- (LblTranslatorCredit is defined at the top of this file) -->
