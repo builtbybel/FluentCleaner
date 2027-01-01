@@ -131,6 +131,9 @@ public sealed partial class MainWindow : Window
     // --- Command palette (Ctrl+K) ----------------------------------------------
 
     // only the window's own commands live here. the palette is Views/CommandPalette, the page in front and settings add their own lines
+    // the plugins window lives on the cleaner, and the first cleaner is always there. opens on the rule packs
+    private void Plugins_Click(object sender, RoutedEventArgs e) => Tabs.TabItems.OfType<TabViewItem>().Select(t => (t.Tag as Frame)?.Content).OfType<CleanerPage>().FirstOrDefault()?.OpenDatabases(Tabs, 1);
+
     private void Palette_Click(object sender, RoutedEventArgs e)
     {
         var commands = PluginCatalog.Visible.Select(k => new PaletteItem(k.Glyph, PluginCatalog.Label(k), "", () => AddTab(k))).ToList();

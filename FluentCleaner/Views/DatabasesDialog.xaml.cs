@@ -11,7 +11,7 @@ public sealed partial class DatabasesDialog : ContentDialog
 {
     public DatabasesViewModel ViewModel { get; }
 
-    public DatabasesDialog(DatabasesViewModel viewModel)
+    public DatabasesDialog(DatabasesViewModel viewModel, int page = 0)   // 0 databases, 1 rule packs
     {
         ViewModel = viewModel;
         InitializeComponent();
@@ -21,7 +21,7 @@ public sealed partial class DatabasesDialog : ContentDialog
         OpenFolderText.Text = ResourceService.Get("St_CustomMenuOpenFolder"); //same as the Custom tab's menu
         ToolTipService.SetToolTip(CloseButton, ResourceService.Get("DlgExplainClose"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(CloseButton, ResourceService.Get("DlgExplainClose"));   // screen readers get the word too
-        Nav.SelectedIndex = 0;
+        Nav.SelectedIndex = page;
         Opened += (_, _) => { Fit(XamlRoot, null); XamlRoot.Changed += Fit; };
         Closed += (_, _) => XamlRoot.Changed -= Fit;
     }

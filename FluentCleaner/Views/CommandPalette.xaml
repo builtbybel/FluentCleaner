@@ -10,28 +10,30 @@
                 <!-- flyouts stop at 456 wide by default, the palette wants a bit more -->
                 <Flyout.FlyoutPresenterStyle>
                     <Style TargetType="FlyoutPresenter">
-                        <Setter Property="MaxWidth" Value="600" />
+                        <Setter Property="MaxWidth" Value="700" />
+                        <Setter Property="CornerRadius" Value="12" />
                     </Style>
                 </Flyout.FlyoutPresenterStyle>
-                <StackPanel Width="520" Spacing="8">
-                    <TextBox x:Name="Box" x:Uid="PaletteBox"
+                <StackPanel Width="640" Spacing="8">
+                    <TextBox x:Name="Box" x:Uid="PaletteBox" CornerRadius="6"
                              TextChanged="Box_TextChanged" KeyDown="Box_KeyDown" />
                     <ListView x:Name="Results" MaxHeight="360"
                               IsItemClickEnabled="True" ItemClick="Results_ItemClick">
+                        <ListView.Resources><Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}"><Setter Property="MinHeight" Value="32" /><Setter Property="CornerRadius" Value="6" /></Style></ListView.Resources>
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="local:PaletteItem">
                                 <!-- right margin: shortcuts keep off the scrollbar -->
-                                <Grid ColumnSpacing="12" MinHeight="32" Margin="0,0,14,0">
+                                <Grid ColumnSpacing="8" MinHeight="32" Margin="0,0,14,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="14" VerticalAlignment="Center" />
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" Opacity="0.6" VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1" Text="{x:Bind Text}" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Grid.Column="2" Text="{x:Bind Shortcut}" FontSize="11" VerticalAlignment="Center"
-                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Shortcut}" FontSize="12" VerticalAlignment="Center"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>

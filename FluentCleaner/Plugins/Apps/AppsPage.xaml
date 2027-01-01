@@ -113,7 +113,7 @@
                 <DataTemplate x:DataType="vm:AppRowViewModel">
                     <!-- RightTapped instead of ContextFlyout (one menu, not one per row).
                          Transparent or the gaps don't get clicks -->
-                    <Grid Height="30" Padding="4,0,13,0"
+                    <Grid Height="32" Padding="4,0,13,0"
                           Background="Transparent"
                           Opacity="{x:Bind RowOpacity, Mode=OneWay}"
                           RightTapped="Row_RightTapped">
@@ -136,26 +136,26 @@
 
                         <TextBlock Grid.Column="1"
                                    Text="{x:Bind Name}"
-                                   FontSize="12"
+                                   FontSize="14"
                                    VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
 
                         <TextBlock Grid.Column="2"
                                    Text="{x:Bind Publisher}"
-                                   FontSize="11"
+                                   FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
 
                         <TextBlock Grid.Column="3"
                                    Text="{x:Bind Kind}"
-                                   FontSize="11"
+                                   FontSize="12"
                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                    VerticalAlignment="Center" />
 
                         <TextBlock Grid.Column="4"
                                    Text="{x:Bind SafetyLabel, Mode=OneWay}"
-                                   FontSize="11"
+                                   FontSize="12"
                                    HorizontalAlignment="Right"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />

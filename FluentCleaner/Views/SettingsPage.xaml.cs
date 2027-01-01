@@ -43,8 +43,8 @@ public sealed partial class SettingsPage : Page
             if (item is { Tag: string tag, Content: string name } && Glyphs.TryGetValue(tag, out var glyph))
                 item.Content = new StackPanel
                 {
-                    Orientation = Orientation.Horizontal, Spacing = 12,
-                    Children = { new FontIcon { Glyph = glyph, FontSize = 16 }, new TextBlock { Text = name } }
+                    Orientation = Orientation.Horizontal, Spacing = 10,
+                    Children = { new FontIcon { Glyph = glyph, FontSize = 16, Opacity = 0.6 }, new TextBlock { Text = name } }
                 };
 
         SettingsNav.SelectedIndex = 0;   // opens General

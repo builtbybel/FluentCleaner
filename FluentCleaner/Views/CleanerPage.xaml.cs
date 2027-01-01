@@ -39,11 +39,12 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
 
     private void Databases_Click(object sender, RoutedEventArgs e) => OpenDatabases();
 
-    // the palette opens it too. a second dialog on top isn't allowed, that one just doesn't open
-    private async void OpenDatabases()
+    // the palette and Plugins in the app menu open it too (host = where it shows). a second dialog on top isn't allowed, that one just doesn't open
+    public async void OpenDatabases(FrameworkElement? host = null, int page = 0)
     {
+        host ??= this;
         Databases.Refresh();
-        try { await new DatabasesDialog(Databases) { XamlRoot = XamlRoot, RequestedTheme = ActualTheme }.ShowAsync(); }
+        try { await new DatabasesDialog(Databases, page) { XamlRoot = host.XamlRoot, RequestedTheme = host.ActualTheme }.ShowAsync(); }
         catch { }
         Databases.Refresh();   // the dot, if Winapp2 got updated in there
     }
@@ -237,7 +238,7 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
     {
         var plugins = ResourceService.Get("LnkPlugins/Text");   // "database" still finds it
         if (plugins.Contains(text, StringComparison.CurrentCultureIgnoreCase) || ResourceService.Get("SectionDatabase/Text").Contains(text, StringComparison.CurrentCultureIgnoreCase))
-            yield return new("", plugins, "", OpenDatabases);
+            yield return new("", plugins, "", () => OpenDatabases());
         // Analyze and Run Cleaner like the buttons down right, only when they'd work. admin like the run header offers it
         var analyze = ResourceService.Get("BtnAnalyze/Content");
         if (ViewModel.AnalyzeCommand.CanExecute(null) && analyze.Contains(text, StringComparison.CurrentCultureIgnoreCase)) yield return new("", analyze, "", () => ViewModel.AnalyzeCommand.Execute(null));

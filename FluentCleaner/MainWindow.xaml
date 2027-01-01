@@ -110,6 +110,7 @@
                                         <KeyboardAccelerator Modifiers="Control" Key="F" />
                                     </MenuFlyoutItem.KeyboardAccelerators>
                                 </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="LnkPlugins" Click="Plugins_Click"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xEA86;" /></MenuFlyoutItem.Icon></MenuFlyoutItem>
                                 <!-- Ctrl+K works from anywhere, the accelerator lives on this item like Ctrl+F above -->
                                 <MenuFlyoutItem x:Uid="AppMenuCommands" Click="Palette_Click">
                                     <MenuFlyoutItem.Icon>

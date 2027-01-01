@@ -35,7 +35,7 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="176" />
+                <ColumnDefinition Width="224" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -44,6 +44,7 @@
                       Margin="12,20,0,20"
                       Padding="0"
                       SelectionChanged="SettingsNav_SelectionChanged">
+                <ListView.Resources><Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}"><Setter Property="MinHeight" Value="31" /></Style></ListView.Resources>
                 <ListViewItem x:Uid="SettingsNavGeneral" Tag="General" />
                 <ListViewItem x:Uid="SettingsNavExclusions" Tag="Exclusions" />
                 <ListViewItem x:Uid="SettingsNavTasks" Tag="Tasks" />

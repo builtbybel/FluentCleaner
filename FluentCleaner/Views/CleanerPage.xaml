@@ -134,7 +134,7 @@
 
                                             <TextBlock Grid.Column="2"
                                                        Text="{x:Bind DisplayName}"
-                                                       FontSize="12"
+                                                       FontSize="14"
                                                        VerticalAlignment="Center"
                                                        TextTrimming="CharacterEllipsis"
                                                        ToolTipService.ToolTip="{x:Bind DisplayName}" />
@@ -198,7 +198,7 @@
                                                             </Button>
                                                             <TextBlock Grid.Column="1"
                                                                        Text="{x:Bind ShortName}"
-                                                                       FontSize="12"
+                                                                       FontSize="13"
                                                                        VerticalAlignment="Center"
                                                                        TextTrimming="CharacterEllipsis"
                                                                        ToolTipService.ToolTip="{x:Bind Name}" />
@@ -207,8 +207,7 @@
 
                                                     <TextBlock Grid.Column="1"
                                                                Text="{x:Bind SizeText, Mode=OneWay}"
-                                                               FontFamily="Cascadia Mono,Consolas"
-                                                               FontSize="11"
+                                                               FontSize="12"
                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                                VerticalAlignment="Center"
                                                                Margin="6,0,4,0" />
@@ -269,10 +268,8 @@
                         </StackPanel>
                         <TextBlock Grid.Column="2"
                                    Text="{x:Bind ViewModel.TotalSize, Mode=OneWay}"
-                                   FontFamily="Cascadia Mono,Consolas"
-                                   FontSize="17"
+                                   FontSize="20"
                                    FontWeight="SemiBold"
-                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                    VerticalAlignment="Center" />
                         <!-- only when the clean skipped files and we're not admin -->
                         <HyperlinkButton Grid.Column="3"
@@ -304,8 +301,7 @@
                                      Visibility="{x:Bind ViewModel.IsCleanDone, Mode=OneWay}" />
                         <TextBlock Grid.Column="1"
                                    Text="{x:Bind ViewModel.ProgressLabel, Mode=OneWay}"
-                                   FontFamily="Cascadia Mono,Consolas"
-                                   FontSize="11"
+                                   FontSize="12" MinWidth="32" TextAlignment="Right"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    VerticalAlignment="Center" />
                     </Grid>
@@ -371,7 +367,7 @@
                     </ListView.ItemContainerStyle>
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="vm:ScanResultLine">
-                            <Grid Height="28" Padding="10,0,22,0">
+                            <Grid Height="32" Padding="10,0,22,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="110" />
@@ -389,7 +385,7 @@
                                               VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
                                                Text="{x:Bind AppName}"
-                                               FontSize="12"
+                                               FontSize="14"
                                                VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"
                                                ToolTipService.ToolTip="{x:Bind AppName}" />
@@ -397,9 +393,8 @@
 
                                 <TextBlock Grid.Column="1"
                                            Text="{x:Bind Size}"
-                                           FontFamily="Cascadia Mono,Consolas"
                                            FontSize="12"
-                                           Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                            HorizontalAlignment="Right"
                                            VerticalAlignment="Center" />
                             </Grid>
@@ -572,13 +567,13 @@
                         </MenuFlyout>
                     </FlyoutBase.AttachedFlyout>
                 </HyperlinkButton>
-                <!-- plugins: databases and rule packs in one window. orange dot = Winapp2 older than two weeks, the tooltip has the date -->
+                <!-- opens the plugins window on its database page. orange dot = Winapp2 older than two weeks, the tooltip has the date -->
                 <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Databases_Click"
                                  AutomationProperties.LabeledBy="{x:Bind DatabasesText}"
                                  ToolTipService.ToolTip="{x:Bind Databases.Winapp2Info, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xEA86;" FontSize="14" />
-                        <TextBlock x:Name="DatabasesText" x:Uid="LnkPlugins" />
+                        <FontIcon Glyph="&#xEE94;" FontSize="14" />
+                        <TextBlock x:Name="DatabasesText" x:Uid="SectionDatabase" />
                         <Ellipse Width="6" Height="6" Fill="DarkOrange" VerticalAlignment="Center"
                                  Visibility="{x:Bind Databases.IsOutdated, Mode=OneWay}" />
                     </StackPanel>

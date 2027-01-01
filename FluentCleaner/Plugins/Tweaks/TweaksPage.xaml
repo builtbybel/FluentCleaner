@@ -119,7 +119,7 @@
                 <DataTemplate x:DataType="vm:TweakRowViewModel">
                     <!-- RightTapped instead of ContextFlyout (one menu, not one per row).
                          Transparent or the gaps don't get clicks -->
-                    <Grid Height="30" Padding="4,0,13,0"
+                    <Grid Height="32" Padding="4,0,13,0"
                           Background="Transparent"
                           RightTapped="Row_RightTapped">
                         <Grid.ColumnDefinitions>
@@ -150,14 +150,14 @@
                                       VerticalAlignment="Center"
                                       Visibility="{x:Bind NeedsAdmin}" />
                             <TextBlock Text="{x:Bind Title}"
-                                       FontSize="12"
+                                       FontSize="14"
                                        VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" />
                         </StackPanel>
 
                         <TextBlock Grid.Column="2"
                                    Text="{x:Bind Category}"
-                                   FontSize="11"
+                                   FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
@@ -173,12 +173,12 @@
                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                       Visibility="{x:Bind IsApplied, Mode=OneWay}" />
                             <TextBlock x:Uid="TweakStateApplied"
-                                       FontSize="11"
+                                       FontSize="12"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                        Visibility="{x:Bind IsApplied, Mode=OneWay}" />
                             <TextBlock x:Uid="TweakStateOpen"
-                                       FontSize="11"
+                                       FontSize="12"
                                        VerticalAlignment="Center"
                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                        Visibility="{x:Bind IsOpen, Mode=OneWay}" />

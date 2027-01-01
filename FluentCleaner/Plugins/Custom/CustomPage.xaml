@@ -87,7 +87,7 @@
 
                                 <TextBlock Grid.Row="1"
                                            Text="{x:Bind StatusText, Mode=OneWay}"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                            VerticalAlignment="Top" />
 
