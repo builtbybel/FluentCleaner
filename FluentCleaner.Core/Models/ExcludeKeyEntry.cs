@@ -21,11 +21,13 @@ public class ExcludeKeyEntry
     // "places.sqlite" or "*.db": only that file stays. null = the whole folder stays
     public string? Pattern { get; set; }
 
+    // FILE|C:\Logs\|*.log  >  type | folder | pattern
     public static ExcludeKeyEntry Parse(string value)
     {
         var parts = value.Split('|');
         var entry = new ExcludeKeyEntry();
 
+        // FILE, PATH or REG. anything else counts as FILE
         if (parts.Length > 0)
         {
             entry.Type = parts[0].Trim().ToUpperInvariant() switch
@@ -36,8 +38,12 @@ public class ExcludeKeyEntry
                 _      => ExcludeType.File
             };
         }
-        if (parts.Length > 1) entry.Path    = parts[1].Trim();
-        if (parts.Length > 2) entry.Pattern = parts[2].Trim();
+        // the folder
+        if (parts.Length > 1) entry.Path = parts[1].Trim();
+
+        // the pattern. PATH|C:\Keep\| ends in an empty one, that means no pattern: the whole folder stays.
+        // kept as "" it looked for a file without a name, found none and protected nothing
+        if (parts.Length > 2 && parts[2].Trim().Length > 0) entry.Pattern = parts[2].Trim();
 
         return entry;
     }
