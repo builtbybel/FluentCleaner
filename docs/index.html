@@ -223,8 +223,8 @@
 .stage{position:relative;width:min(94vw,150svh,1480px);margin:auto;aspect-ratio:2.25;isolation:isolate}
 .stage a{position:absolute;border-radius:7px;overflow:hidden;box-shadow:0 15px 40px #14102930,0 1px 5px #14102925;transition:transform .25s}
 .stage a:hover,.stage a:focus-visible{z-index:2;transform:translateY(-4px)}
-.modern{width:63%;left:3%;top:0;aspect-ratio:1010/645}
-.modern img{position:absolute;left:-11.3%;top:-12%;width:122.8%}
+.modern{width:63%;left:3%;top:0;aspect-ratio:996/638}
+.modern img{position:absolute;left:-12.25%;top:-12.7%;width:124.5%}
 .classic{width:47%;right:3%;bottom:0}
 .classic img,.preview img,.preview video{width:100%;height:auto;display:block}
 .guide{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
@@ -258,7 +258,7 @@
 .preview video,.frame{box-shadow:0 20px 70px #08041d60}
 .preview figcaption{margin-bottom:0}
 @media(min-height:660px) and (min-width:801px) and (prefers-reduced-motion:no-preference){
- #why{height:calc(280svh - 58px)}
+ #why{height:calc(340svh - 58px)}
  .story{position:sticky;top:58px;height:calc(100svh - 58px);padding-block:3vh 8vh;gap:3vh}
  .preview{max-width:98svh}
  .story h2{font-size:min(3.6vw,6vh)}
@@ -271,7 +271,7 @@
  .guide button small{font-size:14px}
 }
 @media(max-width:540px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
- #why{height:calc(280svh - 58px)}
+ #why{height:calc(340svh - 58px)}
  .story{position:sticky;top:58px;height:calc(100svh - 58px);gap:14px;padding-block:12px 78px}
  .preview{max-width:45svh}
  .preview figcaption{display:none}
@@ -287,7 +287,7 @@
 footer{padding-bottom:105px}
 #why{padding:0}
 .hero h1,.story h2{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600;line-height:1.15}
-.modern video{position:absolute;left:-10.3%;top:-11%;width:120.6%;height:auto;opacity:0}
+.modern video{position:absolute;left:-12.25%;top:-12.7%;width:124.5%;height:auto;opacity:0}
 .modern video.playing{opacity:1}
 #get{text-align:center;padding-top:56px}
 #get .duo,#get .rowcard{text-align:left}
@@ -353,12 +353,13 @@ footer{padding-bottom:105px}
       <div role="group" aria-label="Cleanup steps">
         <button type="button" aria-pressed="true">Pick what to scan<small>Expand a category on the left. For a first pass, try your browser cache. Leave cookies unchecked to keep your sign-ins.</small></button>
         <button type="button" aria-pressed="false">Run an analysis<small>Click Analyze to see how much space each selection takes up. Play the short recording to see a real scan. No files are deleted here.</small></button>
-        <button type="button" aria-pressed="false">Look inside a result<small>Click an entry to see its files and paths. In this example, Windows Widgets has just two small files. The Recycle Bin accounts for most of the space.</small></button>
+        <button type="button" aria-pressed="false">Look inside a result<small>Click an entry to see its files and paths. In this example, Windows Update keeps 14 old log files. The Recycle Bin is the biggest chunk by far.</small></button>
         <button type="button" aria-pressed="false">Clean on your terms<small>Uncheck anything you need to keep and analyze again. When you’re happy with the selection, click Run Cleaner.</small></button>
+        <button type="button" aria-pressed="false">Add more cleaners<small>Open Plugins from the app menu or click Database below the list. Switch databases on or off and add rule packs from the community.</small></button>
       </div>
       <figure class="preview">
         <div class="frame" data-step="0"><img src="assets/app-light.jpg" width="1240" height="800" alt="Cleaner categories, scan results, file details and cleanup controls" /></div>
-        <video hidden controls muted playsinline preload="none" poster="assets/loop-light.jpg" src="assets/loop-light.mp4" width="1240" height="800" aria-label="A seven-second scan in FluentCleaner"></video>
+        <video hidden controls muted playsinline preload="none" poster="assets/loop-light.jpg" src="assets/loop-light.mp4" width="1240" height="800" aria-label="A short scan in FluentCleaner"></video>
         <figcaption aria-live="polite">The left pane groups cleaning rules by app and Windows feature.</figcaption>
       </figure>
     </div>
@@ -686,8 +687,10 @@ footer{padding-bottom:105px}
     caption.textContent,
     "Analyze shows a preview of the space you could recover.",
     "The details pane lists the files behind each result.",
-    "Run Cleaner applies your selection."
+    "Run Cleaner applies your selection.",
+    "Plugins takes the whole window. Esc brings you back."
   ];
+  const shot = frame.querySelector("img");
   const tour = document.querySelector("#why");
   const story = tour.querySelector(".story");
   let current = 0;
@@ -699,6 +702,7 @@ footer{padding-bottom:105px}
     scan.hidden = index !== 1;
     frame.hidden = index === 1;
     frame.dataset.step = index;
+    shot.src = index === 4 ? "assets/plugins-light.jpg" : "assets/app-light.jpg";   // the last step shows the plugins page
     caption.textContent = notes[index];
   }
 
