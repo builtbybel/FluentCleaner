@@ -18,7 +18,7 @@ public static class AppPaths
     static AppPaths()
     {
         if (IsPackaged) return;
-        foreach (var name in new[] { "Custom", "Winapp3.ini", "Winsys2.ini", "settings.json" })
+        foreach (var name in new[] { "custom", "Winapp3.ini", "Winsys2.ini", "settings.json" })
             try
             {
                 var (old, now) = (Path.Combine(AppContext.BaseDirectory, name), Writable(name));

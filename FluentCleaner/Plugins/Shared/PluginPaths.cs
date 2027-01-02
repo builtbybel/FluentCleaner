@@ -3,12 +3,12 @@ using FluentCleaner.Services;
 namespace FluentCleaner.Plugins;
 
 /// <summary>
-/// Plugin data at runtime: <c>data\Plugins\&lt;Name&gt;\</c>, same layout as in the source.
+/// Plugin data at runtime: <c>data\plugins\&lt;name&gt;\</c>, lower case like data itself.
 /// Store install: an own copy in the data folder wins, the shipped one is the fallback (see AppPaths).
 /// </summary>
 internal static class PluginPaths
 {
-    private static string Relative(string plugin, string file = "") => Path.Combine("Plugins", plugin, file);
+    private static string Relative(string plugin, string file = "") => Path.Combine("plugins", plugin.ToLowerInvariant(), file);
 
     // one file, own copy first
     public static string FilePath(string plugin, string file) => AppPaths.Resolve(Relative(plugin, file));

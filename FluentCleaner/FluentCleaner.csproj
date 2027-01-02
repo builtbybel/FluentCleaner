@@ -146,7 +146,7 @@
   <!-- path. The glob means a rule pack is installed by dropping an .ini into the plugin's     -->
   <!-- folder and uninstalled by deleting it again; no build step knows the file names.        -->
   <ItemGroup>
-    <Content Include="Plugins\**\*.ini" Link="$(ShippedData)Plugins\%(RecursiveDir)%(Filename)%(Extension)">
+    <Content Include="Plugins\**\*.ini" Link="$(ShippedData)plugins\$([System.String]::Copy('%(RecursiveDir)').ToLowerInvariant())%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

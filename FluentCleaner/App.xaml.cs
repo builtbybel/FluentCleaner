@@ -16,8 +16,8 @@ public partial class App : Application
 
     public App()
     {
-        // ZIP: same folder as before. Store: %LocalAppData%\FluentCleaner\Custom
-        CustomEntryService.CustomDir = AppPaths.Writable("Custom");
+        // ZIP: data\custom. Store: %LocalAppData%\FluentCleaner\custom. an old "Custom" is the same folder to Windows
+        CustomEntryService.CustomDir = AppPaths.Writable("custom");
 
         //Language must be applied BEFORE InitializeComponent so WinUI reads it once at startup
         try
