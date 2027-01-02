@@ -2,17 +2,14 @@ using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Input;
 using Microsoft.Windows.Storage.Pickers;
 
 namespace FluentCleaner.Views;
 
-//databases and rule packs, one page over the whole window. "Database" down in the cleaner opens it, the palette and the app menu too
+//databases and rule packs, a page that takes the whole window. "Database" down in the cleaner opens it, the palette and the app menu too
 public sealed partial class DatabasesDialog : UserControl
 {
-    private readonly Popup _popup = new();
-    private readonly TaskCompletionSource _closed = new();
+    private static NavigationManager Pages => (Application.Current as App)!.MainWindow!.Nav;
 
     public DatabasesViewModel ViewModel { get; }
 
@@ -29,24 +26,8 @@ public sealed partial class DatabasesDialog : UserControl
         Nav.SelectedIndex = page;
     }
 
-    // a popup the size of the window, so nothing in MainWindow has to know. done when it closes
-    public Task ShowAsync(FrameworkElement host)
-    {
-        RequestedTheme = host.ActualTheme;
-        (_popup.XamlRoot, _popup.Child) = (host.XamlRoot, this);
-        Fit(host.XamlRoot, null);
-        host.XamlRoot.Changed += Fit;
-        _popup.Closed += (_, _) => { host.XamlRoot.Changed -= Fit; _closed.TrySetResult(); };
-        // focus moves in once it's drawn, else it stays on whatever opened it and Esc goes there
-        Loaded += (_, _) => DispatcherQueue.TryEnqueue(() => Search.Focus(FocusState.Programmatic));
-        // Esc closes. an accelerator doesn't reach into a popup, and the search box would eat the key anyway
-        AddHandler(KeyDownEvent, new KeyEventHandler((_, e) => { if (e.Key == Windows.System.VirtualKey.Escape) _popup.IsOpen = false; }), true);
-        _popup.IsOpen = true;
-        return _closed.Task;
-    }
-
-    // follows the window when it gets resized
-    private void Fit(XamlRoot root, XamlRootChangedEventArgs? _) => (Width, Height) = (root.Size.Width, root.Size.Height);
+    // done when you're back in the tabs
+    public Task ShowAsync() => Pages.Show(this, DragArea);
 
     // two pages, so just two panels. every nav entry but the first is the packs page with another filter (its Tag).
     // the packs load the first time you look at them
@@ -70,7 +51,7 @@ public sealed partial class DatabasesDialog : UserControl
         if (Nav.SelectedIndex == 0 && sender.Text.Length > 0) Nav.SelectedIndex = 1;   // typed on the database page, off to the packs
     }
 
-    private void Close_Click(object sender, RoutedEventArgs e) => _popup.IsOpen = false;
+    private void Close_Click(object sender, RoutedEventArgs e) => Pages.Back();
 
     private async void Browse_Click(object sender, RoutedEventArgs e)
     {

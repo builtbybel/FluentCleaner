@@ -4,18 +4,21 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:FluentCleaner.ViewModels">
 
-    <!-- lies over the whole window, no box. back arrow where the tabs are, the empty rest of the strip still drags the window -->
-    <Grid Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+    <!-- takes the whole window while it's open (NavigationManager). its top strip is the title bar then, all but the back arrow -->
+    <Grid Background="{ThemeResource ShellPanelBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal" Spacing="6" Margin="6,0,0,0" VerticalAlignment="Center">
-            <Button x:Name="CloseButton" Style="{StaticResource SubtleButtonStyle}" Padding="10,8" Click="Close_Click">
-                <FontIcon Glyph="&#xE72B;" FontSize="14" />
-            </Button>
+        <Button x:Name="CloseButton" Style="{StaticResource SubtleButtonStyle}" Padding="10,8" Margin="6,0,0,0" Click="Close_Click">
+            <FontIcon Glyph="&#xE72B;" FontSize="14" />
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="Escape" />
+            </Button.KeyboardAccelerators>
+        </Button>
+        <Grid x:Name="DragArea" Background="Transparent" Margin="52,0,0,0">
             <TextBlock x:Uid="LnkPlugins" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
-        </StackPanel>
+        </Grid>
 
     <Grid x:Name="Root" Grid.Row="1">
         <Grid.ColumnDefinitions>

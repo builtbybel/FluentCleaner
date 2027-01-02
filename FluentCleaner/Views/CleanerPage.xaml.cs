@@ -39,11 +39,11 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IRefreshablePag
 
     private void Databases_Click(object sender, RoutedEventArgs e) => OpenDatabases();
 
-    // the palette and Plugins in the app menu open it too (host = whose window and theme)
-    public async void OpenDatabases(FrameworkElement? host = null, int page = 0)
+    // the palette and Plugins in the app menu open it too
+    public async void OpenDatabases(int page = 0)
     {
         Databases.Refresh(fresh: true);
-        await new DatabasesDialog(Databases, page).ShowAsync(host ?? this);
+        await new DatabasesDialog(Databases, page).ShowAsync();
         Databases.Refresh();   // the dot, if Winapp2 got updated in there
     }
 
