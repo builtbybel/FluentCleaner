@@ -225,6 +225,7 @@
 .stage a:hover,.stage a:focus-visible{z-index:2;transform:translateY(-4px)}
 .modern{width:63%;left:3%;top:0;aspect-ratio:996/638}
 .modern img{position:absolute;left:-12.25%;top:-12.7%;width:124.5%}
+.modern img.dark,[data-dark="1"] .modern img.light{display:none} [data-dark="1"] .modern img.dark{display:block}
 .classic{width:47%;right:3%;bottom:0}
 .classic img,.preview img,.preview video{width:100%;height:auto;display:block}
 .guide{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
@@ -339,7 +340,7 @@ footer{padding-bottom:105px}
   <section class="hero" id="top">
     <h1>Meet FluentCleaner</h1>
     <div class="stage">
-      <a class="modern" href="#cModern"><img src="assets/app-light.jpg" alt="Explore FluentCleaner Modern with its file preview" />
+      <a class="modern" href="#cModern"><img class="light" src="assets/app-light.jpg" alt="Explore FluentCleaner Modern with its file preview" /><img class="dark" src="assets/app-dark.jpg" alt="Explore FluentCleaner Modern with its file preview" loading="lazy" />
         <video muted loop playsinline preload="none" aria-hidden="true"></video>
       </a>
       <a class="classic" href="#cClassic"><img src="assets/classic.png" width="1106" height="713" style="height:auto" alt="Explore FluentCleaner Classic with its Windows and Applications checklists" /></a>
